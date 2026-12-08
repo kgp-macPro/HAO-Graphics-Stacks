@@ -1,0 +1,17 @@
+name: Validate graphics packages
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  offline-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check manifests, licences and hashes
+        run: python3 tools/verify_repo.py
