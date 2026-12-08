@@ -24,7 +24,7 @@ void RBTagPipeline(id<MTLRenderPipelineState> pipeline, RBDestinationRead read) 
 
 NSUInteger RBCompletedDestinationReads(void) { return atomic_load(&completedReads); }
 
-@interface RBRenderReplay : NSProxy
+@interface HAOStatusRenderReplay : NSProxy
 @property (nonatomic, strong) id<MTLCommandBuffer> command;
 @property (nonatomic, strong) MTLRenderPassDescriptor *pass;
 @property (nonatomic, strong) id<MTLRenderCommandEncoder> encoder;
@@ -70,7 +70,7 @@ static void copyAttachment(id<MTLBlitCommandEncoder> blit, id<MTLTexture> source
          destinationLevel:0 destinationOrigin:origin];
 }
 
-@implementation RBRenderReplay
+@implementation HAOStatusRenderReplay
 
 - (NSString *)splitBlocker {
     if(self.unsupported) return self.unsupported;
@@ -307,7 +307,7 @@ static void copyAttachment(id<MTLBlitCommandEncoder> blit, id<MTLTexture> source
 id<MTLRenderCommandEncoder> RBWrapRenderEncoder(id<MTLCommandBuffer> command,
     MTLRenderPassDescriptor *descriptor, id<MTLRenderCommandEncoder> encoder) {
     if (!encoder || reopening) return encoder;
-    RBRenderReplay *proxy=[RBRenderReplay alloc];
+    HAOStatusRenderReplay *proxy=[HAOStatusRenderReplay alloc];
     proxy.command=command;
     proxy.pass=[descriptor copy];
     proxy.encoder=encoder;
@@ -330,7 +330,7 @@ static NSInvocation *replayCall(id sender, SEL sel) {
     return call;
 }
 
-static RBRenderReplay *replayFor(id sender) {
+static HAOStatusRenderReplay *replayFor(id sender) {
     return replayDispatch ? nil : objc_getAssociatedObject(sender,&replayKey);
 }
 
@@ -343,7 +343,7 @@ static RBRenderReplay *replayFor(id sender) {
     if (!m) return NO; \
     void (*old)(id,SEL parameters)=(void *)method_getImplementation(m); \
     class_replaceMethod(cls,sel,imp_implementationWithBlock(^(id sender parameters) { \
-        RBRenderReplay *journalState=replayFor(sender); \
+        HAOStatusRenderReplay *journalState=replayFor(sender); \
         if (!journalState) { old(sender,sel arguments); return; } \
         replayDispatch=YES; \
         NSInvocation *call=replayCall(sender,sel); \

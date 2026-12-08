@@ -49,14 +49,25 @@ def check_driver(directory: Path) -> None:
     files = data.get("files")
     if not isinstance(files, dict):
         fail(f"{directory.name}: files must be a mapping")
-    for relative, expected in files.items():
-        path = directory / relative
-        if Path(relative).is_absolute() or ".." in Path(relative).parts or path.is_symlink():
-            fail(f"{directory.name}: unsafe file path {relative}")
-        if not path.is_file() or not HEX64.fullmatch(expected):
-            fail(f"{directory.name}: missing file or invalid SHA-256: {relative}")
-        if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
-            fail(f"{directory.name}: checksum mismatch: {relative}")
+    source_files = data.get("source_files", {})
+    if not isinstance(source_files, dict):
+        fail(f"{directory.name}: source_files must be a mapping")
+    for label, mapping in (("binary", files), ("source", source_files)):
+        for relative, expected in mapping.items():
+            path = directory / relative
+            if Path(relative).is_absolute() or ".." in Path(relative).parts or path.is_symlink():
+                fail(f"{directory.name}: unsafe {label} path {relative}")
+            if not path.is_file() or not isinstance(expected, str) or not HEX64.fullmatch(expected):
+                fail(f"{directory.name}: missing file or invalid SHA-256: {relative}")
+            if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+                fail(f"{directory.name}: checksum mismatch: {relative}")
+    if source_files:
+        actual_sources = {
+            path.relative_to(directory).as_posix()
+            for path in (directory / "src").rglob("*") if path.is_file()
+        }
+        if actual_sources != set(source_files):
+            fail(f"{directory.name}: source_files does not list every source")
     binary_dir = directory / "bin"
     if binary_dir.exists():
         for path in binary_dir.rglob("*"):

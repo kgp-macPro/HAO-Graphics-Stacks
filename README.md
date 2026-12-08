@@ -6,7 +6,7 @@ test results. An upstream driver is not an HAO driver merely because its
 source is linked here. Only the Radeon VII helpers have a physical HAO X299
 result today. Other cards are porting targets, not installable HAO packages.
 
-For maintenance and contributions, see [UPDATING](UPDATING.md) and
+For provenance and credit, see [CREDITS](CREDITS.md). For maintenance and contributions, see [UPDATING](UPDATING.md) and
 [CONTRIBUTING](CONTRIBUTING.md). Every PR receives an offline manifest, licence
 and checksum check; hardware claims require a separate human review.
 
@@ -43,7 +43,7 @@ here before hardware validation, always labelled as such.
 
 ## Scope and licences
 
-This draft covers discrete AMD cards, not Ryzen APUs or integrated laptop
+This repository covers discrete AMD cards, not Ryzen APUs or integrated laptop
 graphics. Our original documentation and helpers are [MIT-licensed](LICENSE).
 Each new driver directory retains its own licence and notices. Upstream
 driver code, firmware and Apple files retain their own terms; see

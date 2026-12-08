@@ -14,11 +14,15 @@ Metal components and matching system files are still required; see the
 
 The associated source is under [`src/`](src). `StatusRenderBoxFix.m` is the
 physical Maps exception. `DestinationRead.*`, `RenderBoxSpecialization.inc`
-and `ShaderDestinations.inc` are from HAO-X299's RenderBox adapter.
+and `ShaderDestinations.inc` are from the physical status/RenderBox candidate.
+`WeatherASTCEnable.m` and `astc-radeon-adapter.m` supply the Weather ASTC
+correction also present in the tested RenderBox binary.
 `mpsgraph-heap.m` is from HAO-X299's MPSGraph builder. See the [build
 instructions](build.sh) for an **offline compile only**. Building these
-helpers does not install or activate them. Compiler and signing differences
-may change a binary hash even with identical source.
+helpers does not install or activate them. The offline source build succeeded
+with the Intel Xcode 26.5 SDK; its exported symbols and linked system libraries
+match the physically used helpers. Compiler and signing differences change
+their byte hashes, so the exact physical binaries remain pinned separately.
 
 The installed RenderBox image and modified Apple Metal driver are deliberately
 absent. Reconstruct them locally from the pinned HAO-X299 builders and your
@@ -26,6 +30,6 @@ own matching Apple installation. The tested `rbfix.dylib` is only one part of
 that overlay. Do not copy it into a live system on its own. No Liberator shader
 is included; our physical test removed it after lag and no flicker improvement.
 
-The binaries are staged here for private review. Before a public release,
-verify the complete compile provenance, source correspondence and the licence
-of every included file. See [NOTICE](NOTICE.md) and [manifest](manifest.json).
+The compiled helpers, exact source checksums and runtime roles are recorded in
+the [manifest](manifest.json) and [NOTICE](NOTICE.md). This directory is not an
+automatic installer; the full stack still requires the HAO-X299 local build.

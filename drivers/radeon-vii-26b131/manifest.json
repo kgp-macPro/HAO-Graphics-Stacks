@@ -10,7 +10,16 @@
     "bin/rbfix.dylib": "6c3278682b8430b51b3feaa35474c77c4a19c1209ec3d33b2975c464d00591cb",
     "bin/libHAOMPSGraphHeap.dylib": "ca0694b05de412fe560bc000b76ace1e9996b4e2f21af01cfe28078df4191a6d"
   },
+  "source_files": {
+    "src/DestinationRead.h": "4086912a1ed3c7327cfd5d48672f244104e4530263edba309f2bcb621965e068",
+    "src/DestinationRead.m": "2d9b1fa7abe4debeb31a348739aac694e9da1da11143fec7acd44f69a9a53192",
+    "src/RenderBoxSpecialization.inc": "b90e5b3e382a92aa0e92b1360a279c46f75cfb6d2f4b17c512148fa9261215dd",
+    "src/ShaderDestinations.inc": "02a3bd9cb97158326662bc6689eef0eedc00248652bac460e303602daa992590",
+    "src/StatusRenderBoxFix.m": "ea875af28cbc55948946c3c131b2b0cf31bbc941d9411a0614531f075f93772d",
+    "src/WeatherASTCEnable.m": "f7c5094cc24ac5e6767f2b9e8a8c3853ad311908a646eaf054eeb5a7b8bbcdf8",
+    "src/astc-radeon-adapter.m": "f8d5037794e21757ddee569abe7a651a4dbf80eee9032cb67a357bdb57220832",
+    "src/mpsgraph-heap.m": "72d9288afc0fdc546bc4245947ff3fab6dd3924f1a249cba687ebf1b85cbedef"
+  },
   "apple_driver_included": false,
-  "liberator_shader_included": false,
-  "public_release_gate": "complete compile provenance and source correspondence review"
+  "liberator_shader_included": false
 }
