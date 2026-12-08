@@ -6,7 +6,7 @@ test results. An upstream driver is not an HAO driver merely because its
 source is linked here. Only the Radeon VII helpers have a physical HAO X299
 result today. Other cards are porting targets, not installable HAO packages.
 
-For provenance and credit, see [CREDITS](CREDITS.md). For maintenance and contributions, see [UPDATING](UPDATING.md) and
+For maintenance and contributions, see [UPDATING](UPDATING.md) and
 [CONTRIBUTING](CONTRIBUTING.md). Every PR receives an offline manifest, licence
 and checksum check; hardware claims require a separate human review.
 
@@ -49,3 +49,21 @@ Each new driver directory retains its own licence and notices. Upstream
 driver code, firmware and Apple files retain their own terms; see
 [third-party sources and notices](THIRD-PARTY.md). Nothing in this repository
 changes the licensing of NullMoth, RX4Darwin or Apple software.
+
+## Credits
+
+- **KGP / HAO-X299:** Radeon VII adaptation, the two HAO helper binaries,
+  physical X299 testing and this repository. Development and documentation
+  were carried out with **Codex** as an assistant.
+- **lythka and HAO contributors:** [HAO Patcher](https://github.com/lythka/hao-patcher)
+  and [HAO Runtime](https://github.com/lythka/hao-runtime), the translation
+  foundation for the X299 project.
+- **NullMoth Systems:** [Liberator](https://github.com/nullmoth/liberator)
+  informed our RenderBox comparison; its separate GPU research is linked as
+  an upstream porting candidate.
+- **RX4Darwin contributors:** [AMDRadeonRDNA4](https://github.com/RX4Darwin/AMDRadeonRDNA4.kext)
+  is linked as upstream RDNA 4 work and porting research.
+
+The upstream projects' own licences and notices continue to apply. See
+[credits and provenance](CREDITS.md) and [third-party notices](THIRD-PARTY.md)
+for the exact source boundaries.
