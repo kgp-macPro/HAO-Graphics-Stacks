@@ -1,0 +1,26 @@
+# Radeon VII (Vega 20) on HAO Golden Gate
+
+**Status:** physically tested on the owner's ASUS WS X299 Sage/10G,
+Golden Gate 27.2.1 (`26B131`), GPU PCI `1002:66af`.
+
+**Ready component:** [our compiled x86_64 helper package](../drivers/radeon-vii-26b131/README.md).
+It includes the shader-free RenderBox helper with the Maps exception and the
+MPSGraph heap helper, with exact SHA-256 values. These helpers are only the
+HAO-specific additions; they are not Apple's Radeon display or Metal driver.
+
+**Local Apple inputs:** the Vega 20 kexts, Radeon userspace/Metal components
+and required compiler path from the owner's own Tahoe `25G342` installer and
+the matching Golden Gate `26B131` installation. Follow the complete
+[HAO-X299 build guide](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/BUILD.md),
+[RenderBox builder](https://github.com/kgp-macPro/HAO-X299/blob/main/tools/renderbox/README.md),
+[MPSGraph builder](https://github.com/kgp-macPro/HAO-X299/blob/main/tools/mpsgraph-heap/README.md)
+and [OpenGL/OpenCL builder](https://github.com/kgp-macPro/HAO-X299/blob/main/tools/radeon-opencl/README.md).
+The system and cache binaries produced by those builders stay local.
+
+The tested shaderless snapshot kept the Maps and widget fixes. The separate
+Liberator shader experiment caused system-wide lag and did not remove the
+remaining Spotlight/AppleMonitorCenter flicker; it is not part of this helper
+package. See the [physical progress record](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/EXPERIMENTAL-4-PROGRESS.md).
+
+This reference belongs to the tested X299 setup. Another board needs its own
+EFI and HAO build-bound patches.

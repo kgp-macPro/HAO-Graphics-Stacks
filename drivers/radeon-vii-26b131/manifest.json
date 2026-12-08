@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "name": "HAO X299 Radeon VII helpers",
+  "kind": "helper-binaries-not-complete-driver",
+  "target_macOS_build": "26B131",
+  "gpu_pci_id": "1002:66af",
+  "status": "maintainer-tested",
+  "hardware": "ASUS WS X299 Sage/10G, AMD Radeon VII",
+  "files": {
+    "bin/rbfix.dylib": "6c3278682b8430b51b3feaa35474c77c4a19c1209ec3d33b2975c464d00591cb",
+    "bin/libHAOMPSGraphHeap.dylib": "ca0694b05de412fe560bc000b76ace1e9996b4e2f21af01cfe28078df4191a6d"
+  },
+  "apple_driver_included": false,
+  "liberator_shader_included": false,
+  "public_release_gate": "complete compile provenance and source correspondence review"
+}

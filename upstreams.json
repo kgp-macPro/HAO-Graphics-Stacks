@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "sources": {
+    "nullmoth-v3.3": {
+      "url": "https://github.com/nullmoth/nvidia-macos-driver",
+      "commit": "8e5351e1367fa00663312415f3a371cf7aebfa05",
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "role": "Navi 22/24 and RDNA 3 port research; no HAO package imported"
+    },
+    "rx4darwin-v0.5.0": {
+      "url": "https://github.com/RX4Darwin/AMDRadeonRDNA4.kext",
+      "commit": "46310422da175493ecb1198cc0410781b78334eb",
+      "license": "BSD-3-Clause plus component licences",
+      "role": "RDNA 3 base and RDNA 4 research; no HAO package imported"
+    }
+  }
+}

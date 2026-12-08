@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+"""Offline structural and checksum validation for HAO graphics PRs."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+import re
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+DRIVERS = ROOT / "drivers"
+HEX64 = re.compile(r"[0-9a-f]{64}\Z")
+HEX40 = re.compile(r"[0-9a-f]{40}\Z")
+STATUSES = {"candidate", "community-tested", "maintainer-tested"}
+
+
+def fail(message: str) -> None:
+    raise ValueError(message)
+
+
+def check_upstreams() -> None:
+    data = json.loads((ROOT / "upstreams.json").read_text())
+    if data.get("format") != 1 or not isinstance(data.get("sources"), dict):
+        fail("upstreams.json: invalid format")
+    for name, source in data["sources"].items():
+        if not HEX40.fullmatch(source.get("commit", "")):
+            fail(f"{name}: expected exact 40-character upstream commit")
+        if not source.get("url", "").startswith("https://github.com/"):
+            fail(f"{name}: expected GitHub source URL")
+        if not source.get("license") or not source.get("role"):
+            fail(f"{name}: licence and role required")
+
+
+def check_driver(directory: Path) -> None:
+    for filename in ("README.md", "LICENSE", "NOTICE.md", "build.sh", "manifest.json"):
+        if not (directory / filename).is_file():
+            fail(f"{directory.name}: missing {filename}")
+    if not (directory / "src").is_dir() or not any((directory / "src").iterdir()):
+        fail(f"{directory.name}: missing source")
+    data = json.loads((directory / "manifest.json").read_text())
+    if data.get("format") != 1 or data.get("status") not in STATUSES:
+        fail(f"{directory.name}: invalid manifest format or status")
+    if not data.get("name") or not data.get("target_macOS_build"):
+        fail(f"{directory.name}: name and target build required")
+    if not re.fullmatch(r"[0-9a-f]{4}:[0-9a-f]{4}", data.get("gpu_pci_id", "")):
+        fail(f"{directory.name}: exact vendor:device PCI ID required")
+    files = data.get("files")
+    if not isinstance(files, dict):
+        fail(f"{directory.name}: files must be a mapping")
+    for relative, expected in files.items():
+        path = directory / relative
+        if Path(relative).is_absolute() or ".." in Path(relative).parts or path.is_symlink():
+            fail(f"{directory.name}: unsafe file path {relative}")
+        if not path.is_file() or not HEX64.fullmatch(expected):
+            fail(f"{directory.name}: missing file or invalid SHA-256: {relative}")
+        if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+            fail(f"{directory.name}: checksum mismatch: {relative}")
+    binary_dir = directory / "bin"
+    if binary_dir.exists():
+        for path in binary_dir.rglob("*"):
+            if path.is_file() and path.relative_to(directory).as_posix() not in files:
+                fail(f"{directory.name}: unlisted binary: {path.name}")
+    if data.get("apple_driver_included") is not False:
+        fail(f"{directory.name}: Apple-derived binaries cannot be included")
+
+
+def main() -> int:
+    try:
+        check_upstreams()
+        directories = sorted(path for path in DRIVERS.iterdir() if path.is_dir())
+        for directory in directories:
+            check_driver(directory)
+    except (OSError, ValueError, json.JSONDecodeError) as error:
+        print(f"FAIL: {error}", file=sys.stderr)
+        return 1
+    print(f"PASS: {len(directories)} HAO driver package(s), upstream pins and checksums")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

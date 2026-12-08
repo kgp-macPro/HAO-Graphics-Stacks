@@ -1,0 +1,17 @@
+.DS_Store
+*.kext/
+*.bundle/
+*.dylib
+!drivers/radeon-vii-26b131/bin/*.dylib
+*.efi
+*.dmg
+*.img
+*.pkg
+*.zip
+*.tar.gz
+*.log
+config.plist
+EFI/
+donors/
+downloads/
+build/
