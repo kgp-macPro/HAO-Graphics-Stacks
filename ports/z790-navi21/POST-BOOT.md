@@ -1,8 +1,9 @@
 # Z790 / Navi 21: physical post-boot results and remaining checks
 
-**Current reported result (December 20):** on the ADATA SU630, XID `31866`
-boots Golden Gate `26B131` with the broader RX 6800 XT RenderBox profile,
-a later OpenCL overlay and an MPSGraph heap adapter.
+**Current reported result (December 21):** on the ADATA SU630, XID `41850`
+boots Golden Gate `26B131` with the corrected scoped RX 6800 XT RenderBox
+profile. XID `31866`, with the broader profile, OpenCL overlay and MPSGraph
+heap adapter, remains as fallback.
 Finder, Dock and application icons work after the earlier IconServices trial
 and per-user cache recovery. Control Center, network/Wi-Fi menu bar graphics
 and dropdown, the live Dock Calendar icon and Liquid Glass work in the
@@ -11,8 +12,11 @@ are published. The tester also reports successful Metal, OpenCL, OpenGL and
 VideoToolbox probes and mounted NTFS/extFS volumes. See the
 [later qualification report](../../evidence/navi21-z790-qualification-20261219.md)
 for test scope and reproducibility limits. The tester subsequently reported
-Finder/Dock flicker during some operations which persists until reboot. Full
-widget and long-uptime testing remain open; no permanent flicker fix is known.
+Finder/Dock flicker during some operations which persists until reboot. The
+[scoped snapshot report](../../evidence/navi21-z790-scoped-renderbox-physical-20261221.json)
+adds an initial successful check of widgets, live Calendar/Clock icons, iWork
+and System Settings. Long-uptime testing remains open; no permanent flicker
+fix is known.
 Dogansan later supplied [sanitized OpenCL and MPSGraph sources and manifests](../../opencl-mpsgraph/README.md).
 The newer [shared Navi 21 MPSGraph source output](../../docs/NAVI21-COMPUTE-TRIAL.md)
 is now physically reported on XID `31866`: its full 11-file manifest matches
@@ -67,8 +71,9 @@ image. XIDs `474`, `7214`, `8304` and `10314` were preserved when XID
 | FAT and exFAT data-volume trials | An `msdos` EFI volume auto-mounted after reboot; one exFAT test volume passed read/write, readback and eject | FAT16 versus FAT32 and exFAT auto-mount need separately identified test volumes; later NTFS/extFS mounts are recorded separately |
 | RX 6800 XT RenderBox capability probe | `framebufferRead=no`, explicit-copy `0/256` mismatches, native-framebuffer `256/256` mismatches | This was the gate for the later adapter trials |
 | IconServices RenderBox and cache recovery | XID `10314`; helper mapped in `iconservicesagent`; `rebuild.py --apply` restored Finder, Dock and application icons | Broader status/widget hosts were tested next |
-| Broader RX 6800 XT RenderBox profile | XID `11402`; helper mapped in `MenuBarAgent`, `Dock`, `ControlCenter` and `iconservicesagent`; network/Wi-Fi menu bar graphics, live Calendar tile and Liquid Glass work in the reported test | Full widget and long-uptime qualification remain open |
+| Broader RX 6800 XT RenderBox profile | XID `11402`; helper mapped in `MenuBarAgent`, `Dock`, `ControlCenter` and `iconservicesagent`; network/Wi-Fi menu bar graphics, live Calendar tile and Liquid Glass work in the reported test | At this earlier stage, full widget and long-uptime qualification remained open |
 | Shared Navi 21 MPSGraph source output | XID `31866`; all 11 bundle hashes match the independent source build, Metal render/compute readback passed, Geekbench 7 Metal completed all 11 workloads | Dock, Control Center, Terminal and Finder visual artifacts remain; other Navi 21 IDs and long uptime are untested |
+| Scoped RX 6800 XT RenderBox status profile | XID `41850`; three RenderBox files updated, shader resource and X6000 Metal driver untouched; DisplayPort, widgets, live icons, iWork and System Settings passed initial check | Glass hover/modal flicker persists with Reduce Transparency off; long-uptime responsiveness pending; no result for shared Navi 21 profile |
 
 For the desktop trial, dogansan used an Apple-signed Tahoe **25G342**
 `iconservicesagent` (SHA-256

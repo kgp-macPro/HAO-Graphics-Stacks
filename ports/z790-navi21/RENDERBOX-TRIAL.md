@@ -12,14 +12,31 @@ This page records dogansan's exact RX 6800 XT staging variant. The separate
 [shared Navi 21 PCI-gated source candidate](../../stacks/NAVI21-SHARED-RENDERBOX.md)
 is untested and does not change this physical result.
 
-**Later source revision:** a [scoped status-host candidate](../../docs/SCOPED-RENDERBOX-TRIAL.md)
-is now staged for card-specific offline review. It responds to severe
-long-uptime lag on a separate Radeon VII/X299 and includes the correction
-for an early FileProvider crash in its first revision. The corrected scope
-worked in an immediate X299 test, but dogansan has **not** yet tested it on
-his RX 6800 XT. The commands below document his earlier physical stages;
+**Later source revision:** dogansan has now physically booted the
+[scoped `rx6800xt` status-host candidate](../../docs/SCOPED-RENDERBOX-TRIAL.md)
+on XID `41850`. It responds to severe long-uptime lag on a separate Radeon
+VII/X299 and includes the correction for an early FileProvider crash in its
+first revision. The commands below document his earlier physical stages;
 the new revision has a separate three-file post-install route for an
 already installed RenderBox framework.
+
+## December 21: scoped RX 6800 XT physical report
+
+On his Z790/RX 6800 XT (`1002:73bf`, Golden Gate `26B131`), dogansan reports
+building and dry-running `--variant rx6800xt --profile status`, then applying
+and booting the three-file update as XID `41850`. XID `31866` and older
+snapshots remain available as fallback. The update changed only `RenderBox`,
+`rbfix.dylib` and `_CodeSignature/CodeResources`; the installed shader
+resource and X6000 Metal driver bundle were untouched.
+
+In his initial post-reboot check, DisplayPort at 3440 × 1440, Finder/Dock
+icons, live Calendar/Clock icons, menu bar graphics, Control Center, widgets,
+iWork and System Settings worked without regressions against XID `31866`.
+The known Glass hover/modal flicker still occurs with Reduce Transparency
+off. With that accessibility setting on, he reports no visible flicker.
+Long-uptime responsiveness remains under test. These are his physical
+observations on the exact `rx6800xt` profile, not a result for the separate
+shared Navi 21 candidate. [Snapshot IDs and installed SHA-256 hashes](../../evidence/navi21-z790-scoped-renderbox-physical-20261221.json).
 
 **Physical result reported on December 19:** dogansan's
 `iconservicesagent`-only XID `10314` plus the per-user cache recovery
@@ -27,7 +44,8 @@ restored all Finder, Dock and application icons. The broader XID `11402`
 profile brought back network/Wi-Fi menu bar graphics and dropdown and the
 live Dock Calendar tile; Liquid Glass rendered smoothly in the initial
 spot test. The [snapshot IDs, live mappings and installed hashes](../../evidence/navi21-z790-renderbox-physical-20261219.json)
-record the result. Full widget and long-uptime testing remain open.
+record the result. At that earlier stage, full widget and long-uptime testing
+were still open.
 
 Dogansan's RX 6800 XT measured `framebufferRead=no`, explicit-copy
 `0/256` mismatches and native-framebuffer `256/256` mismatches. This supports

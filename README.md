@@ -24,10 +24,12 @@ preserves an existing shader resource.
 The change responds to systemwide lag that appeared after broad RenderBox
 activation on our Radeon VII/X299. The corrected X299 snapshot retained
 widgets, dynamic icons, the first-login clock and working iWork/iCloud
-windows through **21 hours of reported fluid operation**. That is the only
-physical result for this scoped host policy. Dogansan's RX 6800 XT result
-used an earlier, broader profile; the corrected source still needs a
-physical test on his card and on every other listed GPU.
+windows through **21 hours of reported fluid operation**. Dogansan has now
+also [reported a physical boot of the corrected scoped `rx6800xt` profile](evidence/navi21-z790-scoped-renderbox-physical-20261221.json)
+on his Z790/RX 6800 XT, with widgets, live Dock icons, iWork and System
+Settings working in the immediate post-boot check. The separate shared Navi
+21, Navi 23, Polaris and Vega 10 variants remain physically untested. The
+RX 6800 XT long-uptime test is ongoing; the known Glass flicker remains.
 
 ## Featured physical milestone: Z790 with RX 6800 XT
 
@@ -55,8 +57,9 @@ are recorded separately. A subsequent OpenCL overlay and MPSGraph heap
 adapter enabled the reported Geekbench 7 Metal (126,800) and OpenCL runs;
 licensed NTFS/extFS drivers mounted volumes in Finder. See the
 [post-boot qualification report](evidence/navi21-z790-qualification-20261219.md)
-for exact test scope and installed hashes. Full widget and long-uptime
-testing, sustained video work and the persistent flicker remain open.
+for exact test scope and installed hashes. A [later scoped RX 6800 XT snapshot](evidence/navi21-z790-scoped-renderbox-physical-20261221.json)
+passed its initial boot, widget, live-icon, iWork and System Settings checks.
+Long-uptime testing, sustained video work and the persistent flicker remain open.
 The OpenCL source, 24-file reference manifest and documented MPSGraph
 patch/sign sequence are in
 [dogansan's PR #1](https://github.com/kgp-macPro/HAO-Graphics-Stacks/pull/1).
@@ -126,7 +129,7 @@ GPU installation or board EFI.
 | Radeon VII | [Source and tested helper binaries](drivers/radeon-vii-26b131/README.md) and [full X299 build path](stacks/RADEON-VII.md) | **Physically tested** on our X299; local Apple Vega 20 driver inputs required. |
 | RX 5700/5700 XT | [Apple Tahoe donor route](stacks/APPLE-DONOR.md) | Donor IDs inspected; these cards are **not HAO-tested**. |
 | Navi 23 RX 6600/6600 XT (`1002:73ff`) | [X6000 offline userspace and guarded RenderBox source candidate](stacks/NAVI23.md), [stock PCI-binding audit](docs/AMD-KERNEL-PCI-BINDING.md) | **Offline candidate only:** matching Tahoe accelerator, framebuffer and hardware-service personalities audited and five-bundle X6000 userspace built locally. No HAO role/image, EFI, physical display or RenderBox result. Other Navi 23 IDs need separate checks. |
-| RX 6800 XT (`1002:73bf`) on ASUS Z790 Dark Hero | [Integrated Navi 21 candidate and exact Z790 build](ports/z790-navi21/BUILD.md), [post-boot results](ports/z790-navi21/POST-BOOT.md), [RenderBox stages](ports/z790-navi21/RENDERBOX-TRIAL.md), [later qualification](evidence/navi21-z790-qualification-20261219.md), [OpenCL/MPSGraph source PR](opencl-mpsgraph/README.md) | **Contributor-reported physical graphics success:** DisplayPort and desktop; RenderBox icons, menu bar graphics and Liquid Glass; Metal render/compute readback and Geekbench 7 Metal; OpenCL compile/readback and Geekbench; accelerated OpenGL contexts; H.264/HEVC hardware encode probe frames. FAT/exFAT tests passed; licensed NTFS/extFS volumes mounted. Finder/Dock flicker can persist until reboot; long-uptime stability remains open. His physical MPSGraph patch has complete input, source and installed-hash provenance. |
+| RX 6800 XT (`1002:73bf`) on ASUS Z790 Dark Hero | [Integrated Navi 21 candidate and exact Z790 build](ports/z790-navi21/BUILD.md), [post-boot results](ports/z790-navi21/POST-BOOT.md), [RenderBox stages](ports/z790-navi21/RENDERBOX-TRIAL.md), [scoped snapshot evidence](evidence/navi21-z790-scoped-renderbox-physical-20261221.json), [later qualification](evidence/navi21-z790-qualification-20261219.md), [OpenCL/MPSGraph source PR](opencl-mpsgraph/README.md) | **Contributor-reported physical graphics success:** DisplayPort and desktop; scoped RenderBox boot with widgets, live Calendar/Clock icons, iWork and System Settings in the initial check; Metal render/compute readback and Geekbench 7 Metal; OpenCL compile/readback and Geekbench; accelerated OpenGL contexts; H.264/HEVC hardware encode probe frames. FAT/exFAT tests passed; licensed NTFS/extFS volumes mounted. Glass hover/modal flicker persists with Reduce Transparency off; scoped long-uptime stability remains open. His physical MPSGraph patch has complete input, source and installed-hash provenance. |
 | Shared Navi 21 source candidate: RX 6800/6800 XT/6900 XT/6950 XT | [Shared PCI-gated RenderBox source candidate](stacks/NAVI21-SHARED-RENDERBOX.md), [complete compute source candidate](docs/NAVI21-COMPUTE-TRIAL.md), [Navi 21 stack](stacks/NAVI21.md), [offline PCI-binding trial](docs/AMD-KERNEL-PCI-BINDING.md) | **Complete compute outputs:** OpenCL reproduced 24/24 and MPSGraph generated and verified all 11 bundle files without dogansan's backup. The exact MPSGraph output passed a physical trial on his RX 6800 XT, with UI artifacts still present. `73bf` is matched by the donor; `73af` and `73a5` have optional personality additions verified on copied KDK kexts. No BootKC or physical `73af`/`73a5` graphics result is claimed. |
 | RX 7000 series, including RX 7700 XT and RX 7800 XT (Navi 32) | [NullMoth RDNA 3 port and RX4Darwin source](stacks/RDNA3.md) | Experimental upstream source; **not HAO-tested**. Navi 32 still has an upstream Vulkan table gap. |
 | RX 9060/9070 families | [RX4Darwin releases and source](stacks/RDNA4.md) | Upstream has its own hardware results; **not HAO-tested**. |

@@ -1,0 +1,48 @@
+{
+  "status": "contributor-reported physical result; not independently reproduced",
+  "reporter": "dogansan",
+  "reported_date": "2026-12-21",
+  "macos_build": "26B131",
+  "machine": "ASUS ROG Maximus Z790 Dark Hero",
+  "gpu": "AMD Radeon RX 6800 XT (1002:73bf)",
+  "candidate": {
+    "variant": "rx6800xt",
+    "profile": "status",
+    "source_guide": "docs/SCOPED-RENDERBOX-TRIAL.md",
+    "build_dry_run_apply_and_boot_reported": true
+  },
+  "active_snapshot": {
+    "xid": 41850,
+    "bless_name": "com.apple.bless.E21791CC-750E-414E-9520-B77B94A9A9D5",
+    "uuid": "78FB6364-8FD6-4B70-9AC4-FC21614787EE"
+  },
+  "preserved_fallback_xid": 31866,
+  "installed_sha256": {
+    "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox": "61b22552e6d63aae9177a1668b0ce8873b43331c59fd943ccf74f08fed05ec10",
+    "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib": "8220125f556a127a8ca74131fc9d08c2345f052a9c9f2ac76a547c3ef2ebf4ae",
+    "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources": "8b6a548a446b6c886c2f1919f84f9c20a367728691d3b0ac062cf7222d8ef86d"
+  },
+  "reported_untouched": [
+    "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources/default.metallib",
+    "AMDRadeonX6000MTLDriver.bundle"
+  ],
+  "immediate_postboot_results": {
+    "displayport_resolution": "3440 x 1440",
+    "worked": [
+      "Finder and Dock icons",
+      "live Calendar and Clock icons",
+      "menu bar graphics",
+      "Control Center",
+      "widgets",
+      "iWork",
+      "System Settings"
+    ],
+    "comparison": "No reported regression versus XID 31866 in these checks"
+  },
+  "known_glass_flicker": "Hover/modal flicker persists with Reduce Transparency off; tester reports no visible flicker with Reduce Transparency on",
+  "still_open": [
+    "Long-uptime responsiveness of scoped RX 6800 XT snapshot",
+    "Permanent fix for live Glass hover/modal flicker",
+    "Physical RenderBox results for shared Navi 21 and other GPU variants"
+  ]
+}

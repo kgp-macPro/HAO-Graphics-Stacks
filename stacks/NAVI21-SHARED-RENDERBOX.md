@@ -3,8 +3,9 @@
 **Status: source candidate, not physically tested.** This is an additional
 `26B131` RenderBox path for RX 6800, RX 6800 XT, RX 6900 XT and RX 6950 XT.
 The current `status` source stages the [corrected scoped host policy and
-three-file post-install route](../docs/SCOPED-RENDERBOX-TRIAL.md); that policy
-has not been physically tested on these Navi 21 variants.
+three-file post-install route](../docs/SCOPED-RENDERBOX-TRIAL.md). The
+separate exact-name `rx6800xt` profile has a [physical Z790 boot report](../evidence/navi21-z790-scoped-renderbox-physical-20261221.json),
+but this shared PCI-gated source variant has not been physically tested.
 It does not replace the [physically reported RX 6800 XT route](../ports/z790-navi21/RENDERBOX-TRIAL.md)
 or provide an EFI or installable Apple binary. The separate
 [Navi 21 driver route](NAVI21.md) already includes the `73bf` donor binding

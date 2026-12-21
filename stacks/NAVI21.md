@@ -11,6 +11,10 @@ reported Finder/Dock flicker that can persist until reboot. Follow the
 [current build record](../ports/z790-navi21/BUILD.md),
 [post-boot results](../ports/z790-navi21/POST-BOOT.md) and
 [reported RenderBox evidence](../evidence/navi21-z790-renderbox-physical-20261219.json).
+Dogansan subsequently [booted the corrected scoped `rx6800xt` profile](../evidence/navi21-z790-scoped-renderbox-physical-20261221.json)
+on XID `41850`: widgets, live Clock/Calendar icons, iWork and System
+Settings passed the immediate check. The Glass flicker persists with Reduce
+Transparency off; scoped long-uptime responsiveness is still being tested.
 Later reported OpenCL, Metal, OpenGL and VideoToolbox tests are recorded in
 the [post-boot qualification report](../evidence/navi21-z790-qualification-20261219.md).
 

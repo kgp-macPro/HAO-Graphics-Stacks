@@ -1,11 +1,13 @@
 # Scoped RenderBox trial for Golden Gate 26B131
 
-**Status:** source and offline build candidate for the AMD families listed
-below. The corrected host scope has one immediate physical result on the
-Radeon VII/X299, recorded in the [X299 trial](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/DECEMBER-20-SCOPED-RENDERBOX.md).
-It has **no physical result** on the RX 6800 XT, the shared Navi 21 IDs,
-Navi 23, Polaris or Vega 10. The older broader RX 6800 XT result remains a
-separate historical stage in the [Z790 report](../ports/z790-navi21/RENDERBOX-TRIAL.md).
+**Status:** the corrected host scope has physical reports on Radeon VII/X299
+([X299 trial](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/DECEMBER-20-SCOPED-RENDERBOX.md))
+and the exact RX 6800 XT/Z790 `rx6800xt` profile
+([Z790 scoped snapshot](../evidence/navi21-z790-scoped-renderbox-physical-20261221.json)).
+The shared Navi 21, Navi 23, Polaris and Vega 10 variants are source and
+offline build candidates without physical RenderBox results. The older
+broader RX 6800 XT result remains a separate historical stage in the
+[Z790 report](../ports/z790-navi21/RENDERBOX-TRIAL.md).
 
 ## Why the source changed
 
@@ -36,7 +38,7 @@ each variant is still separate and must be tested on that card.
 
 | Variant | GPU guard | Physical status of this scoped source |
 | --- | --- | --- |
-| `rx6800xt` | Exact Metal name `AMD Radeon RX 6800 XT` | No test; the broader pre-scope profile was tested on one Z790 |
+| `rx6800xt` | Exact Metal name `AMD Radeon RX 6800 XT` | Contributor-reported boot on one Z790, XID `41850`; immediate UI checks passed, long uptime pending; known Glass flicker unchanged |
 | `shared-navi21` | Effective AMD PCI IDs `73bf`, `73af`, `73a5` | No test |
 | `navi23-73ff` | Effective AMD PCI ID `73ff` | No test |
 | `polaris-67xx` | Effective AMD PCI IDs `67df`, `67ef`, `67ff`, `67e3` | No test |
