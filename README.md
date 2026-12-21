@@ -101,7 +101,9 @@ GPU installation or board EFI.
 post-install route](docs/SCOPED-RENDERBOX-TRIAL.md) use the same reviewed UI
 host policy for the RX 6800 XT, shared Navi 21, Navi 23 `73ff`, selected
 Polaris and Vega 10 source candidates, each with its own GPU guard. It was
-motivated by severe long-uptime lag on the physical Radeon VII/X299. The
+motivated by severe long-uptime lag on the physical Radeon VII/X299. Its
+owner reports substantially longer runs without that lag before RenderBox
+was introduced; the lag appeared after the broad helper was added. The
 first scoped revision caused FileProvider crashes; the corrected revision
 restored iWork windows and iCloud Settings in an immediate X299 test.
 That corrected host policy has **not** been physically tested on the other

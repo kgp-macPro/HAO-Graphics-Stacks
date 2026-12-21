@@ -9,10 +9,15 @@ separate historical stage in the [Z790 report](../ports/z790-navi21/RENDERBOX-TR
 
 ## Why the source changed
 
+The X299 owner reports longer runs without this systemwide lag before
+RenderBox was introduced. The lag appeared after the globally activated
+helper was added. This timing points to RenderBox but does not isolate one
+internal cause or rule out other changes between those installations.
+
 On an X299 with the broadly activated Radeon VII helper, Mail, System
 Settings and other applications became slow before 20 hours, with severe lag
-after roughly 14 hours. A GPU
-client census found roughly 970–972 accelerator clients from 482 distinct
+after roughly 14 hours. A GPU client census found roughly 970–972
+accelerator clients from 482 distinct
 creator PIDs; WindowServer logged detach stalls and CoreAnimation timeouts.
 This made unnecessary Metal device creation inside RenderBox's constructor
 a plausible cause, not a proven fixed client limit. The trial activates the
