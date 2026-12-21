@@ -50,7 +50,7 @@ userspace drivers, an EFI or an accelerated desktop.
 
 ## Build the card candidate locally
 
-Run on a Golden Gate `26B131` test installation with the matching Apple
+Run on a Golden Gate `26B131` test installation with Python 3.14, the matching Apple
 RenderBox resources and native OS cryptex cache. Use your own clean public
 X299 and Graphics Stacks checkouts plus the pinned HAO Patcher checkout.
 The output directory must be new. Replace paths and the variant for your
@@ -68,7 +68,7 @@ cache=/System/Volumes/Preboot/Cryptexes/OS/System/Library/dyld
 resources=/System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources
 
 sw_vers -buildVersion
-python3 -I -B "$gfx/tools/stage_navi21_renderbox.py" \
+python3.14 -I -B "$gfx/tools/stage_navi21_renderbox.py" \
   --x299 "$x299" --output "$candidate" \
   --variant "$variant" --profile status --build \
   --hao "$hao" --cache "$cache" --resources "$resources"
@@ -99,10 +99,10 @@ snapshot.
 
 ```sh
 update="$HOME/renderbox-${variant}-scoped-update-1" # must not exist
-python3 -I -B "$gfx/tools/stage_renderbox_postinstall.py" \
+python3.14 -I -B "$gfx/tools/stage_renderbox_postinstall.py" \
   --candidate "$candidate" --variant "$variant" --output "$update"
 cat "$update/manifest.json"
-sudo /usr/local/lib/hao/python/bin/python3.12 -I "$hao/tools/hao/hao" \
+sudo python3.14 -I "$hao/tools/hao/hao" \
   patch "$update" --live --dry-run
 ```
 
@@ -111,7 +111,7 @@ snapshot and backup route before applying on a dedicated test installation:
 
 ```sh
 diskutil apfs listSnapshots /
-sudo /usr/local/lib/hao/python/bin/python3.12 -I "$hao/tools/hao/hao" \
+sudo python3.14 -I "$hao/tools/hao/hao" \
   patch "$update" --live --i-have-a-backup
 ```
 
