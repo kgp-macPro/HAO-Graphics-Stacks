@@ -12,6 +12,23 @@ source is linked here. The Radeon VII helpers have a physical result on our
 X299; Intel results are attributed to their original testers. This repository
 does not provide an installable EFI for every listed GPU.
 
+## Current scoped RenderBox source update
+
+The corrected host policy and FileProvider initialization fix are integrated
+into the **RX 6800 XT, shared Navi 21, Navi 23 `73ff`, selected Polaris and
+Vega 10 RenderBox source candidates**, each with its own GPU guard. The
+[source and test guide](docs/SCOPED-RENDERBOX-TRIAL.md) shows a four-file
+first-install overlay and a three-file post-install snapshot update that
+preserves an existing shader resource.
+
+The change responds to systemwide lag that appeared after broad RenderBox
+activation on our Radeon VII/X299. The corrected X299 snapshot retained
+widgets, dynamic icons, the first-login clock and working iWork/iCloud
+windows through **21 hours of reported fluid operation**. That is the only
+physical result for this scoped host policy. Dogansan's RX 6800 XT result
+used an earlier, broader profile; the corrected source still needs a
+physical test on his card and on every other listed GPU.
+
 ## Featured physical milestone: Z790 with RX 6800 XT
 
 Dogansan reports reaching the **Golden Gate 27.2.1 (`26B131`) desktop on
@@ -96,19 +113,6 @@ shared MPSGraph helper has a physical result on dogansan's RX 6800 XT
 11 workloads. Its other Navi 21 IDs remain untested. The remaining UI
 artifacts are documented. This is not a complete bootable
 GPU installation or board EFI.
-
-**Scoped source revision:** the [scoped RenderBox trial and
-post-install route](docs/SCOPED-RENDERBOX-TRIAL.md) use the same reviewed UI
-host policy for the RX 6800 XT, shared Navi 21, Navi 23 `73ff`, selected
-Polaris and Vega 10 source candidates, each with its own GPU guard. It was
-motivated by severe long-uptime lag on the physical Radeon VII/X299. Its
-owner reports substantially longer runs without that lag before RenderBox
-was introduced; the lag appeared after the broad helper was added. The
-first scoped revision caused FileProvider crashes; the corrected revision
-restored iWork windows and iCloud Settings in an immediate X299 test.
-That corrected host policy has **not** been physically tested on the other
-cards. The owner reports 21 hours of fluid operation with the corrected
-X299 snapshot; other GPUs have not had this scoped physical test.
 
 | GPU | Source and implementation | HAO Golden Gate result |
 | --- | --- | --- |
