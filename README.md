@@ -210,6 +210,9 @@ changes the licensing of NullMoth, RX4Darwin or Apple software.
   foundation for the X299 project and the physically tested HD 4000 stack.
 - **litemint09:** [Kaby Lake HD Graphics 630 ProDesk port](https://github.com/Litemint09/HaoPatcher-HP-Prodesk-400-G3-Mini),
   its scripts, physical desktop report and follow-up diagnostics.
+- **[dogansan](https://github.com/dogansan):** Physical Z790 / RX 6800 XT testing,
+  snapshot hashes and graphics diagnostics, and the sanitized OpenCL and
+  MPSGraph source, builder and manifests in [merged PR #1](https://github.com/kgp-macPro/HAO-Graphics-Stacks/pull/1).
 - **NullMoth Systems:** [Liberator](https://github.com/nullmoth/liberator)
   informed our RenderBox comparison; its separate GPU research is linked as
   an upstream porting candidate.
