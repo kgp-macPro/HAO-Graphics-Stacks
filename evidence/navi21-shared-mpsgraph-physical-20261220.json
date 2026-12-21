@@ -1,0 +1,41 @@
+{
+  "status": "contributor-reported physical RX 6800 XT MPSGraph result; other Navi 21 IDs untested",
+  "os_build": "26B131",
+  "gpu": "AMD Radeon RX 6800 XT",
+  "pci_id": "1002:73bf",
+  "revision": "c1",
+  "active_snapshot_xid": 31866,
+  "fallback_snapshot_xid": 20575,
+  "source_archive_sha256": "5c89565e9b5935b1c0f4bac296b1a6beac6aff6f1e1ded1400bfc955ff496b0f",
+  "result": {
+    "metal_render_readback": "256/256 RGBA pixels matched CPU",
+    "metal_compute_readback": "64/64 words matched CPU",
+    "geekbench_7_metal_score": 139081,
+    "geekbench_7_metal_workloads": "11/11 completed",
+    "geekbench_result_reported": "https://browser.geekbench.com/v7/gpu/526991",
+    "mpsgraph_shared_to_private_runtime_logs": [
+      "Background Blur",
+      "Face Tracking",
+      "Super Resolution"
+    ],
+    "remaining_ui_artifacts": [
+      "Control Center blinks on hover",
+      "black Dock patches move with the mouse",
+      "Terminal tab bar flickers while commands run",
+      "Finder context menus have reduced coloring and vibrancy"
+    ]
+  },
+  "output_sha256": {
+    "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/Info.plist": "30022d3b99692976453279d2eb0e05728f18e39f1bbd3ee5c4715305bea15197",
+    "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/PkgInfo": "2dd3e1e3827dc32b1cebae2ef19750f5019320fe632b9641dcad8566044926b1",
+    "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/version.plist": "f48d830893b0b66655ec1363ffda9ba0d5957497eeedcdb60145b9aaa0f69c40",
+    "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/_CodeSignature/CodeResources": "5f5bb684ec84e86c44ab58952a79ddd6fe356f974479674e62cddaf34b10b2f3",
+    "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/MacOS/AMDRadeonX6000MTLDriver": "9f791003efaeacac97f621f43d151f062f25493f659e225ac7f930d34695a64b",
+    "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/Resources/MPSPlugin_GFX10.dict": "8e602073a66bf8c17a8db34e3e7a6bf44c29b5e02ba0055c401c382183d04e81",
+    "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/Resources/TensileKernels_GFX10.plist": "6877d2476f9a21c7d2d6dd4a1f1d2945a3ac3a3468c7122cee0dd25dfd43e76c",
+    "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/Resources/GFX10Statistics-derived.js": "a4c0f3809c1fc4d16def015db8fe9c610da74ef04d5deb22c1a811040e439971",
+    "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/Resources/GFX10Statistics-counters.plist": "0c4ae8c0dc59301c632272893546db15ac67ffed54bade9676c6f53e8b946f97",
+    "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/Resources/GFX10Statistics-analysis.js": "afebfd767c8c8db9ae03aac0639ea341b86bd2ac9fb949b927760646e90e7a9a",
+    "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/Frameworks/libHAOMPSGraphHeap.dylib": "3f9aaa7f7d23b7b5dd4b3805872a3db0bd2c5bdd0538a85864ab54e4aa187d5c"
+  }
+}

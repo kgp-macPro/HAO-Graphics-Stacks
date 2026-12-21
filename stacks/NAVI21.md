@@ -18,8 +18,15 @@ For the proposed RX 6800 XT / Z790 physical collaboration, see the
 [HAO test handoff](NAVI21-Z790-HAO-TEST.md).
 
 **Status: physical RX 6800 XT desktop, RenderBox and GPU probe results
-reported; persistent Finder/Dock flicker, later OpenCL/MPSGraph source and
-long-uptime tests remain open.**
+reported; persistent Finder/Dock flicker and long-uptime tests remain open.**
+Dogansan's [later OpenCL and MPSGraph source PR](../opencl-mpsgraph/README.md)
+supplies sanitized code and manifests. The [shared Navi 21 compute work](../docs/NAVI21-COMPUTE-TRIAL.md)
+adds a PCI-guarded MPSGraph source for effective `73bf`, `73af`
+and `73a5`. The shared compute source builds a complete signed 11-file
+MPSGraph bundle without dogansan's backup. Dogansan physically tested the
+exact 11-file output on his RX 6800 XT, passing Metal readback and all 11
+Geekbench 7 Metal workloads. Other Navi 21 IDs remain untested; his Dock,
+Control Center, Terminal and Finder rendering artifacts also remain.
 The later `navi21-2` image contains the five-bundle userspace overlay and
 has reached a visible desktop. The earlier base-image failure remains in the
 [physical boot history](../ports/z790-navi21/firstboot/PHYSICAL-BOOT-REPORT.md).
@@ -253,8 +260,12 @@ The RX 6800 XT path above remains the separately reported physical baseline.
 2. The tester reports passing Metal render/compute readback, OpenCL
    compilation/readback, accelerated OpenGL contexts and VideoToolbox probe
    frame encoding on the physical RX 6800 XT. Preserve probe logs and exact
-   source/build receipts for the later OpenCL and MPSGraph changes; qualify
-   hotplug, sustained video work and stability separately.
+   source/build receipts for the later OpenCL and MPSGraph changes; the
+   OpenCL set now has a 24/24 offline replay. His physical MPSGraph patch
+   has a documented input and exact patch/sign sequence; the universal
+   11-file MPSGraph variant now has a physical RX 6800 XT result. Qualify
+   hotplug, sustained video work and
+   stability separately.
 3. Keep XID `11402` and the earlier snapshots as physical baselines. The
    app icons, network/Wi-Fi menu bar graphics, live Calendar tile and Liquid
    Glass now have a reported successful trial. Qualify widgets, other status

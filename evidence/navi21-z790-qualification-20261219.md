@@ -38,11 +38,17 @@ identify this one APFS installation and are not portable build inputs.
 The local adapter changes MPSGraph placement-heap requests from Shared to
 Private for the RX 6800 XT. The tester reports a weak load of
 `libHAOMPSGraphHeap.dylib` from the X6000 Metal bundle, a matching `26B131`
-MPSGraph UUID/caller check, and local code signing. This report does **not**
-publish the adapted source, complete OpenCL 24-file manifest, build receipts,
-or probe logs. The hashes identify what the tester installed but do not yet
-make those two post-boot adaptations independently reproducible. No Apple or
-Paragon binary is redistributed here.
+MPSGraph UUID/caller check, and local code signing. This report originally
+contained the installed hashes but no source or complete manifest. Dogansan
+subsequently supplied the [sanitized source and manifests in PR #1](https://github.com/kgp-macPro/HAO-Graphics-Stacks/pull/1).
+The OpenCL 24-file set has been reproduced offline against his hashes.
+The original RX 6800 XT MPSGraph replay matched 10/11 bundle files from our
+different signed input; dogansan supplied the exact pre-patch input and
+patch/sign sequence to explain that difference. Separately, the
+[shared Navi 21 source builder](../docs/NAVI21-COMPUTE-TRIAL.md) produced a
+complete 11-file bundle independently, and dogansan physically tested that
+exact output on his RX 6800 XT. See the [source review](../opencl-mpsgraph/README.md).
+No Apple or Paragon binary is redistributed here.
 
 The live boot still includes `amfi_get_out_of_my_way=1`; removing
 `amfi_force_policy=8` does not mean AMFI protection was restored. The

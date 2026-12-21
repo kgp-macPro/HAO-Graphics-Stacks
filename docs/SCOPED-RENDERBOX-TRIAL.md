@@ -1,0 +1,118 @@
+# Scoped RenderBox trial for Golden Gate 26B131
+
+**Status:** source and offline build candidate for the AMD families listed
+below. The corrected host scope has one immediate physical result on the
+Radeon VII/X299, recorded in the [X299 trial](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/DECEMBER-20-SCOPED-RENDERBOX.md).
+It has **no physical result** on the RX 6800 XT, the shared Navi 21 IDs,
+Navi 23, Polaris or Vega 10. The older broader RX 6800 XT result remains a
+separate historical stage in the [Z790 report](../ports/z790-navi21/RENDERBOX-TRIAL.md).
+
+## Why the source changed
+
+On an X299 with the broadly activated Radeon VII helper, Mail, System
+Settings and other applications became slow before 20 hours, with severe lag
+after roughly 14 hours. A GPU
+client census found roughly 970–972 accelerator clients from 482 distinct
+creator PIDs; WindowServer logged detach stalls and CoreAnimation timeouts.
+This made unnecessary Metal device creation inside RenderBox's constructor
+a plausible cause, not a proven fixed client limit. The trial activates the
+destination-copy adapter in known UI hosts for status graphics, widgets,
+dynamic icons and the login clock while leaving unrelated processes alone.
+
+The first scoped X299 revision queried the main bundle before `fileproviderd`
+had an autorelease pool. FileProvider then crashed repeatedly, and iWork
+windows and iCloud Settings stalled. The corrected source checks bundle
+metadata only for extension executables and wraps those checks in an
+autorelease pool. It restored iWork windows and iCloud Settings immediately
+on X299. The owner subsequently reported 21 hours of fluid operation with
+those functions intact. This correction is what
+the `status` source candidates below now stage. The GPU identity guard for
+each variant is still separate and must be tested on that card.
+
+| Variant | GPU guard | Physical status of this scoped source |
+| --- | --- | --- |
+| `rx6800xt` | Exact Metal name `AMD Radeon RX 6800 XT` | No test; the broader pre-scope profile was tested on one Z790 |
+| `shared-navi21` | Effective AMD PCI IDs `73bf`, `73af`, `73a5` | No test |
+| `navi23-73ff` | Effective AMD PCI ID `73ff` | No test |
+| `polaris-67xx` | Effective AMD PCI IDs `67df`, `67ef`, `67ff`, `67e3` | No test |
+| `vega10-687f` | Effective AMD PCI ID `687f` | No test |
+
+The Radeon VII has its [own physically tried helper and post-install
+stager](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/DECEMBER-20-SCOPED-RENDERBOX.md).
+An RX 6800 XT result does not qualify another Navi 21 board or another
+GPU family. A RenderBox overlay does not provide missing GPU kernel binding,
+userspace drivers, an EFI or an accelerated desktop.
+
+## Build the card candidate locally
+
+Run on a Golden Gate `26B131` test installation with the matching Apple
+RenderBox resources and native OS cryptex cache. Use your own clean public
+X299 and Graphics Stacks checkouts plus the pinned HAO Patcher checkout.
+The output directory must be new. Replace paths and the variant for your
+machine. The staging tool checks exact public X299 source hashes before
+copying it. `--build` produces a **four-file** overlay in the new local work
+directory; it does not change the installed System or select a snapshot.
+
+```sh
+gfx="$HOME/HAO-Graphics-Stacks"
+x299="$HOME/HAO-X299"
+hao="$HOME/hao-patcher"
+variant=rx6800xt
+candidate="$HOME/renderbox-${variant}-scoped-1"
+cache=/System/Volumes/Preboot/Cryptexes/OS/System/Library/dyld
+resources=/System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources
+
+sw_vers -buildVersion
+python3 -I -B "$gfx/tools/stage_navi21_renderbox.py" \
+  --x299 "$x299" --output "$candidate" \
+  --variant "$variant" --profile status --build \
+  --hao "$hao" --cache "$cache" --resources "$resources"
+cat "$candidate/source-record.json"
+cat "$candidate/overlay/manifest.json"
+```
+
+Check the source record's variant and effective PCI IDs against the actual
+card, including any OpenCore spoof. The four-file overlay is appropriate
+for a **first** RenderBox trial only after that GPU already has a visible,
+accelerated Golden Gate desktop and a known bootable fallback. Follow the
+[Z790 dry-run and rollback sequence](../ports/z790-navi21/RENDERBOX-TRIAL.md)
+with your own HAO checkout and snapshot identifiers. Never copy another
+machine's extracted framework, helper or EFI.
+
+## Update an already installed RenderBox candidate
+
+For a system that already has a signed `rbfix.dylib` loaded by its `26B131`
+RenderBox framework, the [post-install stager](../tools/stage_renderbox_postinstall.py)
+uses the built card candidate above and the **currently installed** framework.
+It checks the variant/profile, source revision, candidate file hashes and
+codesign, existing RenderBox load command and signature, and shader resource
+hash. It copies the current framework locally, replaces only the helper,
+re-signs and emits a **three-file** overlay (`RenderBox`, `rbfix.dylib`,
+`CodeResources`). It refuses a different installed shader resource instead
+of replacing it. The script does not patch the running System or select a
+snapshot.
+
+```sh
+update="$HOME/renderbox-${variant}-scoped-update-1" # must not exist
+python3 -I -B "$gfx/tools/stage_renderbox_postinstall.py" \
+  --candidate "$candidate" --variant "$variant" --output "$update"
+cat "$update/manifest.json"
+sudo /usr/local/lib/hao/python/bin/python3.12 -I "$hao/tools/hao/hao" \
+  patch "$update" --live --dry-run
+```
+
+The HAO dry run must list exactly those three paths. Review the current
+snapshot and backup route before applying on a dedicated test installation:
+
+```sh
+diskutil apfs listSnapshots /
+sudo /usr/local/lib/hao/python/bin/python3.12 -I "$hao/tools/hao/hao" \
+  patch "$update" --live --i-have-a-backup
+```
+
+Reboot to test the selected snapshot. Check the first-login clock,
+icons, status graphics, widgets, app windows, iCloud Settings, FileProvider
+launches, GPU-client growth and responsiveness over the previous failure
+window. If it fails, boot the preserved earlier snapshot. HAO's live patch
+also reports its revert command for a still-bootable system. Do not treat a
+successful source build or an immediate UI result as a long-uptime result.

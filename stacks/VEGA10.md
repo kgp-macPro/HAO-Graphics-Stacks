@@ -45,6 +45,10 @@ tested. No Apple binary is distributed here.
 
 ## Guarded RenderBox source
 
+The current `status` source uses the [corrected scoped host policy](../docs/SCOPED-RENDERBOX-TRIAL.md)
+with the Vega 10 PCI guard. The post-install route has not been physically
+tested on Vega 10.
+
 The `vega10-687f` variant stages the X299 destination-copy source with a
 fail-closed Metal-device-to-PCI guard for the *effective* ID `1002:687f`:
 

@@ -1,6 +1,6 @@
 # Z790 / Navi 21: physical post-boot results and remaining checks
 
-**Current reported result (December 19):** on the ADATA SU630, XID `20575`
+**Current reported result (December 20):** on the ADATA SU630, XID `31866`
 boots Golden Gate `26B131` with the broader RX 6800 XT RenderBox profile,
 a later OpenCL overlay and an MPSGraph heap adapter.
 Finder, Dock and application icons work after the earlier IconServices trial
@@ -13,6 +13,14 @@ VideoToolbox probes and mounted NTFS/extFS volumes. See the
 for test scope and reproducibility limits. The tester subsequently reported
 Finder/Dock flicker during some operations which persists until reboot. Full
 widget and long-uptime testing remain open; no permanent flicker fix is known.
+Dogansan later supplied [sanitized OpenCL and MPSGraph sources and manifests](../../opencl-mpsgraph/README.md).
+The newer [shared Navi 21 MPSGraph source output](../../docs/NAVI21-COMPUTE-TRIAL.md)
+is now physically reported on XID `31866`: its full 11-file manifest matches
+our independent local build, Metal readback passed, and Geekbench 7 Metal
+completed all 11 workloads. XID `20575` remains as fallback. Control Center
+hover, Dock patches, Terminal tab bar and Finder context menus still show
+reported visual artifacts. The original RX 6800 XT helper remains a separate
+historical patch.
 
 ## Earlier first-desktop baseline
 
@@ -60,6 +68,7 @@ image. XIDs `474`, `7214`, `8304` and `10314` were preserved when XID
 | RX 6800 XT RenderBox capability probe | `framebufferRead=no`, explicit-copy `0/256` mismatches, native-framebuffer `256/256` mismatches | This was the gate for the later adapter trials |
 | IconServices RenderBox and cache recovery | XID `10314`; helper mapped in `iconservicesagent`; `rebuild.py --apply` restored Finder, Dock and application icons | Broader status/widget hosts were tested next |
 | Broader RX 6800 XT RenderBox profile | XID `11402`; helper mapped in `MenuBarAgent`, `Dock`, `ControlCenter` and `iconservicesagent`; network/Wi-Fi menu bar graphics, live Calendar tile and Liquid Glass work in the reported test | Full widget and long-uptime qualification remain open |
+| Shared Navi 21 MPSGraph source output | XID `31866`; all 11 bundle hashes match the independent source build, Metal render/compute readback passed, Geekbench 7 Metal completed all 11 workloads | Dock, Control Center, Terminal and Finder visual artifacts remain; other Navi 21 IDs and long uptime are untested |
 
 For the desktop trial, dogansan used an Apple-signed Tahoe **25G342**
 `iconservicesagent` (SHA-256

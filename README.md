@@ -39,8 +39,14 @@ adapter enabled the reported Geekbench 7 Metal (126,800) and OpenCL runs;
 licensed NTFS/extFS drivers mounted volumes in Finder. See the
 [post-boot qualification report](evidence/navi21-z790-qualification-20261219.md)
 for exact test scope and installed hashes. Full widget and long-uptime
-testing, sustained video work, the persistent flicker and reproducible source
-for those later local adaptations remain open.
+testing, sustained video work and the persistent flicker remain open.
+The OpenCL source, 24-file reference manifest and documented MPSGraph
+patch/sign sequence are in
+[dogansan's PR #1](https://github.com/kgp-macPro/HAO-Graphics-Stacks/pull/1).
+The independent shared MPSGraph source builds a complete signed bundle;
+dogansan physically tested its exact 11-file output on his RX 6800 XT.
+Compute passed, while Dock, Control Center, Terminal and Finder rendering
+artifacts remain.
 
 **[Z790 / RX 6800 XT build and installation guide](ports/z790-navi21/BUILD.md)**
 · **[post-boot fix plan](ports/z790-navi21/POST-BOOT.md)**
@@ -51,8 +57,9 @@ for those later local adaptations remain open.
 The Z790 route complements the [X299/Radeon VII build guide](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/BUILD.md).
 The HAO foundation is shared; board EFI, GPU donors, image checks and
 physical results remain separate. This report is a successful physical boot
-and a reported physical graphics qualification for one RX 6800 XT. The later
-OpenCL and MPSGraph changes still need publishable source and build records.
+and a reported physical graphics qualification for one RX 6800 XT. The
+[optional shared Navi 21 compute trial](docs/NAVI21-COMPUTE-TRIAL.md) uses
+the PR source but has only been checked offline for other Navi 21 IDs.
 
 For maintenance and contributions, see [UPDATING](UPDATING.md) and
 [CONTRIBUTING](CONTRIBUTING.md). Every PR receives an offline manifest, licence
@@ -80,6 +87,27 @@ RX 6950 XT **as a guarded RenderBox trial**. The PCI audit and each card's
 board-specific image remain separate steps; dogansan's RX 6800 XT result
 does not qualify the other models.
 
+Dogansan's [RX 6800 XT OpenCL and MPSGraph PR source](opencl-mpsgraph/README.md)
+is included as source. The [shared Navi 21 compute work](docs/NAVI21-COMPUTE-TRIAL.md)
+has a complete offline OpenCL set (24/24) and signed MPSGraph bundle
+(11/11 against its generated manifest) without dogansan's backup. The
+shared MPSGraph helper has a physical result on dogansan's RX 6800 XT
+(`1002:73bf`): Metal readback passed and Geekbench 7 Metal completed all
+11 workloads. Its other Navi 21 IDs remain untested. The remaining UI
+artifacts are documented. This is not a complete bootable
+GPU installation or board EFI.
+
+**Scoped source revision:** the [scoped RenderBox trial and
+post-install route](docs/SCOPED-RENDERBOX-TRIAL.md) use the same reviewed UI
+host policy for the RX 6800 XT, shared Navi 21, Navi 23 `73ff`, selected
+Polaris and Vega 10 source candidates, each with its own GPU guard. It was
+motivated by severe long-uptime lag on the physical Radeon VII/X299. The
+first scoped revision caused FileProvider crashes; the corrected revision
+restored iWork windows and iCloud Settings in an immediate X299 test.
+That corrected host policy has **not** been physically tested on the other
+cards. The owner reports 21 hours of fluid operation with the corrected
+X299 snapshot; other GPUs have not had this scoped physical test.
+
 | GPU | Source and implementation | HAO Golden Gate result |
 | --- | --- | --- |
 | Polaris RX 560/570/580 (`67df`, `67ef`, `67ff`, `67e3`) | [Bronze/X4000 userspace and HAO role](stacks/POLARIS.md), [offline role procedure](docs/AMD-LEGACY-HAO-ROLE.md), guarded RenderBox source | **Offline candidate:** five-bundle userspace and HAO extensions role built and checked locally. A board-specific image, physical display, GPU acceleration and RenderBox remain untested. |
@@ -87,8 +115,8 @@ does not qualify the other models.
 | Radeon VII | [Source and tested helper binaries](drivers/radeon-vii-26b131/README.md) and [full X299 build path](stacks/RADEON-VII.md) | **Physically tested** on our X299; local Apple Vega 20 driver inputs required. |
 | RX 5700/5700 XT | [Apple Tahoe donor route](stacks/APPLE-DONOR.md) | Donor IDs inspected; these cards are **not HAO-tested**. |
 | Navi 23 RX 6600/6600 XT (`1002:73ff`) | [X6000 offline userspace and guarded RenderBox source candidate](stacks/NAVI23.md), [stock PCI-binding audit](docs/AMD-KERNEL-PCI-BINDING.md) | **Offline candidate only:** matching Tahoe accelerator, framebuffer and hardware-service personalities audited and five-bundle X6000 userspace built locally. No HAO role/image, EFI, physical display or RenderBox result. Other Navi 23 IDs need separate checks. |
-| RX 6800 XT (`1002:73bf`) on ASUS Z790 Dark Hero | [Integrated Navi 21 candidate and exact Z790 build](ports/z790-navi21/BUILD.md), [post-boot results](ports/z790-navi21/POST-BOOT.md), [RenderBox stages](ports/z790-navi21/RENDERBOX-TRIAL.md), [later qualification](evidence/navi21-z790-qualification-20261219.md) | **Contributor-reported physical graphics success:** DisplayPort and desktop; RenderBox icons, menu bar graphics and Liquid Glass; Metal render/compute readback and Geekbench 7 Metal; OpenCL compile/readback and Geekbench; accelerated OpenGL contexts; H.264/HEVC hardware encode probe frames. FAT/exFAT tests passed; licensed NTFS/extFS volumes mounted. Finder/Dock flicker can persist until reboot; long-uptime stability and a reproducible OpenCL/MPSGraph source package remain open. |
-| Shared Navi 21 source candidate: RX 6800/6800 XT/6900 XT/6950 XT | [Shared PCI-gated RenderBox source candidate](stacks/NAVI21-SHARED-RENDERBOX.md), [Navi 21 stack](stacks/NAVI21.md), [offline PCI-binding trial](docs/AMD-KERNEL-PCI-BINDING.md) | **Offline source trial, not a universal driver package:** `73bf` is already matched by the donor; `73af` and `73a5` have optional personality additions verified on copied KDK kexts. The shared variant has no physical result on other cards. No BootKC or physical `73af`/`73a5` graphics result is claimed. |
+| RX 6800 XT (`1002:73bf`) on ASUS Z790 Dark Hero | [Integrated Navi 21 candidate and exact Z790 build](ports/z790-navi21/BUILD.md), [post-boot results](ports/z790-navi21/POST-BOOT.md), [RenderBox stages](ports/z790-navi21/RENDERBOX-TRIAL.md), [later qualification](evidence/navi21-z790-qualification-20261219.md), [OpenCL/MPSGraph source PR](opencl-mpsgraph/README.md) | **Contributor-reported physical graphics success:** DisplayPort and desktop; RenderBox icons, menu bar graphics and Liquid Glass; Metal render/compute readback and Geekbench 7 Metal; OpenCL compile/readback and Geekbench; accelerated OpenGL contexts; H.264/HEVC hardware encode probe frames. FAT/exFAT tests passed; licensed NTFS/extFS volumes mounted. Finder/Dock flicker can persist until reboot; long-uptime stability remains open. His physical MPSGraph patch has complete input, source and installed-hash provenance. |
+| Shared Navi 21 source candidate: RX 6800/6800 XT/6900 XT/6950 XT | [Shared PCI-gated RenderBox source candidate](stacks/NAVI21-SHARED-RENDERBOX.md), [complete compute source candidate](docs/NAVI21-COMPUTE-TRIAL.md), [Navi 21 stack](stacks/NAVI21.md), [offline PCI-binding trial](docs/AMD-KERNEL-PCI-BINDING.md) | **Complete compute outputs:** OpenCL reproduced 24/24 and MPSGraph generated and verified all 11 bundle files without dogansan's backup. The exact MPSGraph output passed a physical trial on his RX 6800 XT, with UI artifacts still present. `73bf` is matched by the donor; `73af` and `73a5` have optional personality additions verified on copied KDK kexts. No BootKC or physical `73af`/`73a5` graphics result is claimed. |
 | RX 7000 series, including RX 7700 XT and RX 7800 XT (Navi 32) | [NullMoth RDNA 3 port and RX4Darwin source](stacks/RDNA3.md) | Experimental upstream source; **not HAO-tested**. Navi 32 still has an upstream Vulkan table gap. |
 | RX 9060/9070 families | [RX4Darwin releases and source](stacks/RDNA4.md) | Upstream has its own hardware results; **not HAO-tested**. |
 | Intel HD Graphics 4000 (Ivy Bridge) | [HAO's HD 4000 source and Apple/OCLP input map](stacks/INTEL-IGPU.md#intel-hd-graphics-4000-ivy-bridge) | **Upstream physically tested** by lythka on MacBookPro9,2, `26B131`; no independent test by this repository. |
@@ -97,6 +125,9 @@ does not qualify the other models.
 
 The table is an index, not an interchangeable driver or EFI list. The next
 section points to the appropriate build or test path for each group.
+The [scoped RenderBox revision](docs/SCOPED-RENDERBOX-TRIAL.md) is a later
+source candidate; its physical status is stated separately from the earlier
+driver and RenderBox results in the table.
 
 ## The simple path for a tester
 
@@ -120,7 +151,9 @@ section points to the appropriate build or test path for each group.
      as starting points. An HAO role, board image and physical test are still needed.
    - **RX 6800, RX 6900 XT or RX 6950 XT (Navi 21):** review the
      [shared, PCI-gated RenderBox source candidate](stacks/NAVI21-SHARED-RENDERBOX.md)
-     alongside the [Navi 21 stack record](stacks/NAVI21.md). The existing
+     alongside the [Navi 21 stack record](stacks/NAVI21.md). After a visible,
+     accelerated desktop, treat the [OpenCL and MPSGraph review](docs/NAVI21-COMPUTE-TRIAL.md)
+     as source complete with physical validation pending. The existing
      `73bf` driver route is documented there; `73af` and `73a5` now have an
      [optional offline PCI-matching trial](docs/AMD-KERNEL-PCI-BINDING.md)
      that still needs a linked BootKC and hardware test. RenderBox source is not a

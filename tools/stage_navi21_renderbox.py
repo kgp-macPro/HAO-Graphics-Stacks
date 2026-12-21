@@ -15,14 +15,15 @@ import subprocess
 import sys
 
 X299_FILES = {
-    'prepare.py': '33d5136c77375773a24560ae38b181507459e67aeac8156f62364bbdb0ab0314',
+    'prepare.py': 'd94e04d6f4b3357f89b1ce19e1c1057b23e2f509d992aef0002597eb1fdbfec3',
     'AgentRenderBoxFix.m': 'f2de1610a078c7fbf4f0f91fbad9771c9c8349b6ab4ac2331cab8f0ebdec4ce6',
     'DestinationRead.m': 'b600c4ec561eeed72649bc69e2b89f05a13ae1a9a0b7d6b92894ec6821f2b0a9',
     'DestinationRead.h': '4086912a1ed3c7327cfd5d48672f244104e4530263edba309f2bcb621965e068',
     'RenderBoxSpecialization.inc': 'b90e5b3e382a92aa0e92b1360a279c46f75cfb6d2f4b17c512148fa9261215dd',
     'ShaderDestinations.inc': '02a3bd9cb97158326662bc6689eef0eedc00248652bac460e303602daa992590',
 }
-PROFILE = 'profiles/StatusRenderBoxFix-SettingsSkip-20261216.m'
+PROFILE = 'profiles/ScopedRenderBoxFix-FileProvider-20261220.m'
+PROFILE_SHA256 = 'd7ae907b2e1f17e2a7312f106f48a2dd47e3f72330c59eac81c71c9825ee239b'
 DEVICE = 'AMD Radeon RX 6800 XT'
 SHARED_GUARD = Path(__file__).with_name('navi21_shared')
 FAMILY_GUARD = Path(__file__).with_name('amd_family')
@@ -58,8 +59,8 @@ def stage(args):
     for relative, expected in X299_FILES.items():
         if sha(source / relative) != expected:
             raise ValueError(f'X299 RenderBox source changed: {relative}')
-    # The candidate is tied to the latest reviewed Settings-exclusion profile.
-    if sha(source / PROFILE) != '90c2493476dd6daf1a78b9e861df901b0086bbe87116312a94d05080c2f9f275':
+    # Keep every family on the same reviewed host scope; GPU guards remain separate.
+    if sha(source / PROFILE) != PROFILE_SHA256:
         raise ValueError('X299 status profile changed')
     args.output.mkdir(parents=True)
     staged = args.output / 'source'
@@ -109,9 +110,10 @@ def stage(args):
                                            else 'RX 6800 XT unavailable'))
     replace(staged / 'prepare.py', "'x299-renderbox-26b131'",
             f"'{slug}-renderbox-26b131-candidate'", 1)
-    if guarded:
+    if args.profile == 'status':
         replace(staged / 'prepare.py', "'-framework', 'Foundation',",
                 "'-I', str(SOURCE), '-framework', 'Foundation',", 1)
+    if guarded:
         replace(staged / 'prepare.py', "'-framework', 'CoreFoundation',",
                 "'-framework', 'CoreFoundation', '-framework', 'IOKit',", 1)
         replace(staged / 'prepare.py', "SOURCE / 'DestinationRead.m', '-o', adapter",
@@ -128,7 +130,7 @@ def stage(args):
                    if family else
                    'source candidate only; shared Navi 21 guard not physically tested'
                    if args.variant == 'shared-navi21' else
-                   'RX 6800 XT source path; see separate reported physical result'),
+                   'scoped RX 6800 XT source candidate; broader profile has a separate reported physical result'),
         'variant': args.variant,
         'profile': args.profile,
         'device_guard': ('Metal registryID -> IOPCIDevice vendor/device allowlist'
@@ -137,7 +139,8 @@ def stage(args):
                              ['1002:73bf', '1002:73af', '1002:73a5']
                              if args.variant == 'shared-navi21' else ['1002:73bf']),
         'x299_source_sha256': X299_FILES,
-        'x299_status_profile_sha256': '90c2493476dd6daf1a78b9e861df901b0086bbe87116312a94d05080c2f9f275',
+        'x299_status_profile_sha256': PROFILE_SHA256,
+        'host_activation': 'scoped UI hosts including SecurityAgent; bundle inspection only in extension executables with an autorelease pool',
         'staged_sha256': {relative: sha(staged / relative) for relative in X299_FILES},
         'staged_status_profile_sha256': sha(staged / PROFILE),
     }

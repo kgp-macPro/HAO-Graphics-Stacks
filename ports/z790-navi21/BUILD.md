@@ -26,8 +26,10 @@ accelerator are present. Later ADATA snapshots restored Finder navigation,
 the Control Center panel, Finder/Dock/app icons, network/Wi-Fi menu bar
 graphics, the live Calendar tile and Liquid Glass in dogansan's reported
 physical tests. The broader RenderBox stage is XID `11402`; the earlier
-XIDs `474`, `7214`, `8304` and `10314` were preserved. Metal shader
-compilation and render/compute readback have not yet been reported. See the
+XIDs `474`, `7214`, `8304` and `10314` were preserved. Later reported tests
+passed Metal render/compute readback and the full Geekbench 7 Metal suite
+on the [shared MPSGraph source output](../../docs/NAVI21-COMPUTE-TRIAL.md).
+See the
 [physical boot report](firstboot/PHYSICAL-BOOT-REPORT.md#navi-21-image-physical-boots-december-19),
 [post-boot results](POST-BOOT.md) and [RenderBox installed hashes](../../evidence/navi21-z790-renderbox-physical-20261219.json).
 The ADATA EFI was edited after the image transfer; preserve its current
@@ -79,14 +81,15 @@ guards.
 | 3. Bind the overlay into HAO's Tahoe extensions input | **Reported complete.** Dogansan registered role hash `b2a1d24d35fc35b320c7c4252178250ec5d177fdd08d5f25d177abf4b797a60c` and locked the private GPU reference. | New source-identified, checksum-locked donor artifact selected only by the Z790 final recipe; five bundle signatures and exact executable hashes checked. |
 | 4. Assemble a new 100 GiB file image and matching EFI | **Reported complete for `navi21-2`, including the separate read-only audit.** | Rebuilt BootKC and image-specific EFI binding, CryptexFixup, `-crypt_force_avx`, `-v` and no `-radvesa`; installed bundle files, signatures, compiler pairing, EFI and image hashes checked offline. |
 | 5. Transfer and boot on the dedicated ADATA SU630 | **Transfer, readback and first desktop reported complete.** The Language Chooser and storage-isolation trials preceded the successful boot. | Keep the ADATA image and edited EFI unchanged as the working baseline. |
-| 6. Qualify Navi 21 and restore desktop functions | **Visible RX 6800 XT output, Metal 3 enumeration, Ethernet and System Settings reported.** Metal shader/readback and the broken desktop functions remain unverified. | Follow the [post-boot plan](POST-BOOT.md): live report; Finder/Dock icons; Control Center and disabled Wi-Fi/Bluetooth icons; FAT16/FAT32/exFAT, then Windows/Linux filesystem trials; finally a separate Navi 21 RenderBox adaptation for widgets, dynamic icons and glass. |
+| 6. Qualify Navi 21 and restore desktop functions | **Physical RX 6800 XT desktop, Metal readback, OpenCL and the complete 11-file shared MPSGraph trial reported.** Finder navigation, icons, Control Center and menu bar graphics work in later snapshots; some Dock, Control Center, Terminal and Finder artifacts remain. | Follow the [post-boot plan](POST-BOOT.md), the [RenderBox trial](RENDERBOX-TRIAL.md), and the [compute trial](../../docs/NAVI21-COMPUTE-TRIAL.md) on the booted Golden Gate system. The corrected scoped RenderBox host policy has not yet been physically tried on this Z790. |
 
 This table is the gate order. A successful intermediate command does not
 authorize the next disk operation. The initial X299 Radeon VII image included
 its Vega overlay **before** its physical boot; this Z790 line now follows the
 same ordering. The Navi 21 binaries are installed in the new image and the
-DisplayPort desktop is visible, but live acceleration has not yet been
-demonstrated by a shader and readback probe.
+DisplayPort desktop is visible. Later snapshots have reported passing Metal
+render/compute readback and compute workloads; those results do not describe
+the initial file image before its post-boot snapshots.
 
 ## First-boot desktop scope
 
@@ -399,9 +402,16 @@ disconnected three non-APFS SATA drives and hid three mixed-format NVMe
 controllers in OpenCore DeviceProperties. This is a reported outcome of the
 combined isolation test, not proof that one named filesystem caused the wait. Keep the
 working ADATA EFI, its FAT EFI partition and the same DisplayPort connection.
-Do not rebuild or rewrite the image to address Finder, Dock or Control Center.
-Use the [post-boot plan](POST-BOOT.md) for a read-only live report and separate
-desktop/graphics tests. HurricanX's RX 6900 XT shader/compiler findings and
+For a fresh build of the recorded Z790 configuration, build and boot the base
+image through Steps 1–5, then stage the separate desktop, RenderBox and
+compute overlays from source on **Golden Gate** and apply each only after its
+read-only plan to a recoverable snapshot. An already installed system starts
+at the same post-boot sequence without rebuilding or rewriting its image.
+The initial image recipe does not yet embed these later overlays. Use the
+[post-boot plan](POST-BOOT.md) for the ordered desktop work, the
+[RenderBox source and snapshot route](../../docs/SCOPED-RENDERBOX-TRIAL.md),
+and the [shared MPSGraph builder and snapshot route](../../docs/NAVI21-COMPUTE-TRIAL.md).
+HurricanX's RX 6900 XT shader/compiler findings and
 the X299 Radeon VII RenderBox fixes are reference evidence, not automatic
 Z790 patches.
 

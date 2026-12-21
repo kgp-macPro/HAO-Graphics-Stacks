@@ -54,6 +54,10 @@ target remain board-specific.
 
 ## Separate RenderBox source candidate
 
+The current `status` source uses the [corrected scoped host policy](../docs/SCOPED-RENDERBOX-TRIAL.md)
+with the Polaris PCI guard. The post-install route has not been physically
+tested on a Polaris card.
+
 The `polaris-67xx` variant stages the X299 destination-copy **source** with
 a fail-closed PCI guard for the four IDs above. It does not contain Apple's
 RenderBox framework, a Polaris driver or an EFI:

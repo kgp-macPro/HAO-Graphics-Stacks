@@ -2,6 +2,9 @@
 
 **Status: source candidate, not physically tested.** This is an additional
 `26B131` RenderBox path for RX 6800, RX 6800 XT, RX 6900 XT and RX 6950 XT.
+The current `status` source stages the [corrected scoped host policy and
+three-file post-install route](../docs/SCOPED-RENDERBOX-TRIAL.md); that policy
+has not been physically tested on these Navi 21 variants.
 It does not replace the [physically reported RX 6800 XT route](../ports/z790-navi21/RENDERBOX-TRIAL.md)
 or provide an EFI or installable Apple binary. The separate
 [Navi 21 driver route](NAVI21.md) already includes the `73bf` donor binding
@@ -15,6 +18,19 @@ stays inactive. This one guard is shared by the IconServices, status-host and
 shader-specialization sources. The identity check is not a GPU capability
 test. Device-property spoofing may change the *effective* ID, so testers must
 also report the card's original PCI ID and any spoof separately.
+
+The [shared Navi 21 OpenCL and MPSGraph work](../docs/NAVI21-COMPUTE-TRIAL.md)
+is a **separate post-boot source candidate** derived from
+dogansan's RX 6800 XT PR.
+It uses the same three-ID PCI allowlist for a newly built MPSGraph helper,
+and checks all 24 OpenCL output hashes against his reference manifest.
+Neither component is included in the first image or in this
+RenderBox overlay. The complete shared MPSGraph bundle is now
+[physically reported on dogansan's RX 6800 XT](../evidence/navi21-shared-mpsgraph-physical-20261220.json):
+all 11 output hashes match the independent local build, Metal readback passed,
+and Geekbench 7 Metal completed all 11 workloads. This does not qualify
+RX 6800, RX 6900 XT or RX 6950 XT, and the reported UI artifacts remain.
+Dogansan's original helper has the narrower RX 6800 XT Metal-name guard.
 
 The [inspected `25G342` donor](../evidence/navi21-pci-personalities-25g342.json)
 includes `73bf` in the accelerator, framebuffer and hardware-service kext

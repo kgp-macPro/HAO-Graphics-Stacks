@@ -58,6 +58,10 @@ reference for workflow, not a universal installer.
 
 ## RenderBox source candidate
 
+The current `status` source uses the [corrected scoped host policy](../docs/SCOPED-RENDERBOX-TRIAL.md)
+and a separate `73ff` GPU guard. Its three-file post-install route is an
+offline candidate; no Navi 23 physical result is claimed.
+
 The separate `navi23-73ff` staging variant reuses the X299 destination-copy
 *source* with a fail-closed PCI guard. It follows the Metal device's
 `registryID` to an `IOPCIDevice`, then activates only for AMD vendor `1002`

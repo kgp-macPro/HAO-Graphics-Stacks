@@ -12,6 +12,15 @@ This page records dogansan's exact RX 6800 XT staging variant. The separate
 [shared Navi 21 PCI-gated source candidate](../../stacks/NAVI21-SHARED-RENDERBOX.md)
 is untested and does not change this physical result.
 
+**Later source revision:** a [scoped status-host candidate](../../docs/SCOPED-RENDERBOX-TRIAL.md)
+is now staged for card-specific offline review. It responds to severe
+long-uptime lag on a separate Radeon VII/X299 and includes the correction
+for an early FileProvider crash in its first revision. The corrected scope
+worked in an immediate X299 test, but dogansan has **not** yet tested it on
+his RX 6800 XT. The commands below document his earlier physical stages;
+the new revision has a separate three-file post-install route for an
+already installed RenderBox framework.
+
 **Physical result reported on December 19:** dogansan's
 `iconservicesagent`-only XID `10314` plus the per-user cache recovery
 restored all Finder, Dock and application icons. The broader XID `11402`
@@ -30,10 +39,12 @@ hashes of the current public X299 source, copies it into a new local work
 directory, changes the Radeon VII guards to the **exact** Metal name
 `AMD Radeon RX 6800 XT`, and keeps the original destination-copy,
 reflection and fallback implementation. It removes one X299 account-specific
-process exclusion. The default `status` profile retains the X299
-System Settings and WindowServer exclusions, targets IconServices,
-Control Center and MenuBarAgent directly, and also activates in other
-RenderBox-using hosts such as Dock and widget processes. Dogansan tested
+process exclusion. **At the time of this physical test**, its `status`
+profile retained the X299 System Settings and WindowServer exclusions,
+targeted IconServices, Control Center and MenuBarAgent directly, and also
+activated in other RenderBox-using hosts such as Dock and widget processes.
+The current staging tool instead produces the later scoped source described
+above; it does not reproduce the exact XID `11402` helper. Dogansan tested
 `iconservices` first on XID `10314`, ran the cache recovery, then tested the
 broader `status` profile on XID `11402`, preserving his earlier XIDs `474`,
 `7214`, `8304` and `10314`. Other testers must preserve their own last
