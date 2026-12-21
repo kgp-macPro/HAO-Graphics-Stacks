@@ -65,6 +65,11 @@ dogansan physically tested its exact 11-file output on his RX 6800 XT.
 Compute passed, while Dock, Control Center, Terminal and Finder rendering
 artifacts remain.
 
+Thank you to [dogansan](https://github.com/dogansan) for testing the Z790 /
+RX 6800 XT stack on physical hardware, recording the snapshot hashes and
+remaining UI failures, and contributing the sanitized OpenCL and MPSGraph
+source, builder and manifests in [merged PR #1](https://github.com/kgp-macPro/HAO-Graphics-Stacks/pull/1).
+
 **[Z790 / RX 6800 XT build and installation guide](ports/z790-navi21/BUILD.md)**
 · **[post-boot fix plan](ports/z790-navi21/POST-BOOT.md)**
 · [physically tested RenderBox stages and icon-cache recovery](ports/z790-navi21/RENDERBOX-TRIAL.md)
