@@ -1,10 +1,23 @@
 # Intel integrated graphics on HAO Golden Gate
 
-These are three **different Intel graphics generations**, with different Apple
-drivers and compiler paths. The source links are pinned to specific commits.
-They are not a common installable driver, and no Apple graphics binary is
-redistributed here. For a test result to enter [`tested/`](../tested/README.md),
-use the exact-machine evidence in [`CONTRIBUTING.md`](../CONTRIBUTING.md).
+Five **different Intel graphics families** now have offline source candidates
+with paired driver/RenderBox outputs. They are not a common installable driver,
+and no Apple graphics binary is redistributed here. The exact build, security
+and physical limits are in the [family build guide](../docs/INTEL-FAMILY-BUILD.md)
+and [boot readiness record](../docs/INTEL-BOOT-READINESS.md). For a test result
+to enter [`tested/`](../tested/README.md), use the exact-machine evidence in
+[`CONTRIBUTING.md`](../CONTRIBUTING.md).
+
+| Family candidate | Offline build and test guide | Status of this package |
+| --- | --- | --- |
+| Ivy Bridge HD 4000 | [Ivy Bridge](../docs/intel/IVY-BRIDGE.md) | GPU/RenderBox reproduced; Intel BootKC and exact-package hardware test open |
+| Haswell HD 5000 / Azul | [Haswell](../docs/intel/HASWELL.md) | GPU/RenderBox reproduced; Intel BootKC and hardware test open |
+| Broadwell HD / Iris | [Broadwell](../docs/intel/BROADWELL.md) | GPU/RenderBox reproduced; Intel BootKC and hardware acceleration test open |
+| Skylake HD / Iris | [Skylake](../docs/intel/SKYLAKE.md) | GPU/RenderBox reproduced; Intel BootKC and hardware test open |
+| Kaby / Coffee / Comet HD / UHD / Iris Plus | [Kaby/Coffee/Comet](../docs/intel/KABY-COFFEE-COMET.md) | GPU/RenderBox reproduced; Intel BootKC and exact-package hardware test open |
+
+The reports below are **separate physical/community evidence**. Their test
+depth must not be assigned to these newly built packages.
 
 ## Intel HD Graphics 4000 (Ivy Bridge)
 
@@ -21,6 +34,12 @@ through HAO's pinned build pipeline; this repository does not host them.
 
 That result belongs to HAO's Ivy Bridge target. It does not establish a
 working HD 5500 or HD 630 stack.
+
+[StefanAlMare's GoldenGate-HAO record](https://github.com/StefanAlMare/GoldenGate-HAO)
+describes a separate MacBookPro9,1 running Golden Gate with HAO, Cryptex and
+OCLP adaptations. Its reported overall system success does not establish a
+boot or GPU readback of this repository's new Ivy Bridge package; the active
+iGPU on that dual-GPU model must be identified in a graphics-specific test.
 
 ## Intel HD Graphics 630 (Kaby Lake)
 
@@ -43,8 +62,10 @@ settings, a local `x86_64h` to `x86_64` subtype change for Tahoe's Intel
 Metal compiler plug-in, and an Intel driver signing step. Finder/IconServices
 and Dock repairs are documented separately in that repository.
 
-This is a **community desktop result**, not yet a qualified graphics driver
-package here. The source report does not include a reproducible Metal
+This is a **community desktop result**, separate from our new offline
+[Kaby/Coffee/Comet source candidate](../docs/intel/KABY-COFFEE-COMET.md).
+Neither has qualified this exact package on hardware. The contributor's
+source report does not include a reproducible Metal
 render/compute readback or full sleep/wake and connector matrix. Some scripts
 contain the author's disk identifiers and modify the boot snapshot; adapt
 them only after identifying the intended test disk and checking the local
@@ -67,8 +88,8 @@ stack.
 This establishes a **contributor-reported generic boot**, not HD 5500
 hardware acceleration. The HAO generic profile uses software graphics here;
 no HD 5500 driver/compiler adaptation, Metal render/readback probe, connector
-test or sleep/wake result is published in those repositories. Broadwell needs
-its own driver and compiler input audit; the HD 4000 and HD 630 edits cannot
-simply be relabelled for it. To advance the port, the useful next evidence is
-his current HD 5500 graphics status, exact display connection, loaded kexts,
-Metal probe result and redacted boot/graphics logs.
+test or sleep/wake result is published in those repositories. Our separate
+[Broadwell source candidate](../docs/intel/BROADWELL.md) has its own driver
+and compiler inputs but no physical acceleration result. The useful next
+evidence from a tester is exact graphics status, display connection, loaded
+kexts, Metal readback and redacted boot/graphics logs.

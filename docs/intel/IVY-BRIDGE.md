@@ -1,0 +1,82 @@
+# Ivy Bridge HD 4000 — Golden Gate 26B131 source candidate
+
+**Status:** GPU payload and scoped RenderBox overlay rebuilt and independently
+matched on an Intel X299. No Intel target-board EFI check, linked BootKC or
+physical boot of this exact package has been completed.
+
+## Identity and source assignment
+
+The paired accelerator/framebuffer and RenderBox guard were checked for
+`8086:0162` and `8086:0166`. The stock Capri/HD4000 personalities also name
+`0152` and `0156`, but this source profile does **not** qualify those IDs for
+RenderBox. HD 2500 display acceleration and unrelated Intel generations are
+outside this candidate. See [`TARGETS`](../../tools/stage_intel_renderbox_helper.py),
+[`KEXTS` and the paired-binding assertion](../../tools/assemble_intel_family.py),
+and the emitted `candidates/ivybridge/manifest.json`.
+
+The kernel pair is `AppleIntelHD4000Graphics.kext` plus
+`AppleIntelFramebufferCapri.kext`. Their declared dependencies include
+`IOAcceleratorFamily2`, `IOGraphicsFamily`, `IOPCIFamily`, `IOSurface`,
+`IOACPIFamily`, `AppleGraphicsDeviceControl` and kernel KPI families; the
+exact per-kext names and required versions are in the manifest. The offline
+catalog check found those non-KPI bundle IDs, **without** linking a BootKC.
+
+The source base is the pinned HAO `b3367205` MBP9,2 OCLP profile,
+PSP `2.0.5` (SHA-256 `1c290781bc726759ff37a110ffcb7182a6c6fd3d8ebce112d134d482c8de52a3`),
+Golden Gate `26B131`, macOS `26.5` SDK and cached Metal toolchain `32023.883`.
+The [Ivy layer builder](../../tools/intel_hd4000_oclp_base.py),
+[legacy runtime builder](../../tools/build_intel_legacy_runtime.py),
+[driver core builder](../../tools/build_hd4000_driver_core.py) and
+[family controller](../../tools/rebuild_intel_families.py) fix the selection.
+The [shared input guide](../INTEL-FAMILY-BUILD.md) defines the read-only donor
+mounts and `INTEL_INPUTS` JSON; no M1 or private tester binary is used.
+
+## Build and offline verification
+
+From the repository root, after preparing the input JSON and Metal tool
+environment from the shared guide:
+
+```sh
+: "${INTEL_INPUTS:?set path to the documented source-inputs JSON}"
+: "${HAO_SOURCE:?set path to pinned HAO b3367205 checkout}"
+: "${INTEL_BASELINE_EXTENSIONS:?set path to 25G342 extensions role}"
+PY=/usr/local/lib/hao/python/bin/python3.12
+INTEL_OUT="/private/tmp/hao-intel-ivy-$(date +%Y%m%d%H%M%S)"
+"$PY" tools/rebuild_intel_families.py --inputs "$INTEL_INPUTS" --output "$INTEL_OUT"
+"$PY" tools/verify_intel_families.py --hao "$HAO_SOURCE" --root "$INTEL_OUT/candidates"
+"$PY" tools/audit_intel_candidate_metadata.py --root "$INTEL_OUT/candidates" \
+  --baseline "$INTEL_BASELINE_EXTENSIONS" --lock tools/intel_build_reference.json
+```
+
+Use `candidates/ivybridge/payload/gpu`, `renderbox-overlay/manifest.json`,
+`manifest.json`, `inputs.lock.json` and `gpu_payload.row`. The reference
+contains **1,322 payload entries**, 66 signed Mach-O files, 11 complete code
+objects and a four-file RenderBox overlay. Expected full-payload SHA-256:
+`0b5578c710acd16d993f2f84f58b29a1a4b9dc48a6d95162fa5db36d1ea64225`;
+HAO row: `b1ce11818e73f632eeed189584a406b065802e8989f77b59453928964719ecb0`;
+RenderBox manifest: `35b567d14aec3c8e9373e16bd65f23ccf38f84eba09e600c711381d128f89dc6`.
+The committed [reference](../../tools/intel_build_reference.json) records the
+independent 5/5 comparison. Run a second build in another new output folder
+and pass its `candidates` to the verifier's `--reference` for a fresh byte
+comparison. The 109-entry RenderBox shader is checked by the verifier.
+
+## Boot and hardware acceptance
+
+The GPU-specific offline inputs now identify the two kexts, their file hashes,
+declared dependencies and paired PCI bindings, as in the AMD candidate audit.
+An Ivy target still needs its exact board/CPU and EFI, PCI revision/location,
+effective device mapping, Capri framebuffer identity, panel/connector map and
+memory reservation. **Static target EFI: not checked. BootKC link: not run.
+Hardware boot of this package: not run.** The current HAO boot route depends
+on relaxed platform signing/integrity for modified components; it does not
+meet a requirement that those checks stay effective. See the
+[common readiness record](../INTEL-BOOT-READINESS.md).
+
+On a qualifying authorized target, record the loaded HD4000/Capri pair and
+exact hashes, native display and all connectors, hotplug and sleep/wake. Run
+Metal render and compute readbacks on the Intel device, then inspect Finder,
+Dock, widgets, dynamic icons, first-login UI and RenderBox after repeated
+restarts and sustained uptime. Lythka reports physical HD4000 acceleration on
+his MBP9,2; StefanAlMare reports a separate MBP9,1 Golden Gate system. These
+are [upstream/community records](../../stacks/INTEL-IGPU.md), not a boot or
+readback of this exact package.

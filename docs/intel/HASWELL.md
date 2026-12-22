@@ -1,0 +1,80 @@
+# Haswell HD 5000 / Azul — Golden Gate 26B131 source candidate
+
+**Status:** GPU payload and scoped RenderBox overlay rebuilt and independently
+matched on an Intel X299. No target-board EFI check, linked BootKC or physical
+Haswell boot of this exact package has been completed.
+
+## Identity and source assignment
+
+The paired accelerator/framebuffer and RenderBox guard were checked for
+`8086:0412`, `0a26`, `0a2e`, `0d22` and `0d26`. These are **source binding
+IDs**, not physical results for every HD 4200/4400/4600/5000, Iris 5100 or
+Iris Pro 5200 variant. HD 4400 and any target ID outside the paired stock
+personalities require a separate supported mapping and re-audit; do not infer
+coverage from the retail name. See [`TARGETS`](../../tools/stage_intel_renderbox_helper.py),
+the [family map](../../tools/intel_gpu_families.json) and
+[`assemble_intel_family.py`](../../tools/assemble_intel_family.py).
+
+The kernel pair is `AppleIntelHD5000Graphics.kext` plus
+`AppleIntelFramebufferAzul.kext`. The accelerator declares
+`IOAcceleratorFamily2`, `IOGraphicsFamily`, `IOPCIFamily`, `IOSurface` and KPI
+dependencies. Azul also declares `AppleGraphicsDeviceControl`, `IOACPIFamily`
+and `IOReportFamily`; exact required versions are in the emitted manifest.
+The offline catalog found each non-KPI bundle ID. This is a metadata check,
+not BootKC symbol resolution.
+
+The source route uses HAO `b3367205`, the pinned PSP `2.0.5` archive (SHA-256
+`1c290781bc726759ff37a110ffcb7182a6c6fd3d8ebce112d134d482c8de52a3`),
+the `26B131` system, macOS `26.5` SDK and Metal toolchain `32023.883`.
+The [legacy family builder](../../tools/intel_legacy_family.py) selects the
+Haswell driver and ordered common Metal 3802/Monterey compiler layers. The
+[runtime builder](../../tools/build_intel_legacy_runtime.py) and
+[driver core builder](../../tools/build_hd4000_driver_core.py) use the Haswell
+HD5000 path, including its own iCBE re-export. The
+[shared guide](../INTEL-FAMILY-BUILD.md) defines donor mounts and input JSON.
+
+## Build and offline verification
+
+From the repository root, after preparing `INTEL_INPUTS` and the Metal tool
+environment described in the shared guide:
+
+```sh
+: "${INTEL_INPUTS:?set path to the documented source-inputs JSON}"
+: "${HAO_SOURCE:?set path to pinned HAO b3367205 checkout}"
+: "${INTEL_BASELINE_EXTENSIONS:?set path to 25G342 extensions role}"
+PY=/usr/local/lib/hao/python/bin/python3.12
+INTEL_OUT="/private/tmp/hao-intel-haswell-$(date +%Y%m%d%H%M%S)"
+"$PY" tools/rebuild_intel_families.py --inputs "$INTEL_INPUTS" --output "$INTEL_OUT"
+"$PY" tools/verify_intel_families.py --hao "$HAO_SOURCE" --root "$INTEL_OUT/candidates"
+"$PY" tools/audit_intel_candidate_metadata.py --root "$INTEL_OUT/candidates" \
+  --baseline "$INTEL_BASELINE_EXTENSIONS" --lock tools/intel_build_reference.json
+```
+
+The selected outputs are `candidates/haswell/payload/gpu`,
+`renderbox-overlay/manifest.json`, `manifest.json`, `inputs.lock.json` and
+`gpu_payload.row`. The reference has **1,677 entries**, 72 signed Mach-O
+files, 17 complete code objects and a four-file RenderBox overlay. Expected
+payload SHA-256: `039cd0a264391074540275336aa7451c94d0b3d765479181fde302e6cb07dd7b`;
+HAO row: `a2aa5f80894e92785bdd22cafaac53abd3f437a526d062a4171173b399ebf520`;
+RenderBox manifest: `e0c5f708b431c43de0abb31bdb798d32f13ed33dadefeab64a21181b3fedc5d0`.
+The [reference lock](../../tools/intel_build_reference.json) and
+`--reference` option of [the verifier](../../tools/verify_intel_families.py)
+support a second independent byte comparison.
+
+## Boot and hardware acceptance
+
+The GPU-specific inventory, PCI pairing and dependency names are checked
+offline, corresponding to the GPU inventory stage used by the AMD candidates.
+A Haswell target still needs its board/CPU and EFI, PCI revision/location,
+effective supported mapping, Azul framebuffer and connector plan, memory
+reservation and, for Iris Pro, eDRAM identification. **Static target EFI: not
+checked. BootKC link: not run. Hardware boot: not run.** The current HAO route
+depends on relaxed signing/integrity for modified system components, so it
+cannot establish an accepted BootKC while those checks remain effective. See
+the [common readiness record](../INTEL-BOOT-READINESS.md).
+
+On an authorized target, confirm loaded HD5000/Azul and exact hashes, native
+display, panel/ports, hotplug and sleep/wake. Perform Metal render/compute
+readbacks on the actual iGPU and inspect Finder, Dock, widgets, dynamic icons,
+first-login UI and RenderBox across restarts and longer uptime. No physical
+Haswell result is attributed to this package in the repository.

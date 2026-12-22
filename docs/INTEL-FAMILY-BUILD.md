@@ -19,6 +19,13 @@ separate source tree for every retail GPU name.
 | Skylake | HD 515, 520, 530; Iris 540, 550; Iris Pro 580 | SKL / SKL |
 | Kaby / Coffee / Comet | HD 615, 620, 630; Iris Plus 640, 650; UHD 620, 630 | KBL accelerator, KBL or CFL framebuffer |
 
+Family build and test guides: [Ivy Bridge](intel/IVY-BRIDGE.md),
+[Haswell](intel/HASWELL.md), [Broadwell](intel/BROADWELL.md),
+[Skylake](intel/SKYLAKE.md), and
+[Kaby/Coffee/Comet Lake](intel/KABY-COFFEE-COMET.md). The
+[boot readiness record](INTEL-BOOT-READINESS.md) separates offline metadata,
+target EFI review, BootKC linking and physical boot.
+
 These are **build profiles**, not claims of successful Golden Gate operation
 on every listed device. The [machine-readable family map](../tools/intel_gpu_families.json)
 records the boundaries. HD 510, HD 610, UHD 610 and other unsupported GT1
@@ -63,11 +70,13 @@ four-file RenderBox overlay. Framework resource-only merge roots retain their
 HAO/OCLP merge semantics: they are applied to the matching HAO baseline,
 whose cache supplies the native framework programs. They are not standalone
 framework replacements. Kernel dependencies and PCI personalities are
-recorded in each manifest; final BootKC symbol resolution and attachment
-belong to the board-specific image build. That recipe must also refresh HAO's
-native identity records after the graphics signatures change and use new
-stage/cache keys. Optional harvested shader/icon caches are not required as
-private build inputs; a cold first boot must generate its own target caches.
+recorded in each manifest; final BootKC symbol resolution, platform acceptance
+and attachment remain untested. The current HAO boot route depends on relaxed
+platform signing and integrity for modified components, so it cannot satisfy
+the requirement to keep those checks effective. See the
+[boot readiness record](INTEL-BOOT-READINESS.md). Optional harvested shader/icon
+caches are not required as private build inputs; a cold first boot must
+generate its own target caches.
 
 ## Rebuild on Intel, without an M1
 
@@ -149,10 +158,8 @@ folders and the three installable argument-buffer files.
 The [reproduced row record](../tools/intel_reproduced_rows.json) now confirms
 three out of three independent row rebuilds. It records both the older
 reference and the independently reproduced new value, and the verifier emits
-**separate local variant rows**. A board-specific image
-recipe must explicitly select these new rows and recompute its stage/cache
-keys. Reproducible new outputs do not become byte-identical to an older
-compiler's output by renaming them.
+**separate local variant rows**. Reproducible new outputs do not become
+byte-identical to an older compiler's output by renaming them.
 
 The [independent build record](../tools/intel_build_reference.json) confirms
 **5/5 identical GPU payloads and 5/5 identical RenderBox overlays** from two
@@ -164,8 +171,8 @@ remains open for every new target variant.
 
 ## Target acceptance
 
-Boot the matching board-specific image with an existing fallback snapshot.
-Record the actual GPU/PCI identity, driver attachment and installed hashes.
+After an authorized integration that keeps platform security checks effective,
+record the actual GPU/PCI identity, driver attachment and installed hashes.
 Run the supplied framebuffer and compute probes on that exact Metal device,
 then OpenCL, video decode/encode, connectors, display hotplug and sleep/wake.
 For Haswell/Iris Pro, confirm the intended GPU and eDRAM path. For RenderBox,

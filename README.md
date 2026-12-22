@@ -133,9 +133,11 @@ GPU installation or board EFI.
 | Shared Navi 21 source candidate: RX 6800/6800 XT/6900 XT/6950 XT | [Shared PCI-gated RenderBox source candidate](stacks/NAVI21-SHARED-RENDERBOX.md), [complete compute source candidate](docs/NAVI21-COMPUTE-TRIAL.md), [Navi 21 stack](stacks/NAVI21.md), [offline PCI-binding trial](docs/AMD-KERNEL-PCI-BINDING.md) | **Complete compute outputs:** OpenCL reproduced 24/24 and MPSGraph generated and verified all 11 bundle files without dogansan's backup. The exact MPSGraph output passed a physical trial on his RX 6800 XT, with UI artifacts still present. `73bf` is matched by the donor; `73af` and `73a5` have optional personality additions verified on copied KDK kexts. No BootKC or physical `73af`/`73a5` graphics result is claimed. |
 | RX 7000 series, including RX 7700 XT and RX 7800 XT (Navi 32) | [NullMoth RDNA 3 port and RX4Darwin source](stacks/RDNA3.md) | Experimental upstream source; **not HAO-tested**. Navi 32 still has an upstream Vulkan table gap. |
 | RX 9060/9070 families | [RX4Darwin releases and source](stacks/RDNA4.md) | Upstream has its own hardware results; **not HAO-tested**. |
-| Intel HD Graphics 4000 (Ivy Bridge) | [HAO's HD 4000 source and Apple/OCLP input map](stacks/INTEL-IGPU.md#intel-hd-graphics-4000-ivy-bridge) | **Upstream physically tested** by lythka on MacBookPro9,2, `26B131`; no independent test by this repository. |
-| Intel HD Graphics 5500 (`8086:1616`, Broadwell) | [litemint09's Golden Gate walkthrough and hardware record](stacks/INTEL-IGPU.md#intel-hd-graphics-5500-broadwell) | **Contributor-reported boot** on an i5-5200U laptop through HAO generic software graphics; no HD 5500 acceleration demonstrated. |
-| Intel HD Graphics 630 (`8086:5912`, Kaby Lake) | [litemint09's ProDesk source and test record](stacks/INTEL-IGPU.md#intel-hd-graphics-630-kaby-lake) | **Contributor-reported visible desktop** on one HP ProDesk with the HAO generic image, `26B131`; Metal render/compute qualification remains open. |
+| Intel Ivy Bridge HD 4000 | [Source candidate and test guide](docs/intel/IVY-BRIDGE.md) | **Offline GPU/RenderBox reproduced.** Lythka separately reports physical HD 4000 acceleration on MBP9,2; this exact package has no target EFI, BootKC or hardware test. |
+| Intel Haswell HD 4200/4400/4600/5000, Iris 5100/Pro 5200 | [Source candidate and test guide](docs/intel/HASWELL.md) | **Offline GPU/RenderBox reproduced;** target EFI, BootKC and hardware test open. Exact PCI mapping matters. |
+| Intel Broadwell HD 5300/5500/5600/6000, Iris 6100/Pro 6200 | [Source candidate and test guide](docs/intel/BROADWELL.md) | **Offline GPU/RenderBox reproduced.** The separate HD 5500 community report is a generic software-graphics boot; no exact-package acceleration test. |
+| Intel Skylake HD 515/520/530, Iris 540/550/Pro 580 | [Source candidate and test guide](docs/intel/SKYLAKE.md) | **Offline GPU/RenderBox reproduced;** target EFI, BootKC and hardware test open. HD 510 excluded. |
+| Intel Kaby/Coffee/Comet HD 615/620/630, Iris Plus 640/650, UHD 620/630 | [Source candidate and test guide](docs/intel/KABY-COFFEE-COMET.md) | **Offline GPU/RenderBox reproduced.** Litemint09 separately reports an HD 630 visible desktop; exact-package Metal readback remains open. HD 610/UHD 610 excluded. |
 
 The table is an index, not an interchangeable driver or EFI list. The next
 section points to the appropriate build or test path for each group.
@@ -174,9 +176,10 @@ driver and RenderBox results in the table.
      complete driver or EFI. Only dogansan's RX 6800 XT on Z790 has the
      physical result described above for this repository's stack.
 4. For [Intel HD graphics](stacks/INTEL-IGPU.md), follow the record for your
-   exact generation and machine. HD 4000, 5500 and 630 results are distinct;
-   the HD 5500 report has not demonstrated hardware acceleration. RX 7000
-   and RX 9060/9070 entries are upstream research references, not HAO builds.
+   exact generation and machine. The five source candidates have offline
+   builds, while the separate HD 5500 report has not demonstrated hardware
+   acceleration. RX 7000 and RX 9060/9070 entries are upstream research
+   references, not HAO builds.
 5. After a physical test, send the source, reproducible build steps and a
    redacted [hardware report](CONTRIBUTING.md) by PR. Record display output,
    shader/readback, RenderBox and stability separately. Only the verified
