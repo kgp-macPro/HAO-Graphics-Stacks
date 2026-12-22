@@ -11,7 +11,7 @@ results justify a change.
 
 | Target | Checked source and PCI binding | Local output built | Next gate |
 | --- | --- | --- | --- |
-| HD 4000, `8086:0166` | OCLP Ivy Bridge source plus [lythka's pinned HAO `intel-hd4000` pack](https://github.com/lythka/hao/tree/b3367205d7244fb4289a186cb487fea3f3a40235) | All 21 ordered OCLP graphics selections staged (211 files/links); corrected shader runtime and signed driver-side Metal core built reproducibly; PCI-gated four-file RenderBox *build experiment* | Build the missing Golden Gate metallib repairs and shader caches with the Metal Toolchain, then the **ordered full HAO pack**; test framebuffer and identify the active iGPU on dual-GPU hardware |
+| HD 4000, `8086:0166` | OCLP Ivy Bridge source plus [lythka's pinned HAO `intel-hd4000` pack](https://github.com/lythka/hao/tree/b3367205d7244fb4289a186cb487fea3f3a40235) | All 21 ordered OCLP graphics selections staged (211 files/links); corrected shader runtime and signed driver-side Metal core; 11 repaired Golden Gate metallibs, 14 argument-buffer kernels, repaired hello metallib and a signed scoped RenderBox overlay with the repaired shader | Build the **ordered full HAO image** and shader caches from a matching hardware harvest; run framebuffer, compiler and RenderBox tests on physical HD 4000, identifying the active iGPU on dual-GPU hardware |
 | HD 5500, `8086:1616` | OCLP Broadwell selection: `12.5-23.4` kernel, `12.5-25` Metal, `12.5` GL/VA/shared/OpenCL/GVA | 13 OCLP components staged, 134 files hashed and a local copy signed; a separate weak-loaded driver adapter and a PCI-gated four-file RenderBox *build experiment* | Integrate the complete OCLP selection in an HAO image and test Metal, OpenCL, display and RenderBox on physical HD 5500 |
 | HD 630, `8086:5912` | Tahoe `25G342` Kaby accelerator and framebuffer | Five signed userspace bundles, a local HAO extensions role and a signed four-file RenderBox overlay | Build a board-specific image and run direct/explicit framebuffer readback on the Intel device |
 | UHD 630 Coffee Lake, `8086:3e92` | Tahoe `25G342` Kaby accelerator with Coffee framebuffer | Six signed userspace bundles, a local HAO extensions role and a signed four-file RenderBox overlay | Same image and physical checks on `3e92` |
@@ -68,8 +68,28 @@ Metal core manifest,
 That core has the four ordered weak dependencies for selectors, framebuffer
 reads, argument buffers and IOSurface planes. The driver and both included
 bundles passed ad hoc `codesign --verify --deep --strict`. It remains a
-**driver-side subset** of lythka's pack: Golden Gate's repaired shader
-libraries, cache re-keying and image integration have not been built.
+**driver-side subset** of lythka's pack. Separately, pinned HAO source
+produced all 11 Golden Gate shader repairs; `SHA256SUMS` passed 11/11. HAO's
+argument-buffer builder produced 14 kernel metallibs and 17 target probes;
+its wrapper and device dylib hashes match those in the signed core. Our local
+AIR-2.9 direct-assembly route, using HAO's checks, produced the repaired `hello` library,
+SHA-256 `d8156e7d50712002e64ff53ee6ed6acc40776e78ad25265a3bef219574dc7dc8`.
+These are separate local build artifacts. **11/11 refers to the output's own
+`SHA256SUMS`, not a match to the older HAO image lock.** Using the pinned HAO
+`pipeline/lock.py` row-hash rules, the 11-library folder hashes to
+`20dea954fe52b25a07f000282f269ee1144c9308f0b48e4ff24432d73332e2246`,
+while its image input pins
+`969f39b2226398a1ef73dcf643ef6d2918f0a3694d69393860cbec3c71c90f36`.
+The three installable argument-buffer files (`iCBE.dylib`,
+`iCBE-real.dylib`, `libargbuf.dylib`) similarly hash to
+`d8ede3c91031b162a1e7312aae3d7f371b2681bcdb2fe7bc9c4acb4195446ea2`
+against the `25G342` input's
+`144f8ca355111ad4b1b488eeb3a870793fbc1b875fcc4006b946605a4e70051a`.
+The local `hello` trial is a single-library result rather than HAO's complete
+row layout, so its row hash is not yet comparable. Those lock differences
+must be reconciled in a new, checked image recipe; silently substituting
+these outputs for the pinned artifacts would break reproducibility. The full
+HAO image, cache re-keying and physical acceptance have not been completed.
 
 The same source adapter compiles locally for a **Broadwell investigation**.
 The OCLP `12.5-25` HD 5500 Metal binary has 13,736 bytes left after the new
@@ -86,8 +106,16 @@ overlays use the **stock** Golden Gate `default.metallib`, so they are not
 ready to layer over a legacy Intel stack that needs its **repaired** shader
 library. In particular, applying the HD 4000 experiment after HAO's Metal
 library repair would replace the repaired RenderBox library with stock bytes.
-They are build and integration inputs only, pending a compatible final
-shader-library/signature pair and physical pixel tests.
+The HD 4000 overlay was therefore **repacked with HAO's repaired RenderBox
+metallib** (SHA-256 `ebd2ecbe8ef7fb1e1610fcce3228df06f110df8c647658c2077406302666a403`)
+and the complete framework re-signed. All 109 RenderBox shader function names
+remain present and in the original order. Its four-file manifest is
+`1510c36d7411b12d6bc61af91d067ac90cd54350eb376b1554ba9e5cb2622246`;
+a second independent repack gave the same hash. This is the HD 4000
+RenderBox **build candidate** for image integration, still without a
+physical pixel result. The HD 5500 stock-shader overlay remains an
+investigation input: its Broadwell compiler has not been shown to accept the
+HD 4000 repair.
 
 The extracted Kaby Metal binary has only **32 bytes** of load-command padding;
 the 64-byte weak dependency does not fit. The HD 4000 driver edit therefore
@@ -135,8 +163,13 @@ Mount it read-only and use the mounted root as `OCLP_ROOT`.
    against that base to make the corrected runtime. Run
    [`build_hd4000_driver_core.py`](../tools/build_hd4000_driver_core.py) with
    that base, runtime, compiled framebuffer adapter, pinned HAO checkout and
-   macOS 26.5 SDK. Its output is a signed driver-side core only. The remaining
-   HAO shader-library and image recipes are required.
+   macOS 26.5 SDK. Its output is a signed driver-side core only. Run pinned
+   HAO `tools/metal-fixes/metal-fixes metallibs` against the matching 26B131
+   System, and verify all 11 output checksums. Run pinned HAO
+   `tools/metal-argbuf/make` against the corrected `iCBE.dylib`. For the AIR
+   2.9 `hello` library on the toolchain version recorded below, run
+   [`build_hd4000_hello_air29.py`](../tools/build_hd4000_hello_air29.py).
+   The full HAO image and shader-cache recipes are still required.
 4. Run [`intel_hd5500_overlay.py`](../tools/intel_hd5500_overlay.py) with the
    mounted OCLP root. Its 13 selected components include the OCLP RenderBox
    shader resource, OpenCL, GVA and camera companion. Run
@@ -162,16 +195,34 @@ Mount it read-only and use the mounted root as `OCLP_ROOT`.
    The installed RenderBox binary itself was **not** used as input.
    The same helper builder now accepts `hd4000` and `hd5500` for source-build
    experiments, with their own exact PCI guards. Do not install their
-   four-file outputs over an OCLP/HAO legacy shader library as-is.
+   four-file stock-shader outputs over an OCLP/HAO legacy shader library as-is.
+   For HD 4000, run [`repack_hd4000_renderbox.py`](../tools/repack_hd4000_renderbox.py)
+   with the native stock resources and the 11-library HAO repair output.
+   That signs the complete framework around the **repaired** shader library
+   and emits a four-file candidate for later image integration.
 
-The HD 4000 **Golden Gate metallib repairs, argument-buffer kernels and full
-upstream probe bundle** could not be rebuilt on this host: Apple's separate
-Metal Toolchain is absent (`xcrun metal-objdump` and `xcrun metal` fail).
-Xcode's download command also fails because its `IDESimulatorFoundation`
-plugin cannot load `arm64e` CoreSimulator on this x86 host. The corrected
-shader runtime and the driver-side C/Objective-C adapters did build with
-Xcode clang and the local macOS 26.5 SDK. A working Metal Toolchain and a
-physical HD 4000 GPU are required for the remaining build and qualification.
+The selected Xcode 26.5 could not locate its separate Metal Toolchain, and
+`xcodebuild -downloadComponent MetalToolchain` failed when an `arm64e`
+CoreSimulator plugin was loaded on this x86 host. A **read-only Apple
+MetalToolchainCryptex asset already cached on the X299** supplied universal
+Metal tools version `32023.883`, including x86_64 `metal`, `metal-as`,
+`metal-objdump` and `metallib`. The local
+[`metal-asset-shim/xcrun`](../tools/metal-asset-shim/xcrun) routes only Metal
+tools to the mounted asset; `clang` and other tools still come from Xcode.
+Set `HAO_METAL_BIN` to the mounted asset's `Metal.xctoolchain/usr/bin`,
+`HAO_METAL_MODULE_CACHE` to a writable temporary directory, put the shim
+directory first on `PATH`, and keep `SDKROOT` on the macOS 26.5 SDK for the
+C/Objective-C builds. This uses Apple's toolchain without modifying Xcode or
+the running System. Other builders can use a normally installed compatible
+Metal Toolchain. The ordinary HAO `hello` linker route rejected AIR 2.9 while
+expecting 2.8; our pinned local direct-assembly path preserves HAO's function
+and metadata checks. Neither path establishes a physical HD 4000 result.
+
+The ten host-only HAO argument-buffer tests passed. Seven additional tests
+that create a Metal device could not run here because this isolated build
+process did not receive a Metal device; their target-hardware result remains
+open. The new read-only Intel compute probe compiled, but it likewise needs
+to run on each physical Intel GPU.
 
 ## Qualification before any public release
 

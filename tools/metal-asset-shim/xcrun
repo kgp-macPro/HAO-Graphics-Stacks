@@ -1,0 +1,31 @@
+#!/bin/sh
+# Route Metal tools to a mounted Apple toolchain asset. All other tools use Xcode.
+set -eu
+
+sdk_option=
+sdk_name=
+case "${1:-}" in
+  -sdk|--sdk)
+    sdk_option=$1
+    sdk_name=${2:?missing SDK name}
+    shift 2
+    ;;
+esac
+
+tool=${1:-}
+case "$tool" in
+  metal|metal-*|metallib)
+    if [ -n "${HAO_METAL_BIN:-}" ]; then
+      shift
+      if [ "$tool" = metal ] && [ -n "${HAO_METAL_MODULE_CACHE:-}" ]; then
+        exec "$HAO_METAL_BIN/$tool" "-fmodules-cache-path=$HAO_METAL_MODULE_CACHE" "$@"
+      fi
+      exec "$HAO_METAL_BIN/$tool" "$@"
+    fi
+    ;;
+esac
+
+if [ -n "$sdk_option" ]; then
+  exec /usr/bin/xcrun "$sdk_option" "$sdk_name" "$@"
+fi
+exec /usr/bin/xcrun "$@"
