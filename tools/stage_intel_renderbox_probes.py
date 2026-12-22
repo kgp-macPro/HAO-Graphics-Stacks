@@ -16,31 +16,32 @@ import sys
 
 
 SOURCE = Path(__file__).with_name("navi21_renderbox_probe.m")
+COMPUTE_SOURCE = Path(__file__).with_name("intel_metal_compute_probe.m")
 PROFILES = {
     "hd4000": {
         "pci_id": "8086:0166", "family": "Ivy Bridge HD 4000",
-        "driver_route": "lythka HAO intel-hd4000 pack with OCLP legacy Metal",
-        "renderbox_route": "lythka golden-gate-metal-framebuffer driver-side AIR adapter",
+        "driver_route": "ordered OCLP base and HAO driver core built; Golden Gate shader repairs pending",
+        "renderbox_route": "lythka framebuffer AIR adapter; scoped framework experiment needs repaired metallib",
         "independent_physical_reference": "StefanAlMare MacBookPro9,1; confirm active iGPU in dual-GPU setup",
     },
     "hd5500": {
         "pci_id": "8086:1616", "family": "Broadwell HD 5500",
-        "driver_route": "older Apple/OCLP donor inventory required",
-        "renderbox_route": "select only after Metal readback and target framebuffer probe",
+        "driver_route": "13-component OCLP donor staged; image integration and physical test pending",
+        "renderbox_route": "scoped framework experiment; select only after Metal and framebuffer readback",
     },
     "hd630": {
         "pci_id": "8086:5912", "family": "Kaby Lake HD 630",
-        "driver_route": "stock 25G342 Kaby Lake accelerator and framebuffer; full overlay pending",
+        "driver_route": "signed 25G342 Kaby Lake userspace and HAO extensions role built",
         "renderbox_route": "select only after target framebuffer probe",
     },
     "uhd630-coffee": {
         "pci_id": "8086:3e92", "family": "Coffee Lake UHD 630",
-        "driver_route": "stock 25G342 Kaby accelerator and Coffee framebuffer; full overlay pending",
+        "driver_route": "signed 25G342 Kaby userspace and Coffee framebuffer HAO role built",
         "renderbox_route": "select only after target framebuffer probe",
     },
     "uhd630-comet": {
         "pci_id": "8086:9bc5", "family": "Comet Lake UHD 630",
-        "driver_route": "stock 25G342 Kaby accelerator and Coffee framebuffer; full overlay pending",
+        "driver_route": "signed 25G342 Kaby userspace and Coffee framebuffer HAO role built",
         "renderbox_route": "select only after target framebuffer probe",
     },
 }
@@ -57,7 +58,7 @@ def sha256(path: Path) -> str:
 def build(output: Path, sdk: Path) -> dict:
     if output.exists():
         raise ValueError(f"output already exists: {output}")
-    if not SOURCE.is_file() or not sdk.is_dir():
+    if not SOURCE.is_file() or not COMPUTE_SOURCE.is_file() or not sdk.is_dir():
         raise ValueError("probe source or macOS SDK is missing")
     output.mkdir(parents=True)
     executable = output / "intel-renderbox-probe"
@@ -67,14 +68,24 @@ def build(output: Path, sdk: Path) -> dict:
          "-o", str(executable)],
         check=True, capture_output=True, text=True,
     )
+    compute = output / "intel-metal-compute-probe"
+    subprocess.run(
+        ["/usr/bin/clang", "-isysroot", str(sdk), "-fobjc-arc", "-framework",
+         "Foundation", "-framework", "Metal", "-x", "objective-c",
+         str(COMPUTE_SOURCE), "-o", str(compute)],
+        check=True, capture_output=True, text=True,
+    )
     manifest = {
         "status": "read-only RenderBox investigation; no patch or installable driver",
         "source": str(SOURCE.relative_to(SOURCE.parent.parent)),
         "source_sha256": sha256(SOURCE),
         "executable_sha256": sha256(executable),
+        "compute_source_sha256": sha256(COMPUTE_SOURCE),
+        "compute_executable_sha256": sha256(compute),
         "sdk": str(sdk),
         "targets": PROFILES,
         "run": "./intel-renderbox-probe 'exact Metal device name'",
+        "run_compute": "./intel-metal-compute-probe 'exact Metal device name'",
         "qualification": (
             "Confirm PCI identity and active Intel Metal device on target; record "
             "framebufferRead, explicit-copy and native readback before choosing an adapter."

@@ -20,6 +20,8 @@ from stage_navi21_renderbox import X299_FILES, PROFILE, PROFILE_SHA256, replace,
 
 
 TARGETS = {
+    "hd4000": "0166",
+    "hd5500": "1616",
     "hd630": "5912",
     "uhd630-coffee": "3e92",
     "uhd630-comet": "9bc5",
