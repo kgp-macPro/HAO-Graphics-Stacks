@@ -1,0 +1,80 @@
+{
+  "build_host": "Intel X299; no M1 used",
+  "clang": "Apple clang 21.0.0 (clang-2100.1.1.101)",
+  "cpu_tests": {
+    "bit_comparisons": 242231936,
+    "collective_comparisons": 1282528,
+    "framebuffer_lowerer": {
+      "failed": 0,
+      "run": 13,
+      "skipped": 0
+    },
+    "metal_fixes": {
+      "failed": 0,
+      "run": 18,
+      "skipped": 1
+    },
+    "metallib": {
+      "failed": 0,
+      "half_vector_host_abi_adapter": true,
+      "run": 164,
+      "skipped": 12
+    }
+  },
+  "families": {
+    "broadwell": {
+      "entries": 609,
+      "hao_row_sha256": "51b90dea8433020868d8cf264f6f7730ca28e002a84f6e117819e610a061b01e",
+      "independent_rebuild_matches": true,
+      "mach_o_files": 37,
+      "payload_sha256": "3bca90dd8ebd07dc18421be40a17472b305604058042d154cb36272f1c8b5401",
+      "renderbox_manifest_sha256": "9a61ff411295585b7d54b47da6dcc92a95abdf72b8bed7944ca26ca2601c41ef",
+      "verified_code_objects": 15
+    },
+    "haswell": {
+      "entries": 1677,
+      "hao_row_sha256": "a2aa5f80894e92785bdd22cafaac53abd3f437a526d062a4171173b399ebf520",
+      "independent_rebuild_matches": true,
+      "mach_o_files": 72,
+      "payload_sha256": "039cd0a264391074540275336aa7451c94d0b3d765479181fde302e6cb07dd7b",
+      "renderbox_manifest_sha256": "e0c5f708b431c43de0abb31bdb798d32f13ed33dadefeab64a21181b3fedc5d0",
+      "verified_code_objects": 17
+    },
+    "ivybridge": {
+      "entries": 1322,
+      "hao_row_sha256": "b1ce11818e73f632eeed189584a406b065802e8989f77b59453928964719ecb0",
+      "independent_rebuild_matches": true,
+      "mach_o_files": 66,
+      "payload_sha256": "0b5578c710acd16d993f2f84f58b29a1a4b9dc48a6d95162fa5db36d1ea64225",
+      "renderbox_manifest_sha256": "35b567d14aec3c8e9373e16bd65f23ccf38f84eba09e600c711381d128f89dc6",
+      "verified_code_objects": 11
+    },
+    "kaby": {
+      "entries": 151,
+      "hao_row_sha256": "e2931a23df037584fd081b9ef3dad6f83ab321cb6e5731fcdbb62141b7a9bccd",
+      "independent_rebuild_matches": true,
+      "mach_o_files": 16,
+      "payload_sha256": "11474e88e6668aa4d37afee006dc6cfcde22f53b8b8a0a64163a8cc1e58699b9",
+      "renderbox_manifest_sha256": "06e11303ec0a448705acf1052ba8d68bd9e9a414910f6343f9ba4e1d2ee26616",
+      "verified_code_objects": 9
+    },
+    "skylake": {
+      "entries": 193,
+      "hao_row_sha256": "905e680b5c6f3ba67b4265dfa4f65d16a3f95ca07c760bd36440d32b1655146e",
+      "independent_rebuild_matches": true,
+      "mach_o_files": 20,
+      "payload_sha256": "a33a9612dc7e11b430b7a9014faa673b64498e04e048fd682225f8b5b6007fd3",
+      "renderbox_manifest_sha256": "def64aea1bdf8f988d7d5ab804f1dc02f684fe505615b426a978676c7787c341",
+      "verified_code_objects": 7
+    }
+  },
+  "format": 1,
+  "hao_commit": "b3367205d7244fb4289a186cb487fea3f3a40235",
+  "metal_toolchain": "32023.883",
+  "oclp_source_commit": "fd83bda09bdebc6d128287f5c599b5e0d679b8de",
+  "psp_sha256": "1c290781bc726759ff37a110ffcb7182a6c6fd3d8ebce112d134d482c8de52a3",
+  "renderbox_shader_entries": 109,
+  "reproduced_input_rows": "intel_reproduced_rows.json",
+  "result": "independently reproduced offline source candidates; target hardware untested",
+  "sdk": "macOS 26.5"
+}

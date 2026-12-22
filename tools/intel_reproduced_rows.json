@@ -1,0 +1,41 @@
+{
+  "format": 1,
+  "hao_commit": "b3367205d7244fb4289a186cb487fea3f3a40235",
+  "metal_toolchain": "32023.883",
+  "rows": {
+    "hello_metallib_golden_gate": {
+      "independent_rebuild_matches": true,
+      "matches_old_reference": false,
+      "rebuilt_sha256": "1d6b2aaa0e3de07b3d2f522af81d853d9d7ce7e89118ea2e6179431aaea2b9da",
+      "reference_sha256": "0ff25dac690ec39e1eaef7073172d5a39edcb95edc739b15396920df28d0a2eb",
+      "scope": null,
+      "without": [
+        "build.json",
+        "README.txt"
+      ]
+    },
+    "metal_argbuf": {
+      "independent_rebuild_matches": true,
+      "matches_old_reference": false,
+      "rebuilt_sha256": "d8ede3c91031b162a1e7312aae3d7f371b2681bcdb2fe7bc9c4acb4195446ea2",
+      "reference_sha256": "144f8ca355111ad4b1b488eeb3a870793fbc1b875fcc4006b946605a4e70051a",
+      "scope": [
+        "iCBE.dylib",
+        "libargbuf.dylib",
+        "iCBE-real.dylib"
+      ],
+      "without": []
+    },
+    "metallib_repairs_golden_gate": {
+      "independent_rebuild_matches": true,
+      "matches_old_reference": false,
+      "rebuilt_sha256": "20dea954fe52b25a07f000282f269ee1144c9308f0b48e4ff24432d73332e224",
+      "reference_sha256": "969f39b2226398a1ef73dcf643ef6d2918f0a3694d69393860cbec3c71c90f36",
+      "scope": null,
+      "without": [
+        "build.json"
+      ]
+    }
+  },
+  "sdk": "macOS 26.5"
+}

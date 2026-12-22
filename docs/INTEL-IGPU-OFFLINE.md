@@ -1,5 +1,7 @@
 # Intel iGPU source candidates — local build record
 
+**Later family build work:** see [the complete Intel family build route](INTEL-FAMILY-BUILD.md), including Haswell and native Skylake, complete kernel programs, the 109-entry Golden Gate RenderBox shader and independent build locks. The stages below are the earlier development record.
+
 This document records **unpublished offline work** for HAO Golden Gate
 `26B131`. It is not an installation guide. Apple and OCLP binaries stay in
 the builder's local output, and none of these new outputs has been booted on
@@ -77,7 +79,7 @@ SHA-256 `d8156e7d50712002e64ff53ee6ed6acc40776e78ad25265a3bef219574dc7dc8`.
 These are separate local build artifacts. **11/11 refers to the output's own
 `SHA256SUMS`, not a match to the older HAO image lock.** Using the pinned HAO
 `pipeline/lock.py` row-hash rules, the 11-library folder hashes to
-`20dea954fe52b25a07f000282f269ee1144c9308f0b48e4ff24432d73332e2246`,
+`20dea954fe52b25a07f000282f269ee1144c9308f0b48e4ff24432d73332e224`,
 while its image input pins
 `969f39b2226398a1ef73dcf643ef6d2918f0a3694d69393860cbec3c71c90f36`.
 The three installable argument-buffer files (`iCBE.dylib`,

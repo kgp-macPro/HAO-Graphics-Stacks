@@ -1,0 +1,82 @@
+{
+  "excluded_models": [
+    "HD 2500 (display acceleration)",
+    "HD 510",
+    "HD 610",
+    "UHD 610",
+    "other GT1 variants without a supported macOS graphics path"
+  ],
+  "families": {
+    "broadwell": {
+      "backend": "AppleIntelBDWGraphics / BDW framebuffer",
+      "compiler": "Metal 31001 path",
+      "models": [
+        "HD 5300",
+        "HD 5500",
+        "HD 5600",
+        "HD 6000",
+        "Iris 6100",
+        "Iris Pro 6200"
+      ],
+      "renderbox_variant": "broadwell-family"
+    },
+    "haswell": {
+      "backend": "AppleIntelHD5000Graphics / Azul",
+      "compiler": "Metal 3802",
+      "mapping": "HD 4400 and any PCI ID absent from the stock accelerator/framebuffer pair need a board-specific supported device mapping",
+      "models": [
+        "HD 4200",
+        "HD 4400",
+        "HD 4600",
+        "HD 5000",
+        "Iris 5100",
+        "Iris Pro 5200"
+      ],
+      "renderbox_variant": "haswell-family"
+    },
+    "ivybridge": {
+      "backend": "AppleIntelHD4000Graphics / Capri",
+      "compiler": "Metal 3802",
+      "models": [
+        "HD 4000"
+      ],
+      "renderbox_variant": "ivybridge-family"
+    },
+    "kaby": {
+      "backend": "AppleIntelKBLGraphics with KBL or CFL framebuffer",
+      "compiler": "25G342 Kaby userspace",
+      "mapping": "UHD 620 must be selected by CPU generation and PCI ID; Kaby Refresh and Whiskey Lake are not interchangeable display profiles",
+      "models": [
+        "HD 615",
+        "HD 620",
+        "HD 630",
+        "Iris Plus 640",
+        "Iris Plus 650",
+        "UHD 620",
+        "UHD 630"
+      ],
+      "renderbox_variant": "kaby-family"
+    },
+    "skylake": {
+      "alternative": "Kaby Lake spoofing is an established alternative; it requires a separate target profile and physical qualification",
+      "backend": "AppleIntelSKLGraphics / SKL framebuffer",
+      "compiler": "Skylake Metal 31001 path",
+      "models": [
+        "HD 515",
+        "HD 520",
+        "HD 530",
+        "Iris 540",
+        "Iris 550",
+        "Iris Pro 580"
+      ],
+      "renderbox_variant": "skylake-family"
+    }
+  },
+  "format": 1,
+  "policy": "source build candidates; each target needs physical validation",
+  "references": [
+    "https://dortania.github.io/GPU-Buyers-Guide/modern-gpus/intel-gpu",
+    "https://github.com/dortania/OpenCore-Legacy-Patcher/tree/fd83bda09bdebc6d128287f5c599b5e0d679b8de/opencore_legacy_patcher/sys_patch/patchsets/hardware/graphics"
+  ],
+  "target_build": "26B131"
+}

@@ -25,6 +25,11 @@ TARGETS = {
     "hd630": "5912",
     "uhd630-coffee": "3e92",
     "uhd630-comet": "9bc5",
+    "ivybridge-family": "0162 0166",
+    "haswell-family": "0412 0a26 0a2e 0d22 0d26",
+    "broadwell-family": "1612 1616 161e 1622 1626 162b",
+    "skylake-family": "1912 1916 191b 191e 1926 1927 1932 193b",
+    "kaby-family": "5912 5916 591b 591c 591e 5923 5926 5927 87c0 3e91 3e92 3e98 3e9b 3ea5 9bc4 9bc5 9bc8",
 }
 GUARD_FILES = ("IntelPCIDeviceGuard.h", "IntelPCIDeviceGuard.m")
 
@@ -48,13 +53,14 @@ def build(x299: Path, output: Path, variant: str, sdk: Path) -> dict:
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source / relative, destination)
     guard_source = Path(__file__).with_name("amd_family")
+    device_ids = TARGETS[variant].split()
     for old, new in zip(("AMDPCIDeviceGuard.h", "AMDPCIDeviceGuard.m"), GUARD_FILES):
         content = (guard_source / old).read_text()
         content = content.replace("AMDPCIDeviceGuard.h", "IntelPCIDeviceGuard.h")
         content = content.replace("HAOAMDDeviceAllowed", "HAOIntelDeviceAllowed")
         content = content.replace("vendor != 0x1002", "vendor != 0x8086")
         content = content.replace("return NO; /* HAO_DEVICE_ALLOWLIST */",
-                                  f"return product == 0x{TARGETS[variant]};")
+                                  "return " + " || ".join(f"product == 0x{value}" for value in device_ids) + ";")
         (staged / new).write_text(content)
     profile = staged / PROFILE
     replace(staged / "AgentRenderBoxFix.m",
@@ -132,7 +138,7 @@ def build(x299: Path, output: Path, variant: str, sdk: Path) -> dict:
                    check=True, capture_output=True)
     record = {
         "status": "PCI-gated Intel RenderBox helper built; full overlay and physical result pending",
-        "variant": variant, "pci_id": "8086:" + TARGETS[variant],
+        "variant": variant, "pci_id": "8086:" + device_ids[0],
         "target_build": "26B131",
         "helper_sha256": sha(helper),
         "source_sha256": {str(path.relative_to(staged)): sha(path)
@@ -141,6 +147,8 @@ def build(x299: Path, output: Path, variant: str, sdk: Path) -> dict:
         "x299_profile_sha256": PROFILE_SHA256,
         "qualification": "Run exact-device framebuffer readback before adapting RenderBox on physical Intel GPU",
     }
+    if len(device_ids) > 1:
+        record["pci_ids"] = ["8086:" + value for value in device_ids]
     (output / "manifest.json").write_text(json.dumps(record, indent=2, sort_keys=True) + "\n")
     return {key: record[key] for key in ("status", "variant", "pci_id", "helper_sha256")}
 

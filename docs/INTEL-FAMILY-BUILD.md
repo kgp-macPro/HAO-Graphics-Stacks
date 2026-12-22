@@ -1,0 +1,188 @@
+# Intel family source builds for Golden Gate 26B131
+
+This is the **offline build route**. It assembles graphics payloads and signed
+RenderBox snapshot overlays from source on an Intel X299. Hardware acceptance
+is still pending; the output is a source candidate for a board-specific HAO
+image, not a complete macOS image or a universal EFI.
+
+## Families and device profiles
+
+There are four additional driver families beyond the existing HD 4000 work,
+so **five driver families in total**. Shared build tools avoid maintaining a
+separate source tree for every retail GPU name.
+
+| Driver family | Models covered by the source profile | Driver / framebuffer |
+| --- | --- | --- |
+| Ivy Bridge | HD 4000 | HD4000 / Capri |
+| Haswell | HD 4200, 4400, 4600, 5000; Iris 5100; Iris Pro 5200 | HD5000 / Azul |
+| Broadwell | HD 5300, 5500, 5600, 6000; Iris 6100; Iris Pro 6200 | BDW / BDW |
+| Skylake | HD 515, 520, 530; Iris 540, 550; Iris Pro 580 | SKL / SKL |
+| Kaby / Coffee / Comet | HD 615, 620, 630; Iris Plus 640, 650; UHD 620, 630 | KBL accelerator, KBL or CFL framebuffer |
+
+These are **build profiles**, not claims of successful Golden Gate operation
+on every listed device. The [machine-readable family map](../tools/intel_gpu_families.json)
+records the boundaries. HD 510, HD 610, UHD 610 and other unsupported GT1
+variants have no supported profile or RenderBox activation entry.
+
+PCI IDs, connector maps, `AAPL,ig-platform-id`, memory reservation, laptop
+panels, sleep and any existing device-ID mapping remain target specific.
+HD 4400 needs its established supported device mapping; UHD 620 must be
+identified by its actual CPU generation and PCI ID. Skylake-to-Kaby spoofing
+is an existing alternative, but the new native SKL build avoids making it the
+only route, especially for Iris Pro 580. See [Dortania's Intel guide](https://dortania.github.io/GPU-Buyers-Guide/modern-gpus/intel-gpu)
+and the [pinned OCLP graphics selections](https://github.com/dortania/OpenCore-Legacy-Patcher/tree/fd83bda09bdebc6d128287f5c599b5e0d679b8de/opencore_legacy_patcher/sys_patch/patchsets/hardware/graphics).
+
+## What the build composes
+
+The Ivy Bridge and Haswell variants use the ordered OCLP 3802 compiler layer,
+their own graphics drivers, HAO's guarded runtime/compiler repair, selector,
+framebuffer, argument-buffer and plane adapters, the complete 11-library
+Golden Gate shader repair, repaired hello shaders and the shared compiler
+service adapter. Haswell's iCBE re-export points to its **own HD5000 bundle**.
+The Live Text runtime with its HD-4000-specific GPU policy is attached only
+to the Ivy Bridge payload.
+
+Broadwell and Skylake keep their own OCLP driver selections. They do not
+receive the Ivy Bridge runtime, iCBE or driver adapters. Kaby/Coffee/Comet
+uses the reconstructed and signed `25G342` Kaby Metal/OpenGL programs and
+six userspace bundles. The accelerator and both framebuffer kernel programs
+are explicitly copied from the matching KDK, rather than leaving only their
+extension metadata in the output.
+
+Each family receives a separately compiled, PCI-gated scoped RenderBox
+helper and a native-cache RenderBox executable. The final framework uses the
+**26B131 repaired shader library with all 109 original function entries in
+order**. OCLP's older RenderBox shader has 82 entries and is superseded here.
+This preserves the full build-matched entry set; it does not establish that
+the Broadwell, Skylake or later compiler renders it correctly. That is a
+required target test.
+
+The assembler signs contained Mach-O programs and complete code objects,
+checks signatures, checks load paths, and emits both the GPU payload and a
+four-file RenderBox overlay. Framework resource-only merge roots retain their
+HAO/OCLP merge semantics: they are applied to the matching HAO baseline,
+whose cache supplies the native framework programs. They are not standalone
+framework replacements. Kernel dependencies and PCI personalities are
+recorded in each manifest; final BootKC symbol resolution and attachment
+belong to the board-specific image build. That recipe must also refresh HAO's
+native identity records after the graphics signatures change and use new
+stage/cache keys. Optional harvested shader/icon caches are not required as
+private build inputs; a cold first boot must generate its own target caches.
+
+## Rebuild on Intel, without an M1
+
+Use Python 3.12 or later and the pinned HAO source commit
+`b3367205d7244fb4289a186cb487fea3f3a40235`. Use the current HAO-X299 RenderBox
+source accepted by the helper builder's source hashes. The local successful
+route uses the macOS 26.5 SDK and Apple Metal tools `32023.883` from a
+read-only cached Apple MetalToolchainCryptex asset. The
+[Metal tool shim](../tools/metal-asset-shim/xcrun) redirects only Metal tools;
+other developer tools continue through the selected Xcode.
+
+Prepare a local JSON file containing these input paths:
+
+```json
+{
+  "hao": "/path/to/pinned-hao-source",
+  "x299": "/path/to/HAO-X299",
+  "psp": "/path/to/Universal-Binaries.dmg",
+  "psp_root": "/path/to/read-only-mounted-Universal-Binaries",
+  "sdk": "/path/to/MacOSX26.5.sdk",
+  "system": "/path/to/26B131-System-root",
+  "stock_role": "/path/to/25G342-HAO-extensions-role",
+  "kdk": "/path/to/KDK_26.7.3_25G342.kdk",
+  "donor_cache": "/path/to/25G342/os-cache/dyld_shared_cache_x86_64h",
+  "native_cache": "/path/to/26B131/native-cache-directory"
+}
+```
+
+The `25G342` cache directory must also hold its `.map` and
+`SystemVersion.plist`, as required by the preflight. Use the unmodified stock
+extensions role from the HAO assembly inputs. The pinned PSP archive is
+SHA-256 `1c290781bc726759ff37a110ffcb7182a6c6fd3d8ebce112d134d482c8de52a3`;
+its publicly documented mounting password is `password`. Mount all donor
+images read-only. No private binary from an Intel tester is required.
+
+From the graphics repository, with the mounted toolchain and a writable
+module cache selected:
+
+```sh
+export HAO_METAL_BIN=/path/to/Metal.xctoolchain/usr/bin
+export HAO_METAL_MODULE_CACHE=/private/tmp/hao-intel-module-cache
+export PATH="$PWD/tools/metal-asset-shim:$PATH"
+python3.12 tools/rebuild_intel_families.py \
+  --inputs /path/to/intel-inputs.json \
+  --output /path/to/new-intel-build
+```
+
+The [build controller](../tools/rebuild_intel_families.py) rebuilds OCLP
+selections, runtimes, adapters, shader libraries, hello, the compiler service,
+Kaby cache extractions, all RenderBox variants and target probes. It executes
+no GPU workload and edits no installed volume, snapshot, EFI or input source.
+An optional `--verified-libraries` accepts a previously built 11-library
+artifact after checking its complete checksum set; omitting it rebuilds the
+libraries from source.
+
+Outputs are `candidates/<family>/payload/gpu`, a separate
+`renderbox-overlay`, per-family `manifest.json` and `inputs.lock.json`, and
+`family-locks.json` for the whole run. The manifests include bytes, modes and
+symlinks. Each candidate also emits `gpu_payload.row` with the actual HAO
+`pipeline/lock.py` content hash for its whole payload. `components/` and `logs/` retain the build evidence. A failed stage
+stops the controller; a new attempt uses a new output directory.
+
+## Resolve the old hash references explicitly
+
+The old HAO image rows identify previously stored artifacts. Our source build
+uses the explicitly recorded local SDK and toolchain. Toolchain and producer
+revisions can affect the bytes; without those original stored artifacts, a
+file-by-file attribution of every old/new difference is unavailable. Their
+references must not be silently changed or reported as matching. The 11/11
+checksum check alone only shows internal artifact consistency.
+
+[lock_intel_artifacts.py](../tools/lock_intel_artifacts.py) compares independent
+rebuilds using the **actual pinned HAO row-hash rules**, including modes,
+folder layout and exclusions. It first materializes hello in HAO's complete
+`System/...` layout with `SOURCES`, `SHA256SUMS` and a build record, then
+compares the two hello rows. It likewise compares both complete 11-library
+folders and the three installable argument-buffer files.
+
+The [reproduced row record](../tools/intel_reproduced_rows.json) now confirms
+three out of three independent row rebuilds. It records both the older
+reference and the independently reproduced new value, and the verifier emits
+**separate local variant rows**. A board-specific image
+recipe must explicitly select these new rows and recompute its stage/cache
+keys. Reproducible new outputs do not become byte-identical to an older
+compiler's output by renaming them.
+
+The [independent build record](../tools/intel_build_reference.json) confirms
+**5/5 identical GPU payloads and 5/5 identical RenderBox overlays** from two
+builds in separate output folders, comparing every file, mode and symlink.
+The full HAO row hashes are recorded alongside each family's overlay hash.
+Kernel programs and their complete signatures are included. This establishes
+repeatability of these source candidates on the X299; physical qualification
+remains open for every new target variant.
+
+## Target acceptance
+
+Boot the matching board-specific image with an existing fallback snapshot.
+Record the actual GPU/PCI identity, driver attachment and installed hashes.
+Run the supplied framebuffer and compute probes on that exact Metal device,
+then OpenCL, video decode/encode, connectors, display hotplug and sleep/wake.
+For Haswell/Iris Pro, confirm the intended GPU and eDRAM path. For RenderBox,
+check widgets, dynamic icons, first-login UI, application windows and longer
+uptime. A successful build or a result from another Intel/AMD device cannot
+replace those checks.
+
+## CPU validation on the X299
+
+The HAO metallib CPU suite runs 164 tests (12 require additional inputs and
+skip), the framebuffer lowerer suite passes 13 tests, and the Metal-fixes
+suite runs 18 tests (one missing-store test skips). The original collective
+host harness fails for `half2` because C passes it as an `i32` on macOS x86,
+while handwritten vector IR uses a different call boundary. The local
+[test adapter](../tools/test_intel_collectives.py) adapts only that CPU ABI
+boundary (`half2` as `i32`, `half3`/`half4` as `double`). It preserves the GPU
+IR bodies, sparse-mask/lane scenarios and all reference assertions.
+The resulting test passes 1,282,528 collective comparisons; the suite also
+reports 242,231,936 bit comparisons. This is a CPU semantics check, not an
+Intel GPU execution result. The build controller includes these CPU gates.

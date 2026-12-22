@@ -69,10 +69,14 @@ def reexport_path(binary: Path) -> str:
 
 
 def verify_base(base: Path) -> dict:
-    if sha(base / "manifest.json") != OCLP_BASE_MANIFEST:
-        raise ValueError("HD 4000 OCLP base manifest differs from the checked selection")
     record = json.loads((base / "manifest.json").read_text())
-    if record.get("pci_id") != "8086:0166" or record.get("target_build") != "26B131" or len(record.get("entries", [])) != 21:
+    if record.get("family") == "haswell":
+        from intel_hd4000_oclp_base import PSP_SHA256
+        if record.get("psp_sha256") != PSP_SHA256 or record.get("target_build") != "26B131":
+            raise ValueError("Haswell OCLP base differs")
+    elif (sha(base / "manifest.json") != OCLP_BASE_MANIFEST or
+          record.get("pci_id") != "8086:0166" or record.get("target_build") != "26B131" or
+          len(record.get("entries", [])) != 21):
         raise ValueError("HD 4000 OCLP base differs")
     for relative, item in record["files"].items():
         path = base / relative
@@ -84,7 +88,14 @@ def verify_base(base: Path) -> dict:
 
 
 def build(hao: Path, base: Path, runtime: Path, framebuffer: Path,
-          sdk: Path, output: Path) -> dict:
+          sdk: Path, output: Path, family: str = "ivybridge") -> dict:
+    global DRIVER_BUNDLE, GL_BUNDLE, DRIVER, GL_MACOS, WEAK_DEPS
+    if family == "haswell":
+        DRIVER_BUNDLE = Path("System/Library/Extensions/AppleIntelHD5000GraphicsMTLDriver.bundle")
+        GL_BUNDLE = Path("System/Library/Extensions/AppleIntelHD5000GraphicsGLDriver.bundle")
+        DRIVER = DRIVER_BUNDLE / "Contents/MacOS/AppleIntelHD5000GraphicsMTLDriver"
+        GL_MACOS = GL_BUNDLE / "Contents/MacOS"
+        WEAK_DEPS = tuple(s.replace("AppleIntelHD4000", "AppleIntelHD5000") for s in WEAK_DEPS)
     if output.exists() or output.is_symlink():
         raise ValueError(f"output already exists: {output}")
     if not sdk.is_dir():
@@ -139,8 +150,16 @@ def build(hao: Path, base: Path, runtime: Path, framebuffer: Path,
         gl_macos = stage / GL_MACOS
         shutil.copyfile(original_icbe, gl_macos / "iCBE-real.dylib")
         wrapper = gl_macos / "iCBE.dylib"
+        wrapper_source = argbuf / "compiler/icbe_wrap.c"
+        if family == "haswell":
+            wrapper_source = Path(temp) / "icbe_wrap.c"
+            original = (argbuf / "compiler/icbe_wrap.c").read_text()
+            if original.count("AppleIntelHD4000GraphicsGLDriver.bundle") != 1:
+                raise ValueError("iCBE wrapper install path differs")
+            wrapper_source.write_text(original.replace("AppleIntelHD4000GraphicsGLDriver.bundle",
+                                                       "AppleIntelHD5000GraphicsGLDriver.bundle"))
         run("xcrun", "clang", "-arch", "x86_64", "-mmacosx-version-min=11.7",
-            "-O1", "-Wall", "-dynamiclib", argbuf / "compiler/icbe_wrap.c",
+            "-O1", "-Wall", "-dynamiclib", "-I", argbuf / "compiler", wrapper_source,
             argbuf / "compiler/igil_rewrite.c", argbuf / "compiler/air_hook.c",
             argbuf / "compiler/air_pass.c", "-Wl,-not_for_dyld_shared_cache",
             f"-Wl,-reexport_library,{gl_macos / 'iCBE-real.dylib'}",
@@ -176,7 +195,8 @@ def build(hao: Path, base: Path, runtime: Path, framebuffer: Path,
                  if path.is_file() and not path.is_symlink()}
         record = {
             "status": "HD 4000 driver-side Metal core built; Golden Gate metallib repairs and image pending",
-            "target_build": "26B131", "pci_id": "8086:0166", "hao_commit": commit,
+            "target_build": "26B131", "pci_id": "8086:0166" if family == "ivybridge" else "8086:0d26",
+            "family": family, "hao_commit": commit,
             "source_base_manifest_sha256": sha(base / "manifest.json"),
             "runtime_sha256": sha(corrected_runtime),
             "corrected_icbe_sha256": sha(original_icbe),
@@ -198,10 +218,11 @@ def main() -> int:
     parser.add_argument("--framebuffer", type=Path, required=True)
     parser.add_argument("--sdk", type=Path, default=Path("/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk"))
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--family", choices=("ivybridge", "haswell"), default="ivybridge")
     args = parser.parse_args()
     try:
         print(json.dumps(build(args.hao, args.base, args.runtime, args.framebuffer,
-                               args.sdk, args.out), indent=2))
+                               args.sdk, args.out, args.family), indent=2))
     except (OSError, ValueError, KeyError, subprocess.CalledProcessError,
             json.JSONDecodeError) as error:
         print(f"FAIL: {error}", file=sys.stderr)
