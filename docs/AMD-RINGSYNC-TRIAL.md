@@ -134,6 +134,7 @@ test "$(plutil -extract Version raw -o - "$sdk/SDKSettings.plist")" = 26.5
   --record "$out/source-record.json" \
   --bundle "$out/complete-bundle/System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle" \
   --which output
+shasum -a 256 "$out/overlay/manifest.json"
 ```
 
 The input checker must print `11/11`, and the output checker must print
