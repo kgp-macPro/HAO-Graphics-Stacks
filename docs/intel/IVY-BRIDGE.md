@@ -1,7 +1,8 @@
 # Ivy Bridge HD 4000 — Golden Gate 26B131 source candidate
 
-**Status:** GPU payload and scoped RenderBox overlay rebuilt and independently
-matched on an Intel X299. No Intel target-board EFI check, linked BootKC or
+**Status:** GPU payload, offline HAO extensions role and separate scoped
+RenderBox overlay rebuilt and independently matched on an Intel X299.
+No Intel target-board EFI check, linked BootKC or
 physical boot of this exact package has been completed.
 
 ## Identity and source assignment
@@ -59,6 +60,31 @@ The committed [reference](../../tools/intel_build_reference.json) records the
 independent 5/5 comparison. Run a second build in another new output folder
 and pass its `candidates` to the verifier's `--reference` for a fresh byte
 comparison. The 109-entry RenderBox shader is checked by the verifier.
+
+## Offline HAO extensions role
+
+Using the pinned `25G342` stock role and HAO `b3367205` from above, package
+the verified `ivybridge` GPU payload into a local HAO `extensions` role:
+
+```sh
+"$PY" tools/build_offline_extensions_role.py --family ivybridge \
+  --stock-role "$INTEL_BASELINE_EXTENSIONS" --hao "$HAO_SOURCE" \
+  --input "$INTEL_OUT/candidates/ivybridge" \
+  --out /path/to/new-local-roles/run-a/ivybridge
+"$PY" tools/verify_offline_extensions_roles.py --hao "$HAO_SOURCE" \
+  --run-a /path/to/new-local-roles/run-a \
+  --run-b /path/to/new-local-roles/run-b --family ivybridge
+```
+
+Build `run-b/ivybridge` with the same role builder and an **independent**
+Intel candidate tree as shown in the [seven-role procedure](../OFFLINE-EXTENSIONS-ROLES.md).
+The role path is `run-a/ivybridge`; its input and component manifest is
+`run-a/ivybridge/manifest.json`, the lock is `run-a/ivybridge/build.json`,
+and the expected HAO hash excluding `build.json` is
+`bbf06ed98a0aaefb6d997a192681e6176108cb6f2aca47110d3f7abbc59ecdfd`.
+Two local X299 builds matched per file, mode and symlink in that scope.
+This role contains the Capri/HD4000 kexts and associated userspace bundles;
+its separately built RenderBox overlay is **not** included.
 
 ## Boot and hardware acceptance
 

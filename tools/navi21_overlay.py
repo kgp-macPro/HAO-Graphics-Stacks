@@ -122,6 +122,16 @@ def main() -> int:
             root = stage / EXT
             reports = stage / "extraction-reports"
             reports.mkdir(parents=True)
+            # dyld_info can print non-UTF-8 symbol bytes on this X299. Keep
+            # the pinned checker logic and make only its subprocess decode
+            # lossless for diagnostics, without changing its structural tests.
+            original_checker = checker.read_text()
+            decode_call = "capture_output=True, text=True).stdout"
+            if original_checker.count(decode_call) != 1:
+                raise ValueError("pinned checker subprocess call changed")
+            checker_compat = Path(temp) / "check-dyld-encoding.py"
+            checker_compat.write_text(original_checker.replace(
+                decode_call, 'capture_output=True, text=True, errors="backslashreplace").stdout'))
             amdshared_source = "donor-extensions"
             for bundle in BUNDLES:
                 original = source / bundle
@@ -149,7 +159,7 @@ def main() -> int:
                 run(args.python, "-I", args.extractor, "extract", cache, "x86_64h",
                     "/" + str(EXT / relative), destination, "--report", report)
                 checked = subprocess.run(
-                    [str(args.python), str(checker), str(destination), str(report)],
+                    [str(args.python), str(checker_compat), str(destination), str(report)],
                     capture_output=True, text=True,
                 )
                 if not checked.stdout:
@@ -221,6 +231,7 @@ def main() -> int:
                 "scope": "userspace overlay; no installation, kernel link, display or Metal proof",
                 "extractor_sha256": EXTRACTOR_SHA256,
                 "checker_sha256": CHECKER_SHA256,
+                "checker_decode_compat_sha256": sha(checker_compat),
                 "amdshared_shell_info_sha256": AMD_SHARED_INFO_SHA256,
                 "amdshared_shell_source": amdshared_source,
                 "extracted": extracted,

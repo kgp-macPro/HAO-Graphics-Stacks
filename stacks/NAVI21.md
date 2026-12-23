@@ -166,6 +166,50 @@ separate `navi21-2` build integrated its own checked overlay and reached a
 desktop. The GL and VideoToolbox components still require separate
 qualification; their presence does not imply those features work.
 
+## Shared Navi 21 offline HAO extensions role
+
+The [seven-role procedure](../docs/OFFLINE-EXTENSIONS-ROLES.md) builds a local
+`navi21-shared` role from the pinned HAO `b3367205` stock `25G342` extensions
+role, the published [`navi21_overlay.py`](../tools/navi21_overlay.py) source,
+the matching `25G342` x86_64h cache and `KDK_26.7.3_25G342.kdk`.
+First build the five-bundle X6000 input as shown above, then run:
+
+```sh
+PY=/usr/local/lib/hao/python/bin/python3.12
+"$PY" tools/build_offline_extensions_role.py --family navi21-shared \
+  --stock-role /path/to/25G342-assembly-inputs/extensions \
+  --input /path/to/new/navi21-userspace-candidate \
+  --hao /path/to/hao-patcher-at-b3367205 \
+  --kdk /path/to/KDK_26.7.3_25G342.kdk \
+  --out /path/to/new-local-roles/run-a/navi21-shared
+"$PY" tools/verify_offline_extensions_roles.py \
+  --hao /path/to/hao-patcher-at-b3367205 \
+  --run-a /path/to/new-local-roles/run-a \
+  --run-b /path/to/new-local-roles/run-b --family navi21-shared
+```
+
+Build `run-b/navi21-shared` from a second independently generated X6000
+input. The role and input manifests are respectively
+`run-a/navi21-shared/manifest.json` and the input's `manifest.json`; the role
+lock is `run-a/navi21-shared/build.json`. Expected HAO hash excluding
+`build.json`:
+`737bc512d10a10256d1135059b52434d33ec224566cfc61dbe4d1a07174c94ad`.
+Both local X299 roles matched per file, mode and symlink; the
+[hash-only report](../evidence/offline-extensions-roles-26b131.json) lists
+the component Bundle IDs and counts. The role includes five X6000 userspace
+bundles and three KDK-derived X6000 kernel kexts. RenderBox and the shared
+OpenCL/MPSGraph compute outputs remain **separate overlays**.
+
+PCI binding is checked by **effective ID**: `73bf` already matches the pinned
+KDK and is the ID of dogansan's physically tested Z790 RX 6800 XT. That
+physical report is **not** a boot test of this newly assembled role. `73af`
+and `73a5` require the role's recorded personality additions and have no
+physical result. Retail RX 6800, RX 6800 XT, RX 6900 XT and RX 6950 XT names
+do not replace an effective-ID check. HAO may copy KDK kexts after the
+extensions role, so this offline role alone does **not** show that added
+matches survive into a final BootKC. No BootKC, EFI, image or hardware boot
+was produced by this role work.
+
 ## RenderBox and card coverage
 
 The Radeon VII RenderBox adapter was **not part of the five-bundle Navi 21

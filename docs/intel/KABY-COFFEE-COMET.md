@@ -1,7 +1,8 @@
 # Kaby / Coffee / Comet Lake — Golden Gate 26B131 source candidate
 
-**Status:** GPU payload and scoped RenderBox overlay rebuilt and independently
-matched on an Intel X299. No Intel target-board EFI check, linked BootKC or
+**Status:** GPU payload, offline HAO extensions role and separate scoped
+RenderBox overlay rebuilt and independently matched on an Intel X299.
+No Intel target-board EFI check, linked BootKC or
 physical boot of this exact package has been completed.
 
 ## Identity and source assignment
@@ -66,6 +67,31 @@ HAO row: `e2931a23df037584fd081b9ef3dad6f83ab321cb6e5731fcdbb62141b7a9bccd`;
 RenderBox manifest: `06e11303ec0a448705acf1052ba8d68bd9e9a414910f6343f9ba4e1d2ee26616`.
 The [reference lock](../../tools/intel_build_reference.json) records the
 independent build; the verifier's `--reference` compares a second new build.
+
+## Offline HAO extensions role
+
+Using the pinned `25G342` stock role and HAO `b3367205` from above, package
+the verified `kaby` GPU payload into a local HAO `extensions` role:
+
+```sh
+"$PY" tools/build_offline_extensions_role.py --family kaby \
+  --stock-role "$INTEL_BASELINE_EXTENSIONS" --hao "$HAO_SOURCE" \
+  --input "$INTEL_OUT/candidates/kaby" \
+  --out /path/to/new-local-roles/run-a/kaby
+"$PY" tools/verify_offline_extensions_roles.py --hao "$HAO_SOURCE" \
+  --run-a /path/to/new-local-roles/run-a \
+  --run-b /path/to/new-local-roles/run-b --family kaby
+```
+
+Build `run-b/kaby` from an **independent** Intel candidate tree via the
+[seven-role procedure](../OFFLINE-EXTENSIONS-ROLES.md). The role path is
+`run-a/kaby`; its manifest and lock are `run-a/kaby/manifest.json` and
+`run-a/kaby/build.json`. Expected HAO hash excluding `build.json`:
+`c0f79ea6796f223b791e3f7a3cee757634cbb25adbb881bf1c973b0073ee82b1`.
+Two local X299 builds matched per file, mode and symlink. The role contains
+KBL accelerator, KBL/CFL framebuffers and associated userspace components.
+The merged `AppleIntelGraphicsShared.bundle` has no Bundle ID in this donor
+shell, so the role records a null ID for it. RenderBox is a separate overlay.
 
 ## Boot and hardware acceptance
 

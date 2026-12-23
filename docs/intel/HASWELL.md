@@ -1,7 +1,8 @@
 # Haswell HD 5000 / Azul — Golden Gate 26B131 source candidate
 
-**Status:** GPU payload and scoped RenderBox overlay rebuilt and independently
-matched on an Intel X299. No target-board EFI check, linked BootKC or physical
+**Status:** GPU payload, offline HAO extensions role and separate scoped
+RenderBox overlay rebuilt and independently matched on an Intel X299.
+No target-board EFI check, linked BootKC or physical
 Haswell boot of this exact package has been completed.
 
 ## Identity and source assignment
@@ -60,6 +61,29 @@ RenderBox manifest: `e0c5f708b431c43de0abb31bdb798d32f13ed33dadefeab64a21181b3fe
 The [reference lock](../../tools/intel_build_reference.json) and
 `--reference` option of [the verifier](../../tools/verify_intel_families.py)
 support a second independent byte comparison.
+
+## Offline HAO extensions role
+
+Using the pinned `25G342` stock role and HAO `b3367205` from above, package
+the verified `haswell` GPU payload into a local HAO `extensions` role:
+
+```sh
+"$PY" tools/build_offline_extensions_role.py --family haswell \
+  --stock-role "$INTEL_BASELINE_EXTENSIONS" --hao "$HAO_SOURCE" \
+  --input "$INTEL_OUT/candidates/haswell" \
+  --out /path/to/new-local-roles/run-a/haswell
+"$PY" tools/verify_offline_extensions_roles.py --hao "$HAO_SOURCE" \
+  --run-a /path/to/new-local-roles/run-a \
+  --run-b /path/to/new-local-roles/run-b --family haswell
+```
+
+Build `run-b/haswell` from an **independent** Intel candidate tree via the
+[seven-role procedure](../OFFLINE-EXTENSIONS-ROLES.md). The role path is
+`run-a/haswell`; its manifest and lock are `run-a/haswell/manifest.json` and
+`run-a/haswell/build.json`. Expected HAO hash excluding `build.json`:
+`e187bcaf7b769b7c0aacb50131648928415b631497c25bc6b9305a763c1f9591`.
+Two local X299 builds matched per file, mode and symlink. The role contains
+Azul/HD5000 kexts and userspace bundles. Its scoped RenderBox overlay is separate.
 
 ## Boot and hardware acceptance
 

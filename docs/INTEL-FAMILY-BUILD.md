@@ -24,7 +24,9 @@ Family build and test guides: [Ivy Bridge](intel/IVY-BRIDGE.md),
 [Skylake](intel/SKYLAKE.md), and
 [Kaby/Coffee/Comet Lake](intel/KABY-COFFEE-COMET.md). The
 [boot readiness record](INTEL-BOOT-READINESS.md) separates offline metadata,
-target EFI review, BootKC linking and physical boot.
+target EFI review, BootKC linking and physical boot. All five GPU payloads
+now also have independently matched [offline HAO extensions roles](OFFLINE-EXTENSIONS-ROLES.md);
+their scoped RenderBox overlays remain separate.
 
 These are **build profiles**, not claims of successful Golden Gate operation
 on every listed device. The [machine-readable family map](../tools/intel_gpu_families.json)

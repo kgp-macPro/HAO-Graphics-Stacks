@@ -12,7 +12,7 @@ are published without Apple binaries.
 | `73bf` | Navi 21 RX 6800 XT route | Accelerator, framebuffer and hardware services match | None; dogansan's Z790 result is specific to his `73bf` card. |
 | `73af` | Navi 21 RX 6900 XT trial | Framebuffer matches; accelerator and hardware services do not | Add `0x73AF1002` to two exact personalities. |
 | `73a5` | Navi 21 RX 6950 XT trial | None of the three selected Navi 21 kexts match | Add `0x73A51002` to accelerator, two framebuffer personalities and hardware services. |
-| `73ff` | Navi 23 RX 6600/6600 XT trial | Accelerator, framebuffer and hardware services match | None. The HAO userspace role, board image and physical test are still open. |
+| `73ff` | Navi 23 RX 6600/6600 XT trial | Accelerator, framebuffer and hardware services match | None. The [offline HAO extensions role](OFFLINE-EXTENSIONS-ROLES.md) is built and independently matched; linked BootKC, board image and physical test remain open. |
 | `67df`, `67ef`, `67ff`, `67e3` | Selected Polaris RX 560/570/580 trials | X4000 accelerator, AMD9500 controller and X4000 hardware services match | None. The [userspace role](AMD-LEGACY-HAO-ROLE.md) still needs a board image and physical test. |
 | `687f` | Vega 10 RX Vega 56/64 trial | X5000 accelerator, AMD10000 controller and X5000 hardware services match | None. The [userspace role](AMD-LEGACY-HAO-ROLE.md) still needs a board image and physical test. |
 

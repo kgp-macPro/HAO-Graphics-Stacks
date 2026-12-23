@@ -1,7 +1,8 @@
 # Skylake HD / Iris — Golden Gate 26B131 source candidate
 
-**Status:** GPU payload and scoped RenderBox overlay rebuilt and independently
-matched on an Intel X299. No target-board EFI check, linked BootKC or physical
+**Status:** GPU payload, offline HAO extensions role and separate scoped
+RenderBox overlay rebuilt and independently matched on an Intel X299.
+No target-board EFI check, linked BootKC or physical
 Skylake boot of this exact package has been completed.
 
 ## Identity and source assignment
@@ -60,6 +61,29 @@ HAO row: `905e680b5c6f3ba67b4265dfa4f65d16a3f95ca07c760bd36440d32b1655146e`;
 RenderBox manifest: `def64aea1bdf8f988d7d5ab804f1dc02f684fe505615b426a978676c7787c341`.
 The [reference lock](../../tools/intel_build_reference.json) records the
 independent build, and the verifier's `--reference` checks another new one.
+
+## Offline HAO extensions role
+
+Using the pinned `25G342` stock role and HAO `b3367205` from above, package
+the verified `skylake` GPU payload into a local HAO `extensions` role:
+
+```sh
+"$PY" tools/build_offline_extensions_role.py --family skylake \
+  --stock-role "$INTEL_BASELINE_EXTENSIONS" --hao "$HAO_SOURCE" \
+  --input "$INTEL_OUT/candidates/skylake" \
+  --out /path/to/new-local-roles/run-a/skylake
+"$PY" tools/verify_offline_extensions_roles.py --hao "$HAO_SOURCE" \
+  --run-a /path/to/new-local-roles/run-a \
+  --run-b /path/to/new-local-roles/run-b --family skylake
+```
+
+Build `run-b/skylake` from an **independent** Intel candidate tree via the
+[seven-role procedure](../OFFLINE-EXTENSIONS-ROLES.md). The role path is
+`run-a/skylake`; its manifest and lock are `run-a/skylake/manifest.json` and
+`run-a/skylake/build.json`. Expected HAO hash excluding `build.json`:
+`68a36fa8dcc6e3f6165f292c07e7c9efb658598a8f9ef2dc584b43db094d8069`.
+Two local X299 builds matched per file, mode and symlink. The role contains
+SKL accelerator/framebuffer kexts and userspace bundles; RenderBox is separate.
 
 ## Boot and hardware acceptance
 

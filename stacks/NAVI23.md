@@ -1,6 +1,7 @@
 # Navi 23 `1002:73ff` on HAO Golden Gate `26B131`
 
-**Status: offline donor and source candidate; no physical HAO result.** This
+**Status: offline donor, five-bundle source and HAO extensions role reproduced;
+no physical HAO result.** This
 first candidate is for an *effective* PCI ID `1002:73ff`, commonly found on
 RX 6600/6600 XT cards. It does not cover `73ef`, other Navi 23 IDs or every
 retail card sold under those names. Record the card's original ID, revision
@@ -55,6 +56,39 @@ prove that Golden Gate loads the accelerator, or qualify Metal, OpenGL or
 VideoToolbox. Any HAO image and EFI must be built and checked for the target
 machine. The separate [Z790 build](../ports/z790-navi21/BUILD.md) is a
 reference for workflow, not a universal installer.
+
+## `73ff` offline HAO extensions role
+
+The [seven-role procedure](../docs/OFFLINE-EXTENSIONS-ROLES.md) builds a local
+`navi23-73ff` role from the pinned HAO `b3367205` stock `25G342` extensions
+role, this page's five-bundle X6000 source output, matching x86_64h cache and
+`KDK_26.7.3_25G342.kdk`:
+
+```sh
+PY=/usr/local/lib/hao/python/bin/python3.12
+"$PY" tools/build_offline_extensions_role.py --family navi23-73ff \
+  --stock-role /path/to/25G342-assembly-inputs/extensions \
+  --input /path/to/new/navi23-userspace-candidate \
+  --hao /path/to/hao-patcher-at-b3367205 \
+  --kdk /path/to/KDK_26.7.3_25G342.kdk \
+  --out /path/to/new-local-roles/run-a/navi23-73ff
+"$PY" tools/verify_offline_extensions_roles.py \
+  --hao /path/to/hao-patcher-at-b3367205 \
+  --run-a /path/to/new-local-roles/run-a \
+  --run-b /path/to/new-local-roles/run-b --family navi23-73ff
+```
+
+Build `run-b/navi23-73ff` from a second independently generated X6000 input.
+The role path is `run-a/navi23-73ff`, its input and component manifest is
+`run-a/navi23-73ff/manifest.json`, and the lock is
+`run-a/navi23-73ff/build.json`. Expected HAO hash excluding `build.json`:
+`a817e859bf3c543848adc1e581e3be2a26bcbedfc4c25f0da3ffc9f26327aeea`.
+The two local X299 roles matched per file, mode and symlink in the
+[hash-only report](../evidence/offline-extensions-roles-26b131.json). The
+role contains five X6000 userspace bundles and three KDK-derived kernel
+kexts with their stock `73ff` personalities; it covers **only effective
+`1002:73ff`**. The scoped RenderBox candidate is a separate overlay. No
+BootKC, EFI, image or physical Navi 23 boot was produced.
 
 ## RenderBox source candidate
 
