@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a local RX 6800 XT ring-sync overlay on the tested HAO MPSGraph bundle.
+"""Build a local RX 6800/6900 XT ring-sync overlay on the tested HAO MPSGraph bundle.
 
 The upstream Liberator Community Kit source is an explicit input and retains
 its own PolyForm Noncommercial license. Derived source and Apple binaries stay
@@ -57,7 +57,7 @@ def check_kit(kit: Path) -> None:
 
 def checked_bundle(bundle: Path) -> tuple[dict, dict]:
     if bundle.name != BUNDLE.name or not bundle.is_dir():
-        raise ValueError("input must be the RX 6800 XT MPSGraph MTL bundle")
+        raise ValueError("input must be the shared Navi 21 MPSGraph MTL bundle")
     if any(path.is_symlink() for path in bundle.rglob("*")):
         raise ValueError("input MTL bundle contains a symlink")
     expected = json.loads((ROOT / "evidence/navi21-shared-mpsgraph-physical-20261220.json").read_text())
@@ -151,17 +151,19 @@ __attribute__((constructor)) static void hao_ring_init(void) {
 '''
 
 
-def scoped_source(kit: Path, source: Path) -> None:
+def scoped_source(kit: Path, source: Path, model: str) -> None:
     original = (kit / "Sources/amd_onequeue.m").read_text()
     marker = "__attribute__((constructor)) static void amd_onequeue_init(void) {"
     if original.count(marker) != 1 or original.count('objc_getClass("GFX10_MtlCmdBuffer")') < 1:
         raise ValueError("unexpected upstream hook layout")
-    source.write_text(original[:original.index(marker)] + SCOPED_TAIL)
+    tail = SCOPED_TAIL.replace("RX 6800 XT trial", f"{model} trial")
+    source.write_text(original[:original.index(marker)] + tail)
 
 
 def build(args: argparse.Namespace) -> dict:
     if args.out.exists() or args.out.is_symlink():
         raise ValueError("output must be a new local directory")
+    model = "RX 6900 XT" if args.model == "rx6900xt" else "RX 6800 XT"
     kit = args.kit.resolve()
     bundle = args.bundle.resolve()
     editor = args.hao / "patches/metalold-selectors/src/add_weak_dylib.py"
@@ -170,11 +172,11 @@ def build(args: argparse.Namespace) -> dict:
         raise ValueError("pinned HAO load-command editor differs")
     _, input_hashes = checked_bundle(bundle)
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix="rx6800xt-ringsync-", dir=args.out.parent) as temp:
+    with tempfile.TemporaryDirectory(prefix=f"{args.model}-ringsync-", dir=args.out.parent) as temp:
         stage = Path(temp) / "candidate"
         local_source = stage / "source"
         local_source.mkdir(parents=True)
-        scoped_source(kit, local_source / "amd_onequeue_hao_ringsync.m")
+        scoped_source(kit, local_source / "amd_onequeue_hao_ringsync.m", model)
         for name in ("rs_copy_metallib.h", "mpsgraph_fix.h"):
             shutil.copyfile(kit / "Sources" / name, local_source / name)
         shutil.copyfile(kit / "Upstream/LICENSE", local_source / "LIBERATOR-LICENSE")
@@ -216,7 +218,7 @@ def build(args: argparse.Namespace) -> dict:
                                        "flags": ["restricted"], "sha256": sha(dst)}
         overlay = stage / "overlay"
         (overlay / "manifest.json").write_text(json.dumps({
-            "format": 1, "pack": "rx6800xt-ringsync-26b131-trial",
+            "format": 1, "pack": f"{args.model}-ringsync-26b131-trial",
             "phase": "installer", "files": files}, indent=2, sort_keys=True) + "\n")
         output_hashes = {str(path.relative_to(output_bundle)): sha(path)
                          for path in output_bundle.rglob("*") if path.is_file()}
@@ -224,8 +226,8 @@ def build(args: argparse.Namespace) -> dict:
         if any(output_hashes[name] != input_hashes[name] for name in unchanged):
             raise ValueError("MPSGraph input file unexpectedly changed")
         sdk_version = plistlib.loads((args.sdk / "SDKSettings.plist").read_bytes())["Version"]
-        record = {"status": "offline only; RX 6800 XT physical flicker test pending",
-                  "target_build": "26B131", "pci_id": "1002:73bf",
+        record = {"status": f"offline only; {model} physical flicker test pending",
+                  "target_build": "26B131", "pci_id": "1002:73bf", "gpu_model": model,
                   "toolchain": {"clang_version": run(args.clang, "--version").splitlines()[0],
                                 "sdk_version": sdk_version, "hao_editor_sha256": EDITOR_SHA},
                   "kit_source_sha256": SOURCE_HASHES, "derived_source_sha256": sha(local_source / "amd_onequeue_hao_ringsync.m"),
@@ -242,6 +244,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("kit", "bundle", "hao", "clang", "sdk", "out"):
         parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--model", choices=("rx6800xt", "rx6900xt"), default="rx6800xt",
+                        help="target model label; both use the same exact 11-file input and GFX10 hooks")
     args = parser.parse_args()
     try:
         print(json.dumps(build(args), indent=2, sort_keys=True))

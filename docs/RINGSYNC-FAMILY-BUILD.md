@@ -13,6 +13,8 @@ shows a strong but incomplete improvement. Dogansan's exact RX 6800 XT
 MPSGraph variant is different from the shared family candidate; he now
 [reports booting it](../evidence/navi21-z790-ringsync-physical-26b131.json)
 with HDR active, Geekbench 7 Metal `132,877` and flicker still present.
+The RX 6900 XT exact-input variant has a separate [offline 12/12 build](../evidence/navi21-rx6900xt-ringsync-offline-26b131.json)
+on its already tested 11-file MPSGraph base; its ring-sync hardware test is open.
 
 The upstream dual-surface tracking was published by
 [proshkin2019 in the Liberator Community Kit](https://github.com/nullmoth/liberator/issues/88#issuecomment-7957288840).
@@ -107,10 +109,11 @@ out=/path/to/new/local/ringsync-family-a
 ```
 
 Use `AMDRadeonX5000MTLDriver.bundle` for Vega 10. The shared Navi 21
-build starts from the **ten-file offline GPU role**, not dogansan's
-eleven-file MPSGraph installation. His RX 6800 XT uses the separate
-[exact-input stager](AMD-RINGSYNC-TRIAL.md#build-on-an-intel-mac). Do not
-replace his MPSGraph driver with the shared-role output. The shared role's
+build starts from the **ten-file offline GPU role**, not the physically
+tested eleven-file MPSGraph installation. The RX 6800 XT and RX 6900 XT use
+the separate [exact-input stager](AMD-RINGSYNC-TRIAL.md#build-on-an-intel-mac),
+with `--model rx6900xt` for the latter. Do not replace their MPSGraph driver
+with the shared-role output. The shared role's
 input `AMDRadeonX6000MTLDriver` SHA-256 is
 `4259a1fe7a9b6095319ac807932c057e0a1e70d40279a8b6591c7aff5307a850`.
 The role uses pinned Tahoe `25G342` donor inputs as described in
@@ -123,8 +126,10 @@ Geekbench Metal run, investigate that failure before a ring-sync trial. The
 [separate shared Navi 21 MPSGraph builder](NAVI21-COMPUTE-TRIAL.md)
 accepts a verified ten-file `25G342` X6000 Metal bundle as input, extracts
 its own checked driver from the pinned `25G342` cache and produces an
-**eleven-file** candidate. It was physically tested on one RX 6800 XT, not
-on an RX 6900 XT. A successful small readback or matching GPUCompiler hash
+**eleven-file** candidate. That exact output has contributor-reported
+physical Metal results on one RX 6800 XT and one RX 6900 XT; only the
+RX 6800 XT ring-sync variant has a reported hardware boot so far. A
+successful small readback or matching GPUCompiler hash
 does not establish that the eleven Geekbench workloads will pass on another
 card. If the MPSGraph trial is installed, do not apply this ten-file family
 ring-sync output on top of it; the branches have different inputs.

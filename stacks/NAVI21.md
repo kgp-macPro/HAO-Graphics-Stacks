@@ -43,7 +43,15 @@ same 11-file output](../evidence/navi21-rx6900xt-mpsgraph-physical-20261223.json
 on an RX 6900 XT (`1002:73bf`) with an installed 11/11 hash match, Metal and
 MPSGraph readback, and a completed Geekbench 7.1.0 Metal run scoring
 `138,665`. The post-install test does not qualify a fresh Z370 image or its
-EFI; OpenCL and ring-sync remain separate. His desktop flicker persists.
+EFI. Galisrule then [reported a separate 24-file OpenCL snapshot](../evidence/navi21-rx6900xt-opencl-physical-20261223.json)
+with 24/24 installed hashes, 1,024-word readback and Geekbench 7.1.0 OpenCL
+`121,447` after an earlier score of zero. Metal's installed 11/11 hashes and
+strict signature remained valid, but Geekbench Metal has not yet been rerun
+on the combined snapshot. Ring-sync remains separate; the earlier desktop
+flicker persists, and was not rechecked after OpenCL. A matching
+[RX 6900 XT ring-sync overlay](../evidence/navi21-rx6900xt-ringsync-offline-26b131.json)
+has since passed two independent offline builds, a three-file disposable-root
+patch and 12/12 signature checks; it has not yet been boot-tested on his card.
 The other Navi 21 IDs remain untested; dogansan's Dock, Control Center,
 Terminal and Finder rendering artifacts also remain.
 An [offline-built scoped ring-sync trial](../docs/AMD-RINGSYNC-TRIAL.md)

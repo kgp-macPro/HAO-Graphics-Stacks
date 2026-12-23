@@ -1,0 +1,54 @@
+{
+  "status": "contributor-reported physical RX 6900 XT OpenCL result on a separate post-install snapshot",
+  "source": "galisrule private test report relayed by KGP; saved Geekbench .gb7 file not yet received",
+  "os_build": "26B131",
+  "os_version": "macOS Golden Gate 27.2.1",
+  "gpu": "AMD Radeon RX 6900 XT",
+  "reported_pci_id": "1002:73bf",
+  "original_and_effective_pci_ids_separately_confirmed": false,
+  "prior_metal_result": "navi21-rx6900xt-mpsgraph-physical-20261223.json",
+  "build": {
+    "component": "opencl",
+    "donor": "Complete local Tahoe 25G342 tree from InstallAssistant-25G342.pkg",
+    "cache": "25G342 x86_64h OS cache with pinned main SHA-256 70f759a58b6ada3ebeef6ab40c22a50100a534d01b67439f4feca18fd1098e8b",
+    "source_record_reference_match": "24/24",
+    "manifest_file_count": 24,
+    "scope": "16 OpenCL resources, 3 OpenCL libraries, 3 OpenGL compiler files, 2 LaunchAgents"
+  },
+  "patch": {
+    "hao_patch_id": "hao-20261223-163212",
+    "dry_run": "24 to write, 0 to set attributes on, 0 already current; 23 new files and one OpenGL.framework CVMServer replacement; all 24 paths were in the manifest",
+    "excluded_paths": "No X6000 Metal bundle, RenderBox, kernel extension or EFI change",
+    "new_snapshot": "com.apple.bless.FDD944D1-9F9E-44FF-9FFE-0EA4BCFE6A98",
+    "booted_xid": 203970,
+    "previous_metal_snapshot": "com.apple.bless.664728D7-0F20-4315-AD9C-F5B1932E5DDF",
+    "previous_metal_xid": 201357,
+    "earlier_snapshot_xid": 124043,
+    "apply_summary": "24 written, 0 attributes set, 0 unchanged",
+    "snapshot_warning": "HAO could not create an additional named snapshot before writing (fs_snapshot_create: Operation not permitted); its revert path uses the booted snapshot or a new snapshot of the restored volume. Previously booted snapshots were reported retained.",
+    "installed_opencl_manifest": "24/24 SHA-256 values matched the locally generated manifest after reboot",
+    "installed_metal_manifest": "Prior MPSGraph 11/11 installed hashes still matched after reboot",
+    "installed_metal_signature": "X6000 bundle passed codesign --verify --deep --strict after reboot"
+  },
+  "results": {
+    "opencl_platform": "Apple",
+    "opencl_gpu_device": "AMD Radeon Unknown Prototype Compute Engine",
+    "opencl_version": "1.2",
+    "reported_compute_units": 80,
+    "reported_memory_mb": 16368,
+    "context_and_queue": "Created successfully",
+    "kernel_compile": "Source kernel compiled successfully",
+    "readback": "1024/1024 words passed",
+    "geekbench_version": "7.1.0",
+    "geekbench_opencl": "All 11 workloads completed with no failures; GPU score 121447",
+    "pre_patch_geekbench_opencl": "All workloads invalid; GPU score 0"
+  },
+  "limits": [
+    "Contributor report; full generated per-file manifest and saved Geekbench .gb7 file not yet received independently.",
+    "Geekbench Metal has not yet been rerun on this combined Metal-plus-OpenCL snapshot; only the Metal bundle signature and 11/11 installed hashes were rechecked.",
+    "Flicker was not rechecked on this OpenCL snapshot.",
+    "Ring-sync was not applied.",
+    "Original versus OpenCore-effective PCI ID is still being checked by the tester.",
+    "This is an already booting Z370 installation with separate post-install snapshots; it does not qualify a fresh image, board EFI, scoped RenderBox or long-uptime stability."
+  ]
+}

@@ -16,8 +16,10 @@ snapshots. The shared MPSGraph helper below accepts effective AMD PCI IDs
 stage has **a physical result** on the RX 6800 or RX 6950 XT. The shared
 MPSGraph variant has contributor-reported results on one RX 6800 XT and one
 RX 6900 XT, both reporting `1002:73bf`. Original and effective IDs have not
-yet been separately confirmed for the RX 6900 XT. It does not provide kernel
-binding, an EFI, a bootable image or RenderBox.
+yet been separately confirmed for the RX 6900 XT. The RX 6900 XT also has a
+separate [physical OpenCL snapshot report](../evidence/navi21-rx6900xt-opencl-physical-20261223.json).
+These compute results do not provide kernel binding, an EFI, a bootable image
+or RenderBox.
 
 The OpenCL part uses the 24-file `3425AMD` compiler and runtime set in the
 PR. The [stager](../tools/stage_shared_navi21_compute.py) requires all 24
@@ -118,8 +120,28 @@ the reported shorter login black screen was not timed. See the
 [contributor report and limits](../evidence/navi21-rx6900xt-mpsgraph-physical-20261223.json).
 
 This is a **post-install MPSGraph compute result** on an already booting
-Z370 system. The separate OpenCL snapshot, ring-sync, fresh image/EFI,
-RenderBox behavior and long-uptime stability are not established by it.
+Z370 system. The separate OpenCL trial is recorded below. Ring-sync, fresh
+image/EFI, RenderBox behavior and long-uptime stability are not established
+by the MPSGraph result.
+
+## RX 6900 XT physical OpenCL snapshot trial
+
+On the same Z370/RX 6900 XT installation, galisrule separately built the
+OpenCL overlay from his verified `25G342` tree and cache. The builder
+reported `24/24` reference hashes. HAO's dry run showed the exact 24
+manifest paths: 23 new files and one OpenGL `CVMServer` replacement, with
+no Metal-driver, RenderBox, kernel or EFI path. Patch `hao-20261223-163212`
+booted as XID `203970`; the prior Metal snapshot XID `201357` was retained.
+The installed OpenCL files matched 24/24, and the Metal bundle still passed
+strict signature verification and its 11/11 installed hash check. OpenCL
+1.2 compiled a source kernel and passed a 1,024-word readback. Geekbench
+7.1.0 OpenCL completed all 11 workloads at score `121,447`, compared with
+an earlier all-invalid score of zero. See the [reported evidence and
+limits](../evidence/navi21-rx6900xt-opencl-physical-20261223.json).
+
+Geekbench Metal has not yet been rerun on this **combined** snapshot. Flicker
+was not rechecked, and ring-sync was not applied. The OpenCL result is a
+post-install compute test, not a fresh Z370 image or scoped RenderBox test.
 
 ## Recreate the pinned donor tree and cache from a local installer
 

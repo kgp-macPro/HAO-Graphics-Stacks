@@ -1,0 +1,44 @@
+{
+  "status": "offline source candidate only; RX 6900 XT hardware ring-sync test pending",
+  "target": {
+    "gpu": "AMD Radeon RX 6900 XT",
+    "reported_pci_id": "1002:73bf",
+    "os_build": "26B131",
+    "required_input": "Exact signed 11-file shared Navi 21 MPSGraph bundle in navi21-shared-mpsgraph-physical-20261220.json"
+  },
+  "source": {
+    "builder": "tools/stage_rx6800xt_ringsync_trial.py --model rx6900xt",
+    "upstream": "Liberator Golden Gate 27.3 Community Kit 26C62 from nullmoth/liberator issue 88",
+    "upstream_archive_sha256": "9435046bc7a58896e4d36b0714c7e827361301282b56ff7cba39aec9b3f96e0f",
+    "license": "PolyForm Noncommercial 1.0.0 applies to the upstream Kit and locally derived helper; neither is redistributed here",
+    "hao_load_command_editor_sha256": "dd9d2f11bcd449f855adebdd12afdf21418c78a59095e011a96e2deeff9a40ac",
+    "clang": "Apple clang 21.0.0 (clang-2100.1.1.101)",
+    "sdk_version": "26.5"
+  },
+  "offline_checks": {
+    "independent_builds": 2,
+    "complete_output_file_hashes_match": "12/12",
+    "overlay_manifest_match": true,
+    "input_bundle": "11/11 exact files and strict signature passed",
+    "output_bundle": "12/12 exact files and strict signature passed on each build",
+    "disposable_root_dry_run": "3 to write, 0 to set attributes on, 0 already current: helper, main driver and CodeResources only",
+    "disposable_root_apply": "3 written; installed disposable-root bundle passed 12/12 exact hashes and strict signature",
+    "preserved_input": "The original libHAOMPSGraphHeap.dylib and all other unchanged bundle files retain their input hashes",
+    "same_binary_output_as_rx6800xt_reference": true,
+    "scope": "Userspace AMDRadeonX6000MTLDriver.bundle only; no RenderBox, OpenCL, EFI, BootKC or kernel extension"
+  },
+  "hashes": {
+    "overlay_manifest_sha256": "69cdc3e48b8f34e8b249e5611e49d9bb71072d2abca65e49598653717486f4a2",
+    "helper_sha256": "418ed36a3bc4d6e41064d048d0d6256dc103842efbaa334eac341c78f8e702cf",
+    "driver_sha256": "16b559cbd9e35ef1df44895828987ace842c691d7e9f9fc19ff0a39ea0529fdd",
+    "code_resources_sha256": "f7adde11301fec772cb763536e8f482d024678489b5e49c07ef72df2202e10b9",
+    "derived_source_sha256": "40e6ba60fb73bf00cc3bcd3493408a3771984b064755b0db7ae44704b7f755e5"
+  },
+  "physical_gates": [
+    "Confirm the RX 6900 XT installed 11-file MPSGraph input and strict bundle signature; its separate 24-file OpenCL snapshot must remain intact.",
+    "Rerun Geekbench Metal once on the current combined MPSGraph-plus-OpenCL snapshot before applying ring-sync.",
+    "Review the target Mac's live dry run for exactly three X6000 Metal-bundle writes, then apply as a new snapshot with a known bootable fallback.",
+    "After reboot verify 12/12 installed bundle hashes, strict signature, retained 24/24 OpenCL hashes, Metal/OpenCL readback and Geekbench Metal/OpenCL.",
+    "Compare the same flicker triggers with Reduce Transparency off before and after the ring-sync snapshot; record snapshot XIDs and longer-uptime behavior."
+  ]
+}
