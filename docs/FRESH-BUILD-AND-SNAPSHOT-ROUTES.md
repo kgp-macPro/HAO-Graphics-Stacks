@@ -1,0 +1,118 @@
+# Golden Gate 26B131 graphics: fresh build or existing installation
+
+Start here when deciding whether to build a new HAO image or add a later
+graphics trial to an already booted one. This page connects the complete
+[X299/Radeon VII build](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/BUILD.md),
+the [Z790/RX 6800 XT build](../ports/z790-navi21/BUILD.md), the
+[six Intel family builds](INTEL-FAMILY-BUILD.md), the
+[AMD and Intel role procedure](OFFLINE-EXTENSIONS-ROLES.md), and the
+[ring-sync builders](RINGSYNC-FAMILY-BUILD.md). The published source and
+hash locks make offline candidates reproducible; an unknown board's EFI,
+final BootKC and physical GPU behavior require separate target work.
+
+## First identify the installed or intended base
+
+Record `sw_vers -buildVersion`, the physical GPU and effective PCI ID (after
+any OpenCore mapping), CPU/board, display connector, active System snapshot,
+working fallback, and the complete installed Metal-bundle or RenderBox hashes.
+Names such as “RX 6900 XT” and “UHD 630” do not determine the driver bytes.
+The [family status matrix](STACK-PARITY-26B131.md) gives the supported IDs,
+excluded models, and current physical-test depth. Keep private EFI identity
+data out of reports.
+
+| Target | Current starting point | First required result | Next optional userspace trial |
+| --- | --- | --- | --- |
+| X299 Radeon VII | [X299 image recipe](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/BUILD.md) and its later physical snapshots | Exact signed X5000 MPSGraph base and corrected scoped RenderBox | [Radeon VII ring-sync](AMD-RINGSYNC-TRIAL.md); physical improvement reported, full flicker correction not claimed |
+| dogansan Z790 RX 6800 XT `73bf` | [Z790 image and EFI](../ports/z790-navi21/BUILD.md), then its reported post-boot chain | Exact physically tested **11-file** shared MPSGraph bundle and scoped `rx6800xt` RenderBox | [RX 6800 XT exact-input ring-sync](AMD-RINGSYNC-TRIAL.md), still awaiting a physical test |
+| galisrule RX 6900 XT `73bf` | Identify installed X6000 bundle before selecting a trial | Build and compare the [shared Navi 21 ten-file role](OFFLINE-EXTENSIONS-ROLES.md), or document a different installed stack | [Shared Navi 21 ring-sync](RINGSYNC-FAMILY-BUILD.md) **only if** its input checker passes on the live bundle; do not use the RX 6800 XT overlay by PCI name alone |
+| litemint09 HD 630 / HD 5500 | [Kaby](intel/KABY-COFFEE-COMET.md) / [Broadwell](intel/BROADWELL.md) | Target-specific GPU role, linked BootKC, EFI, accelerated desktop and scoped RenderBox | Four-file [family RenderBox ring-sync update](RINGSYNC-FAMILY-BUILD.md) only after exact input/signature checks; the reported HD 5500 generic software boot does not meet this gate |
+| mnfesq UHD 630 | [Kaby/Coffee/Comet](intel/KABY-COFFEE-COMET.md), selected by effective ID and CPU generation | Same target GPU-role, BootKC, acceleration and scoped RenderBox checks | Same four-file `kaby` ring-sync update if its exact input check passes |
+| Other built AMD/Intel families | [Family matrix](STACK-PARITY-26B131.md) | Matching source build, HAO role, target EFI/BootKC and physical acceleration | Card-specific scoped RenderBox and optional ring-sync only after the base works |
+
+## A fresh HAO image
+
+1. Select the **board** build, Golden Gate `26B131`, Tahoe `25G342`
+   donor and matching KDK. X299 and Z790 are two separate physical recipes.
+   For another board, collect its EFI/ACPI, memory/connector layout, USB map,
+   GPU PCI path and private identity before attempting image assembly. The
+   X299 EFI, Z790 EFI and their measured BootKC offsets are not portable.
+2. Select the **GPU** source guide. The [Intel controller](INTEL-FAMILY-BUILD.md)
+   produces six separate payloads and scoped RenderBox overlays. The
+   [role procedure](OFFLINE-EXTENSIONS-ROLES.md) produces Intel, shared
+   Navi 21 and Navi 23 HAO `extensions` roles; the
+   [Polaris/Vega procedure](AMD-LEGACY-HAO-ROLE.md) handles those older AMD
+   branches. Verify the payload manifest, file hashes, modes, symlinks,
+   Bundle IDs, dependencies and role's HAO hash before registration.
+3. Register the selected GPU role in the **target-specific HAO image
+   assembly** before its final KDK merge and `kmutil` collection link.
+   Inspect the **final** installed kexts and PCI personalities after that
+   merge; an earlier offline role does not prove that `73af`/`73a5` edits
+   survived. Link and inspect the target BootKC/SystemKC, bind the OpenCore
+   repairs to that image's BootKC, validate its personalized EFI, and boot
+   the dedicated test installation. A static role check, a linked BootKC
+   and a physical boot are different results. The
+   [Intel boot-readiness record](INTEL-BOOT-READINESS.md) explains the
+   remaining platform-signing/integrity dependency. No family guide here
+   supplies an unreviewed generic EFI or a verified boot on a new board.
+4. On the first accelerated desktop, verify native display and connector,
+   loaded accelerator/framebuffer, Metal render **and** compute readback,
+   OpenCL where applicable, apps, sleep/wake and restarts. Then build the
+   GPU-guarded [scoped RenderBox candidate](SCOPED-RENDERBOX-TRIAL.md)
+   or the family's [Intel/Polaris RenderBox overlay](RINGSYNC-FAMILY-BUILD.md),
+   inspect its full file plan and boot it in a separate snapshot. Test
+   Finder, Dock, widgets, dynamic icons, first-login UI and stability.
+5. Add **ring-sync last**, as a separate experiment. Radeon VII and the
+   exact RX 6800 XT MPSGraph stack use the
+   [physical-branch builder](AMD-RINGSYNC-TRIAL.md); six Intel families,
+   Polaris, Vega 10, shared Navi 21 and Navi 23 use the
+   [family builder](RINGSYNC-FAMILY-BUILD.md). Its licence-encumbered
+   upstream source and Apple binaries stay in local storage. A matching
+   offline build is not a physical flicker result.
+
+The published X299 and Z790 build guides describe their **initial** images
+and later snapshot stages in sequence. Neither initial image embeds the
+latest ring-sync trial. A clean rebuild of an entire current multi-snapshot
+system has not been independently replayed as one new image.
+
+## An already installed Golden Gate system
+
+1. Keep a working boot snapshot and a real backup. Confirm build `26B131`
+   and identify the installed GPU driver by **all file hashes**, not its
+   marketing name. Use the family's source guide to build the local trial.
+2. Run the exact `--which input` checker and strict signature check from
+   [AMD ring-sync](AMD-RINGSYNC-TRIAL.md#snapshot-trial-on-a-dedicated-test-installation)
+   or [family ring-sync](RINGSYNC-FAMILY-BUILD.md#add-ring-sync-to-an-existing-accelerated-installation).
+   A mismatch means **stop**; it is not permission to force a different
+   GPU's overlay. If the Intel GPU role/BootKC or accelerated desktop is
+   missing, a four-file userspace overlay cannot supply them. Work on
+   the target-specific boot integration first; a full OS reinstall is not
+   implied, but this repository has no universal live BootKC replacement.
+3. Run HAO's read-only live dry run against the **same output**. AMD direct
+   Metal carriers use an installer-phase **three-file** overlay under the
+   X5000/X6000 userspace MTL bundle. Intel and Polaris post-install
+   candidates use **four RenderBox paths** and preserve
+   `Resources/default.metallib`; a first scoped RenderBox installation has
+   its own five-file route. No ring-sync snapshot may unexpectedly contain
+   kernel, EFI or shader-resource paths. HAO's `--installer --live` mode for
+   a userspace MTL bundle must not be copied to a `.kext` procedure.
+4. Only with matching input, correct plan and a recoverable fallback, apply
+   that inspected overlay as a **new** System snapshot. Reboot before
+   evaluating it. Check the active snapshot, `--which output` file hashes,
+   strict signature, Metal readback, RenderBox/UI functions and the same
+   flicker trigger with transparency on. Repeat after further restarts and
+   across the prior failure interval. Record a visual or functional
+   regression separately from a successful file installation.
+
+For dogansan's exact RX 6800 XT branch the builder requires **11/11 input
+files** and produces a **12-file** signed bundle plus a three-file overlay.
+It retains his MPSGraph helper. Reapplying the older MPSGraph overlay after
+ring-sync would overwrite the new driver. The shared Navi 21 ten-file
+branch is a different base, even at effective `1002:73bf`.
+
+## What remains unqualified
+
+Only the Radeon VII ring-sync snapshot has a physical improvement report.
+The RX 6800 XT exact-input candidate and all ten generic AMD/Intel family
+ring-sync outputs remain unbooted on their target GPUs. The family build
+records demonstrate offline repeatability and expected HAO file scope,
+not a completed target BootKC, board EFI, acceleration or flicker fix.

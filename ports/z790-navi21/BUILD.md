@@ -8,6 +8,10 @@ Z790 Dark Hero, i5-14600K and Gigabyte RX 6800 XT (`1002:73bf`, revision
 USB, PCI paths, EFI identity and firmware settings must be checked again for
 another machine.
 
+For a different GPU or an existing installation, start with the
+[fresh-build and snapshot route map](../../docs/FRESH-BUILD-AND-SNAPSHOT-ROUTES.md)
+before using this Z790-specific sequence.
+
 **Current state:** dogansan completed Steps 2–5 on Tahoe. The full 100 GiB
 `navi21-2` [file image and EFI](firstboot/final-evidence-reported-navi21-20261218.json)
 and the separate [read-only installed-bundle audit](firstboot/navi21-image-audit-reported-20261218.json)
@@ -72,6 +76,18 @@ For a different work volume, EFI, board or destination, the
 checks. Editing only shell variables will not bypass the source-specific
 guards.
 
+For a **different AMD or Intel GPU**, select its
+[fresh-build route](../../docs/FRESH-BUILD-AND-SNAPSHOT-ROUTES.md) and
+[family role](../../docs/STACK-PARITY-26B131.md) before the image's final
+KDK merge, BootKC link and EFI binding. Check the resulting collection's
+actual GPU kexts and PCI personalities; an offline role hash alone cannot
+establish that those files survived into the final image. This Z790
+RX 6800 XT recipe, its `navi21-2` hashes and ADATA transfer guard cannot
+be reused for another GPU or board by changing a model string. A matching
+accelerated desktop and scoped RenderBox must precede any family ring-sync
+snapshot update. The family guides mark the missing EFI, BootKC and physical
+tests explicitly.
+
 ## The one build line
 
 | Step | State | Required output before continuing |
@@ -82,6 +98,7 @@ guards.
 | 4. Assemble a new 100 GiB file image and matching EFI | **Reported complete for `navi21-2`, including the separate read-only audit.** | Rebuilt BootKC and image-specific EFI binding, CryptexFixup, `-crypt_force_avx`, `-v` and no `-radvesa`; installed bundle files, signatures, compiler pairing, EFI and image hashes checked offline. |
 | 5. Transfer and boot on the dedicated ADATA SU630 | **Transfer, readback and first desktop reported complete.** The Language Chooser and storage-isolation trials preceded the successful boot. | Keep the ADATA image and edited EFI unchanged as the working baseline. |
 | 6. Qualify Navi 21 and restore desktop functions | **Physical RX 6800 XT desktop, Metal readback, OpenCL, complete 11-file shared MPSGraph trial and scoped RenderBox boot reported.** Finder navigation, icons, Control Center, widgets and menu bar graphics work in later snapshots; Glass hover/modal flicker remains with Reduce Transparency off. | Follow the [post-boot plan](POST-BOOT.md), the [RenderBox trial](RENDERBOX-TRIAL.md), and the [compute trial](../../docs/NAVI21-COMPUTE-TRIAL.md) on the booted Golden Gate system. Long-uptime responsiveness of scoped XID `41850` remains under test. |
+| 7. Optional exact RX 6800 XT ring-sync snapshot | **Offline built twice; physical Z790 test pending.** This is a new post-boot trial, not part of the `navi21-2` image or any reported ADATA snapshot. | Follow [Step 7 below](#step-7-optional-rx-6800-xt-metal-ring-sync-trial) only after the installed MPSGraph bundle passes its 11/11 input check and the previous scoped RenderBox snapshot remains bootable. |
 
 This table is the gate order. A successful intermediate command does not
 authorize the next disk operation. The initial X299 Radeon VII image included
@@ -410,10 +427,94 @@ at the same post-boot sequence without rebuilding or rewriting its image.
 The initial image recipe does not yet embed these later overlays. Use the
 [post-boot plan](POST-BOOT.md) for the ordered desktop work, the
 [RenderBox source and snapshot route](../../docs/SCOPED-RENDERBOX-TRIAL.md),
-and the [shared MPSGraph builder and snapshot route](../../docs/NAVI21-COMPUTE-TRIAL.md).
+the [shared MPSGraph builder and snapshot route](../../docs/NAVI21-COMPUTE-TRIAL.md),
+and the final optional [RX 6800 XT ring-sync trial](../../docs/AMD-RINGSYNC-TRIAL.md).
 HurricanX's RX 6900 XT shader/compiler findings and
 the X299 Radeon VII RenderBox fixes are reference evidence, not automatic
 Z790 patches.
+
+## Step 7: optional RX 6800 XT Metal ring-sync trial
+
+This step is the same for a **freshly built Z790** after Steps 1–6 and an
+**already installed Z790** that has the exact tested MPSGraph stack. The
+fresh `navi21-2` image supplies the initial Navi 21 graphics driver, but
+not the later desktop, compute, scoped RenderBox or ring-sync snapshots.
+First establish the accelerated desktop, build and boot the
+[complete shared 11-file MPSGraph output](../../docs/NAVI21-COMPUTE-TRIAL.md),
+and boot the corrected `rx6800xt` scoped RenderBox status profile via its
+[separate first-install or post-install route](../../docs/SCOPED-RENDERBOX-TRIAL.md).
+For dogansan, the reported XID `41850` is the latest scoped RenderBox
+baseline, while XID `31866` contains the physically tested MPSGraph bundle.
+Do not assume those facts still describe a later live snapshot: the exact
+input check below is the gate.
+
+Run the following on the booted Golden Gate `26B131` Z790 test installation,
+**not** against the Tahoe image-builder's System volume. Use Xcode 26.5
+x86_64 clang and SDK, the pinned HAO Patcher source, and the published
+Community Kit described in the [full ring-sync guide](../../docs/AMD-RINGSYNC-TRIAL.md).
+The upstream Kit and the Apple-derived output remain in local storage under
+their respective licences. Replace paths with your own; `out` must be new.
+
+```sh
+gfx=/path/to/HAO-Graphics-Stacks
+hao=/path/to/pinned-hao-patcher
+kit=/path/to/Golden-Gate-27.3-Community-Kit-26C62
+clang=/path/to/Xcode26.5/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang
+sdk=/path/to/Xcode26.5/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk
+py=/usr/local/lib/hao/python/bin/python3.12
+bundle=/System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle
+out=/path/to/new-rx6800xt-ringsync-output
+
+sw_vers -buildVersion
+diskutil apfs listSnapshots /
+"$py" -I -B "$gfx/tools/stage_rx6800xt_ringsync_trial.py" \
+  --kit "$kit" --bundle "$bundle" --hao "$hao" \
+  --clang "$clang" --sdk "$sdk" --out "$out"
+"$py" -I -B "$gfx/tools/check_ringsync_bundle.py" \
+  --record "$out/source-record.json" --bundle "$bundle" --which input
+cat "$out/overlay/manifest.json"
+sudo "$py" -I "$hao/tools/hao/hao" patch "$out/overlay" \
+  --installer --live --dry-run --i-have-a-backup --show
+```
+
+The builder and checker must confirm **11/11 exact input files** and a strict
+bundle signature. An older `navi21-2` bundle, dogansan's earlier private
+MPSGraph patch, or an unexpected signature must stop here. The dry run
+must name exactly three X6000 Metal-bundle paths: the main driver, new
+`libHAORingSync.dylib` and `_CodeSignature/CodeResources`. No RenderBox,
+shader-resource, kernel or EFI path belongs in this update. The complete
+locally signed output has **12 files** and keeps `libHAOMPSGraphHeap.dylib`
+byte-identical. This step does not link a BootKC or replace the scoped
+RenderBox fix. Keep the known-good boot snapshot and backup; record the
+current RenderBox hashes before applying.
+
+Only if the input check, dry-run scope and fallback all pass, create a **new**
+test snapshot and reboot before evaluating the change:
+
+```sh
+sudo "$py" -I "$hao/tools/hao/hao" patch "$out/overlay" \
+  --installer --live --i-have-a-backup --show
+```
+
+Reboot into the newly selected snapshot. Then run:
+
+```sh
+diskutil apfs listSnapshots /
+"$py" -I -B "$gfx/tools/check_ringsync_bundle.py" \
+  --record "$out/source-record.json" --bundle "$bundle" --which output
+```
+
+The installed bundle must pass
+**12/12** hashes and strict signature verification. Compare the same Dock,
+Control Center, Terminal and Finder flicker triggers with transparency on;
+check DisplayPort, Metal render/compute readback, the MPSGraph workloads,
+OpenCL, widgets, dynamic icons, iWork and responsiveness across restarts.
+Record the HAO patch ID, new snapshot name/XID and any regressions. Do not
+reapply the older MPSGraph overlay: it would replace this newly signed Metal
+driver. If the test cannot boot, select the preserved snapshot from the
+working recovery path; HAO's newest-patch revert is for a still-bootable
+system after checking its patch record. The Radeon VII improvement is not
+an RX 6800 XT test result.
 
 ## Earlier records
 

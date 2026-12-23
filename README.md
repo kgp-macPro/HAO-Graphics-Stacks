@@ -12,6 +12,12 @@ source is linked here. The Radeon VII helpers have a physical result on our
 X299; Intel results are attributed to their original testers. This repository
 does not provide an installable EFI for every listed GPU.
 
+**Choose your installation route:** the [fresh-build and existing-snapshot
+guide](docs/FRESH-BUILD-AND-SNAPSHOT-ROUTES.md) starts with the actual GPU
+and driver hashes, then points to the exact X299, Z790, Intel or AMD build
+and post-install steps. An offline GPU role alone cannot add its kernel
+members to an already booted System snapshot.
+
 ## Significant Intel HD/UHD and RenderBox ring-sync breakthrough
 
 We resolved the Metal-driver header-space obstacle without changing EFI,
@@ -45,7 +51,9 @@ preserves an existing shader resource.
 The change responds to systemwide lag that appeared after broad RenderBox
 activation on our Radeon VII/X299. The corrected X299 snapshot retained
 widgets, dynamic icons, the first-login clock and working iWork/iCloud
-windows through **21 hours of reported fluid operation**. Dogansan has now
+windows through **48 hours 15 minutes of reported fluid operation** on the
+earlier scoped RenderBox snapshot. The later Radeon VII ring-sync snapshot
+has a separate early physical result. Dogansan has now
 also [reported a physical boot of the corrected scoped `rx6800xt` profile](evidence/navi21-z790-scoped-renderbox-physical-20261221.json)
 on his Z790/RX 6800 XT, with widgets, live Dock icons, iWork and System
 Settings working in the immediate post-boot check. The separate shared Navi
