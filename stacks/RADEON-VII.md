@@ -22,10 +22,11 @@ Liberator shader experiment caused system-wide lag and did not remove the
 remaining Spotlight/AppleMonitorCenter flicker; it is not part of this helper
 package. See the [physical progress record](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/EXPERIMENTAL-4-PROGRESS.md).
 The later [scoped RenderBox stability fix](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/DECEMBER-20-SCOPED-RENDERBOX.md)
-remains the current X299 baseline. A separate [offline-built GFX9 ring-sync
+remains the current X299 baseline. A separate [GFX9 ring-sync
 trial](../docs/AMD-RINGSYNC-TRIAL.md) targets the remaining Spotlight and
-AppleMonitorCenter flicker without replacing RenderBox. The ring-sync
-candidate has **not** been installed or physically tested.
+AppleMonitorCenter flicker without replacing RenderBox. It has since
+[booted on the physical X299](../evidence/radeonvii-ringsync-physical-20261223.json)
+and substantially reduced, but did not eliminate, visible flicker.
 
 This reference belongs to the tested X299 setup. Another board needs its own
 EFI and HAO build-bound patches.

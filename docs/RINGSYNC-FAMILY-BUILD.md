@@ -10,7 +10,9 @@ are published without Apple or license-encumbered binaries. **None of these
 ten outputs has a hardware ring-sync result.** The separately built
 [Radeon VII physical snapshot](AMD-RINGSYNC-TRIAL.md#radeon-vii-physical-result-december-23)
 shows a strong but incomplete improvement. Dogansan's exact RX 6800 XT
-MPSGraph variant remains a different, unbooted ring-sync candidate.
+MPSGraph variant is different from the shared family candidate; he now
+[reports booting it](../evidence/navi21-z790-ringsync-physical-26b131.json)
+with HDR active, Geekbench 7 Metal `132,877` and flicker still present.
 
 The upstream dual-surface tracking was published by
 [proshkin2019 in the Liberator Community Kit](https://github.com/nullmoth/liberator/issues/88#issuecomment-7957288840).

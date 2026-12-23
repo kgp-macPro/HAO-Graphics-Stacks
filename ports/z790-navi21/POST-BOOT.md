@@ -1,5 +1,12 @@
 # Z790 / Navi 21: physical post-boot results and remaining checks
 
+**Later RX 6800 XT ring-sync trial:** dogansan [reports a clean boot](../../evidence/navi21-z790-ringsync-physical-26b131.json)
+of snapshot `com.apple.bless.C77BCD84-6A51-458C-9DBC-AE3F9FF912CD` on
+`26B131`, active HDR with a synchronized `CoreDisplay Assembly` four-buffer
+ring, and Geekbench 7 Metal **132,877**. Display flicker still occurs. The
+forum post does not compare the flicker to the prior snapshot or provide the
+installed 12/12 file check, so a visual fix is not claimed.
+
 **Current reported result (December 21):** on the ADATA SU630, XID `41850`
 boots Golden Gate `26B131` with the corrected scoped RX 6800 XT RenderBox
 profile. XID `31866`, with the broader profile, OpenCL overlay and MPSGraph
@@ -76,9 +83,9 @@ image. XIDs `474`, `7214`, `8304` and `10314` were preserved when XID
 | Scoped RX 6800 XT RenderBox status profile | XID `41850`; three RenderBox files updated, shader resource and X6000 Metal driver untouched; DisplayPort, widgets, live icons, iWork and System Settings passed initial check | Glass hover/modal flicker persists with Reduce Transparency off; long-uptime responsiveness pending; no result for shared Navi 21 profile |
 
 A later [three-file ring-sync source trial](../../docs/AMD-RINGSYNC-TRIAL.md)
-has been built twice offline against the exact 11-file MPSGraph bundle and
-checked with HAO on a disposable System tree. It has **not** been installed
-on this Z790 or reported by dogansan; it is not part of any XID above.
+was built twice offline against the exact 11-file MPSGraph bundle and
+checked with HAO on a disposable System tree. Dogansan now reports booting
+its new snapshot; it is not part of the earlier XIDs in the table above.
 
 For the desktop trial, dogansan used an Apple-signed Tahoe **25G342**
 `iconservicesagent` (SHA-256

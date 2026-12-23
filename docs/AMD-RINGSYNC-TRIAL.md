@@ -1,8 +1,11 @@
 # Scoped Metal ring-sync trial for RX 6800 XT and Radeon VII
 
 **Status:** the Radeon VII candidate has a physical X299 result with a strong,
-incomplete flicker improvement. The RX 6800 XT candidate remains offline-built
-and awaits dogansan's physical test. See the [postboot record](../evidence/radeonvii-ringsync-physical-20261223.json).
+incomplete flicker improvement. Dogansan reports a clean physical boot of the
+RX 6800 XT ring-sync snapshot, active HDR and Geekbench 7 Metal `132,877`;
+display flicker still occurs. Whether flicker improved is not yet known. See
+the separate [Radeon VII postboot record](../evidence/radeonvii-ringsync-physical-20261223.json)
+and [RX 6800 XT report](../evidence/navi21-z790-ringsync-physical-26b131.json).
 The RX 6800 XT target is Golden Gate `26B131`, effective `1002:73bf`, with
 the exact [physically tested 11-file shared Navi 21 MPSGraph bundle](NAVI21-COMPUTE-TRIAL.md).
 The Radeon VII target is the owner's Golden Gate `26B131` X299,
@@ -154,9 +157,10 @@ The overlay therefore declares the installer phase. The checked HAO code
 accepts `--installer --live`, which bypasses that blanket classification
 while using the same read-write System mount, transactional backup and new
 boot snapshot. This combination has been exercised with `--root` on disposable
-trees and as a read-only `--live --dry-run` on the X299, but **not applied**
-on dogansan's machine. The owner's production X299 did boot the Radeon VII
-variant as recorded below. This mode does not
+trees and as a read-only `--live --dry-run` on the X299. The owner's production
+X299 booted the Radeon VII variant as recorded below; dogansan now reports
+booting the RX 6800 XT variant on Z790. His forum report does not include the
+HAO apply log or installed 12/12 hash check. This mode does not
 link a BootKC. The builders do not edit SIP, AMFI, OpenCore security settings
 or any boot policy. Do not apply this mode to a kernel `.kext` by analogy.
 
@@ -214,6 +218,24 @@ overwrite the known-good RenderBox snapshot.
    Metal and the existing OpenCL probes; report the 11 workload outcomes
    on RX 6800 XT. Record crashes, GPU resets, WindowServer errors and
    responsiveness across several reboots and an extended uptime run.
+
+## RX 6800 XT physical boot reported by dogansan
+
+Dogansan [reports](../evidence/navi21-z790-ringsync-physical-26b131.json)
+that the RX 6800 XT ring-sync trial booted cleanly on HAO Golden Gate
+`26B131` in snapshot `com.apple.bless.C77BCD84-6A51-458C-9DBC-AE3F9FF912CD`.
+He reports active HDR, a synchronized four-buffer `CoreDisplay Assembly` HDR
+ring and a Geekbench 7 Metal score of **132,877**. Display flicker **still
+occurs**. These are contributor-reported results for his specific Z790 card
+and installation, not an independently inspected diagnostic trace or proof
+that the driver achieves a particular percentage of native throughput.
+
+The public report does not yet include a same-trigger before/after flicker
+comparison, active XID, 12/12 installed output hashes, strict signature
+verification, post-trial readback or longer-uptime result. Treat this as a
+**successful physical boot and reported Metal benchmark**, with visual benefit
+and complete installed-file verification still open. The separate shared
+Navi 21 family overlay and other cards remain unbooted.
 
 ## Radeon VII physical result, December 23
 

@@ -1,0 +1,25 @@
+{
+  "status": "contributor-reported physical boot; installed output and visual improvement not yet independently verified",
+  "reporter": "dogansan",
+  "source": "https://www.insanelymac.com/forum/topic/363448-macos-27-golden-gate-on-intel-x299-with-lythka%E2%80%99s-hao-radeon-vii/page/7/#findComment-2858145",
+  "system": "ASUS Z790 / RX 6800 XT",
+  "macos_build": "26B131",
+  "candidate": "exact-input RX 6800 XT ring-sync trial above the 11-file MPSGraph stack",
+  "reported_snapshot": "com.apple.bless.C77BCD84-6A51-458C-9DBC-AE3F9FF912CD",
+  "reported_results": {
+    "clean_boot": true,
+    "hdr_active": true,
+    "coredisplay_assembly_hdr_four_buffer_ring_synced": "reported by tester; diagnostic capture not supplied in the forum post",
+    "geekbench_7_metal_score": 132877,
+    "display_flicker": "still occurs"
+  },
+  "not_established_by_this_report": [
+    "Whether flicker frequency, severity or triggers improved relative to the prior snapshot",
+    "Installed 12/12 output hashes and strict code signature",
+    "Active snapshot XID and HAO patch ID",
+    "Metal render/compute readback and all Geekbench 7 workload outcomes after ring-sync",
+    "Unchanged scoped RenderBox hashes after this snapshot",
+    "Behavior across repeated boots and longer uptime",
+    "Results on other Navi 21 IDs or the separate shared-family candidate"
+  ]
+}

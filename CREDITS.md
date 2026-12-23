@@ -18,7 +18,8 @@
   The new Intel GPU family outputs do not copy his binaries.
 - **[dogansan](https://github.com/dogansan):** Contributed the
   [RX 6800 XT OpenCL and MPSGraph source and hashes](https://github.com/kgp-macPro/HAO-Graphics-Stacks/pull/1)
-  and physically tested that Z790 graphics configuration.
+  and physically tested that Z790 graphics configuration, including a
+  [reported boot of the later ring-sync trial](evidence/navi21-z790-ringsync-physical-26b131.json).
 - **[proshkin2019](https://github.com/proshkin2019):** Published the
   [dual-surface ring-sync source](https://github.com/nullmoth/liberator/issues/88#issuecomment-7957288840)
   used in local HAO trials. Derived source and helpers retain his Kit's

@@ -35,9 +35,12 @@ The ring-sync code follows [proshkin2019's upstream dual-surface work](https://g
 whose separate license is retained in local build storage. The new family
 overlays have **not** been installed or physically tested on those GPUs.
 Our separately built Radeon VII snapshot has a strong but incomplete physical
-flicker improvement; dogansan's exact RX 6800 XT MPSGraph stack has its own
-offline ring-sync candidate awaiting a boot test. A signed offline build
-does not establish an accelerated Intel boot or a universal flicker fix.
+flicker improvement. Dogansan has now [reported a physical boot of the separate
+exact-input RX 6800 XT ring-sync trial](evidence/navi21-z790-ringsync-physical-26b131.json):
+HDR active, Geekbench 7 Metal `132,877`, with display flicker still present.
+Its visual improvement and installed 12/12 file check are not yet reported.
+A signed offline build does not establish an accelerated Intel boot or a
+universal flicker fix.
 
 ## Current scoped RenderBox source update
 
@@ -119,7 +122,10 @@ builds three-file snapshot overlays without changing scoped RenderBox. The
 Radeon VII variant has now [booted on the physical X299](evidence/radeonvii-ringsync-physical-20261223.json):
 apps and Dock are stable and System Settings > Appearance no longer triggers
 flicker, while Spotlight and a few menu bar surfaces still show residual
-transparency changes. The RX 6800 XT overlay awaits dogansan's test.
+transparency changes. Dogansan subsequently [reported booting the RX 6800 XT
+trial](evidence/navi21-z790-ringsync-physical-26b131.json), with HDR active
+and Geekbench 7 Metal `132,877`; flicker still occurs and its change from the
+previous snapshot is not yet established.
 
 For maintenance and contributions, see [UPDATING](UPDATING.md) and
 [CONTRIBUTING](CONTRIBUTING.md). Every PR receives an offline manifest, licence
@@ -164,7 +170,9 @@ GPU installation or board EFI.
 The new [ring-sync trial](docs/AMD-RINGSYNC-TRIAL.md) builds on the exact
 tested RX 6800 XT MPSGraph bundle and separately on the current Radeon VII
 bundle; the Radeon VII variant has an early physical improvement report,
-while the RX 6800 XT variant remains offline only.
+while dogansan reports a clean RX 6800 XT boot and Metal benchmark on the
+separate exact-input variant. Its flicker benefit and 12/12 installed hashes
+remain unconfirmed in the public report.
 
 | GPU | Source and implementation | HAO Golden Gate result |
 | --- | --- | --- |
@@ -173,7 +181,7 @@ while the RX 6800 XT variant remains offline only.
 | Radeon VII | [Source and tested helper binaries](drivers/radeon-vii-26b131/README.md) and [full X299 build path](stacks/RADEON-VII.md) | **Physically tested** on our X299; local Apple Vega 20 driver inputs required. |
 | RX 5700/5700 XT | [Apple Tahoe donor route](stacks/APPLE-DONOR.md) | Donor IDs inspected; these cards are **not HAO-tested**. |
 | Navi 23 RX 6600/6600 XT (`1002:73ff`) | [X6000 userspace and offline HAO role](stacks/NAVI23.md), [role procedure and hashes](docs/OFFLINE-EXTENSIONS-ROLES.md), guarded RenderBox source | **Offline candidate only:** the five-bundle userspace and HAO extensions role were independently rebuilt and matched in HAO hash scope. Stock accelerator, framebuffer and hardware-service personalities match `73ff`. No linked BootKC, image, EFI, physical display or RenderBox result. Other Navi 23 IDs are excluded. |
-| RX 6800 XT (`1002:73bf`) on ASUS Z790 Dark Hero | [Integrated Navi 21 candidate and exact Z790 build](ports/z790-navi21/BUILD.md), [post-boot results](ports/z790-navi21/POST-BOOT.md), [RenderBox stages](ports/z790-navi21/RENDERBOX-TRIAL.md), [scoped snapshot evidence](evidence/navi21-z790-scoped-renderbox-physical-20261221.json), [later qualification](evidence/navi21-z790-qualification-20261219.md), [OpenCL/MPSGraph source PR](opencl-mpsgraph/README.md) | **Contributor-reported physical graphics success:** DisplayPort and desktop; scoped RenderBox boot with widgets, live Calendar/Clock icons, iWork and System Settings in the initial check; Metal render/compute readback and Geekbench 7 Metal; OpenCL compile/readback and Geekbench; accelerated OpenGL contexts; H.264/HEVC hardware encode probe frames. FAT/exFAT tests passed; licensed NTFS/extFS volumes mounted. Glass hover/modal flicker persists with Reduce Transparency off; scoped long-uptime stability remains open. His physical MPSGraph patch has complete input, source and installed-hash provenance. |
+| RX 6800 XT (`1002:73bf`) on ASUS Z790 Dark Hero | [Integrated Navi 21 candidate and exact Z790 build](ports/z790-navi21/BUILD.md), [post-boot results](ports/z790-navi21/POST-BOOT.md), [RenderBox stages](ports/z790-navi21/RENDERBOX-TRIAL.md), [scoped snapshot evidence](evidence/navi21-z790-scoped-renderbox-physical-20261221.json), [later qualification](evidence/navi21-z790-qualification-20261219.md), [OpenCL/MPSGraph source PR](opencl-mpsgraph/README.md) | **Contributor-reported physical graphics success:** DisplayPort and desktop; scoped RenderBox boot with widgets, live Calendar/Clock icons, iWork and System Settings in the initial check; Metal render/compute readback and Geekbench 7 Metal; OpenCL compile/readback and Geekbench; accelerated OpenGL contexts; H.264/HEVC hardware encode probe frames. FAT/exFAT tests passed; licensed NTFS/extFS volumes mounted. Glass hover/modal flicker persists with Reduce Transparency off; scoped long-uptime stability remains open. His physical MPSGraph patch has complete input, source and installed-hash provenance. The later [ring-sync snapshot](evidence/navi21-z790-ringsync-physical-26b131.json) reportedly boots with HDR active and Geekbench 7 Metal `132,877`; flicker continues, with its degree of change and installed 12/12 hashes still open. |
 | Shared Navi 21 source candidate: RX 6800/6800 XT/6900 XT/6950 XT (effective `73bf`, `73af`, `73a5`) | [Navi 21 stack and offline HAO role](stacks/NAVI21.md), [role procedure and hashes](docs/OFFLINE-EXTENSIONS-ROLES.md), [shared RenderBox source](stacks/NAVI21-SHARED-RENDERBOX.md), [complete compute source](docs/NAVI21-COMPUTE-TRIAL.md) | **Offline HAO role:** twice built and matched in HAO hash scope; `73bf` already matches the donor and missing `73af`/`73a5` PCI personalities are added in the local role. OpenCL reproduced 24/24 and MPSGraph 11/11 separately. Dogansan physically tested his `73bf` RX 6800 XT compute output, with UI artifacts still present. No BootKC or physical `73af`/`73a5` graphics result is claimed. |
 | RX 7000 series, including RX 7700 XT and RX 7800 XT (Navi 32) | [NullMoth RDNA 3 port and RX4Darwin source](stacks/RDNA3.md) | Experimental upstream source; **not HAO-tested**. Navi 32 still has an upstream Vulkan table gap. |
 | RX 9060/9070 families | [RX4Darwin releases and source](stacks/RDNA4.md) | Upstream has its own hardware results; **not HAO-tested**. |

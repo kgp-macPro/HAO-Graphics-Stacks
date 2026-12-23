@@ -23,7 +23,7 @@ data out of reports.
 | Target | Current starting point | First required result | Next optional userspace trial |
 | --- | --- | --- | --- |
 | X299 Radeon VII | [X299 image recipe](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/BUILD.md) and its later physical snapshots | Exact signed X5000 MPSGraph base and corrected scoped RenderBox | [Radeon VII ring-sync](AMD-RINGSYNC-TRIAL.md); physical improvement reported, full flicker correction not claimed |
-| dogansan Z790 RX 6800 XT `73bf` | [Z790 image and EFI](../ports/z790-navi21/BUILD.md), then its reported post-boot chain | Exact physically tested **11-file** shared MPSGraph bundle and scoped `rx6800xt` RenderBox | [RX 6800 XT exact-input ring-sync](AMD-RINGSYNC-TRIAL.md), still awaiting a physical test |
+| dogansan Z790 RX 6800 XT `73bf` | [Z790 image and EFI](../ports/z790-navi21/BUILD.md), then its reported post-boot chain | Exact physically tested **11-file** shared MPSGraph bundle and scoped `rx6800xt` RenderBox | [RX 6800 XT exact-input ring-sync](AMD-RINGSYNC-TRIAL.md) boot reported; HDR active and Geekbench 7 Metal `132,877`, flicker still present; visual improvement and 12/12 installed hashes not yet reported |
 | galisrule RX 6900 XT `73bf` | Identify installed X6000 bundle before selecting a trial | Build and compare the [shared Navi 21 ten-file role](OFFLINE-EXTENSIONS-ROLES.md), or document a different installed stack | [Shared Navi 21 ring-sync](RINGSYNC-FAMILY-BUILD.md) **only if** its input checker passes on the live bundle; do not use the RX 6800 XT overlay by PCI name alone |
 | litemint09 HD 630 / HD 5500 | [Kaby](intel/KABY-COFFEE-COMET.md) / [Broadwell](intel/BROADWELL.md) | Target-specific GPU role, linked BootKC, EFI, accelerated desktop and scoped RenderBox | Four-file [family RenderBox ring-sync update](RINGSYNC-FAMILY-BUILD.md) only after exact input/signature checks; the reported HD 5500 generic software boot does not meet this gate |
 | mnfesq UHD 630 | [Kaby/Coffee/Comet](intel/KABY-COFFEE-COMET.md), selected by effective ID and CPU generation | Same target GPU-role, BootKC, acceleration and scoped RenderBox checks | Same four-file `kaby` ring-sync update if its exact input check passes |
@@ -111,8 +111,10 @@ branch is a different base, even at effective `1002:73bf`.
 
 ## What remains unqualified
 
-Only the Radeon VII ring-sync snapshot has a physical improvement report.
-The RX 6800 XT exact-input candidate and all ten generic AMD/Intel family
-ring-sync outputs remain unbooted on their target GPUs. The family build
+Only the Radeon VII ring-sync snapshot has a physical **improvement** report.
+The RX 6800 XT exact-input candidate has a separate [contributor-reported
+physical boot](../evidence/navi21-z790-ringsync-physical-26b131.json), but no
+reported flicker improvement. All ten generic AMD/Intel family ring-sync
+outputs remain unbooted on their target GPUs. The family build
 records demonstrate offline repeatability and expected HAO file scope,
 not a completed target BootKC, board EFI, acceleration or flicker fix.

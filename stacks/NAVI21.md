@@ -6,7 +6,8 @@ the documented `73bf`, `73af` and `73a5` scope. See the [family build and
 snapshot guide](../docs/RINGSYNC-FAMILY-BUILD.md) and [evidence](../evidence/family-ringsync-offline-26b131.json).
 Dogansan's physically tested RX 6800 XT uses an **eleven-file MPSGraph
 stack** and has a [different exact-input ring-sync candidate](../docs/AMD-RINGSYNC-TRIAL.md).
-Neither new ring-sync candidate has yet been boot-tested on his machine.
+He has [reported booting that separate candidate](../evidence/navi21-z790-ringsync-physical-26b131.json);
+the shared ten-file family candidate remains unbooted.
 
 **Z790 first desktop reached:** Dogansan reports booting the Navi 21 image
 on the ADATA SU630 with visible RX 6800 XT output, Ethernet and working
@@ -42,8 +43,9 @@ Control Center, Terminal and Finder rendering artifacts also remain.
 An [offline-built scoped ring-sync trial](../docs/AMD-RINGSYNC-TRIAL.md)
 adds a three-file Metal driver snapshot overlay **on top of** that exact
 tested MPSGraph bundle. It preserves the MPSGraph helper and the existing
-scoped RenderBox files. Dogansan has not physically tested this new
-ring-sync output, so flicker remains an open result.
+scoped RenderBox files. Dogansan now reports a clean boot, active HDR and
+Geekbench 7 Metal `132,877`; display flicker still occurs. Whether its
+frequency or severity improved remains open.
 The later `navi21-2` image contains the five-bundle userspace overlay and
 has reached a visible desktop. The earlier base-image failure remains in the
 [physical boot history](../ports/z790-navi21/firstboot/PHYSICAL-BOOT-REPORT.md).

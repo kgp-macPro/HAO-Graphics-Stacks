@@ -26,8 +26,10 @@ The two **physical branches** remain distinct: the X299 Radeon VII
 `1002:66af` [ring-sync snapshot](AMD-RINGSYNC-TRIAL.md#radeon-vii-physical-result-december-23)
 shows a strong but incomplete flicker improvement; dogansan's Z790 RX 6800 XT
 `1002:73bf` has the [exact 11-file MPSGraph result](NAVI21-COMPUTE-TRIAL.md)
-and a separate offline [ring-sync overlay](AMD-RINGSYNC-TRIAL.md) that he has
-not boot-tested. Neither result qualifies the shared Navi 21 role or another
+and now a [contributor-reported ring-sync boot](../evidence/navi21-z790-ringsync-physical-26b131.json)
+with HDR active, Geekbench 7 Metal `132,877` and flicker still present. The
+flicker change relative to his previous snapshot and installed 12/12 hashes
+remain unreported. Neither result qualifies the shared Navi 21 role or another
 card. The X299's stable scoped RenderBox files are unchanged by ring-sync.
 
 The family map in [`intel_gpu_families.json`](../tools/intel_gpu_families.json)

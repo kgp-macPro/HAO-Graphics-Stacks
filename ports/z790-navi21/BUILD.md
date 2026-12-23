@@ -98,7 +98,7 @@ tests explicitly.
 | 4. Assemble a new 100 GiB file image and matching EFI | **Reported complete for `navi21-2`, including the separate read-only audit.** | Rebuilt BootKC and image-specific EFI binding, CryptexFixup, `-crypt_force_avx`, `-v` and no `-radvesa`; installed bundle files, signatures, compiler pairing, EFI and image hashes checked offline. |
 | 5. Transfer and boot on the dedicated ADATA SU630 | **Transfer, readback and first desktop reported complete.** The Language Chooser and storage-isolation trials preceded the successful boot. | Keep the ADATA image and edited EFI unchanged as the working baseline. |
 | 6. Qualify Navi 21 and restore desktop functions | **Physical RX 6800 XT desktop, Metal readback, OpenCL, complete 11-file shared MPSGraph trial and scoped RenderBox boot reported.** Finder navigation, icons, Control Center, widgets and menu bar graphics work in later snapshots; Glass hover/modal flicker remains with Reduce Transparency off. | Follow the [post-boot plan](POST-BOOT.md), the [RenderBox trial](RENDERBOX-TRIAL.md), and the [compute trial](../../docs/NAVI21-COMPUTE-TRIAL.md) on the booted Golden Gate system. Long-uptime responsiveness of scoped XID `41850` remains under test. |
-| 7. Optional exact RX 6800 XT ring-sync snapshot | **Offline built twice; physical Z790 test pending.** This is a new post-boot trial, not part of the `navi21-2` image or any reported ADATA snapshot. | Follow [Step 7 below](#step-7-optional-rx-6800-xt-metal-ring-sync-trial) only after the installed MPSGraph bundle passes its 11/11 input check and the previous scoped RenderBox snapshot remains bootable. |
+| 7. Optional exact RX 6800 XT ring-sync snapshot | **Offline built twice; physical Z790 boot reported by dogansan.** New snapshot `com.apple.bless.C77BCD84-6A51-458C-9DBC-AE3F9FF912CD` booted with HDR active and Geekbench 7 Metal `132,877`; display flicker remains. [Report and limits](../../evidence/navi21-z790-ringsync-physical-26b131.json). | Follow [Step 7 below](#step-7-optional-rx-6800-xt-metal-ring-sync-trial) only after the installed MPSGraph bundle passes its 11/11 input check. The public report does not yet include a flicker comparison or installed 12/12 output hashes. |
 
 This table is the gate order. A successful intermediate command does not
 authorize the next disk operation. The initial X299 Radeon VII image included
@@ -434,6 +434,12 @@ the X299 Radeon VII RenderBox fixes are reference evidence, not automatic
 Z790 patches.
 
 ## Step 7: optional RX 6800 XT Metal ring-sync trial
+
+**Physical update:** dogansan [reports a clean boot](../../evidence/navi21-z790-ringsync-physical-26b131.json)
+of this trial on his Z790, with HDR active and Geekbench 7 Metal `132,877`.
+Flicker still occurs. The report does not yet establish a visual improvement
+or document the post-boot 12/12 installed-file and signature checks. Keep the
+input, dry-run, fallback and output gates below for any new installation.
 
 This step is the same for a **freshly built Z790** after Steps 1–6 and an
 **already installed Z790** that has the exact tested MPSGraph stack. The
