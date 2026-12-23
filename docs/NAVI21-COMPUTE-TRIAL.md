@@ -98,6 +98,71 @@ result is a complete, signed 11-file MPSGraph bundle with its own matching
 manifest, independent of dogansan's backup. The physical success claim is
 limited to the exact 11-file output tested on dogansan's RX 6800 XT.
 
+## Recreate the pinned donor tree and cache from a local installer
+
+If the `25G342` OS cache was cleaned up, regenerate it and a **complete**
+Tahoe donor tree from your own checked `InstallAssistant-25G342.pkg`. This
+direct HAO unpack route uses the pinned Patcher source
+`b3367205d7244fb4289a186cb487fea3f3a40235`; it does **not** use
+`pipeline/make-on-mac`, a hardware-profile `release.json` or an image assembly.
+The OpenCL builder needs on-disk files under both `OpenCL.framework` and
+`OpenGL.framework`, plus two LaunchAgents, so a minimal Intel donor role is
+not a sufficient `--donor-root`. HAO's full
+[installer unpacker](https://github.com/lythka/hao-patcher/blob/b3367205d7244fb4289a186cb487fea3f3a40235/pipeline/unpack/README.md)
+supplies those files under `tree/` and retains the rebuilt x86_64 OS cryptex
+under `out/`. Use a new output directory with enough free space for the
+unpacker's dry-run plan. These steps do not change the live Golden Gate System:
+
+```sh
+hao="$HOME/hao-patcher"                        # pinned HAO Patcher checkout
+pkg="$HOME/Downloads/InstallAssistant-25G342.pkg" # change to your real path
+unpack="$HOME/tahoe-25G342-compute-unpack-1"    # new, empty output directory
+(
+  set -e
+  cd "$hao"
+  test "$(git rev-parse HEAD)" = b3367205d7244fb4289a186cb487fea3f3a40235
+  git diff --exit-code -- pipeline/unpack
+  printf '%s  %s\n' 3d9551b7a18c1fa2f86e7002a132ec3db34d7915fa842cb1e890480b51be4ef3 "$pkg" | shasum -a 256 -c -
+  python3.14 -I pipeline/unpack/unpack-installer --dry-run "$pkg" "$unpack"
+  python3.14 -I pipeline/unpack/unpack-installer "$pkg" "$unpack"
+)
+```
+
+The unpacker verifies the package contents against Apple's manifests and
+leaves the full System payload under `"$unpack/tree"`. Keep its default
+x86_64 cryptex reconstruction enabled. Copy the cache family from the
+verified, read-only cryptex mount into a separate local folder:
+
+```sh
+cache="$unpack/os-cache"
+cryptex_mount="$unpack/cryptex-mount"
+(
+  set -e
+  mkdir -p "$cache" "$cryptex_mount"
+  hdiutil attach -readonly -nobrowse -noverify -owners on \
+    -mountpoint "$cryptex_mount" -imagekey diskimage-class=CRawDiskImage \
+    "$unpack/out/cryptex-system-x86_64.img"
+  trap 'hdiutil detach "$cryptex_mount" >/dev/null' EXIT
+  cp "$cryptex_mount/System/Library/dyld/dyld_shared_cache_x86_64h"* "$cache/"
+  cp "$cryptex_mount/System/Library/CoreServices/SystemVersion.plist" "$cache/"
+)
+(
+  set -e
+  printf '%s  %s\n' 70f759a58b6ada3ebeef6ab40c22a50100a534d01b67439f4feca18fd1098e8b "$cache/dyld_shared_cache_x86_64h" | shasum -a 256 -c -
+  test "$(plutil -extract ProductBuildVersion raw -o - "$cache/SystemVersion.plist")" = 25G342
+  test -f "$unpack/tree/System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/3425AMD/CVMCompiler"
+  test -f "$unpack/tree/System/Library/Frameworks/OpenCL.framework/Versions/A/Libraries/AMDil.dylib"
+  test -f "$unpack/tree/System/Library/LaunchAgents/com.apple.cvmsCompAgent3425AMD_x86_64.plist"
+  test -f "$unpack/tree/System/Library/LaunchAgents/com.apple.cvmsCompAgent3425AMD_x86_64_1.plist"
+  printf 'PASS: pinned cache and complete OpenCL donor inputs\n'
+)
+```
+
+Use `donor="$unpack/tree"` and `cache="$unpack/os-cache"` in the OpenCL
+commands below. MPSGraph needs the same cache and the separately checked,
+signed X6000 input bundle already installed on the test system. Both
+candidate builders still enforce their own pinned input and output checks.
+
 ## Build from your own matching Apple inputs
 
 Run the commands on a development or test installation. The chosen output
@@ -113,8 +178,8 @@ post-boot OpenCL or MPSGraph trial.
 ```sh
 gfx="$HOME/HAO-Graphics-Stacks"      # your checkout
 hao="$HOME/hao-patcher"               # pinned HAO Patcher checkout
-donor="$HOME/tahoe-25G342-root"       # your complete 25G342 System donor root
-cache="$HOME/tahoe-25G342-cache"      # contains dyld_shared_cache_x86_64h and SystemVersion.plist
+donor="${donor:-$HOME/tahoe-25G342-root}"  # use unpack/tree if set above
+cache="${cache:-$HOME/tahoe-25G342-cache}" # use unpack/os-cache if set above
 py=/usr/local/lib/hao/python/bin/python3.12
 opencl="$HOME/navi21-shared-opencl-1" # new directory
 
