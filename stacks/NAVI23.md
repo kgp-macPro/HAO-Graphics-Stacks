@@ -63,6 +63,13 @@ VideoToolbox. Any HAO image and EFI must be built and checked for the target
 machine. The separate [Z790 build](../ports/z790-navi21/BUILD.md) is a
 reference for workflow, not a universal installer.
 
+Before a **first physical setup boot**, follow the
+[first-setup preflight](../docs/FRESH-BUILD-AND-SNAPSHOT-ROUTES.md#first-physical-setup-boot):
+check `prev-lang:kbd` in the EFI actually used, and temporarily isolate
+additional Windows/Linux drives and FAT16/FAT32/exFAT **data** volumes. Keep
+the target's FAT EFI connected. The X299 and Z790 first-boot observations
+motivate this check; neither proves it will bring a Navi 23 display online.
+
 ## `73ff` offline HAO extensions role
 
 The [eight-role procedure](../docs/OFFLINE-EXTENSIONS-ROLES.md) builds a local

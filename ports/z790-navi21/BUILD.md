@@ -12,6 +12,18 @@ For a different GPU or an existing installation, start with the
 [fresh-build and snapshot route map](../../docs/FRESH-BUILD-AND-SNAPSHOT-ROUTES.md)
 before using this Z790-specific sequence.
 
+**First-setup preflight for a newly built image:** verify that the EFI
+actually used has no `prev-lang:kbd` in OpenCore `NVRAM/Add` and has it once
+in `NVRAM/Delete` under Apple GUID
+`7C436110-AB2A-4BBB-A880-FE41995C9F82`. Validate that config with the
+matching `ocvalidate`. Temporarily disconnect or firmware-disable other
+Windows/Linux drives and additional FAT16/FAT32/exFAT **data** volumes for
+the first Setup Assistant boot, where possible. Keep the Golden Gate target
+and its FAT EFI connected; reconnect other drives after setup. See the
+[exact EFI trial](firstboot/LANGUAGE-CHOOSER-EFI-TRIAL.md) and
+[physical boot report](firstboot/PHYSICAL-BOOT-REPORT.md) for what was
+observed and what remains unproven for other boards.
+
 **Current state:** dogansan completed Steps 2–5 on Tahoe. The full 100 GiB
 `navi21-2` [file image and EFI](firstboot/final-evidence-reported-navi21-20261218.json)
 and the separate [read-only installed-bundle audit](firstboot/navi21-image-audit-reported-20261218.json)

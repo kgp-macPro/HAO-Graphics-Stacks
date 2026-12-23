@@ -10,6 +10,21 @@ the [Z790/RX 6800 XT build](../ports/z790-navi21/BUILD.md), the
 hash locks make offline candidates reproducible; an unknown board's EFI,
 final BootKC and physical GPU behavior require separate target work.
 
+## First physical setup boot
+
+Before the first physical setup boot, inspect the OpenCore EFI that will
+actually boot the target. Under Apple NVRAM GUID
+`7C436110-AB2A-4BBB-A880-FE41995C9F82`, `prev-lang:kbd` must be absent
+from `NVRAM/Add` and present once in `NVRAM/Delete`; validate the edited
+config with the matching `ocvalidate`. For the first Setup Assistant attempt,
+disconnect or firmware-disable additional Windows and Linux drives and any
+additional drives or external media with FAT16, FAT32 or exFAT **data** volumes
+where possible. Keep the Golden Gate target and its FAT EFI partition
+connected. Reconnect other drives after setup. These are first-setup controls
+from the [X299 first-boot record](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/FIRST-BOOT.md)
+and [Z790 physical trial](../ports/z790-navi21/firstboot/PHYSICAL-BOOT-REPORT.md);
+they do not by themselves establish that a GPU brings a display online.
+
 ## First identify the installed or intended base
 
 Record `sw_vers -buildVersion`, the physical GPU and effective PCI ID (after
