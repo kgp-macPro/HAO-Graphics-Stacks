@@ -17,7 +17,8 @@ to enter [`tested/`](../tested/README.md), use the exact-machine evidence in
 | Kaby / Coffee / Comet HD / UHD / Iris Plus | [Kaby/Coffee/Comet](../docs/intel/KABY-COFFEE-COMET.md) | GPU/RenderBox reproduced; Intel BootKC and exact-package hardware test open |
 | Ice Lake Iris Plus G4/G7 | [Ice Lake](../docs/intel/ICE-LAKE.md) | GPU/RenderBox reproduced for the five paired G4/G7 IDs; target EFI, BootKC and hardware test open. G1 excluded. |
 
-UHD 770 (`4680`, `a780`) and Z890 Arrow Lake `7d67` are
+UHD 770 (`4680`, `a780`) and Z890 Core Ultra 200S / 200S Plus (with a
+documented `7d67` configuration) are
 [indexed research targets](../docs/intel/XE-FRONTIER.md), not additional
 HAO-built stacks. Each needs its own pinned upstream implementation and
 hardware qualification.

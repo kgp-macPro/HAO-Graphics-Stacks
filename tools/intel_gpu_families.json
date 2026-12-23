@@ -103,9 +103,10 @@
       "source_route": "https://github.com/b00t0x/WhateverXe",
       "status": "upstream research only; no HAO 26B131 source candidate, RenderBox overlay or extensions role"
     },
-    "arrowlake-7d67": {
+    "core-ultra-200s-plus": {
       "pci_ids": ["8086:7d67"],
       "platforms": ["Z890"],
+      "product_family": "Intel Core Ultra 200S / 200S Plus",
       "source_route": "https://github.com/watchthelight-labs/WTLIntelGfx",
       "status": "upstream research only; desktop probe stages are not a HAO iGPU display or Metal result"
     }

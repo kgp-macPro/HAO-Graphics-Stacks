@@ -85,6 +85,9 @@ physical results remain separate. This report is a successful physical boot
 and a reported physical graphics qualification for one RX 6800 XT. The
 [optional shared Navi 21 compute trial](docs/NAVI21-COMPUTE-TRIAL.md) uses
 the PR source but has only been checked offline for other Navi 21 IDs.
+The [RX 6800 XT and Radeon VII ring-sync flicker trial](docs/AMD-RINGSYNC-TRIAL.md)
+is an offline-built, three-file snapshot candidate; it has **no physical
+flicker result yet** and leaves scoped RenderBox unchanged.
 
 For maintenance and contributions, see [UPDATING](UPDATING.md) and
 [CONTRIBUTING](CONTRIBUTING.md). Every PR receives an offline manifest, licence
@@ -121,6 +124,9 @@ shared MPSGraph helper has a physical result on dogansan's RX 6800 XT
 11 workloads. Its other Navi 21 IDs remain untested. The remaining UI
 artifacts are documented. This is not a complete bootable
 GPU installation or board EFI.
+The new [ring-sync trial](docs/AMD-RINGSYNC-TRIAL.md) builds on the exact
+tested RX 6800 XT MPSGraph bundle and separately on the current Radeon VII
+bundle; neither ring-sync variant is physically qualified yet.
 
 | GPU | Source and implementation | HAO Golden Gate result |
 | --- | --- | --- |
@@ -139,7 +145,7 @@ GPU installation or board EFI.
 | Intel Skylake HD 515/520/530, Iris 540/550/Pro 580 | [Source candidate, HAO role and test guide](docs/intel/SKYLAKE.md) | **Offline GPU, HAO role and separate RenderBox reproduced;** target EFI, BootKC and hardware test open. HD 510 excluded. |
 | Intel Kaby/Coffee/Comet HD 615/620/630, Iris Plus 640/645/650/655, UHD 617/620/630 | [Source candidate, HAO role and test guide](docs/intel/KABY-COFFEE-COMET.md) | **Offline GPU, HAO role and separate RenderBox reproduced.** Litemint09 separately reports an HD 630 visible desktop; exact-package Metal readback remains open. HD 610/UHD 610 excluded. |
 | Intel Ice Lake Iris Plus G4/G7 (`8a5a`, `8a5c`, `8a51`, `8a52`, `8a53`) | [Source candidate, HAO role and test guide](docs/intel/ICE-LAKE.md) | **Offline GPU, HAO role and separate RenderBox reproduced;** target EFI, BootKC and hardware test open. G1 excluded. |
-| Intel UHD 770 (`4680`, `a780`), Arrow Lake `7d67` | [Local research registry](docs/intel/XE-FRONTIER.md) | **No HAO driver package or physical qualification yet.** External source routes require separate integration. |
+| Intel UHD 770 (`4680`, `a780`), Core Ultra 200S / 200S Plus (`7d67` documented) | [Local research registry](docs/intel/XE-FRONTIER.md) | **No HAO driver package or physical qualification yet.** External source routes require separate integration. |
 
 The table is an index, not an interchangeable driver or EFI list. The next
 section points to the appropriate build or test path for each group.

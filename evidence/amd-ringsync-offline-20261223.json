@@ -1,0 +1,60 @@
+{
+  "status": "offline only; no physical flicker test",
+  "host": "Intel X299, x86_64",
+  "target_build": "26B131",
+  "toolchain": {
+    "clang": "Apple clang version 21.0.0 (clang-2100.1.1.101)",
+    "sdk": "macOS 26.5",
+    "xcode": "26.5 (17F42)",
+    "hao_editor_sha256": "dd9d2f11bcd449f855adebdd12afdf21418c78a59095e011a96e2deeff9a40ac"
+  },
+  "source": {
+    "comment": "https://github.com/nullmoth/liberator/issues/88#issuecomment-7957288840",
+    "community_kit_zip_sha256": "9435046bc7a58896e4d36b0714c7e827361301282b56ff7cba39aec9b3f96e0f",
+    "license": "PolyForm Noncommercial 1.0.0; source and derived binaries kept local"
+  },
+  "method": "Strict 11-file input hash check, source/headers/license pins, local clang build, weak-load injection, three-part ad-hoc signing, independent second build, HAO --installer --root apply into disposable tree, strict bundle signature check",
+  "snapshot_status": "HAO --installer --live path inspected in source; read-only Radeon VII --live --dry-run on physical X299 reported exactly three intended writes (and the expected not-root warning); no live snapshot applied",
+  "renderbox_scope": "No RenderBox, rbfix, shader, EFI or BootKC file in either overlay",
+  "x299_renderbox_read_only_baseline_sha256": {
+    "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox": "5069067b4d75ba1c4abb4f159ea4b7dd3369bf0a07bd0e6d1837c8403791a9bb",
+    "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib": "5cc11bf5a0fd3907535e42e7cd82e7e94c9041e4ae08fffcf09c0d65e63bb20f",
+    "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources": "9b931fe2061e87107f2e91f72be486501ac0c35c3ec7c4f0061099c601b59d1f"
+  },
+  "targets": {
+    "rx6800xt": {
+      "pci_id": "1002:73bf",
+      "input_reference": "evidence/navi21-shared-mpsgraph-physical-20261220.json",
+      "input_file_count": 11,
+      "input_driver_sha256": "9f791003efaeacac97f621f43d151f062f25493f659e225ac7f930d34695a64b",
+      "derived_source_sha256": "0bc4c7e34b762f43962175f1b4e159072d6ff3ca67539f49b28acd6d25d73e3c",
+      "overlay_manifest_sha256": "72e9e9bbedbdbecc16080951244e861ccc359ab18078573bedd5e33bf0af3019",
+      "output_file_count": 12,
+      "output_sha256": {
+        "Contents/Frameworks/libHAORingSync.dylib": "418ed36a3bc4d6e41064d048d0d6256dc103842efbaa334eac341c78f8e702cf",
+        "Contents/MacOS/AMDRadeonX6000MTLDriver": "16b559cbd9e35ef1df44895828987ace842c691d7e9f9fc19ff0a39ea0529fdd",
+        "Contents/_CodeSignature/CodeResources": "f7adde11301fec772cb763536e8f482d024678489b5e49c07ef72df2202e10b9"
+      },
+      "independent_rebuild": "all output file hashes and manifest match",
+      "hao_root_apply": "3 written, 0 attributes, 0 unchanged; strict codesign passed",
+      "hardware": "No test of this ring-sync candidate on RX 6800 XT"
+    },
+    "radeonvii": {
+      "pci_id": "1002:66af",
+      "input_reference": "HAO-X299 evidence/radeon-mpsgraph-26B131.json plus evidence/vega20-overlay-sha256.json",
+      "input_file_count": 11,
+      "input_driver_sha256": "24eb70cd84e810f1526bb8e2687189164884aa2cfeb4077b5b7b841347dd6e08",
+      "derived_source_sha256": "4d7bfeb5e87c45c0806f6ca61765e5b096557f3d25068676b9cfc7c182e73f06",
+      "overlay_manifest_sha256": "51048d1e5965174f33fd51905ebe5b29b183844f1c59cab427dda73cc240f54f",
+      "output_file_count": 12,
+      "output_sha256": {
+        "Contents/Frameworks/libHAORingSync.dylib": "cf8a7749d65289b0ad186bcb1d39000d80c7904f8d759e67d3af2b1d1e4c3b0e",
+        "Contents/MacOS/AMDRadeonX5000MTLDriver": "34374c2b031e48c3a27c6084678df10dfabb48d3b90c7fe4d82fccd087e9ab29",
+        "Contents/_CodeSignature/CodeResources": "e3096cc07f4e0d20b303f8f70994e51b6d8bb12090ab0fb83208933e34eb4ac8"
+      },
+      "independent_rebuild": "all output file hashes and manifest match",
+      "hao_root_apply": "3 written, 0 attributes, 0 unchanged; strict codesign passed",
+      "hardware": "No test of this ring-sync candidate on Radeon VII"
+    }
+  }
+}

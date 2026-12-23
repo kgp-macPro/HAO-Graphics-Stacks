@@ -75,6 +75,11 @@ image. XIDs `474`, `7214`, `8304` and `10314` were preserved when XID
 | Shared Navi 21 MPSGraph source output | XID `31866`; all 11 bundle hashes match the independent source build, Metal render/compute readback passed, Geekbench 7 Metal completed all 11 workloads | Dock, Control Center, Terminal and Finder visual artifacts remain; other Navi 21 IDs and long uptime are untested |
 | Scoped RX 6800 XT RenderBox status profile | XID `41850`; three RenderBox files updated, shader resource and X6000 Metal driver untouched; DisplayPort, widgets, live icons, iWork and System Settings passed initial check | Glass hover/modal flicker persists with Reduce Transparency off; long-uptime responsiveness pending; no result for shared Navi 21 profile |
 
+A later [three-file ring-sync source trial](../../docs/AMD-RINGSYNC-TRIAL.md)
+has been built twice offline against the exact 11-file MPSGraph bundle and
+checked with HAO on a disposable System tree. It has **not** been installed
+on this Z790 or reported by dogansan; it is not part of any XID above.
+
 For the desktop trial, dogansan used an Apple-signed Tahoe **25G342**
 `iconservicesagent` (SHA-256
 `56f6dcb532ad166f918378b2acbb7c227dc86b666bab4ca0233d69ec7cca80dd`)

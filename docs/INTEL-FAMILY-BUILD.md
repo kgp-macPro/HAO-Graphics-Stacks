@@ -35,7 +35,7 @@ on every listed device. The [machine-readable family map](../tools/intel_gpu_fam
 records the boundaries. HD 510, HD 610, UHD 610 and other unsupported GT1
 variants have no supported profile or RenderBox activation entry. Ice Lake
 G1/GT1 (`8a5b`, `8a5d`, `8a70`, `8a71`) is likewise excluded. UHD 770 and
-Arrow Lake `7d67` are [separate research targets](intel/XE-FRONTIER.md), not
+Core Ultra 200S / 200S Plus are [separate research targets](intel/XE-FRONTIER.md), not
 additional built packages.
 
 PCI IDs, connector maps, `AAPL,ig-platform-id`, memory reservation, laptop

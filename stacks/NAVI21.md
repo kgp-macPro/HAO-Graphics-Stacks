@@ -31,6 +31,11 @@ MPSGraph bundle without dogansan's backup. Dogansan physically tested the
 exact 11-file output on his RX 6800 XT, passing Metal readback and all 11
 Geekbench 7 Metal workloads. Other Navi 21 IDs remain untested; his Dock,
 Control Center, Terminal and Finder rendering artifacts also remain.
+An [offline-built scoped ring-sync trial](../docs/AMD-RINGSYNC-TRIAL.md)
+adds a three-file Metal driver snapshot overlay **on top of** that exact
+tested MPSGraph bundle. It preserves the MPSGraph helper and the existing
+scoped RenderBox files. Dogansan has not physically tested this new
+ring-sync output, so flicker remains an open result.
 The later `navi21-2` image contains the five-bundle userspace overlay and
 has reached a visible desktop. The earlier base-image failure remains in the
 [physical boot history](../ports/z790-navi21/firstboot/PHYSICAL-BOOT-REPORT.md).

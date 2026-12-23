@@ -1,0 +1,186 @@
+# Scoped Metal ring-sync trial for RX 6800 XT and Radeon VII
+
+**Status: offline builds only. Neither candidate has a physical flicker result.**
+The RX 6800 XT target is Golden Gate `26B131`, effective `1002:73bf`, with
+the exact [physically tested 11-file shared Navi 21 MPSGraph bundle](NAVI21-COMPUTE-TRIAL.md).
+The Radeon VII target is the owner's Golden Gate `26B131` X299,
+`1002:66af`, with the exact installed X5000 MPSGraph bundle recorded in
+[HAO-X299 evidence](https://github.com/kgp-macPro/HAO-X299/blob/main/evidence/radeon-mpsgraph-26B131.json).
+Other Navi 21 IDs, Navi 23 and other GFX9 cards are outside these builds.
+
+The trigger for this experiment is the dual `CoreDisplay Scanout` and
+`CoreDisplay Assembly` frame tracking in the [Liberator Community Kit
+published in issue 88](https://github.com/nullmoth/liberator/issues/88#issuecomment-7957288840).
+That report concerns a physical RX 6600 XT running Liberator on `26C62`.
+Its sanitized source compiled, but the rebuilt libraries and sanitized EFI
+were **not** boot-tested by its author; no HAO or RX 6800 XT result was
+reported. These HAO adapters change only the WindowServer Metal path. The
+RX 6800 XT adapter uses GFX10 render and command queue hooks. The Radeon
+VII adapter uses GFX9 render and commit hooks **without** enabling the X299
+one-queue hook, which was disabled in the existing X299 integration.
+Neither adapter changes RenderBox, its scoped helper, shader resources,
+EFI or BootKC.
+The read-only X299 baseline still has the scoped helper hash
+`5cc11bf5…` from the [December 20 stability fix](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/DECEMBER-20-SCOPED-RENDERBOX.md);
+the full three-file baseline hashes are in the evidence below.
+
+The upstream Kit is licensed under **PolyForm Noncommercial 1.0.0**. Its
+source, embedded metallib and derived local helper must retain that
+license. This MIT repository contains the two staging scripts and hash-only
+evidence, not Kit source, derived source, the helper, or Apple binaries.
+Obtain the Kit from the linked comment and inspect its license before use.
+The ZIP tested here had SHA-256
+`9435046bc7a58896e4d36b0714c7e827361301282b56ff7cba39aec9b3f96e0f`.
+The scripts pin the five source, header and license file hashes and reject
+different inputs.
+
+## Build on an Intel Mac
+
+Use the Golden Gate `26B131` Mac with Xcode 26.5's x86_64 clang and SDK,
+HAO Patcher containing the checked load-command editor, and an extracted
+Kit. The local X299 build used Xcode's 26.5 SDK; its separate Command Line
+Tools 27.2 SDK could not link because its `.tbd` files contained an
+architecture that the installed clang did not recognize. Set `kit`, `hao`,
+`clang` and `sdk` to the corresponding **local** paths. Apple files and
+derived Kit files must go into a new local build directory, not Git.
+
+For dogansan's RX 6800 XT, the **currently installed** MTL bundle must
+match all 11 hashes of the shared MPSGraph physical reference. The stager
+checks every file and the strict bundle signature; it will refuse an older
+`navi21-2` driver, a different signature, or any extra or missing file.
+
+```sh
+gfx="$HOME/HAO-Graphics-Stacks"
+hao="$HOME/hao-patcher"
+kit="$HOME/Golden-Gate-27.3-Community-Kit-26C62"
+clang="/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang"
+sdk="/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk"
+py="/usr/local/lib/hao/python/bin/python3.12"
+bundle=/System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle
+out="$HOME/rx6800xt-ringsync-trial-1" # must not exist
+
+sw_vers -buildVersion
+"$py" -I -B "$gfx/tools/stage_rx6800xt_ringsync_trial.py" \
+  --kit "$kit" --bundle "$bundle" --hao "$hao" \
+  --clang "$clang" --sdk "$sdk" --out "$out"
+"$py" -I -B "$gfx/tools/check_ringsync_bundle.py" \
+  --record "$out/source-record.json" --bundle "$bundle" --which input
+cat "$out/overlay/manifest.json"
+```
+
+The Radeon VII path requires the **exact** X299 bundle recorded above and
+the current public HAO-X299 checkout next to this Graphics Stacks checkout.
+The source build pins the full 11-file bundle by combining the stock Vega
+role hashes with the three physically observed MPSGraph hashes.
+
+```sh
+x299="$HOME/HAO-X299" # current public checkout
+bundle=/System/Library/Extensions/AMDRadeonX5000MTLDriver.bundle
+out="$HOME/radeonvii-ringsync-trial-1" # must not exist
+"$py" -I -B "$gfx/tools/stage_radeonvii_ringsync_trial.py" \
+  --kit "$kit" --bundle "$bundle" --hao "$hao" --x299 "$x299" \
+  --clang "$clang" --sdk "$sdk" --out "$out"
+"$py" -I -B "$gfx/tools/check_ringsync_bundle.py" \
+  --record "$out/source-record.json" --bundle "$bundle" --which input
+cat "$out/overlay/manifest.json"
+```
+
+Both outputs contain a complete locally signed bundle for verification and
+an **installer-phase, three-file** HAO overlay: the MTL driver, its new
+`libHAORingSync.dylib`, and bundle `CodeResources`. The pre-existing
+`libHAOMPSGraphHeap.dylib` stays byte-identical and remains a weak
+dependency. **The MPSGraph overlay must not be re-applied separately** when
+the exact 11-file input check passes; doing so afterward would overwrite
+the ring-sync driver and its signature.
+
+## Offline result and hash locks
+
+Each target was built twice in separate directories on an Intel X299.
+Complete output-file hash maps and manifests matched within each pair.
+The HAO tool wrote exactly three files into a disposable local System tree
+in `--installer --root` mode; strict bundle-signature verification passed
+afterward. A **read-only** `--installer --live --dry-run` on the owner's
+physical X299 also reported exactly the three intended Radeon VII paths;
+it warned that a real apply would require root. No live snapshot was made.
+The complete [hash-only evidence](../evidence/amd-ringsync-offline-20261223.json)
+records both inputs and results. The output hashes below are a useful check
+of the toolchain and exact inputs; a different compiler or signature may
+give different output bytes and must be investigated before a physical test.
+
+| Target | Overlay manifest SHA-256 | New helper SHA-256 | New driver SHA-256 |
+| --- | --- | --- | --- |
+| RX 6800 XT | `72e9e9bbedbdbecc16080951244e861ccc359ab18078573bedd5e33bf0af3019` | `418ed36a3bc4d6e41064d048d0d6256dc103842efbaa334eac341c78f8e702cf` | `16b559cbd9e35ef1df44895828987ace842c691d7e9f9fc19ff0a39ea0529fdd` |
+| Radeon VII | `51048d1e5965174f33fd51905ebe5b29b183844f1c59cab427dda73cc240f54f` | `cf8a7749d65289b0ad186bcb1d39000d80c7904f8d759e67d3af2b1d1e4c3b0e` | `34374c2b031e48c3a27c6084678df10dfabb48d3b90c7fe4d82fccd087e9ab29` |
+
+## Snapshot trial on a dedicated test installation
+
+HAO's ordinary `patch --live` classifier conservatively defers **all**
+paths under `System/Library/Extensions`, including this userspace `.bundle`.
+The overlay therefore declares the installer phase. The checked HAO code
+accepts `--installer --live`, which bypasses that blanket classification
+while using the same read-write System mount, transactional backup and new
+boot snapshot. This combination has been exercised with `--root` on disposable
+trees and as a read-only `--live --dry-run` on the X299, but **not applied**
+on dogansan's machine or on the owner's production X299. It does not
+link a BootKC. The builders do not edit SIP, AMFI, OpenCore security settings
+or any boot policy. Do not apply this mode to a kernel `.kext` by analogy.
+
+Keep the current bootable snapshot as fallback. Verify the base input with
+the read-only checker above and record the current snapshot and the three
+scoped RenderBox file hashes. Then run the HAO dry run on the **target** Mac:
+
+```sh
+diskutil apfs listSnapshots /
+sudo "$py" -I "$hao/tools/hao/hao" patch "$out/overlay" \
+  --installer --live --dry-run --i-have-a-backup --show
+```
+
+It must report exactly three writes under the intended `X5000` or `X6000`
+MTL bundle and no RenderBox or kernel path. If it reports a different plan,
+stop. On a dedicated test installation with a known rollback route, create
+the new System snapshot and **reboot before testing**:
+
+```sh
+sudo "$py" -I "$hao/tools/hao/hao" patch "$out/overlay" \
+  --installer --live --i-have-a-backup --show
+```
+
+Record the `hao-...` patch ID, new snapshot name and XID. After boot, check
+the active snapshot and exact installed output. The currently running
+WindowServer must have restarted in the new boot to load the driver; an
+in-place test before reboot has no value.
+
+```sh
+diskutil apfs listSnapshots /
+"$py" -I -B "$gfx/tools/check_ringsync_bundle.py" \
+  --record "$out/source-record.json" --bundle "$bundle" --which output
+```
+
+If the new snapshot cannot boot or the UI regresses, select the previously
+recorded known-good snapshot from recovery. For a booted, functioning test
+system, HAO documents its newest-patch revert route as
+`sudo "$py" -I "$hao/tools/hao/hao" patch --revert --live --i-have-a-backup`;
+verify the selected snapshot and patch record before using it. Do not
+overwrite the known-good RenderBox snapshot.
+
+## Physical qualification to request from each tester
+
+1. Report the exact GPU, effective PCI ID, OS build, active snapshot XID,
+   installed 12/12 file check, RenderBox file hashes and `codesign` result.
+2. With **Reduce Transparency off**, capture the prior flicker and repeat
+   the same actions after reboot. On RX 6800 XT, exercise Dock hover,
+   Control Center, Terminal hover and Finder; on Radeon VII, repeatedly
+   open Spotlight and AppleMonitorCenter. Provide a macOS screenshot and a
+   phone photo or video when the artifact appears or is absent.
+3. Check DisplayPort output, Finder/Dock, widgets, dynamic icons, first
+   login clock, iWork and iCloud Settings against the prior RenderBox
+   snapshot. A ring-sync result does not itself qualify RenderBox.
+4. Repeat Metal render/compute readback, MPSGraph workloads, Geekbench 7
+   Metal and the existing OpenCL probes; report the 11 workload outcomes
+   on RX 6800 XT. Record crashes, GPU resets, WindowServer errors and
+   responsiveness across several reboots and an extended uptime run.
+
+Only a physical result for the **exact installed output** can move either
+candidate from offline to tested. A flicker improvement must be attributed
+to the observed target and trigger, not automatically to other GPUs or all
+Glass surfaces.

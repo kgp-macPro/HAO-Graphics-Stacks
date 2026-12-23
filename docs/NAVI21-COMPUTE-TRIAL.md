@@ -150,16 +150,24 @@ script creates neither a snapshot nor an installed patch. On a booted
 
 ```sh
 sudo "$py" -I "$hao/tools/hao/hao" patch "$mps/overlay" \
-  --live --dry-run --i-have-a-backup
+  --installer --live --dry-run --i-have-a-backup
 ```
 
-Only after that plan lists the intended MTL bundle files, apply the overlay
+HAO's default live classifier defers every path under
+`System/Library/Extensions`, including this userspace Metal `.bundle`.
+`--installer --live` selects those files while retaining the live System
+snapshot backend; it does not itself link a BootKC. The combined mode was
+checked in HAO source and exercised with `--installer --root` on a disposable
+System tree. A new [ring-sync trial](AMD-RINGSYNC-TRIAL.md) uses the same
+three-file snapshot route on top of the exact physically tested MPSGraph
+bundle. Only after the target Mac's dry-run plan lists the intended MTL
+bundle files, apply the overlay
 as a new, recoverable System snapshot and reboot into it. This is a
 post-install test; it does not rebuild or write the installation image:
 
 ```sh
 sudo "$py" -I "$hao/tools/hao/hao" patch "$mps/overlay" \
-  --live --i-have-a-backup
+  --installer --live --i-have-a-backup
 ```
 
 Keep OpenCL and MPSGraph in separate snapshots so their results remain
