@@ -46,9 +46,10 @@ MPSGraph readback, and a completed Geekbench 7.1.0 Metal run scoring
 EFI. Galisrule then [reported a separate 24-file OpenCL snapshot](../evidence/navi21-rx6900xt-opencl-physical-20261223.json)
 with 24/24 installed hashes, 1,024-word readback and Geekbench 7.1.0 OpenCL
 `121,447` after an earlier score of zero. Metal's installed 11/11 hashes and
-strict signature remained valid, but Geekbench Metal has not yet been rerun
-on the combined snapshot. Ring-sync remains separate; the earlier desktop
-flicker persists, and was not rechecked after OpenCL. A matching
+strict signature remained valid. A subsequent Geekbench 7.1.0 Metal rerun
+on the combined XID `203970` completed all 11 workloads at `136,904`.
+Ring-sync remains separate; desktop flicker was reported about the same
+without a controlled same-trigger comparison. A matching
 [RX 6900 XT ring-sync overlay](../evidence/navi21-rx6900xt-ringsync-offline-26b131.json)
 has since passed two independent offline builds, a three-file disposable-root
 patch and 12/12 signature checks; it has not yet been boot-tested on his card.

@@ -216,8 +216,11 @@ scoped RenderBox file hashes. Then run the HAO dry run on the **target** Mac:
 For galisrule's RX 6900 XT, the pre-trial baseline is the combined
 MPSGraph-plus-OpenCL snapshot XID `203970`; the prior Metal-only XID
 `201357` and earlier XID `124043` were reported as retained. Before this
-third snapshot, run Geekbench Metal once on XID `203970` and record whether
-it still completes. The exact 11-file MPSGraph input checker must pass;
+third snapshot, use the tester's now documented Geekbench 7.1.0 Metal
+rerun on XID `203970` as the baseline: all 11 workloads completed with
+score `136,904`, versus `138,665` on the earlier Metal-only snapshot.
+Record same-trigger flicker behavior with Reduce Transparency off before
+ring-sync. The exact 11-file MPSGraph input checker must pass;
 the 24-file OpenCL installation is separate and must remain untouched. His
 previous HAO apply warned that it could not create an additional named
 pre-write snapshot, so verify the listed bootable fallbacks and backup rather

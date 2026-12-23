@@ -1,11 +1,13 @@
 {
   "status": "contributor-reported physical RX 6900 XT OpenCL result on a separate post-install snapshot",
-  "source": "galisrule private test report relayed by KGP; saved Geekbench .gb7 file not yet received",
+  "source": "galisrule private test report and four-page compute trial PDF relayed by KGP; saved Geekbench .gb7 files not yet received",
+  "source_pdf_sha256": "5dd11ecc596e4ce530558c14fa155588ba98e7843c6ae588212979b3f7e5bdab",
   "os_build": "26B131",
   "os_version": "macOS Golden Gate 27.2.1",
   "gpu": "AMD Radeon RX 6900 XT",
   "reported_pci_id": "1002:73bf",
   "original_and_effective_pci_ids_separately_confirmed": false,
+  "pci_id_check": "The tester reports no device-id or vendor-id override in the GPU or audio-function OpenCore DeviceProperties; other spoof routes were not checked.",
   "prior_metal_result": "navi21-rx6900xt-mpsgraph-physical-20261223.json",
   "build": {
     "component": "opencl",
@@ -41,14 +43,16 @@
     "readback": "1024/1024 words passed",
     "geekbench_version": "7.1.0",
     "geekbench_opencl": "All 11 workloads completed with no failures; GPU score 121447",
-    "pre_patch_geekbench_opencl": "All workloads invalid; GPU score 0"
+    "pre_patch_geekbench_opencl": "All workloads invalid; GPU score 0",
+    "geekbench_metal_rerun_on_combined_snapshot": "Geekbench 7.1.0 Metal completed all 11 workloads on XID 203970; GPU score 136904, versus 138665 on the earlier MPSGraph-only XID 201357"
   },
   "limits": [
-    "Contributor report; full generated per-file manifest and saved Geekbench .gb7 file not yet received independently.",
-    "Geekbench Metal has not yet been rerun on this combined Metal-plus-OpenCL snapshot; only the Metal bundle signature and 11/11 installed hashes were rechecked.",
-    "Flicker was not rechecked on this OpenCL snapshot.",
+    "Contributor report and PDF; full generated per-file manifest and saved Geekbench .gb7 files not yet received independently.",
+    "Metal was rerun on the combined snapshot and completed; one run per snapshot does not establish a performance trend or long-uptime stability.",
+    "Flicker was reported about the same across the compute snapshots, without a controlled same-trigger comparison.",
     "Ring-sync was not applied.",
-    "Original versus OpenCore-effective PCI ID is still being checked by the tester.",
+    "The absence of a GPU DeviceProperties ID override suggests 1002:73bf may be original, but original versus effective PCI ID is not fully proven.",
+    "A private one-line unpacker change moved the SharedSupport.dmg mount point from the Tahoe data volume to the boot disk after hdiutil attach returned Permission denied; the tester reported that all unpack and cache integrity checks passed afterward.",
     "This is an already booting Z370 installation with separate post-install snapshots; it does not qualify a fresh image, board EFI, scoped RenderBox or long-uptime stability."
   ]
 }

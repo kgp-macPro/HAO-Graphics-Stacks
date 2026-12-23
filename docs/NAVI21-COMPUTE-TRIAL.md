@@ -139,9 +139,15 @@ strict signature verification and its 11/11 installed hash check. OpenCL
 an earlier all-invalid score of zero. See the [reported evidence and
 limits](../evidence/navi21-rx6900xt-opencl-physical-20261223.json).
 
-Geekbench Metal has not yet been rerun on this **combined** snapshot. Flicker
-was not rechecked, and ring-sync was not applied. The OpenCL result is a
-post-install compute test, not a fresh Z370 image or scoped RenderBox test.
+The tester subsequently reported a Geekbench 7.1.0 Metal rerun on this
+**combined** XID `203970`: all 11 workloads completed at score `136,904`,
+versus `138,665` on the earlier MPSGraph-only snapshot. This verifies
+completion after OpenCL, not a performance trend. Flicker was reported about
+the same across compute snapshots without a controlled same-trigger comparison;
+ring-sync was not applied. The PDF also records that OpenCore DeviceProperties
+had no GPU or audio-function ID override, while other spoof routes were not
+checked. The OpenCL result is a post-install compute test, not a fresh Z370
+image or scoped RenderBox test.
 
 ## Recreate the pinned donor tree and cache from a local installer
 
