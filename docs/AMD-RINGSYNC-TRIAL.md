@@ -37,11 +37,22 @@ The upstream Kit is licensed under **PolyForm Noncommercial 1.0.0**. Its
 source, embedded metallib and derived local helper must retain that
 license. This MIT repository contains the two staging scripts and hash-only
 evidence, not Kit source, derived source, the helper, or Apple binaries.
-Obtain the Kit from the linked comment and inspect its license before use.
-The ZIP tested here had SHA-256
+Obtain the Kit from the [direct GitHub attachment](https://github.com/user-attachments/files/36721146/Golden-Gate-27.3-Community-Kit-26C62.zip)
+in the linked comment and inspect its license before use. The attachment
+rechecked on December 23 was **97,370 bytes**, with ZIP SHA-256
 `9435046bc7a58896e4d36b0714c7e827361301282b56ff7cba39aec9b3f96e0f`.
-The scripts pin the five source, header and license file hashes and reject
-different inputs.
+A different archive hash or size does **not** by itself prove that the source
+changed, but it does not prove a harmless repack either. Re-download the
+direct attachment or compare the extracted contents before building. Our
+reference `SHA256SUMS` file has SHA-256
+`1f32494abbe1a0b3820d0b84c65e643db4daeb32b3c33979e6aff6194a7c43f2`;
+`Reference.json` has SHA-256
+`085f427750dea53a42a3caf852cffb04a47d496a1429b2a184bfa420b5b7e3cd`.
+Checking a ZIP against **its own** `SHA256SUMS` establishes internal
+consistency, not equality to our reference. The stager independently pins
+the five source, header and license file hashes in
+[`SOURCE_HASHES`](../tools/stage_rx6800xt_ringsync_trial.py) and rejects
+different inputs. The later exact output and manifest checks remain required.
 
 ## What the helper changes
 
