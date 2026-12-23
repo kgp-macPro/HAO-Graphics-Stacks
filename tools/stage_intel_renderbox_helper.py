@@ -29,7 +29,8 @@ TARGETS = {
     "haswell-family": "0412 0a26 0a2e 0d22 0d26",
     "broadwell-family": "1612 1616 161e 1622 1626 162b",
     "skylake-family": "1912 1916 191b 191e 1926 1927 1932 193b",
-    "kaby-family": "5912 5916 591b 591c 591e 5923 5926 5927 87c0 3e91 3e92 3e98 3e9b 3ea5 9bc4 9bc5 9bc8",
+    "kaby-family": "5912 5916 591b 591c 591e 5923 5926 5927 87c0 3e91 3e92 3e98 3e9b 3ea5 3ea6 9bc4 9bc5 9bc8",
+    "ice-family": "8a51 8a52 8a53 8a5a 8a5c",
 }
 GUARD_FILES = ("IntelPCIDeviceGuard.h", "IntelPCIDeviceGuard.m")
 

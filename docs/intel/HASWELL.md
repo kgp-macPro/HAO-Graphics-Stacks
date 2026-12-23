@@ -78,7 +78,7 @@ the verified `haswell` GPU payload into a local HAO `extensions` role:
 ```
 
 Build `run-b/haswell` from an **independent** Intel candidate tree via the
-[seven-role procedure](../OFFLINE-EXTENSIONS-ROLES.md). The role path is
+[eight-role procedure](../OFFLINE-EXTENSIONS-ROLES.md). The role path is
 `run-a/haswell`; its manifest and lock are `run-a/haswell/manifest.json` and
 `run-a/haswell/build.json`. Expected HAO hash excluding `build.json`:
 `e187bcaf7b769b7c0aacb50131648928415b631497c25bc6b9305a763c1f9591`.

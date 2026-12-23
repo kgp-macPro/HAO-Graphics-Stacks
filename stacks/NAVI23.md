@@ -59,7 +59,7 @@ reference for workflow, not a universal installer.
 
 ## `73ff` offline HAO extensions role
 
-The [seven-role procedure](../docs/OFFLINE-EXTENSIONS-ROLES.md) builds a local
+The [eight-role procedure](../docs/OFFLINE-EXTENSIONS-ROLES.md) builds a local
 `navi23-73ff` role from the pinned HAO `b3367205` stock `25G342` extensions
 role, this page's five-bundle X6000 source output, matching x86_64h cache and
 `KDK_26.7.3_25G342.kdk`:

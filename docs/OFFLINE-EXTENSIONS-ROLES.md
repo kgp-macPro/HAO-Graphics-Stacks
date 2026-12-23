@@ -1,4 +1,4 @@
-# Offline HAO extensions roles for seven GPU targets
+# Offline HAO extensions roles for eight GPU targets
 
 **Scope:** these are local, Apple-derived `extensions` roles for HAO Golden Gate
 `26B131`, built on the Intel X299 from the pinned Tahoe `25G342` donor. They
@@ -17,7 +17,7 @@ and the stock-role hash needed to reconstruct the complete local manifest.
   `build.json` is
   `7fa5a0773fc460dafa50a4720cd2670c19a9691e883b3d84427f186db99df786`.
   Its `manifest.json` identifies the `25G342` installer source.
-- Five complete Intel source candidates built by
+- Six complete Intel source candidates built by
   [`rebuild_intel_families.py`](../tools/rebuild_intel_families.py) and locked by
   [`intel_build_reference.json`](../tools/intel_build_reference.json). Each
   candidate has its own `manifest.json`, GPU payload and **separate**
@@ -35,8 +35,9 @@ extensions or five X6000 userspace bundles, and records the exact component
 Bundle IDs, kext dependencies, payload entries, SHA-256, modes and symlinks in
 `manifest.json`. The four Intel source families that merge a partial
 `AppleIntelGraphicsShared.bundle` re-sign and verify the completed local
-bundle; the Kaby source shell has no bundle `Info.plist` and records a null
-Bundle ID for that merge root. For the X6000 roles it also adds the three kernel programs
+bundle; the Kaby and Ice Lake source shells have no bundle `Info.plist` and
+record a null Bundle ID for that merge root. Ice Lake has its own ICL userspace and
+accelerator/framebuffer pair. For the X6000 roles it also adds the three kernel programs
 from the pinned KDK, records their hashes, checks the selected PCI
 personalities and signs and verifies the assembled local kexts. `build.json`
 contains the final HAO role hash and is excluded from that hash, matching the
@@ -63,7 +64,7 @@ INTEL_A=/path/to/first-intel-source-build
 INTEL_B=/path/to/second-intel-source-build
 ROLE_ROOT=/path/to/new-local-roles
 
-for family in ivybridge haswell broadwell skylake kaby; do
+for family in ivybridge haswell broadwell skylake kaby ice; do
   "$PY" tools/build_offline_extensions_role.py --family "$family" \
     --stock-role "$STOCK_ROLE" --hao "$HAO_SOURCE" \
     --input "$INTEL_A/candidates/$family" --out "$ROLE_ROOT/run-a/$family"
@@ -104,7 +105,8 @@ cat "$ROLE_ROOT/run-a/ivybridge/manifest.json"
 | `haswell` | `e187bcaf7b769b7c0aacb50131648928415b631497c25bc6b9305a763c1f9591` | [Haswell](intel/HASWELL.md) |
 | `broadwell` | `d3dd4e9945cba88c18207e65b6c602a82ee7f5bf53df56b77e050afd34a43607` | [Broadwell](intel/BROADWELL.md) |
 | `skylake` | `68a36fa8dcc6e3f6165f292c07e7c9efb658598a8f9ef2dc584b43db094d8069` | [Skylake](intel/SKYLAKE.md) |
-| `kaby` | `c0f79ea6796f223b791e3f7a3cee757634cbb25adbb881bf1c973b0073ee82b1` | [Kaby/Coffee/Comet](intel/KABY-COFFEE-COMET.md) |
+| `kaby` | `0f41bd68ebbf32ac89a40d60f7a4bfc5df7f23141d2ef5c1c3a7a35922251653` | [Kaby/Coffee/Comet](intel/KABY-COFFEE-COMET.md) |
+| `ice` | `f1cf443bb09f2ce53bce6a3f9b4cc7d439635625eeed739b3c769b401c71fb43` | [Ice Lake](intel/ICE-LAKE.md) |
 | `navi21-shared` | `737bc512d10a10256d1135059b52434d33ec224566cfc61dbe4d1a07174c94ad` | [Navi 21](../stacks/NAVI21.md) |
 | `navi23-73ff` | `a817e859bf3c543848adc1e581e3be2a26bcbedfc4c25f0da3ffc9f26327aeea` | [Navi 23](../stacks/NAVI23.md) |
 

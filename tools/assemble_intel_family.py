@@ -18,6 +18,7 @@ KEXTS={
  'broadwell':('AppleIntelBDWGraphics.kext','AppleIntelBDWGraphicsFramebuffer.kext'),
  'skylake':('AppleIntelSKLGraphics.kext','AppleIntelSKLGraphicsFramebuffer.kext'),
  'kaby':('AppleIntelKBLGraphics.kext','AppleIntelKBLGraphicsFramebuffer.kext','AppleIntelCFLGraphicsFramebuffer.kext'),
+ 'ice':('AppleIntelICLGraphics.kext','AppleIntelICLLPGraphicsFramebuffer.kext'),
 }
 MAGICS=(b'\xcf\xfa\xed\xfe',b'\xca\xfe\xba\xbe',b'\xca\xfe\xba\xbf')
 
@@ -137,6 +138,7 @@ def build(a):
  if a.out.resolve()==a.system.resolve() or a.out.resolve().is_relative_to(Path('/System')):raise ValueError('offline output required')
  layer=check_layer(a.base)
  if a.family=='kaby' and layer.get('family') not in ('uhd630-coffee','uhd630-comet'):raise ValueError('use the complete six-bundle Kaby/Coffee userspace base')
+ if a.family=='ice' and layer.get('family')!='ice':raise ValueError('use the checked Ice Lake userspace base')
  _,shader_hashes=repaired_libraries(a.libraries)
  check_layer(a.renderbox)
  # load_overlay checks the native-cache four-file RenderBox payload.
@@ -147,7 +149,8 @@ def build(a):
   roots(a.base,payload)
   if a.core:
    check_layer(a.core);roots(a.core,payload)
-  if a.family=='kaby':
+  if a.family in ('kaby','ice'):
+   if not a.stock_role or not a.kdk:raise ValueError('Tahoe stock extensions role and matching KDK required')
    for name in KEXTS[a.family]:
     put(a.stock_role/'payload/extensions'/EXT/name,payload/EXT/name)
     info=plistlib.loads((payload/EXT/name/'Contents/Info.plist').read_bytes())

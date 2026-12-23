@@ -40,6 +40,15 @@
       "renderbox_manifest_sha256": "e0c5f708b431c43de0abb31bdb798d32f13ed33dadefeab64a21181b3fedc5d0",
       "verified_code_objects": 17
     },
+    "ice": {
+      "entries": 138,
+      "hao_row_sha256": "3433a743f3c084504aaa7406c0dac74e5d92d982fcebcb631e74fe9e9e1af06a",
+      "independent_rebuild_matches": true,
+      "mach_o_files": 14,
+      "payload_sha256": "ad9ca4476e574d54229c18f461275976d2173bb07107dea9656d4679fb9517a6",
+      "renderbox_manifest_sha256": "1389e989ca389a7c4d2097c35d317d1ee4b25b6f7b9757e6e91631925bd2354c",
+      "verified_code_objects": 7
+    },
     "ivybridge": {
       "entries": 1322,
       "hao_row_sha256": "b1ce11818e73f632eeed189584a406b065802e8989f77b59453928964719ecb0",
@@ -51,11 +60,11 @@
     },
     "kaby": {
       "entries": 151,
-      "hao_row_sha256": "e2931a23df037584fd081b9ef3dad6f83ab321cb6e5731fcdbb62141b7a9bccd",
+      "hao_row_sha256": "a1ca7eacc3b2fbc5e0ea29478d374c28b7980bf7b45fe5ba4e297c609e3a2cf4",
       "independent_rebuild_matches": true,
       "mach_o_files": 16,
-      "payload_sha256": "11474e88e6668aa4d37afee006dc6cfcde22f53b8b8a0a64163a8cc1e58699b9",
-      "renderbox_manifest_sha256": "06e11303ec0a448705acf1052ba8d68bd9e9a414910f6343f9ba4e1d2ee26616",
+      "payload_sha256": "4aa518a3f626cd2dedbf85a25b319cd5ed8fcf11bcda4443f51639fa10d44b06",
+      "renderbox_manifest_sha256": "9d550ab09ef5ca8c5435dd0a8a7b7331a90277f521d87b664e1621e31aa489da",
       "verified_code_objects": 9
     },
     "skylake": {

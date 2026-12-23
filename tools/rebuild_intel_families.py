@@ -54,12 +54,16 @@ def build(config,output,libraries=None):
  tool('kaby-extract','intel_igpu_extract.py','--kdk',cfg['kdk'],'--donor-extensions',donor,'--cache',cfg['donor_cache'],
       '--extractor',hao/'tools/cache-dylib/cache_dylib.py','--checker',hao/'tools/cache-dylib/check.py','--python',sys.executable,'--output',work/'kaby-extracted')
  tool('kaby-userspace','intel_igpu_overlay.py','--family','uhd630-coffee','--kdk',cfg['kdk'],'--donor-extensions',donor,'--cache',cfg['donor_cache'],'--extracted',work/'kaby-extracted','--out',work/'kaby-userspace')
- for family in ('ivybridge','haswell','broadwell','skylake','kaby'):
+ tool('ice-userspace','intel_ice_lake.py','--kdk',cfg['kdk'],'--stock-role',cfg['stock_role'],
+      '--cache',cfg['donor_cache'],'--extractor',hao/'tools/cache-dylib/cache_dylib.py',
+      '--checker',hao/'tools/cache-dylib/check.py','--out',work/'ice-userspace')
+ for family in ('ivybridge','haswell','broadwell','skylake','kaby','ice'):
   helper=work/(family+'-renderbox-helper');native=work/(family+'-renderbox-native')
   tool(family+'-renderbox-helper','stage_intel_renderbox_helper.py','--x299',cfg['x299'],'--variant',family+'-family','--sdk',sdk,'--output',helper)
   run(family+'-renderbox-native',sys.executable,helper/'source/prepare.py',hao,cfg.get('native_cache',Path('/System/Volumes/Preboot/Cryptexes/OS/System/Library/dyld')),system/'System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources',native)
   args=['--family',family,'--hao',hao,'--system',system,'--libraries',libraries,'--renderbox',native,'--out',output/'candidates'/family]
   if family=='kaby':args+=['--base',work/'kaby-userspace','--kdk',cfg['kdk'],'--stock-role',cfg['stock_role']]
+  elif family=='ice':args+=['--base',work/'ice-userspace','--kdk',cfg['kdk'],'--stock-role',cfg['stock_role']]
   else:args+=['--base',work/(family+'-oclp')]
   if family in ('ivybridge','haswell'):args+=['--core',work/(family+'-core'),'--hello',work/'hello','--startup',work/'helloblur','--live-text',work/'live-text']
   tool(family+'-candidate','assemble_intel_family.py',*args)
@@ -68,7 +72,7 @@ def build(config,output,libraries=None):
  run('framebuffer-cpu-tests',sys.executable,'-I','-m','unittest','discover','-s',hao/'patches/golden-gate-metal-framebuffer/build/tests','-p','test_lower.py')
  run('metal-fixes-cpu-tests',sys.executable,'-I','-m','unittest','discover','-s',hao/'tools/metal-fixes/tests')
  tool('verify-candidates','verify_intel_families.py','--hao',hao,'--root',output/'candidates','--report',output/'verification.json')
- summary={family:json.loads((output/'candidates'/family/'inputs.lock.json').read_text()) for family in ('ivybridge','haswell','broadwell','skylake','kaby')}
+ summary={family:json.loads((output/'candidates'/family/'inputs.lock.json').read_text()) for family in ('ivybridge','haswell','broadwell','skylake','kaby','ice')}
  (output/'family-locks.json').write_text(json.dumps(summary,indent=2,sort_keys=True)+'\n')
  print(json.dumps(summary,indent=2))
 

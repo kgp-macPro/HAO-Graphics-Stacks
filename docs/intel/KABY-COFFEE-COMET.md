@@ -9,11 +9,14 @@ physical boot of this exact package has been completed.
 
 The paired KBL accelerator with KBL or CFL framebuffer and RenderBox guard
 were checked for `8086:5912`, `5916`, `591b`, `591c`, `591e`, `5923`, `5926`,
-`5927`, `87c0`, `3e91`, `3e92`, `3e98`, `3e9b`, `3ea5`, `9bc4`, `9bc5` and
+`5927`, `87c0`, `3e91`, `3e92`, `3e98`, `3e9b`, `3ea5`, `3ea6`, `9bc4`, `9bc5` and
 `9bc8`. The first nine use the KBL framebuffer personality; the Coffee and
 Comet IDs use the CFL framebuffer personality. Identify HD 615/620/630,
-Iris Plus 640/650 and UHD 620/630 by the **actual CPU generation and PCI
-ID**, not the marketing name. **HD 610 (`8086:5902`, `5906`) and UHD 610/GT1
+Iris Plus 640/650/645/655 and UHD 617/620/630 by the **actual CPU generation
+and PCI ID**, not the marketing name. The newly explicit model assignments are
+UHD 617 `8086:87c0`, Iris Plus 645 `8086:3ea6` and Iris Plus 655
+`8086:3ea5`; each has a paired stock accelerator/framebuffer binding.
+**HD 610 (`8086:5902`, `5906`) and UHD 610/GT1
 are excluded** from the guard and supported profiles. See
 [`TARGETS`](../../tools/stage_intel_renderbox_helper.py), the
 [family map](../../tools/intel_gpu_families.json),
@@ -62,9 +65,9 @@ Use `candidates/kaby/payload/gpu`, `renderbox-overlay/manifest.json`,
 `manifest.json`, `inputs.lock.json` and `gpu_payload.row`. The reference has
 **151 entries**, 16 signed Mach-O files, nine complete code objects and a
 four-file RenderBox overlay. Expected payload SHA-256:
-`11474e88e6668aa4d37afee006dc6cfcde22f53b8b8a0a64163a8cc1e58699b9`;
-HAO row: `e2931a23df037584fd081b9ef3dad6f83ab321cb6e5731fcdbb62141b7a9bccd`;
-RenderBox manifest: `06e11303ec0a448705acf1052ba8d68bd9e9a414910f6343f9ba4e1d2ee26616`.
+`4aa518a3f626cd2dedbf85a25b319cd5ed8fcf11bcda4443f51639fa10d44b06`;
+HAO row: `a1ca7eacc3b2fbc5e0ea29478d374c28b7980bf7b45fe5ba4e297c609e3a2cf4`;
+RenderBox manifest: `9d550ab09ef5ca8c5435dd0a8a7b7331a90277f521d87b664e1621e31aa489da`.
 The [reference lock](../../tools/intel_build_reference.json) records the
 independent build; the verifier's `--reference` compares a second new build.
 
@@ -84,10 +87,10 @@ the verified `kaby` GPU payload into a local HAO `extensions` role:
 ```
 
 Build `run-b/kaby` from an **independent** Intel candidate tree via the
-[seven-role procedure](../OFFLINE-EXTENSIONS-ROLES.md). The role path is
+[eight-role procedure](../OFFLINE-EXTENSIONS-ROLES.md). The role path is
 `run-a/kaby`; its manifest and lock are `run-a/kaby/manifest.json` and
 `run-a/kaby/build.json`. Expected HAO hash excluding `build.json`:
-`c0f79ea6796f223b791e3f7a3cee757634cbb25adbb881bf1c973b0073ee82b1`.
+`0f41bd68ebbf32ac89a40d60f7a4bfc5df7f23141d2ef5c1c3a7a35922251653`.
 Two local X299 builds matched per file, mode and symlink. The role contains
 KBL accelerator, KBL/CFL framebuffers and associated userspace components.
 The merged `AppleIntelGraphicsShared.bundle` has no Bundle ID in this donor

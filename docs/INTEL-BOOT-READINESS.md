@@ -1,6 +1,6 @@
 # Intel graphics candidates: offline and boot readiness
 
-This record applies to the five Golden Gate `26B131` Intel source families.
+This record applies to the six Golden Gate `26B131` Intel source families.
 It distinguishes four outcomes: an **offline GPU/RenderBox build**, a **static
 review of an exact target-board EFI**, a **linked and accepted BootKC**, and a
 **physical boot on the target iGPU**. None implies the next. The existing
@@ -8,16 +8,23 @@ Z790 reference EFI is for an AMD GPU and is not an Intel target-board EFI.
 
 ## Completed on the Intel X299
 
-The [source controller](../tools/rebuild_intel_families.py) assembled all five
-GPU payloads and their four-file RenderBox overlays. The
+The [source controller](../tools/rebuild_intel_families.py) assembled the
+original five GPU payloads and their four-file RenderBox overlays. Ice Lake
+and the updated Kaby variant were assembled from the same pinned inputs in
+two independent local runs; the expanded controller has not yet been rerun
+end to end. The
 [independent verifier](../tools/verify_intel_families.py) compared every file,
 mode and symlink with a separate build and checked the HAO payload row hashes.
-All five pairs matched the [committed reference locks](../tools/intel_build_reference.json).
+All six pairs matched the [committed reference locks](../tools/intel_build_reference.json);
+the [hash verification report](../evidence/intel-family-verification-26b131.json)
+records their payload and overlay hashes.
 The [metadata auditor](../tools/audit_intel_candidate_metadata.py) independently
 reopened each emitted kext `Info.plist` and program, compared them with its
 manifest, confirmed that each RenderBox PCI ID appears in both an accelerator
 and a framebuffer personality, and found every declared non-kernel kext ID in
-the pinned offline extensions catalog. The exact dependency versions and
+the pinned offline extensions catalog. The
+[six-family metadata report](../evidence/intel-metadata-26b131.json) records
+those checks. The exact dependency versions and
 personality records remain in each candidate's `manifest.json`.
 
 This catalog check establishes **name presence only**. It does not resolve
@@ -36,13 +43,13 @@ They do **not** inherit the Z790 EFI, its board inputs, a linked BootKC, or
 dogansan's RX 6800 XT physical result. The AMD boot mechanism's security
 requirements are common to HAO; changing the GPU family does not remove them.
 
-| Integration question | Existing AMD reference | Five Intel candidates |
+| Integration question | Existing AMD reference | Six Intel candidates |
 | --- | --- | --- |
-| GPU programs and userspace | Radeon VII and Navi 21 records identify their own Apple/HAO inputs | Five family payloads and four-file RenderBox overlays rebuilt and independently matched |
+| GPU programs and userspace | Radeon VII and Navi 21 records identify their own Apple/HAO inputs | Six family payloads and four-file RenderBox overlays rebuilt and independently matched |
 | PCI pairing and guarded helper | AMD candidates audit their own accelerator/framebuffer and device guards | Each Intel guard ID is present in both emitted kext personalities; HD 510/610 GT1 guards excluded |
 | Declared kext dependencies | AMD build uses a board-specific extension role | Intel declarations match the emitted plists; all non-KPI bundle IDs occur in the pinned offline extensions catalog |
 | Board EFI and BootKC | Existing AMD routes document their own board and HAO boot mechanism | No Intel board EFI supplied; no Intel BootKC linked or accepted |
-| Hardware | X299 Radeon VII and contributor Z790 RX 6800 XT have separate physical records | No physical result for the five new packages; other Intel reports have different test depth |
+| Hardware | X299 Radeon VII and contributor Z790 RX 6800 XT have separate physical records | No physical result for the six new packages; other Intel reports have different test depth |
 
 ## Board-specific work and current boundary
 

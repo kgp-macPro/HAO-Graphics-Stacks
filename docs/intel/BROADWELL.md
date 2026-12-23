@@ -78,7 +78,7 @@ the verified `broadwell` GPU payload into a local HAO `extensions` role:
 ```
 
 Build `run-b/broadwell` from an **independent** Intel candidate tree via the
-[seven-role procedure](../OFFLINE-EXTENSIONS-ROLES.md). The role path is
+[eight-role procedure](../OFFLINE-EXTENSIONS-ROLES.md). The role path is
 `run-a/broadwell`; its manifest and lock are `run-a/broadwell/manifest.json`
 and `run-a/broadwell/build.json`. Expected HAO hash excluding `build.json`:
 `d3dd4e9945cba88c18207e65b6c602a82ee7f5bf53df56b77e050afd34a43607`.

@@ -168,7 +168,7 @@ qualification; their presence does not imply those features work.
 
 ## Shared Navi 21 offline HAO extensions role
 
-The [seven-role procedure](../docs/OFFLINE-EXTENSIONS-ROLES.md) builds a local
+The [eight-role procedure](../docs/OFFLINE-EXTENSIONS-ROLES.md) builds a local
 `navi21-shared` role from the pinned HAO `b3367205` stock `25G342` extensions
 role, the published [`navi21_overlay.py`](../tools/navi21_overlay.py) source,
 the matching `25G342` x86_64h cache and `KDK_26.7.3_25G342.kdk`.

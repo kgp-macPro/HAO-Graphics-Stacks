@@ -78,7 +78,7 @@ the verified `skylake` GPU payload into a local HAO `extensions` role:
 ```
 
 Build `run-b/skylake` from an **independent** Intel candidate tree via the
-[seven-role procedure](../OFFLINE-EXTENSIONS-ROLES.md). The role path is
+[eight-role procedure](../OFFLINE-EXTENSIONS-ROLES.md). The role path is
 `run-a/skylake`; its manifest and lock are `run-a/skylake/manifest.json` and
 `run-a/skylake/build.json`. Expected HAO hash excluding `build.json`:
 `68a36fa8dcc6e3f6165f292c07e7c9efb658598a8f9ef2dc584b43db094d8069`.

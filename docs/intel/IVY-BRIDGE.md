@@ -77,7 +77,7 @@ the verified `ivybridge` GPU payload into a local HAO `extensions` role:
 ```
 
 Build `run-b/ivybridge` with the same role builder and an **independent**
-Intel candidate tree as shown in the [seven-role procedure](../OFFLINE-EXTENSIONS-ROLES.md).
+Intel candidate tree as shown in the [eight-role procedure](../OFFLINE-EXTENSIONS-ROLES.md).
 The role path is `run-a/ivybridge`; its input and component manifest is
 `run-a/ivybridge/manifest.json`, the lock is `run-a/ivybridge/build.json`,
 and the expected HAO hash excluding `build.json` is

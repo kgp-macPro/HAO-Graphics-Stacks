@@ -7,8 +7,8 @@ image, not a complete macOS image or a universal EFI.
 
 ## Families and device profiles
 
-There are four additional driver families beyond the existing HD 4000 work,
-so **five driver families in total**. Shared build tools avoid maintaining a
+There are five additional driver families beyond the existing HD 4000 work,
+so **six driver families in total**. Shared build tools avoid maintaining a
 separate source tree for every retail GPU name.
 
 | Driver family | Models covered by the source profile | Driver / framebuffer |
@@ -17,21 +17,26 @@ separate source tree for every retail GPU name.
 | Haswell | HD 4200, 4400, 4600, 5000; Iris 5100; Iris Pro 5200 | HD5000 / Azul |
 | Broadwell | HD 5300, 5500, 5600, 6000; Iris 6100; Iris Pro 6200 | BDW / BDW |
 | Skylake | HD 515, 520, 530; Iris 540, 550; Iris Pro 580 | SKL / SKL |
-| Kaby / Coffee / Comet | HD 615, 620, 630; Iris Plus 640, 650; UHD 620, 630 | KBL accelerator, KBL or CFL framebuffer |
+| Kaby / Coffee / Comet | HD 615, 620, 630; Iris Plus 640, 645, 650, 655; UHD 617, 620, 630 | KBL accelerator, KBL or CFL framebuffer |
+| Ice Lake | Iris Plus G4 and G7 (`8a5a`, `8a5c`, `8a51`, `8a52`, `8a53`) | ICL accelerator / ICL LP framebuffer |
 
 Family build and test guides: [Ivy Bridge](intel/IVY-BRIDGE.md),
 [Haswell](intel/HASWELL.md), [Broadwell](intel/BROADWELL.md),
-[Skylake](intel/SKYLAKE.md), and
-[Kaby/Coffee/Comet Lake](intel/KABY-COFFEE-COMET.md). The
+[Skylake](intel/SKYLAKE.md),
+[Kaby/Coffee/Comet Lake](intel/KABY-COFFEE-COMET.md), and
+[Ice Lake](intel/ICE-LAKE.md). The
 [boot readiness record](INTEL-BOOT-READINESS.md) separates offline metadata,
-target EFI review, BootKC linking and physical boot. All five GPU payloads
+target EFI review, BootKC linking and physical boot. All six GPU payloads
 now also have independently matched [offline HAO extensions roles](OFFLINE-EXTENSIONS-ROLES.md);
 their scoped RenderBox overlays remain separate.
 
 These are **build profiles**, not claims of successful Golden Gate operation
 on every listed device. The [machine-readable family map](../tools/intel_gpu_families.json)
 records the boundaries. HD 510, HD 610, UHD 610 and other unsupported GT1
-variants have no supported profile or RenderBox activation entry.
+variants have no supported profile or RenderBox activation entry. Ice Lake
+G1/GT1 (`8a5b`, `8a5d`, `8a70`, `8a71`) is likewise excluded. UHD 770 and
+Arrow Lake `7d67` are [separate research targets](intel/XE-FRONTIER.md), not
+additional built packages.
 
 PCI IDs, connector maps, `AAPL,ig-platform-id`, memory reservation, laptop
 panels, sleep and any existing device-ID mapping remain target specific.
@@ -56,7 +61,9 @@ receive the Ivy Bridge runtime, iCBE or driver adapters. Kaby/Coffee/Comet
 uses the reconstructed and signed `25G342` Kaby Metal/OpenGL programs and
 six userspace bundles. The accelerator and both framebuffer kernel programs
 are explicitly copied from the matching KDK, rather than leaving only their
-extension metadata in the output.
+extension metadata in the output. Ice Lake uses the matching `25G342` ICL
+accelerator/framebuffer pair, extracted Metal/OpenGL programs and stock
+userspace. Its five G4/G7 PCI IDs are checked against both kext personalities.
 
 Each family receives a separately compiled, PCI-gated scoped RenderBox
 helper and a native-cache RenderBox executable. The final framework uses the
@@ -128,7 +135,7 @@ python3.12 tools/rebuild_intel_families.py \
 
 The [build controller](../tools/rebuild_intel_families.py) rebuilds OCLP
 selections, runtimes, adapters, shader libraries, hello, the compiler service,
-Kaby cache extractions, all RenderBox variants and target probes. It executes
+Kaby and Ice Lake cache extractions, all RenderBox variants and target probes. It executes
 no GPU workload and edits no installed volume, snapshot, EFI or input source.
 An optional `--verified-libraries` accepts a previously built 11-library
 artifact after checking its complete checksum set; omitting it rebuilds the
@@ -164,8 +171,13 @@ reference and the independently reproduced new value, and the verifier emits
 byte-identical to an older compiler's output by renaming them.
 
 The [independent build record](../tools/intel_build_reference.json) confirms
-**5/5 identical GPU payloads and 5/5 identical RenderBox overlays** from two
+**6/6 identical GPU payloads and 6/6 identical RenderBox overlays** from two
 builds in separate output folders, comparing every file, mode and symlink.
+The original five-family controller was run twice; Ice Lake and the updated
+Kaby variant were each assembled and compared from separately prepared
+components. The expanded six-family controller has not yet been rerun from
+start to finish because the read-only PSP mount was unavailable in this
+session.
 The full HAO row hashes are recorded alongside each family's overlay hash.
 Kernel programs and their complete signatures are included. This establishes
 repeatability of these source candidates on the X299; physical qualification

@@ -1,6 +1,6 @@
 # Intel integrated graphics on HAO Golden Gate
 
-Five **different Intel graphics families** now have offline source candidates
+Six **different Intel graphics families** now have offline source candidates
 with paired driver/RenderBox outputs. They are not a common installable driver,
 and no Apple graphics binary is redistributed here. The exact build, security
 and physical limits are in the [family build guide](../docs/INTEL-FAMILY-BUILD.md)
@@ -15,6 +15,12 @@ to enter [`tested/`](../tested/README.md), use the exact-machine evidence in
 | Broadwell HD / Iris | [Broadwell](../docs/intel/BROADWELL.md) | GPU/RenderBox reproduced; Intel BootKC and hardware acceleration test open |
 | Skylake HD / Iris | [Skylake](../docs/intel/SKYLAKE.md) | GPU/RenderBox reproduced; Intel BootKC and hardware test open |
 | Kaby / Coffee / Comet HD / UHD / Iris Plus | [Kaby/Coffee/Comet](../docs/intel/KABY-COFFEE-COMET.md) | GPU/RenderBox reproduced; Intel BootKC and exact-package hardware test open |
+| Ice Lake Iris Plus G4/G7 | [Ice Lake](../docs/intel/ICE-LAKE.md) | GPU/RenderBox reproduced for the five paired G4/G7 IDs; target EFI, BootKC and hardware test open. G1 excluded. |
+
+UHD 770 (`4680`, `a780`) and Z890 Arrow Lake `7d67` are
+[indexed research targets](../docs/intel/XE-FRONTIER.md), not additional
+HAO-built stacks. Each needs its own pinned upstream implementation and
+hardware qualification.
 
 The reports below are **separate physical/community evidence**. Their test
 depth must not be assigned to these newly built packages.
