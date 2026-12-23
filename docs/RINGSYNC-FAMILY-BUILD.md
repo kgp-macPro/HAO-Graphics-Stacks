@@ -89,10 +89,12 @@ out=/path/to/new/local/ringsync-family-a
 ```
 
 Use that carrier command for **all six Intel families and Polaris**. For
-Vega 10, shared Navi 21 or Navi 23, choose their exact role instead:
+the direct Metal carrier, the accepted `--family` values are
+`vega10-687f`, `navi21-shared` and `navi23-73ff`. Choose the matching
+offline role; the following example is for **shared Navi 21**:
 
 ```sh
-family=navi23-73ff
+family=navi21-shared
 role=/path/to/that-family/HAO-extensions-role
 out=/path/to/new/local/ringsync-family-a
 "$py" -B "$gfx/tools/stage_family_ringsync_trial.py" \
@@ -108,7 +110,24 @@ Use `AMDRadeonX5000MTLDriver.bundle` for Vega 10. The shared Navi 21
 build starts from the **ten-file offline GPU role**, not dogansan's
 eleven-file MPSGraph installation. His RX 6800 XT uses the separate
 [exact-input stager](AMD-RINGSYNC-TRIAL.md#build-on-an-intel-mac). Do not
-replace his MPSGraph driver with the shared-role output.
+replace his MPSGraph driver with the shared-role output. The shared role's
+input `AMDRadeonX6000MTLDriver` SHA-256 is
+`4259a1fe7a9b6095319ac807932c057e0a1e70d40279a8b6591c7aff5307a850`.
+The role uses pinned Tahoe `25G342` donor inputs as described in
+[NAVI21.md](../stacks/NAVI21.md#shared-navi-21-offline-hao-extensions-role).
+A different Tahoe installation may be used as the **build host**, but its
+different-version files are not replacements for those donor inputs.
+
+If the current card passes a small Metal compute readback but fails a full
+Geekbench Metal run, investigate that failure before a ring-sync trial. The
+[separate shared Navi 21 MPSGraph builder](NAVI21-COMPUTE-TRIAL.md)
+accepts a verified ten-file `25G342` X6000 Metal bundle as input, extracts
+its own checked driver from the pinned `25G342` cache and produces an
+**eleven-file** candidate. It was physically tested on one RX 6800 XT, not
+on an RX 6900 XT. A successful small readback or matching GPUCompiler hash
+does not establish that the eleven Geekbench workloads will pass on another
+card. If the MPSGraph trial is installed, do not apply this ten-file family
+ring-sync output on top of it; the branches have different inputs.
 
 After the second run, use
 [`verify_family_ringsync_trials.py`](../tools/verify_family_ringsync_trials.py)
@@ -162,14 +181,26 @@ sudo "$py" -I "$hao/tools/hao/hao" patch "$out/overlay" \
   --installer --live --dry-run --i-have-a-backup --show
 ```
 
-Use the X5000 bundle for Vega 10. The dry run must show **three paths**
-inside the intended Metal bundle only. `--installer --live` is necessary
+Use the X5000 bundle for Vega 10. For shared Navi 21 or Navi 23, the dry run
+must show **exactly these three X6000 paths** and no others:
+
+```text
+System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/MacOS/AMDRadeonX6000MTLDriver
+System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/Frameworks/libHAORingSync.dylib
+System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/_CodeSignature/CodeResources
+```
+
+`--installer --live` is necessary
 for this userspace bundle because HAO's normal live classifier defers all
 `System/Library/Extensions` paths. It does **not** link a BootKC and must
 never be copied to a kernel `.kext` procedure.
 
-If the exact input check or dry-run scope fails, stop and build a candidate
-from the installed base instead of forcing this overlay. Once the tester
+If the exact input check or dry-run scope fails, stop; do not force this
+overlay. For a direct Metal carrier, first establish the published pinned
+GPU role on a separate test installation, or develop and validate a distinct
+exact-input branch from the installed base. The current family stager accepts
+only the published role and cannot silently adapt its output to a different
+installed driver. Once the tester
 has a recoverable installation and the correct four- or three-file plan,
 the corresponding HAO command without `--dry-run` creates a new boot
 snapshot. **Reboot before judging the effect.** Check the active snapshot,
@@ -179,6 +210,20 @@ widgets, dynamic icons, Spotlight, AppleMonitorCenter and stability over
 several restarts and the previous failure interval. Preserve the earlier
 snapshot for recovery. A newly signed helper or `hao patch` success is not
 a hardware acceleration or flicker result.
+
+The ring-sync builder and patch procedure do not change SIP, authenticated
+root, AMFI or OpenCore security settings. HAO's live snapshot operation
+requires SIP to allow unrestricted filesystem access (`0x2`) and
+unauthenticated root (`0x800`), and the System volume must be writable and
+unsealed. These are requirements of the existing HAO live-patch mechanism,
+not extra ring-sync settings. Use `hao patch --probe` to check the target
+before applying; do not change security settings just to force a failed
+input check or patch. If a
+booted trial needs to be undone, verify its `hao-...` patch record and use
+HAO's newest-patch revert route:
+`sudo "$py" -I "$hao/tools/hao/hao" patch --revert --live --i-have-a-backup`.
+If the trial cannot boot, select the previously recorded known-good snapshot
+from recovery. Keep that snapshot intact throughout the test.
 
 The X299's exact Radeon VII and dogansan's exact RX 6800 XT routes remain in
 the [physical-branch guide](AMD-RINGSYNC-TRIAL.md). Neither branch should
