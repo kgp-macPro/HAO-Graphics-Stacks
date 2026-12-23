@@ -1,0 +1,57 @@
+{
+  "host": "Intel X299",
+  "results": {
+    "broadwell": {
+      "phase": "live-capable",
+      "scope": "RenderBox framework only",
+      "write_count": 4
+    },
+    "haswell": {
+      "phase": "live-capable",
+      "scope": "RenderBox framework only",
+      "write_count": 4
+    },
+    "ice": {
+      "phase": "live-capable",
+      "scope": "RenderBox framework only",
+      "write_count": 4
+    },
+    "ivybridge": {
+      "phase": "live-capable",
+      "scope": "RenderBox framework only",
+      "write_count": 4
+    },
+    "kaby": {
+      "phase": "live-capable",
+      "scope": "RenderBox framework only",
+      "write_count": 4
+    },
+    "navi21-shared": {
+      "phase": "installer",
+      "scope": "MTL bundle only",
+      "write_count": 3
+    },
+    "navi23-73ff": {
+      "phase": "installer",
+      "scope": "MTL bundle only",
+      "write_count": 3
+    },
+    "polaris-67xx": {
+      "phase": "live-capable",
+      "scope": "RenderBox framework only",
+      "write_count": 4
+    },
+    "skylake": {
+      "phase": "live-capable",
+      "scope": "RenderBox framework only",
+      "write_count": 4
+    },
+    "vega10-687f": {
+      "phase": "installer",
+      "scope": "MTL bundle only",
+      "write_count": 3
+    }
+  },
+  "status": "read-only local --root --dry-run; no live snapshot or BootKC",
+  "target_build": "26B131"
+}

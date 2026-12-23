@@ -7,6 +7,8 @@ and physical limits are in the [family build guide](../docs/INTEL-FAMILY-BUILD.m
 and [boot readiness record](../docs/INTEL-BOOT-READINESS.md). For a test result
 to enter [`tested/`](../tested/README.md), use the exact-machine evidence in
 [`CONTRIBUTING.md`](../CONTRIBUTING.md).
+The [candidate parity matrix](../docs/STACK-PARITY-26B131.md) gives the
+same release boundary for all six Intel families and the AMD roles.
 
 | Family candidate | Offline build and test guide | Status of this package |
 | --- | --- | --- |

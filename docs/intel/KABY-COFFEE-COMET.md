@@ -1,5 +1,13 @@
 # Kaby / Coffee / Comet Lake — Golden Gate 26B131 source candidate
 
+**Ring-sync and RenderBox extension:** This family has a separately built,
+twice-matched offline RenderBox carrier with signed first-install and
+post-install overlays. Its Metal driver remains byte-identical; the scoped
+RenderBox helper loads the ring-sync trial. See the [pinned build, hash and
+snapshot procedure](../RINGSYNC-FAMILY-BUILD.md) (family `kaby`) and the
+[10-family evidence](../../evidence/family-ringsync-offline-26b131.json).
+No ring-sync hardware result or Intel BootKC link is claimed for this package.
+
 **Status:** GPU payload, offline HAO extensions role and separate scoped
 RenderBox overlay rebuilt and independently matched on an Intel X299.
 No Intel target-board EFI check, linked BootKC or

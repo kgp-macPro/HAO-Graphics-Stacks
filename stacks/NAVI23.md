@@ -1,5 +1,11 @@
 # Navi 23 `1002:73ff` on HAO Golden Gate `26B131`
 
+**New offline ring-sync trial:** the `1002:73ff` role and a separate
+three-file Metal-bundle carrier were twice built with matching hashes and
+strict signatures. See the [build and snapshot guide](../docs/RINGSYNC-FAMILY-BUILD.md)
+and [evidence](../evidence/family-ringsync-offline-26b131.json). No physical
+Navi 23 ring-sync result is claimed.
+
 **Status: offline donor, five-bundle source and HAO extensions role reproduced;
 no physical HAO result.** This
 first candidate is for an *effective* PCI ID `1002:73ff`, commonly found on

@@ -1,0 +1,42 @@
+{
+  "status": "physical boot and early UI report; long uptime and full GPU regression pending",
+  "machine": "owner's Intel X299 with Radeon VII",
+  "gpu_effective_pci_id": "1002:66af",
+  "target_build": "26B131",
+  "hao_patch_id": "hao-20261223-024120",
+  "active_snapshot": {
+    "name": "com.apple.bless.96E50264-9C64-44B3-8AF6-44DDA362E298",
+    "xid": 925717
+  },
+  "preserved_fallback_snapshot": {
+    "name": "com.apple.bless.EA7E5B6E-9D56-490F-9996-BAA7E02F5F22",
+    "xid": 856185
+  },
+  "installed_bundle_check": "12/12 files match generated output; codesign --verify --deep --strict passed",
+  "files_written": 3,
+  "output_sha256": {
+    "System/Library/Extensions/AMDRadeonX5000MTLDriver.bundle/Contents/MacOS/AMDRadeonX5000MTLDriver": "34374c2b031e48c3a27c6084678df10dfabb48d3b90c7fe4d82fccd087e9ab29",
+    "System/Library/Extensions/AMDRadeonX5000MTLDriver.bundle/Contents/Frameworks/libHAORingSync.dylib": "cf8a7749d65289b0ad186bcb1d39000d80c7904f8d759e67d3af2b1d1e4c3b0e",
+    "System/Library/Extensions/AMDRadeonX5000MTLDriver.bundle/Contents/_CodeSignature/CodeResources": "e3096cc07f4e0d20b303f8f70994e51b6d8bb12090ab0fb83208933e34eb4ac8"
+  },
+  "renderbox_sha256_unchanged": {
+    "RenderBox": "5069067b4d75ba1c4abb4f159ea4b7dd3369bf0a07bd0e6d1837c8403791a9bb",
+    "rbfix.dylib": "5cc11bf5a0fd3907535e42e7cd82e7e94c9041e4ae08fffcf09c0d65e63bb20f",
+    "_CodeSignature/CodeResources": "9b931fe2061e87107f2e91f72be486501ac0c35c3ec7c4f0061099c601b59d1f"
+  },
+  "windowserver_runtime_log": "hao-ringsync: scoped GFX9 WindowServer hooks installed (encoder 1 commit 1)",
+  "owner_observation": {
+    "apps_and_dock": "stable, no visible flicker or shimmer",
+    "system_settings_appearance": "stable; no longer triggers flicker",
+    "spotlight": "still triggers visible flicker within Spotlight",
+    "apple_monitor_center_and_magic_efi_plus": "occasional lower-frequency flicker after Spotlight trigger",
+    "other_menu_bar_windows": "may change transparency three or four times after opening, then settle",
+    "tested_apps": "owner reports all tested apps work"
+  },
+  "not_yet_established": [
+    "complete flicker elimination",
+    "long-uptime stability of this new Metal snapshot",
+    "Metal/OpenCL/MPSGraph regression after this exact snapshot",
+    "result on any other AMD or Intel GPU"
+  ]
+}

@@ -1,12 +1,16 @@
 # Scoped Metal ring-sync trial for RX 6800 XT and Radeon VII
 
-**Status: offline builds only. Neither candidate has a physical flicker result.**
+**Status:** the Radeon VII candidate has a physical X299 result with a strong,
+incomplete flicker improvement. The RX 6800 XT candidate remains offline-built
+and awaits dogansan's physical test. See the [postboot record](../evidence/radeonvii-ringsync-physical-20261223.json).
 The RX 6800 XT target is Golden Gate `26B131`, effective `1002:73bf`, with
 the exact [physically tested 11-file shared Navi 21 MPSGraph bundle](NAVI21-COMPUTE-TRIAL.md).
 The Radeon VII target is the owner's Golden Gate `26B131` X299,
 `1002:66af`, with the exact installed X5000 MPSGraph bundle recorded in
 [HAO-X299 evidence](https://github.com/kgp-macPro/HAO-X299/blob/main/evidence/radeon-mpsgraph-26B131.json).
-Other Navi 21 IDs, Navi 23 and other GFX9 cards are outside these builds.
+Other Navi 21 IDs, Navi 23, Vega 10, Polaris and Intel GPUs are outside these
+two builds. Their existing GPU and RenderBox source candidates are separate;
+this physical result must not be assigned to them.
 
 The trigger for this experiment is the dual `CoreDisplay Scanout` and
 `CoreDisplay Assembly` frame tracking in the [Liberator Community Kit
@@ -33,6 +37,35 @@ The ZIP tested here had SHA-256
 `9435046bc7a58896e4d36b0714c7e827361301282b56ff7cba39aec9b3f96e0f`.
 The scripts pin the five source, header and license file hashes and reject
 different inputs.
+
+## What the helper changes
+
+The helper is loaded as a weak dependency of the **userspace** Radeon Metal
+bundle and activates only in `WindowServer`. The X299 variant hooks
+`GFX9_MtlCmdBuffer` when a render encoder opens and when a command buffer
+commits. The RX 6800 XT variant hooks `GFX10_MtlCmdBuffer` and its queue
+creation path. Neither variant edits the kernel driver, EFI, BootKC or the
+scoped RenderBox framework.
+
+At render-pass creation, the source inspects the first 2D color texture's
+IOSurface name. It keeps two independent previous-frame slots, one for
+`CoreDisplay Scanout` and one for `CoreDisplay Assembly`; the latter can be
+used for HDR composition. A clear or discard pass updates the frame tracked
+for that ring. On a partial redraw (`MTLLoadActionLoad`), it may render-copy
+the previous committed surface into the new surface before the original
+encoder starts. It requires matching dimensions and pixel format, readable
+source usage and compatible protection options. An overlay-like transparent
+clear is skipped. At commit it records the latest surface for the next
+partial frame. This explains the *intended* synchronization; an installed
+hook log proves registration, while a visual A/B test and GPU readback are
+needed to establish the actual effect on a given card.
+
+The stagers copy the exact signed input bundle, add only the weak load
+command, compile the locally licensed helper, then sign the helper, driver
+and complete bundle in that order. The three-file HAO overlay consists of
+the helper, modified driver and new `CodeResources`. Every other bundle
+file, including the MPSGraph helper in the two physical branches, must keep
+its input hash. The full output is verified before a snapshot trial.
 
 ## Build on an Intel Mac
 
@@ -101,7 +134,8 @@ The HAO tool wrote exactly three files into a disposable local System tree
 in `--installer --root` mode; strict bundle-signature verification passed
 afterward. A **read-only** `--installer --live --dry-run` on the owner's
 physical X299 also reported exactly the three intended Radeon VII paths;
-it warned that a real apply would require root. No live snapshot was made.
+it warned that a real apply would require root. The owner subsequently
+applied that exact overlay and booted its new snapshot.
 The complete [hash-only evidence](../evidence/amd-ringsync-offline-20261223.json)
 records both inputs and results. The output hashes below are a useful check
 of the toolchain and exact inputs; a different compiler or signature may
@@ -121,7 +155,8 @@ accepts `--installer --live`, which bypasses that blanket classification
 while using the same read-write System mount, transactional backup and new
 boot snapshot. This combination has been exercised with `--root` on disposable
 trees and as a read-only `--live --dry-run` on the X299, but **not applied**
-on dogansan's machine or on the owner's production X299. It does not
+on dogansan's machine. The owner's production X299 did boot the Radeon VII
+variant as recorded below. This mode does not
 link a BootKC. The builders do not edit SIP, AMFI, OpenCore security settings
 or any boot policy. Do not apply this mode to a kernel `.kext` by analogy.
 
@@ -180,7 +215,25 @@ overwrite the known-good RenderBox snapshot.
    on RX 6800 XT. Record crashes, GPU resets, WindowServer errors and
    responsiveness across several reboots and an extended uptime run.
 
-Only a physical result for the **exact installed output** can move either
-candidate from offline to tested. A flicker improvement must be attributed
-to the observed target and trigger, not automatically to other GPUs or all
-Glass surfaces.
+## Radeon VII physical result, December 23
+
+The owner applied the exact three-file Radeon VII overlay with HAO patch
+`hao-20261223-024120` and booted snapshot
+`com.apple.bless.96E50264-9C64-44B3-8AF6-44DDA362E298` (XID `925717`).
+The former stable scoped-RenderBox snapshot XID `856185` remains available.
+The installed X5000 bundle matches the generated output **12/12**, and its
+strict code signature verifies. The three RenderBox file hashes remain
+unchanged. A WindowServer log reports installation of the GFX9 render and
+commit hooks.
+
+With transparency enabled, the owner reports that apps and Dock remain
+stable and System Settings > Appearance no longer triggers flicker. Spotlight
+still triggers visible flicker in Spotlight and, less often, AppleMonitorCenter
+and Magic EFI Plus. Other menu bar windows may change transparency three or
+four times after opening, then settle. All tested apps work. This is a
+**substantial physical improvement**, not a complete flicker correction or a
+long-uptime qualification of the new Metal snapshot.
+
+Only a physical result for the **exact installed output** can move another
+candidate from offline to tested. Do not attribute this Radeon VII result to
+RX 6800 XT, other AMD GPUs, Intel GPUs or every Glass surface.

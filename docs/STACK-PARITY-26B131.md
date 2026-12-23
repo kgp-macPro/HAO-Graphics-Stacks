@@ -1,0 +1,104 @@
+# GPU candidate parity and installation boundaries on `26B131`
+
+This matrix is the publication gate for the **built HAO GPU candidates**, not
+a claim that one Metal patch works on every GPU. All builds described here
+run on the Intel X299 and keep Apple binaries in local build storage. The
+reproducible common baseline is a pinned GPU payload, an HAO `extensions`
+role and a separately built scoped RenderBox overlay. Metal ring-sync is a
+later, driver-specific experiment and has a different result on each card.
+
+## Built candidates
+
+| Target and effective PCI scope | GPU package and offline role | Scoped RenderBox | Metal ring-sync | Physical depth |
+| --- | --- | --- | --- | --- |
+| Ivy Bridge HD 4000 | [family guide](intel/IVY-BRIDGE.md), [role](OFFLINE-EXTENSIONS-ROLES.md) | independently rebuilt | RenderBox carrier built twice; 5-file first / 4-file update | separate upstream HD 4000 report; this package unbooted |
+| Haswell HD 4200/4400/4600/5000, Iris 5100/Pro 5200 | [family guide](intel/HASWELL.md), [role](OFFLINE-EXTENSIONS-ROLES.md) | independently rebuilt | RenderBox carrier built twice; 5 / 4 files | this package unbooted |
+| Broadwell HD 5300/5500/5600/6000, Iris 6100/Pro 6200 | [family guide](intel/BROADWELL.md), [role](OFFLINE-EXTENSIONS-ROLES.md) | independently rebuilt | RenderBox carrier built twice; 5 / 4 files | separate HD 5500 software boot; this package unbooted |
+| Skylake HD 515/520/530, Iris 540/550/Pro 580 | [family guide](intel/SKYLAKE.md), [role](OFFLINE-EXTENSIONS-ROLES.md) | independently rebuilt | RenderBox carrier built twice; 5 / 4 files | this package unbooted |
+| Kaby/Coffee/Comet HD 615/620/630, Iris Plus 640/645/650/655, UHD 617/620/630 | [family guide](intel/KABY-COFFEE-COMET.md), [role](OFFLINE-EXTENSIONS-ROLES.md) | independently rebuilt | RenderBox carrier built twice; 5 / 4 files | separate HD 630 desktop report; this package unbooted |
+| Ice Lake Iris Plus G4/G7, `8086:8a5a/8a5c/8a51/8a52/8a53` | [family guide](intel/ICE-LAKE.md), [role](OFFLINE-EXTENSIONS-ROLES.md) | independently rebuilt | RenderBox carrier built twice; 5 / 4 files | this package unbooted |
+| Polaris RX 560/570/580, `1002:67df/67ef/67ff/67e3` | [five-bundle role guide](AMD-LEGACY-HAO-ROLE.md) | guarded source built twice | RenderBox carrier built twice; 5 / 4 files | unbooted |
+| Vega 10 RX Vega 56/64, `1002:687f` | [five-bundle role guide](AMD-LEGACY-HAO-ROLE.md) | source and guard staged | Metal-bundle carrier built twice; 3 files | unbooted |
+| Shared Navi 21 RX 6800/6800 XT/6900 XT/6950 XT, `1002:73bf/73af/73a5` | [role](OFFLINE-EXTENSIONS-ROLES.md), [PCI audit](AMD-KERNEL-PCI-BINDING.md) | source and guard staged | shared Metal-bundle carrier built twice; 3 files | only the separate `73bf` RX 6800 XT configuration tested |
+| Navi 23 RX 6600/6600 XT, `1002:73ff` | [role](OFFLINE-EXTENSIONS-ROLES.md) | source and guard staged | Metal-bundle carrier built twice; 3 files | unbooted |
+
+The two **physical branches** remain distinct: the X299 Radeon VII
+`1002:66af` [ring-sync snapshot](AMD-RINGSYNC-TRIAL.md#radeon-vii-physical-result-december-23)
+shows a strong but incomplete flicker improvement; dogansan's Z790 RX 6800 XT
+`1002:73bf` has the [exact 11-file MPSGraph result](NAVI21-COMPUTE-TRIAL.md)
+and a separate offline [ring-sync overlay](AMD-RINGSYNC-TRIAL.md) that he has
+not boot-tested. Neither result qualifies the shared Navi 21 role or another
+card. The X299's stable scoped RenderBox files are unchanged by ring-sync.
+
+The family map in [`intel_gpu_families.json`](../tools/intel_gpu_families.json)
+excludes HD 510, HD 610, UHD 610 and Ice Lake G1/GT1. UHD 770 and Core Ultra
+200S/200S Plus are [research targets](intel/XE-FRONTIER.md), without a
+macOS-supported HAO Metal driver package here. The RX 5700/5700 XT row in
+the card index is an [Apple donor route](../stacks/APPLE-DONOR.md), **not**
+one of the independently reproduced Golden Gate roles above. It needs an
+HAO role and board qualification before it can enter this parity matrix.
+
+## Reproducible fresh image route
+
+1. Select the exact PCI ID and family guide above. Record board, CPU,
+   connector, existing Tahoe donor and the matching `26B131` target. Use the
+   family's pinned inputs; do not substitute another card's binary or EFI.
+2. Rebuild the GPU package in two independent local output directories and
+   compare its manifest, full file inventory, modes and symlinks. For Intel,
+   use [the six-family controller](INTEL-FAMILY-BUILD.md) and its
+   [hash locks](../tools/intel_build_reference.json). For Navi 21/23, use the
+   [eight-role procedure](OFFLINE-EXTENSIONS-ROLES.md) and [role evidence](../evidence/offline-extensions-roles-26b131.json).
+   For Polaris/Vega 10, use the [five-bundle role procedure](AMD-LEGACY-HAO-ROLE.md)
+   and its per-family evidence. A hash difference needs a file-level
+   explanation before use.
+3. Build the family's *separate* [scoped RenderBox overlay](SCOPED-RENDERBOX-TRIAL.md).
+   Preserve the native `26B131` shader resource and its 109 functions where
+   the guide specifies the three-file update. The first-install route uses
+   the complete four-file overlay.
+4. In a board-specific HAO checkout, select the GPU role in the image
+   recipe. Re-check effective PCI bindings **after** the KDK merge. Keep
+   signature, integrity and startup settings under review; a role hash is
+   not a linked BootKC. Build the BootKC, inspect its actual GPU members and
+   dependencies, then assemble the image and verify the board EFI and ESP.
+   The [Intel boot readiness record](INTEL-BOOT-READINESS.md) documents the
+   present security and hardware gates. No generic EFI is published here.
+5. Boot a recoverable test installation and check display output, GPU attach,
+   Metal render and compute readback, Finder/Dock, widgets, dynamic icons,
+   first-login clock, iWork, iCloud Settings and restarts. Record the active
+   snapshot, exact installed hashes, logs and long-uptime behavior. Only then
+   promote that exact card/build to a physical result.
+
+## Existing-system snapshot route
+
+An existing desktop first needs a **known-good accelerated GPU installation**
+and exact file-level comparison with the candidate's expected base. Build and
+verify a local overlay, perform HAO's read-only dry run, keep a bootable
+snapshot, apply only to a test installation, reboot and verify the active
+snapshot and installed files. The [scoped RenderBox guide](SCOPED-RENDERBOX-TRIAL.md)
+documents its first-install and three-file update variants. The
+[ring-sync guides](RINGSYNC-FAMILY-BUILD.md)
+document the separately built family variants and the two physical branches.
+They do not authorize copying a three-file MTL overlay to another driver or
+to a kernel `.kext`. A stock Intel or AMD GPU role cannot generally be installed
+as a live userspace snapshot: its kernel members require the board's HAO
+image/BootKC path and hardware verification.
+
+## What the family ring-sync build establishes
+
+The [family build guide](RINGSYNC-FAMILY-BUILD.md) and [hash-only evidence](../evidence/family-ringsync-offline-26b131.json)
+record **10/10 independent, matching local builds** and strict signatures.
+The [local HAO dry runs](../evidence/family-ringsync-hao-root-dryrun-26b131.json)
+show exactly three Metal-bundle writes or four RenderBox update writes per
+family. This is a significant **offline integration breakthrough**: the
+Intel and Polaris header-space limit is resolved by a checked dependency in
+their already staged scoped RenderBox helper. Their Metal drivers stay
+unchanged. Vega 10 and the two shared Navi roles carry the helper directly
+in the Metal bundle. All license-encumbered source and Apple binaries remain
+in local build storage.
+
+No member of this ten-family group has yet booted **this exact ring-sync
+output**. The upstream embedded Metal shader was not validated on these
+cards. Even a matching class name and strict signature cannot prove safe
+CoreDisplay copying or sustained GPU stability. A known-good accelerated
+desktop, exact base-hash match and card-specific physical A/B test are still
+required before installing or calling a family variant successful.

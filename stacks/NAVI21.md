@@ -1,5 +1,13 @@
 # Navi 21 on HAO Golden Gate 26B131
 
+**Shared family ring-sync candidate:** the ten-file Navi 21 role and its
+separate three-file Metal overlay were built twice with matching hashes for
+the documented `73bf`, `73af` and `73a5` scope. See the [family build and
+snapshot guide](../docs/RINGSYNC-FAMILY-BUILD.md) and [evidence](../evidence/family-ringsync-offline-26b131.json).
+Dogansan's physically tested RX 6800 XT uses an **eleven-file MPSGraph
+stack** and has a [different exact-input ring-sync candidate](../docs/AMD-RINGSYNC-TRIAL.md).
+Neither new ring-sync candidate has yet been boot-tested on his machine.
+
 **Z790 first desktop reached:** Dogansan reports booting the Navi 21 image
 on the ADATA SU630 with visible RX 6800 XT output, Ethernet and working
 System Settings. Subsequent ADATA snapshots restored Finder navigation and

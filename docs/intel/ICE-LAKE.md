@@ -1,5 +1,13 @@
 # Ice Lake G4/G7 — Golden Gate 26B131 source candidate
 
+**Ring-sync and RenderBox extension:** This family has a separately built,
+twice-matched offline RenderBox carrier with signed first-install and
+post-install overlays. Its Metal driver remains byte-identical; the scoped
+RenderBox helper loads the ring-sync trial. See the [pinned build, hash and
+snapshot procedure](../RINGSYNC-FAMILY-BUILD.md) (family `ice`) and the
+[10-family evidence](../../evidence/family-ringsync-offline-26b131.json).
+No ring-sync hardware result or Intel BootKC link is claimed for this package.
+
 **Status:** GPU payload, scoped four-file RenderBox overlay and HAO extensions
 role built twice with identical files, modes, symlinks and HAO hashes on an
 Intel X299. No Ice Lake board EFI, linked BootKC, image or physical GPU boot

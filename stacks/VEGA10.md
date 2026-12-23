@@ -1,5 +1,11 @@
 # Radeon RX Vega 56/64 (`1002:687f`) on HAO Golden Gate `26B131`
 
+**New offline ring-sync trial:** the `1002:687f` role and a three-file
+Metal-bundle carrier were independently rebuilt with matching hashes and
+strict signatures. The [build and snapshot guide](../docs/RINGSYNC-FAMILY-BUILD.md)
+and [evidence](../evidence/family-ringsync-offline-26b131.json) cover the
+exact input check. No physical Vega 10 ring-sync result is claimed.
+
 **Status: offline userspace and HAO extensions-role candidate.**
 There is no complete board-specific HAO image or physical Golden Gate
 result here. Radeon VII is Vega 20 and has a separate

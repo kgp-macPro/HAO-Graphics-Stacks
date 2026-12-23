@@ -12,6 +12,27 @@ source is linked here. The Radeon VII helpers have a physical result on our
 X299; Intel results are attributed to their original testers. This repository
 does not provide an installable EFI for every listed GPU.
 
+## Significant Intel HD/UHD and RenderBox ring-sync breakthrough
+
+We resolved the Metal-driver header-space obstacle without changing EFI,
+BootKC or boot-policy settings: the scoped RenderBox helper carries
+the ring-sync library for **six Intel HD/UHD/Iris families** and Polaris.
+Vega 10, shared Navi 21 and Navi 23 use a direct Metal-bundle carrier. All
+**10/10 family candidates** have been built twice on the Intel X299, matched
+file for file, passed strict code-signature checks and passed HAO patch-scope
+dry runs. This is a significant **reproducible offline integration** result
+across the documented legacy graphics families. See the [complete pinned
+build and snapshot guide](docs/RINGSYNC-FAMILY-BUILD.md), [per-family status
+matrix](docs/STACK-PARITY-26B131.md) and [hash evidence](evidence/family-ringsync-offline-26b131.json).
+
+The ring-sync code follows [proshkin2019's upstream dual-surface work](https://github.com/nullmoth/liberator/issues/88#issuecomment-7957288840),
+whose separate license is retained in local build storage. The new family
+overlays have **not** been installed or physically tested on those GPUs.
+Our separately built Radeon VII snapshot has a strong but incomplete physical
+flicker improvement; dogansan's exact RX 6800 XT MPSGraph stack has its own
+offline ring-sync candidate awaiting a boot test. A signed offline build
+does not establish an accelerated Intel boot or a universal flicker fix.
+
 ## Current scoped RenderBox source update
 
 The corrected host policy and FileProvider initialization fix are integrated
@@ -86,14 +107,22 @@ and a reported physical graphics qualification for one RX 6800 XT. The
 [optional shared Navi 21 compute trial](docs/NAVI21-COMPUTE-TRIAL.md) uses
 the PR source but has only been checked offline for other Navi 21 IDs.
 The [RX 6800 XT and Radeon VII ring-sync flicker trial](docs/AMD-RINGSYNC-TRIAL.md)
-is an offline-built, three-file snapshot candidate; it has **no physical
-flicker result yet** and leaves scoped RenderBox unchanged.
+builds three-file snapshot overlays without changing scoped RenderBox. The
+Radeon VII variant has now [booted on the physical X299](evidence/radeonvii-ringsync-physical-20261223.json):
+apps and Dock are stable and System Settings > Appearance no longer triggers
+flicker, while Spotlight and a few menu bar surfaces still show residual
+transparency changes. The RX 6800 XT overlay awaits dogansan's test.
 
 For maintenance and contributions, see [UPDATING](UPDATING.md) and
 [CONTRIBUTING](CONTRIBUTING.md). Every PR receives an offline manifest, licence
 and checksum check; hardware claims require a separate human review.
 
 ## Graphics cards and test status
+
+The [candidate parity and installation matrix](docs/STACK-PARITY-26B131.md)
+separates the common offline GPU/RenderBox baseline from the two physical
+branches and the new, driver-specific ring-sync trial. It also distinguishes
+a fresh HAO image from a post-install snapshot update.
 
 This index links each GPU family to its available material and summarizes
 its status for **HAO Golden Gate `26B131`**. A physical result
@@ -126,7 +155,8 @@ artifacts are documented. This is not a complete bootable
 GPU installation or board EFI.
 The new [ring-sync trial](docs/AMD-RINGSYNC-TRIAL.md) builds on the exact
 tested RX 6800 XT MPSGraph bundle and separately on the current Radeon VII
-bundle; neither ring-sync variant is physically qualified yet.
+bundle; the Radeon VII variant has an early physical improvement report,
+while the RX 6800 XT variant remains offline only.
 
 | GPU | Source and implementation | HAO Golden Gate result |
 | --- | --- | --- |
@@ -228,6 +258,13 @@ changes the licensing of NullMoth, RX4Darwin or Apple software.
 - **[dogansan](https://github.com/dogansan):** Physical Z790 / RX 6800 XT testing,
   snapshot hashes and graphics diagnostics, and the sanitized OpenCL and
   MPSGraph source, builder and manifests in [merged PR #1](https://github.com/kgp-macPro/HAO-Graphics-Stacks/pull/1).
+- **[proshkin2019](https://github.com/proshkin2019):** Published the
+  [Liberator Community Kit ring-sync source](https://github.com/nullmoth/liberator/issues/88#issuecomment-7957288840),
+  including independent tracking of `CoreDisplay Scanout` and
+  `CoreDisplay Assembly` surfaces. We adapted that source locally for the
+  HAO Radeon VII and RX 6800 XT trials and the separate offline Intel/AMD
+  family candidates; his report did not test HAO.
+  His PolyForm Noncommercial license remains in force for the derived helper.
 - **NullMoth Systems:** [Liberator](https://github.com/nullmoth/liberator)
   informed our RenderBox comparison; its separate GPU research is linked as
   an upstream porting candidate.

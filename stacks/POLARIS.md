@@ -1,5 +1,12 @@
 # Polaris RX 560/570/580 on HAO Golden Gate `26B131`
 
+**New offline ring-sync trial:** a signed RenderBox carrier was built twice
+with identical outputs for the documented Polaris PCI IDs. It carries the
+helper through the scoped `rbfix.dylib` because the Bronze Metal driver has
+insufficient header space. See the [build and snapshot guide](../docs/RINGSYNC-FAMILY-BUILD.md)
+and [hash evidence](../evidence/family-ringsync-offline-26b131.json). The
+Polaris Metal driver is unchanged; no physical Polaris result is claimed.
+
 **Status: offline userspace and HAO extensions-role candidate; no complete
 HAO image or physical Polaris result.** This is a starting point
 for testers with exact effective PCI IDs `1002:67df`, `67ef`, `67ff` or

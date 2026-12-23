@@ -1,0 +1,183 @@
+# Family ring-sync source builds and snapshot trials on `26B131`
+
+**Significant offline integration result:** six Intel HD/UHD/Iris families,
+Polaris, Vega 10, shared Navi 21 and Navi 23 now have separately staged
+ring-sync source candidates. All **10/10** outputs were rebuilt twice on the
+Intel X299, matched file for file, passed strict code-signature verification
+and gave the expected HAO local dry-run scope. [Full hashes](../evidence/family-ringsync-offline-26b131.json)
+and [HAO dry-run results](../evidence/family-ringsync-hao-root-dryrun-26b131.json)
+are published without Apple or license-encumbered binaries. **None of these
+ten outputs has a hardware ring-sync result.** The separately built
+[Radeon VII physical snapshot](AMD-RINGSYNC-TRIAL.md#radeon-vii-physical-result-december-23)
+shows a strong but incomplete improvement. Dogansan's exact RX 6800 XT
+MPSGraph variant remains a different, unbooted ring-sync candidate.
+
+The upstream dual-surface tracking was published by
+[proshkin2019 in the Liberator Community Kit](https://github.com/nullmoth/liberator/issues/88#issuecomment-7957288840).
+The Kit is PolyForm Noncommercial 1.0.0. Its source, embedded Metal shader,
+derived source/helper and Apple binaries stay in **local build storage**.
+Read the Kit license and notices before use. The pinned ZIP and source file
+hashes are in the [two physical-branch build guide](AMD-RINGSYNC-TRIAL.md).
+
+## The two carriers
+
+| Target | Hook class | Carrier and output | Expected overlay manifest SHA-256 |
+| --- | --- | --- | --- |
+| Ivy Bridge | `MTLIGAccelCommandBuffer` | RenderBox; first 5 / update 4 files | update `218ad00ba5ebb422df476e63b9d7ab5db80a33a41d8a527e3c8907b8a6f1463b` |
+| Haswell | `MTLIGAccelCommandBuffer` | RenderBox; 5 / 4 | update `29863cbc94815e8b665f3feea825b5e1564b6e662148b1868c35a2d0fa98aba8` |
+| Broadwell | `MTLIGAccelCommandBuffer` | RenderBox; 5 / 4 | update `47cdce0c47e6afcf43c2f0ba1cd2bad48bf37d4eb976956005cc138b5f8a256a` |
+| Skylake | `MTLIGAccelCommandBuffer` | RenderBox; 5 / 4 | update `81521b50de6dcc6a4cd8504749ccb5b113d42e381e3cd4af61dcf2d85897394b` |
+| Kaby/Coffee/Comet | `MTLIGAccelCommandBuffer` | RenderBox; 5 / 4 | update `291b4a273a9efb152376911b022055685f91b981d4f30689829450828382ac0f` |
+| Ice Lake | `MTLIGAccelCommandBuffer` | RenderBox; 5 / 4 | update `cc62f52fe7ab5279e199d6ace6aeb5a0faff19d044631b85925082825e2158ab` |
+| Polaris | `BronzeMtlCmdBuffer` | RenderBox; 5 / 4 | update `1a82b703af21d678de2c1d67ff5b5ed8bf5549d704ca19785ea4cf64e53c972f` |
+| Vega 10 | `GFX9_MtlCmdBuffer` | X5000 Metal bundle; 3 files | `9078b315a7e478e9054fb557a0acb06abc989aa7d4c2d23716eb77f36d659aa5` |
+| Shared Navi 21 | `GFX10_MtlCmdBuffer` | X6000 Metal bundle; 3 files | `9ed15bdd195dc1e31ef4684cde0cbf9e412c604374238c71374ce49eb576c62f` |
+| Navi 23 `73ff` | `GFX10_MtlCmdBuffer` | X6000 Metal bundle; 3 files | `a11ab9acbc9f3fdc60b7d3e8603f272e83b2e2d31c073403209880781412c20f` |
+
+The direct Metal route fits Vega 10 and the two Navi bundles. The Bronze
+driver and the latest Kaby/Ice Metal programs have only 8 or 16 bytes of
+header space, while a new long weak-dependency command requires 72. The
+scoped RenderBox `rbfix.dylib` has exactly 64 bytes available for the short
+`@loader_path/libHAORingSync.dylib` dependency. The RenderBox carrier signs
+the helper, `rbfix.dylib` and complete framework; the GPU Metal driver stays
+byte-identical. We use that carrier consistently across all six Intel
+families and Polaris. It preserves the family's RenderBox GPU guard and
+the 109-function `26B131` shader resource. The first-install overlay has
+five files; the update omits `default.metallib` and has four. Code-signing
+the full framework also changes its main `RenderBox` executable, so the
+update correctly includes that file.
+
+## Build from pinned local inputs
+
+First build the family's exact GPU role and scoped RenderBox input using
+[the Intel guide](INTEL-FAMILY-BUILD.md), [eight-role guide](OFFLINE-EXTENSIONS-ROLES.md),
+or [Polaris/Vega guide](AMD-LEGACY-HAO-ROLE.md). Intel uses the six
+`renderbox-overlay` outputs and their published manifest hashes. Polaris
+must build its guarded `status` [RenderBox source](../stacks/POLARIS.md#separate-renderbox-source-candidate)
+with `stage_amd_family_renderbox.py --build` before adding the carrier.
+Check effective PCI IDs against the [parity matrix](STACK-PARITY-26B131.md);
+unsupported Intel GT1/G1 models and research-only Xe cards are excluded.
+
+Use the Golden Gate `26B131` System root for the **native** RenderBox
+framework and Xcode 26.5 clang/SDK. The following variables name local
+inputs; the output path must not exist. The checked HAO load-command editor,
+Kit and role manifest are verified by the stagers. Run twice with independent
+GPU roles and new output directories.
+
+```sh
+gfx=/path/to/HAO-Graphics-Stacks
+hao=/path/to/pinned-HAO-source
+kit=/path/to/Golden-Gate-27.3-Community-Kit-26C62
+clang=/path/to/Xcode26.5/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang
+sdk=/path/to/Xcode26.5/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk
+py=/path/to/python3.12
+family=kaby                     # choose exactly one family from the table
+role=/path/to/that-family/HAO-extensions-role
+rb=/path/to/that-family/renderbox-overlay
+out=/path/to/new/local/ringsync-family-a
+
+"$py" -B "$gfx/tools/stage_renderbox_ringsync_trial.py" \
+  --family "$family" --role "$role" --renderbox-overlay "$rb" \
+  --system-root / --kit "$kit" --hao "$hao" \
+  --clang "$clang" --sdk "$sdk" --out "$out"
+"$py" -B "$gfx/tools/check_renderbox_ringsync.py" \
+  --record "$out/source-record.json" \
+  --framework "$out/complete-framework/System/Library/PrivateFrameworks/RenderBox.framework" \
+  --which output
+```
+
+Use that carrier command for **all six Intel families and Polaris**. For
+Vega 10, shared Navi 21 or Navi 23, choose their exact role instead:
+
+```sh
+family=navi23-73ff
+role=/path/to/that-family/HAO-extensions-role
+out=/path/to/new/local/ringsync-family-a
+"$py" -B "$gfx/tools/stage_family_ringsync_trial.py" \
+  --family "$family" --role "$role" --kit "$kit" --hao "$hao" \
+  --clang "$clang" --sdk "$sdk" --out "$out"
+"$py" -B "$gfx/tools/check_ringsync_bundle.py" \
+  --record "$out/source-record.json" \
+  --bundle "$out/complete-bundle/System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle" \
+  --which output
+```
+
+Use `AMDRadeonX5000MTLDriver.bundle` for Vega 10. The shared Navi 21
+build starts from the **ten-file offline GPU role**, not dogansan's
+eleven-file MPSGraph installation. His RX 6800 XT uses the separate
+[exact-input stager](AMD-RINGSYNC-TRIAL.md#build-on-an-intel-mac). Do not
+replace his MPSGraph driver with the shared-role output.
+
+After the second run, use
+[`verify_family_ringsync_trials.py`](../tools/verify_family_ringsync_trials.py)
+to compare all ten family pairs and re-check strict signatures. The
+published evidence contains each output-file hash and first/update
+manifest, not just the short table above. A different SDK or signature may
+change bytes; investigate any file-level difference before a hardware test.
+
+## Build a new system, then stage the GPU trial
+
+Assemble a **board-specific** HAO image with the family's GPU role,
+RenderBox source overlay, matching KDK, verified BootKC and EFI according
+to that family's guide. Do not copy the X299 or Z790 EFI to another board.
+The family ring-sync overlay is a separate userspace snapshot step after
+the base system reaches a visible accelerated desktop. This avoids claiming
+a successful BootKC from an offline userspace build. Keep the newly built
+role's hash, the final BootKC member list and the initial boot result
+separate from the ring-sync trial.
+
+## Add ring-sync to an existing accelerated installation
+
+**Before any apply**, check Golden Gate build `26B131`, effective GPU PCI ID,
+the active snapshot and a known-good fallback. The installed base must
+exactly match this family's source record and pass strict signature checks.
+For a RenderBox carrier, run:
+
+```sh
+framework=/System/Library/PrivateFrameworks/RenderBox.framework
+"$py" -B "$gfx/tools/check_renderbox_ringsync.py" \
+  --record "$out/source-record.json" --framework "$framework" --which input
+diskutil apfs listSnapshots /
+sudo "$py" -I "$hao/tools/hao/hao" patch "$out/post-install-overlay" \
+  --live --dry-run --i-have-a-backup --show
+```
+
+The dry run must show **four RenderBox paths**: `RenderBox`, `rbfix.dylib`,
+`libHAORingSync.dylib` and `CodeResources`, with no GPU driver, shader
+resource or kernel path. For a first scoped RenderBox install, use the
+five-file `first-install-overlay` only after the base GPU and its RenderBox
+guard are qualified on the card.
+
+For a direct Metal carrier, run the exact input check and an installer-phase
+dry run instead:
+
+```sh
+bundle=/System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle
+"$py" -B "$gfx/tools/check_ringsync_bundle.py" \
+  --record "$out/source-record.json" --bundle "$bundle" --which input
+diskutil apfs listSnapshots /
+sudo "$py" -I "$hao/tools/hao/hao" patch "$out/overlay" \
+  --installer --live --dry-run --i-have-a-backup --show
+```
+
+Use the X5000 bundle for Vega 10. The dry run must show **three paths**
+inside the intended Metal bundle only. `--installer --live` is necessary
+for this userspace bundle because HAO's normal live classifier defers all
+`System/Library/Extensions` paths. It does **not** link a BootKC and must
+never be copied to a kernel `.kext` procedure.
+
+If the exact input check or dry-run scope fails, stop and build a candidate
+from the installed base instead of forcing this overlay. Once the tester
+has a recoverable installation and the correct four- or three-file plan,
+the corresponding HAO command without `--dry-run` creates a new boot
+snapshot. **Reboot before judging the effect.** Check the active snapshot,
+the complete output with `--which output`, strict signature, WindowServer
+hook log, DisplayPort/HDMI, Metal render/compute readback, Finder/Dock,
+widgets, dynamic icons, Spotlight, AppleMonitorCenter and stability over
+several restarts and the previous failure interval. Preserve the earlier
+snapshot for recovery. A newly signed helper or `hao patch` success is not
+a hardware acceleration or flicker result.
+
+The X299's exact Radeon VII and dogansan's exact RX 6800 XT routes remain in
+the [physical-branch guide](AMD-RINGSYNC-TRIAL.md). Neither branch should
+receive a generic family overlay after its MPSGraph helper has been installed.

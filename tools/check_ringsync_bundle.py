@@ -37,7 +37,8 @@ def main() -> None:
                              str(args.bundle)), capture_output=True, text=True)
     if result.returncode:
         parser.exit(1, "FAIL: bundle signature: " + (result.stderr or result.stdout))
-    print(f"PASS: {len(wanted)}/{len(wanted)} exact files and strict bundle signature; {args.which} for {record['pci_id']}")
+    target = record.get("pci_id", record.get("family", "target"))
+    print(f"PASS: {len(wanted)}/{len(wanted)} exact files and strict bundle signature; {args.which} for {target}")
 
 
 if __name__ == "__main__":

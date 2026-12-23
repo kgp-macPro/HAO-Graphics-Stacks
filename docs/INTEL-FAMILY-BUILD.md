@@ -4,6 +4,10 @@ This is the **offline build route**. It assembles graphics payloads and signed
 RenderBox snapshot overlays from source on an Intel X299. Hardware acceptance
 is still pending; the output is a source candidate for a board-specific HAO
 image, not a complete macOS image or a universal EFI.
+The [cross-family parity and installation matrix](STACK-PARITY-26B131.md)
+records the current shared baseline. The [six Intel HD/UHD/Iris ring-sync
+and RenderBox builds](RINGSYNC-FAMILY-BUILD.md) are now reproducible offline;
+they are separately staged userspace overlays, not physical Intel results.
 
 ## Families and device profiles
 

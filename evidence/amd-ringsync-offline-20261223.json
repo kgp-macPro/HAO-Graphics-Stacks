@@ -1,5 +1,5 @@
 {
-  "status": "offline only; no physical flicker test",
+  "status": "two offline builds; Radeon VII subsequently applied and physically checked, RX 6800 XT pending",
   "host": "Intel X299, x86_64",
   "target_build": "26B131",
   "toolchain": {
@@ -14,7 +14,7 @@
     "license": "PolyForm Noncommercial 1.0.0; source and derived binaries kept local"
   },
   "method": "Strict 11-file input hash check, source/headers/license pins, local clang build, weak-load injection, three-part ad-hoc signing, independent second build, HAO --installer --root apply into disposable tree, strict bundle signature check",
-  "snapshot_status": "HAO --installer --live path inspected in source; read-only Radeon VII --live --dry-run on physical X299 reported exactly three intended writes (and the expected not-root warning); no live snapshot applied",
+  "snapshot_status": "Radeon VII: HAO patch hao-20261223-024120 booted XID 925717; RX 6800 XT: no ring-sync snapshot test",
   "renderbox_scope": "No RenderBox, rbfix, shader, EFI or BootKC file in either overlay",
   "x299_renderbox_read_only_baseline_sha256": {
     "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox": "5069067b4d75ba1c4abb4f159ea4b7dd3369bf0a07bd0e6d1837c8403791a9bb",
@@ -54,7 +54,7 @@
       },
       "independent_rebuild": "all output file hashes and manifest match",
       "hao_root_apply": "3 written, 0 attributes, 0 unchanged; strict codesign passed",
-      "hardware": "No test of this ring-sync candidate on Radeon VII"
+      "hardware": "physically booted on X299; 12/12 installed bundle and strict signature pass; strong incomplete flicker improvement; see evidence/radeonvii-ringsync-physical-20261223.json"
     }
   }
 }
