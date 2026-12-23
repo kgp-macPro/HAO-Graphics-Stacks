@@ -1,20 +1,23 @@
 # Optional shared Navi 21 OpenCL and MPSGraph trial
 
-**Status: complete source candidate; physically tested on one RX 6800 XT.** This candidate derives from
+**Status: complete source candidate; MPSGraph physically tested on one RX 6800 XT and one RX 6900 XT.** This candidate derives from
 [dogansan's RX 6800 XT PR #1](https://github.com/kgp-macPro/HAO-Graphics-Stacks/pull/1).
 The original RX 6800 XT physical patch is documented by its exact input,
 patch/sign block, and installed hashes. The shared variant builds a complete
 11-file bundle from public source and locally obtained Apple inputs. Dogansan
 tested that exact 11-file output on his `1002:73bf` RX 6800 XT. The source
-candidate and remaining UI artifacts are documented here.
+candidate and remaining UI artifacts are documented here. Galisrule later
+reported an [RX 6900 XT MPSGraph snapshot trial](../evidence/navi21-rx6900xt-mpsgraph-physical-20261223.json)
+using the same 11-file output.
 His physical Z790 result applies to `1002:73bf` with the exact Metal name
 `AMD Radeon RX 6800 XT`, the hashes in his manifests, and his tested
 snapshots. The shared MPSGraph helper below accepts effective AMD PCI IDs
 `73bf`, `73af` and `73a5`; the OpenCL files have no runtime PCI guard. Neither
-stage has **a physical result** on the RX 6800, RX 6900 XT or RX 6950 XT.
-The shared MPSGraph variant now has a physical result on the RX 6800 XT
-only. It does not provide kernel binding, an EFI, a bootable image or
-RenderBox.
+stage has **a physical result** on the RX 6800 or RX 6950 XT. The shared
+MPSGraph variant has contributor-reported results on one RX 6800 XT and one
+RX 6900 XT, both reporting `1002:73bf`. Original and effective IDs have not
+yet been separately confirmed for the RX 6900 XT. It does not provide kernel
+binding, an EFI, a bootable image or RenderBox.
 
 The OpenCL part uses the 24-file `3425AMD` compiler and runtime set in the
 PR. The [stager](../tools/stage_shared_navi21_compute.py) requires all 24
@@ -95,8 +98,28 @@ its driver input. In an offline A/B check, two differently signed input
 bundles (`4259a1fe…` and `6f67cdbc…`) produced the same 11 output hashes.
 This solves input-signature portability for the shared source candidate. The
 result is a complete, signed 11-file MPSGraph bundle with its own matching
-manifest, independent of dogansan's backup. The physical success claim is
-limited to the exact 11-file output tested on dogansan's RX 6800 XT.
+manifest, independent of dogansan's backup. The RX 6800 XT result qualifies
+his hardware and exact output; the later RX 6900 XT report separately tests
+that output on another physical card and board.
+
+## RX 6900 XT physical MPSGraph snapshot trial
+
+Galisrule reports running the same 11-file output on a Z370/i9-9900K with an
+RX 6900 XT (`1002:73bf`) under `26B131`. The generated `source-record.json`
+reported an exact match to the RX 6800 XT XID `31866` output; the live dry run
+listed three writes and eight files already current. HAO patch
+`hao-20261223-153630` booted as XID `201357`, with previous bootable XID
+`124043` retained. Strict bundle signature verification and the installed
+11/11 hash check passed. Metal shader compilation, pipeline creation and
+1,024-word readback passed, as did MPS and MPSGraph 64×64 matrix
+multiplication. Geekbench 7.1.0 Metal completed with score `138,665`, after
+previously aborting in Background Blur. The UI flicker was about the same;
+the reported shorter login black screen was not timed. See the
+[contributor report and limits](../evidence/navi21-rx6900xt-mpsgraph-physical-20261223.json).
+
+This is a **post-install MPSGraph compute result** on an already booting
+Z370 system. The separate OpenCL snapshot, ring-sync, fresh image/EFI,
+RenderBox behavior and long-uptime stability are not established by it.
 
 ## Recreate the pinned donor tree and cache from a local installer
 

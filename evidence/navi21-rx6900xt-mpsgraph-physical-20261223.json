@@ -1,0 +1,55 @@
+{
+  "status": "contributor-reported physical RX 6900 XT MPSGraph result; OpenCL and ring-sync trials pending",
+  "source": "galisrule private test report relayed by KGP; saved Geekbench .gb7 file not yet received",
+  "os_build": "26B131",
+  "os_version": "macOS Golden Gate 27.2.1",
+  "hardware": {
+    "gpu": "AMD Radeon RX 6900 XT",
+    "reported_pci_id": "1002:73bf",
+    "original_and_effective_pci_ids_separately_confirmed": false,
+    "board": "Gigabyte Z370 AORUS Ultra Gaming WiFi",
+    "cpu": "Intel Core i9-9900K",
+    "smbios": "iMac20,2",
+    "display": "4K over DisplayPort"
+  },
+  "inputs": {
+    "hao_patcher_commit": "b3367205d7244fb4289a186cb487fea3f3a40235",
+    "graphics_stacks_commit": "7f4278f9a332af8643314a2df27c81995b64e819",
+    "tahoe_installer_build": "25G342",
+    "tahoe_installer_sha256": "3d9551b7a18c1fa2f86e7002a132ec3db34d7915fa842cb1e890480b51be4ef3",
+    "unpacker_verification": "post.bom 486604/486604 entries and 299962/299962 files matched, BaseSystem chunklist 140/140 with header SHA-1 match, and all three cryptex digests matched; tree listing SHA-256 prefix 419f3effe99b83f4",
+    "os_cache_main_sha256": "70f759a58b6ada3ebeef6ab40c22a50100a534d01b67439f4feca18fd1098e8b",
+    "installed_pre_patch_driver_sha256": "912234c98c4414295ae029deb4ae0c45cbe4bca9b999ae50dff9a6da2c80b633",
+    "unpack_mountpoint_deviation": "Private unpacker copy moved only the SharedSupport.dmg mount point to the boot disk because hdiutil refused mount points on the second APFS work volume; pinned checkout remained unchanged. Exact one-line diff was requested for the test record. The unpacker's Apple checks passed."
+  },
+  "patch": {
+    "hao_patch_id": "hao-20261223-153630",
+    "previous_bootable_snapshot": "com.apple.bless.5FAB32C2-C91F-42EC-B1BD-518C075F8D2D",
+    "previous_bootable_xid": 124043,
+    "new_snapshot": "com.apple.bless.664728D7-0F20-4315-AD9C-F5B1932E5DDF",
+    "booted_xid": 201357,
+    "dry_run": "3 to write, 0 to set attributes on, 8 already current: libHAOMPSGraphHeap.dylib, AMDRadeonX6000MTLDriver and CodeResources",
+    "physical_reference": "source-record physical_status reported an exact match to the RX 6800 XT XID 31866 eleven-file output",
+    "installed_bundle_signature": "codesign --verify --deep --strict passed and satisfied its Designated Requirement",
+    "installed_manifest": "11/11 SHA-256 values matched the locally generated manifest"
+  },
+  "results": {
+    "metal_device_name": "AMD Radeon HD GFX10 Family Unknown Prototype",
+    "metaltest": "Shader compile and pipeline succeeded; 1024-word compute readback passed, command buffer status 4",
+    "helper_runtime_line": "HAO MPSGraph compatibility loaded on GFX10_MtlDevice",
+    "mps_test": "64x64 matrix multiplication passed",
+    "mpsgraph_test": "64x64 matrix multiplication passed",
+    "geekbench_version": "7.1.0",
+    "geekbench_metal": "Completed; GPU score 138665. The reporter observed Background Blur, Super Resolution, Horizon Detection, RAW, Path Tracer, Particle Physics and Fluid Simulation progressing before the score screen.",
+    "pre_patch_geekbench_metal": "Reproducible EXC_CRASH/SIGABRT about two seconds into Background Blur at MTLHeapDescriptorInternal validateWithDevice:",
+    "ui_flicker": "Reported as about the same as before",
+    "login_black_screen": "Reporter impression: shorter than before; not timed or confirmed"
+  },
+  "limits": [
+    "Contributor report; saved Geekbench .gb7 file and full generated per-file manifest not yet received independently.",
+    "OpenCL overlay and Geekbench OpenCL have not yet been tested on this RX 6900 XT snapshot.",
+    "Ring-sync was deliberately not applied in this trial.",
+    "This is a post-install compute snapshot on an already booting Z370 system, not a validation of a fresh image, board EFI, scoped RenderBox or long-uptime stability.",
+    "The same effective PCI ID does not qualify every RX 6900 XT board or the separate 73af/73a5 bindings."
+  ]
+}

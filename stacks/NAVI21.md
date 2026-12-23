@@ -38,8 +38,14 @@ adds a PCI-guarded MPSGraph source for effective `73bf`, `73af`
 and `73a5`. The shared compute source builds a complete signed 11-file
 MPSGraph bundle without dogansan's backup. Dogansan physically tested the
 exact 11-file output on his RX 6800 XT, passing Metal readback and all 11
-Geekbench 7 Metal workloads. Other Navi 21 IDs remain untested; his Dock,
-Control Center, Terminal and Finder rendering artifacts also remain.
+Geekbench 7 Metal workloads. Galisrule subsequently [reported booting the
+same 11-file output](../evidence/navi21-rx6900xt-mpsgraph-physical-20261223.json)
+on an RX 6900 XT (`1002:73bf`) with an installed 11/11 hash match, Metal and
+MPSGraph readback, and a completed Geekbench 7.1.0 Metal run scoring
+`138,665`. The post-install test does not qualify a fresh Z370 image or its
+EFI; OpenCL and ring-sync remain separate. His desktop flicker persists.
+The other Navi 21 IDs remain untested; dogansan's Dock, Control Center,
+Terminal and Finder rendering artifacts also remain.
 An [offline-built scoped ring-sync trial](../docs/AMD-RINGSYNC-TRIAL.md)
 adds a three-file Metal driver snapshot overlay **on top of** that exact
 tested MPSGraph bundle. It preserves the MPSGraph helper and the existing
