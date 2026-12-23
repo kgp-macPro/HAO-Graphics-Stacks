@@ -171,9 +171,9 @@ while the RX 6800 XT variant remains offline only.
 | RX 9060/9070 families | [RX4Darwin releases and source](stacks/RDNA4.md) | Upstream has its own hardware results; **not HAO-tested**. |
 | Intel Ivy Bridge HD 4000 | [Source candidate, HAO role and test guide](docs/intel/IVY-BRIDGE.md) | **Offline GPU, HAO role and separate RenderBox reproduced.** Lythka separately reports physical HD 4000 acceleration on MBP9,2; this exact package has no target EFI, BootKC or hardware test. |
 | Intel Haswell HD 4200/4400/4600/5000, Iris 5100/Pro 5200 | [Source candidate, HAO role and test guide](docs/intel/HASWELL.md) | **Offline GPU, HAO role and separate RenderBox reproduced;** target EFI, BootKC and hardware test open. Exact PCI mapping matters. |
-| Intel Broadwell HD 5300/5500/5600/6000, Iris 6100/Pro 6200 | [Source candidate, HAO role and test guide](docs/intel/BROADWELL.md) | **Offline GPU, HAO role and separate RenderBox reproduced.** The separate HD 5500 community report is a generic software-graphics boot; no exact-package acceleration test. |
+| Intel Broadwell HD 5300/5500/5600/6000, Iris 6100/Pro 6200 | [Source candidate, HAO role and test guide](docs/intel/BROADWELL.md) | **Offline GPU, HAO role and separate RenderBox reproduced;** no exact-package acceleration test. |
 | Intel Skylake HD 515/520/530, Iris 540/550/Pro 580 | [Source candidate, HAO role and test guide](docs/intel/SKYLAKE.md) | **Offline GPU, HAO role and separate RenderBox reproduced;** target EFI, BootKC and hardware test open. HD 510 excluded. |
-| Intel Kaby/Coffee/Comet HD 615/620/630, Iris Plus 640/645/650/655, UHD 617/620/630 | [Source candidate, HAO role and test guide](docs/intel/KABY-COFFEE-COMET.md) | **Offline GPU, HAO role and separate RenderBox reproduced.** Litemint09 separately reports an HD 630 visible desktop; exact-package Metal readback remains open. HD 610/UHD 610 excluded. |
+| Intel Kaby/Coffee/Comet HD 615/620/630, Iris Plus 640/645/650/655, UHD 617/620/630 | [Source candidate, HAO role and test guide](docs/intel/KABY-COFFEE-COMET.md) | **Offline GPU, HAO role and separate RenderBox reproduced;** exact-package Metal readback remains open. HD 610/UHD 610 excluded. |
 | Intel Ice Lake Iris Plus G4/G7 (`8a5a`, `8a5c`, `8a51`, `8a52`, `8a53`) | [Source candidate, HAO role and test guide](docs/intel/ICE-LAKE.md) | **Offline GPU, HAO role and separate RenderBox reproduced;** target EFI, BootKC and hardware test open. G1 excluded. |
 | Intel UHD 770 (`4680`, `a780`), Core Ultra 200S / 200S Plus (`7d67` documented) | [Local research registry](docs/intel/XE-FRONTIER.md) | **No HAO driver package or physical qualification yet.** External source routes require separate integration. |
 
@@ -252,9 +252,17 @@ changes the licensing of NullMoth, RX4Darwin or Apple software.
   were carried out with **Codex** as an assistant.
 - **lythka and HAO contributors:** [HAO Patcher](https://github.com/lythka/hao-patcher)
   and [HAO Runtime](https://github.com/lythka/hao-runtime), the translation
-  foundation for the X299 project and the physically tested HD 4000 stack.
-- **litemint09:** [Kaby Lake HD Graphics 630 ProDesk port](https://github.com/Litemint09/HaoPatcher-HP-Prodesk-400-G3-Mini),
-  its scripts, physical desktop report and follow-up diagnostics.
+  foundation for the X299 project. Our Intel family builds pin lythka's
+  [HD 4000 HAO profile and Metal repairs](https://github.com/lythka/hao/tree/b3367205d7244fb4289a186cb487fea3f3a40235);
+  his MBP9,2 result is a separate physical reference, not a test of our
+  newly generated family packages.
+- **[StefanAlMare](https://github.com/StefanAlMare):** His
+  [MacBookPro9,1 Golden Gate record](https://github.com/StefanAlMare/GoldenGate-HAO)
+  is an independent hardware and desktop comparison for the Intel guides.
+  The X299 project also adapted his Finder/IconServices, Dock/SkyLight,
+  Foundation and compressed-APFS work, as credited in the
+  [X299 provenance](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/PROVENANCE.md).
+  No Stefan Intel GPU binary is included in our new family outputs.
 - **[dogansan](https://github.com/dogansan):** Physical Z790 / RX 6800 XT testing,
   snapshot hashes and graphics diagnostics, and the sanitized OpenCL and
   MPSGraph source, builder and manifests in [merged PR #1](https://github.com/kgp-macPro/HAO-Graphics-Stacks/pull/1).

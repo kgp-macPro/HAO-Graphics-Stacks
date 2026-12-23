@@ -5,11 +5,24 @@
   Development, source review and documentation were carried out with **Codex**.
 - **lythka and HAO contributors:** [HAO Patcher](https://github.com/lythka/hao-patcher)
   and [HAO Runtime](https://github.com/lythka/hao-runtime), the translation
-  foundation used by the X299 project, and the [HD 4000 implementation](stacks/INTEL-IGPU.md#intel-hd-graphics-4000-ivy-bridge)
-  physically tested on MacBookPro9,2. Their code is not relicensed here.
-- **litemint09:** [Kaby Lake HD Graphics 630 ProDesk port](https://github.com/Litemint09/HaoPatcher-HP-Prodesk-400-G3-Mini),
-  source scripts, diagnostic record and visible-desktop report; also his
-  [Broadwell HD 5500 HAO generic-boot walkthrough](https://github.com/Litemint09/HowTo-Hao-Patcher).
+  foundation used by the X299 project. The Intel build route pins
+  [HAO's HD 4000 profile and common Metal repair source](https://github.com/lythka/hao/tree/b3367205d7244fb4289a186cb487fea3f3a40235)
+  where applicable, alongside family-specific OCLP selections.
+  His physical MacBookPro9,2 result belongs to that upstream implementation.
+  Their code is not relicensed here.
+- **[StefanAlMare](https://github.com/StefanAlMare):** His
+  [MacBookPro9,1 Golden Gate record](https://github.com/StefanAlMare/GoldenGate-HAO)
+  is an independent desktop and hardware reference for the Intel guides.
+  His Finder/IconServices, Dock/SkyLight, Foundation and APFS work informed
+  the separate [X299 adaptations](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/PROVENANCE.md).
+  The new Intel GPU family outputs do not copy his binaries.
+- **[dogansan](https://github.com/dogansan):** Contributed the
+  [RX 6800 XT OpenCL and MPSGraph source and hashes](https://github.com/kgp-macPro/HAO-Graphics-Stacks/pull/1)
+  and physically tested that Z790 graphics configuration.
+- **[proshkin2019](https://github.com/proshkin2019):** Published the
+  [dual-surface ring-sync source](https://github.com/nullmoth/liberator/issues/88#issuecomment-7957288840)
+  used in local HAO trials. Derived source and helpers retain his Kit's
+  PolyForm Noncommercial terms and remain in local build storage.
 - **NullMoth Systems:** [Liberator](https://github.com/nullmoth/liberator)
   informed the RenderBox comparison. NullMoth's
   [Navi 22/24 and RDNA 3 work](https://github.com/nullmoth/nvidia-macos-driver)

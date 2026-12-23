@@ -4,6 +4,13 @@ This is the **offline build route**. It assembles graphics payloads and signed
 RenderBox snapshot overlays from source on an Intel X299. Hardware acceptance
 is still pending; the output is a source candidate for a board-specific HAO
 image, not a complete macOS image or a universal EFI.
+The build pins [lythka's HAO HD 4000 profile and Metal repair source](https://github.com/lythka/hao/tree/b3367205d7244fb4289a186cb487fea3f3a40235)
+and the specified Dortania/OCLP donor selections. StefanAlMare's
+[MacBookPro9,1 Golden Gate work](https://github.com/StefanAlMare/GoldenGate-HAO)
+provides an independent desktop and hardware reference, while his earlier
+Finder/Dock/Foundation/APFS adaptations are credited in the separate
+[X299 provenance](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/PROVENANCE.md).
+No Stefan GPU binary is a build input to these Intel family packages.
 The [cross-family parity and installation matrix](STACK-PARITY-26B131.md)
 records the current shared baseline. The [six Intel HD/UHD/Iris ring-sync
 and RenderBox builds](RINGSYNC-FAMILY-BUILD.md) are now reproducible offline;
