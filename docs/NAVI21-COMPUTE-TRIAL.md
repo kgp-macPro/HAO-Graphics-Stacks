@@ -28,6 +28,15 @@ guard](../tools/navi21_shared/Navi21DeviceGuard.m). It retains the exact
 three effective PCI IDs are a limited identity allowlist, not evidence that
 all three cards pass Geekbench or render correctly.
 
+A short Metal shader, compute or MPSGraph readback can pass while Geekbench 7
+Metal still aborts on its first Background Blur workload. On the physical
+Radeon VII, MPSGraph requested an incompatible Shared Placement Heap during
+that workload; the [X299 MPSGraph correction](https://github.com/kgp-macPro/HAO-X299/blob/main/tools/mpsgraph-heap/README.md)
+addressed that measured case. A matching Navi 21 crash stack is a reason to
+test this separate MPSGraph candidate, not proof it will pass on another card.
+The OpenCL compiler overlay addresses a different API and has its own build,
+snapshot and benchmark result.
+
 ## RX 6800 XT physical trial
 
 Dogansan built the shared source package, reviewed the live dry run, and
@@ -150,7 +159,7 @@ script creates neither a snapshot nor an installed patch. On a booted
 
 ```sh
 sudo "$py" -I "$hao/tools/hao/hao" patch "$mps/overlay" \
-  --installer --live --dry-run --i-have-a-backup
+  --installer --live --dry-run --i-have-a-backup --show
 ```
 
 HAO's default live classifier defers every path under
@@ -161,13 +170,36 @@ checked in HAO source and exercised with `--installer --root` on a disposable
 System tree. A new [ring-sync trial](AMD-RINGSYNC-TRIAL.md) uses the same
 three-file snapshot route on top of the exact physically tested MPSGraph
 bundle. Only after the target Mac's dry-run plan lists the intended MTL
-bundle files, apply the overlay
+bundle files (the main driver, `libHAOMPSGraphHeap.dylib` and
+`_CodeSignature/CodeResources` are the expected changes on an otherwise
+matching ten-file base), apply the overlay
 as a new, recoverable System snapshot and reboot into it. This is a
 post-install test; it does not rebuild or write the installation image:
 
 ```sh
 sudo "$py" -I "$hao/tools/hao/hao" patch "$mps/overlay" \
-  --installer --live --i-have-a-backup
+  --installer --live --i-have-a-backup --show
+```
+
+Record the HAO patch ID and new snapshot, then reboot. Verify the installed
+bundle's strict signature and all eleven manifest hashes before running Metal
+readback and Geekbench 7 Metal:
+
+```sh
+/usr/bin/codesign --verify --deep --strict --verbose=2 "$bundle"
+python3 - "$mps/overlay/manifest.json" <<'PY'
+import hashlib, json, pathlib, sys
+files = json.load(open(sys.argv[1]))["files"]
+wrong = []
+for relative, metadata in sorted(files.items()):
+    actual = hashlib.sha256((pathlib.Path("/") / relative).read_bytes()).hexdigest()
+    if actual != metadata["sha256"]:
+        wrong.append(relative)
+        print("DIFF", relative, actual, metadata["sha256"])
+if wrong or len(files) != 11:
+    raise SystemExit("STOP: installed MPSGraph output does not match 11/11")
+print("PASS: installed MPSGraph output 11/11")
+PY
 ```
 
 Keep OpenCL and MPSGraph in separate snapshots so their results remain
@@ -176,6 +208,58 @@ Metal/MPSGraph workloads and UI behavior on each physical card; report
 original/effective PCI ID, hashes and failures. The RX 6800 XT result applies
 only when the generated output matches the physical reference hashes recorded
 in `source-record.json`; other cards require their own physical tests.
+
+## Separate OpenCL snapshot after the 24/24 source build
+
+The OpenCL output above contains exactly 24 paths in the OpenCL/OpenGL
+frameworks and two compiler LaunchAgents. It contains no X6000 Metal driver,
+RenderBox, kernel extension or EFI file. On an already booted `26B131` test
+installation, preserve the current working snapshot and backup, then inspect
+the plan **after a reboot from any earlier live patch**:
+
+```sh
+diskutil apfs listSnapshots /
+sudo "$py" -I "$hao/tools/hao/hao" patch "$opencl/overlay" \
+  --live --dry-run --i-have-a-backup --show
+```
+
+The plan must account for all 24 manifest paths as writes or already current,
+with none deferred and no path outside that set. If it differs, stop. The
+OpenCL overlay does not need `--installer --live`: that special option is for
+the userspace X6000 Metal bundle under `System/Library/Extensions` above.
+Only after reviewing a matching plan and a recoverable fallback, apply the
+OpenCL overlay as its **own** System snapshot:
+
+```sh
+sudo "$py" -I "$hao/tools/hao/hao" patch "$opencl/overlay" \
+  --live --i-have-a-backup --show
+```
+
+Record the HAO patch ID and new snapshot, then reboot. Verify the 24 installed
+files against the locally built manifest:
+
+```sh
+python3 - "$opencl/overlay/manifest.json" <<'PY'
+import hashlib, json, pathlib, sys
+files = json.load(open(sys.argv[1]))["files"]
+wrong = []
+for relative, metadata in sorted(files.items()):
+    actual = hashlib.sha256((pathlib.Path("/") / relative).read_bytes()).hexdigest()
+    if actual != metadata["sha256"]:
+        wrong.append(relative)
+        print("DIFF", relative, actual, metadata["sha256"])
+if wrong or len(files) != 24:
+    raise SystemExit("STOP: installed OpenCL output does not match 24/24")
+print("PASS: installed OpenCL output 24/24")
+PY
+```
+
+Then test OpenCL compilation and readback and run Geekbench 7 **OpenCL** on
+the target card. Report all workloads, failures, the active snapshot and
+the previous snapshot separately from the Metal result. If the system still
+boots but regresses, verify the newest HAO patch record before using
+`sudo "$py" -I "$hao/tools/hao/hao" patch --revert --live --i-have-a-backup`;
+if it cannot boot, select the preserved working snapshot from recovery.
 
 Radeon VII is a separate X5000/GFX9 implementation with its own
 [MPSGraph source and physical result](https://github.com/kgp-macPro/HAO-X299/blob/main/tools/mpsgraph-heap/README.md).
