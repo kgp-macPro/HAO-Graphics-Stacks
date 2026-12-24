@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "date": "2026-12-24",
+  "status": "contributor-reported physical SDR success; verification artifacts pending",
+  "reporter": "dogansan",
+  "source": {
+    "kind": "preliminary tester report forwarded by the project maintainer",
+    "public_report_url": null,
+    "verification_artifacts_received": false
+  },
+  "system": {
+    "motherboard_family": "Z790",
+    "gpu": "Gigabyte RX 6800 XT",
+    "macos_version": "27.2.1",
+    "macos_build": "26B131",
+    "reported_snapshot_xid": 62987,
+    "reported_snapshot_uuid": null
+  },
+  "candidate_association": {
+    "published_target": "rx6800xt-mpsgraph",
+    "reported_trial": "December 24 HAO full Metal synchronization adaptation",
+    "installed_output_match_verified": false,
+    "published_reference_manifest_sha256": "d8e2364bdcc38ee52b67722cf768a5242be6cc1f22d3e547faee6c0ca532f6a5",
+    "note": "The published hash is an offline reference, not a received installed hash from XID 62987."
+  },
+  "reported_results": {
+    "sdr": {
+      "visual_status": "tester reports 100% flicker-free in the tested interfaces",
+      "tested_interfaces": [
+        "Dock",
+        "Finder",
+        "Control Center",
+        "Spotlight"
+      ],
+      "unwanted_black_gray_liquid_glass_artifacts": "reported gone",
+      "reduce_transparency": false,
+      "increase_contrast": null
+    },
+    "hdr": {
+      "status": "open",
+      "visual_artifacts": "dynamic black boxes move with the mouse cursor"
+    },
+    "geekbench_7_metal_score": 133000,
+    "metal_mpsgraph_performance": "retained according to tester; standalone new readback logs not yet supplied"
+  },
+  "pending_verification": [
+    "Source commit and source-record.json",
+    "Complete installed 12/12 hashes, modes and symlinks; strict code signature",
+    "Snapshot UUID and WindowServer activation log",
+    "Retained scoped RenderBox, MPSGraph and separate OpenCL identities",
+    "Saved benchmark file and individual workload outcomes",
+    "Fresh Metal/MPSGraph/OpenCL readback results on this snapshot",
+    "Separate SDR/HDR display settings, recordings and repeatable trigger checks",
+    "Repeated boots and longer uptime"
+  ],
+  "scope_limits": [
+    "SDR success does not resolve the reported HDR artifacts",
+    "No independent installed-output verification has been completed for XID 62987",
+    "The result does not qualify the generic shared Navi 21 carrier, RX 6900 XT, another PCI ID or an Intel output",
+    "The earlier ring-only Metal score of 132877 belongs to a separate snapshot"
+  ],
+  "earlier_ring_only_record": "navi21-z790-ringsync-physical-26b131.json"
+}

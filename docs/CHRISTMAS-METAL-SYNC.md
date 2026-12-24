@@ -16,6 +16,8 @@ boot are separate checks. The video was inspected through overview samples
 and a focused Apps comparison, not an exhaustive 60-fps flicker measurement.
 [Physical evidence](../evidence/radeonvii-christmas-metal-sync-physical-26b131.json).
 
+**New independent SDR hardware report — December 24:** [dogansan reports a flicker-free SDR desktop on Z790/Gigabyte RX 6800 XT](DECEMBER-24-RX6800XT-SDR.md), Golden Gate `26B131`, XID **62987**, with **Reduce Transparency off** and Geekbench 7 Metal **133,000**. **HDR remains open:** dynamic black boxes move with the cursor. This is a contributor-reported physical test; installed hashes, strict signature, activation log and benchmark artifacts are still pending.
+
 ## What changed and who developed it
 
 The breakthrough came with our HAO adaptation of
@@ -54,9 +56,13 @@ without an M1. Complete hashes, modes, symlinks, strict signatures and overlay
 scope matched. All ten family role-to-final build routes were also exercised
 and reproduced those same outputs. [Offline HAO scope checks](../evidence/christmas-metal-sync-offline-scope-26b131.json)
 account for every manifest path; they are not active-System or boot results.
-**Only the Radeon VII output has this new hardware result.**
-Dogansan's and galisrule's older compute/ring-sync results do not qualify
-their new full-sync outputs. [All output locks](../evidence/christmas-metal-sync-offline-26b131.json).
+**Radeon VII has the verified installed-output hardware result. Dogansan
+now reports flicker-free SDR on RX 6800 XT/Z790, with HDR artifacts open
+and verification artifacts pending.** His source record and installed checks
+must still establish identity with the published `rx6800xt-mpsgraph` output.
+The other eleven outputs, including `navi21-shared` and `rx6900xt-mpsgraph`,
+await their own full-sync hardware tests. Older compute/ring-only results
+do not qualify those new outputs. [All output locks](../evidence/christmas-metal-sync-offline-26b131.json).
 
 | Target string | GPU family / baseline | Carrier | Update paths | Full-sync hardware result |
 | --- | --- | --- | --- | --- |
@@ -71,7 +77,7 @@ their new full-sync outputs. [All output locks](../evidence/christmas-metal-sync
 | `navi21-shared` | Shared Navi 21 role | Metal bundle | 3 | Not yet tested |
 | `navi23-73ff` | Navi 23 73ff | Metal bundle | 3 | Not yet tested |
 | `radeonvii` | Radeon VII (MPSGraph) | Metal bundle | 3 | Radeon VII XID 972053, 12/12 |
-| `rx6800xt-mpsgraph` | RX 6800 XT (dogansan MPSGraph) | Metal bundle | 3 | Not yet tested |
+| `rx6800xt-mpsgraph` | RX 6800 XT (dogansan MPSGraph) | Metal bundle | 3 | [Reported SDR flicker-free](DECEMBER-24-RX6800XT-SDR.md), XID 62987, Metal 133,000; HDR artifacts open; installed-output verification pending |
 | `rx6900xt-mpsgraph` | RX 6900 XT (galisrule MPSGraph) | Metal bundle | 3 | Not yet tested |
 
 ### Expected final overlay hashes

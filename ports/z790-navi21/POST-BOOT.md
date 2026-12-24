@@ -3,8 +3,20 @@
 **December 24 full synchronization update:** after the GPU/RenderBox base
 described here, use the [current full-sync build and native snapshot guide](../../docs/CHRISTMAS-METAL-SYNC.md)
 for the complete WindowServer queue, SDR/HDR ring, commit-time Managed sync
-and completed-wait candidate. All 13 outputs were independently rebuilt;
-only the Radeon VII output has the new flicker-free hardware result.
+and completed-wait candidate. All 13 outputs were independently rebuilt.
+Radeon VII has the verified installed-output result; dogansan now
+[reports a flicker-free SDR hardware test on Z790/RX 6800 XT](../../docs/DECEMBER-24-RX6800XT-SDR.md)
+(XID `62987`, Metal `133,000`, Reduce Transparency off). HDR cursor
+artifacts remain open; the RX 6800 XT verification artifacts are
+pending. The other eleven outputs await their own hardware tests.
+
+## December 24: current full-sync SDR result
+
+**New independent SDR hardware report — December 24:** [dogansan reports a flicker-free SDR desktop on Z790/Gigabyte RX 6800 XT](../../docs/DECEMBER-24-RX6800XT-SDR.md), Golden Gate `26B131`, XID **62987**, with **Reduce Transparency off** and Geekbench 7 Metal **133,000**. **HDR remains open:** dynamic black boxes move with the cursor. This is a contributor-reported physical test; installed hashes, strict signature, activation log and benchmark artifacts are still pending.
+
+[Preliminary machine-readable report](../../evidence/navi21-z790-christmas-metal-sync-reported-26b131.json).
+
+## Earlier ring-only and scoped RenderBox results
 
 **Later RX 6800 XT ring-sync trial:** dogansan [reports a clean boot](../../evidence/navi21-z790-ringsync-physical-26b131.json)
 of snapshot `com.apple.bless.C77BCD84-6A51-458C-9DBC-AE3F9FF912CD` on
@@ -13,7 +25,7 @@ ring, and Geekbench 7 Metal **132,877**. Display flicker still occurs. The
 forum post does not compare the flicker to the prior snapshot or provide the
 installed 12/12 file check, so a visual fix is not claimed.
 
-**Current reported result (December 21):** on the ADATA SU630, XID `41850`
+**Earlier scoped RenderBox result (December 21):** on the ADATA SU630, XID `41850`
 boots Golden Gate `26B131` with the corrected scoped RX 6800 XT RenderBox
 profile. XID `31866`, with the broader profile, OpenCL overlay and MPSGraph
 heap adapter, remains as fallback.
@@ -28,8 +40,9 @@ for test scope and reproducibility limits. The tester subsequently reported
 Finder/Dock flicker during some operations which persists until reboot. The
 [scoped snapshot report](../../evidence/navi21-z790-scoped-renderbox-physical-20261221.json)
 adds an initial successful check of widgets, live Calendar/Clock icons, iWork
-and System Settings. Long-uptime testing remains open; no permanent flicker
-fix is known.
+and System Settings. Long-uptime testing remains open. Flicker persisted
+at that checkpoint; the December 24 report above records a later SDR success,
+with HDR artifacts and installed-output verification still open.
 Dogansan later supplied [sanitized OpenCL and MPSGraph sources and manifests](../../opencl-mpsgraph/README.md).
 The newer [shared Navi 21 MPSGraph source output](../../docs/NAVI21-COMPUTE-TRIAL.md)
 is now physically reported on XID `31866`: its full 11-file manifest matches

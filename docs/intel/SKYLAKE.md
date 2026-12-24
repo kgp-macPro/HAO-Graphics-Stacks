@@ -3,8 +3,12 @@
 **December 24 full synchronization update:** after the GPU/RenderBox base
 described here, use the [current full-sync build and native snapshot guide](../CHRISTMAS-METAL-SYNC.md)
 for the complete WindowServer queue, SDR/HDR ring, commit-time Managed sync
-and completed-wait candidate. All 13 outputs were independently rebuilt;
-only the Radeon VII output has the new flicker-free hardware result.
+and completed-wait candidate. All 13 outputs were independently rebuilt.
+Radeon VII has the verified installed-output result; dogansan now
+[reports a flicker-free SDR hardware test on Z790/RX 6800 XT](../DECEMBER-24-RX6800XT-SDR.md)
+(XID `62987`, Metal `133,000`, Reduce Transparency off). HDR cursor
+artifacts remain open; the RX 6800 XT verification artifacts are
+pending. The other eleven outputs await their own hardware tests.
 
 **Ring-sync and RenderBox extension:** This family has a separately built,
 twice-matched offline RenderBox carrier with signed first-install and

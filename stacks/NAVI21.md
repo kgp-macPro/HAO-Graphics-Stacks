@@ -3,8 +3,16 @@
 **December 24 full synchronization update:** after the GPU/RenderBox base
 described here, use the [current full-sync build and native snapshot guide](../docs/CHRISTMAS-METAL-SYNC.md)
 for the complete WindowServer queue, SDR/HDR ring, commit-time Managed sync
-and completed-wait candidate. All 13 outputs were independently rebuilt;
-only the Radeon VII output has the new flicker-free hardware result.
+and completed-wait candidate. All 13 outputs were independently rebuilt.
+Radeon VII has the verified installed-output result; dogansan now
+[reports a flicker-free SDR hardware test on Z790/RX 6800 XT](../docs/DECEMBER-24-RX6800XT-SDR.md)
+(XID `62987`, Metal `133,000`, Reduce Transparency off). HDR cursor
+artifacts remain open; the RX 6800 XT verification artifacts are
+pending. The other eleven outputs await their own hardware tests.
+
+**New independent SDR hardware report — December 24:** [dogansan reports a flicker-free SDR desktop on Z790/Gigabyte RX 6800 XT](../docs/DECEMBER-24-RX6800XT-SDR.md), Golden Gate `26B131`, XID **62987**, with **Reduce Transparency off** and Geekbench 7 Metal **133,000**. **HDR remains open:** dynamic black boxes move with the cursor. This is a contributor-reported physical test; installed hashes, strict signature, activation log and benchmark artifacts are still pending.
+
+**Earlier ring-only and first-desktop history:**
 
 **Shared family ring-sync candidate:** the ten-file Navi 21 role and its
 separate three-file Metal overlay were built twice with matching hashes for
@@ -36,8 +44,9 @@ the [post-boot qualification report](../evidence/navi21-z790-qualification-20261
 For the proposed RX 6800 XT / Z790 physical collaboration, see the
 [HAO test handoff](NAVI21-Z790-HAO-TEST.md).
 
-**Status: physical RX 6800 XT desktop, RenderBox and GPU probe results
-reported; persistent Finder/Dock flicker and long-uptime tests remain open.**
+**Current status: RX 6800 XT/Z790 full-sync SDR success reported on XID
+62987, pending verification artifacts; HDR cursor artifacts and long-uptime
+tests remain open.** The following compute/ring-only records are historical.
 Dogansan's [later OpenCL and MPSGraph source PR](../opencl-mpsgraph/README.md)
 supplies sanitized code and manifests. The [shared Navi 21 compute work](../docs/NAVI21-COMPUTE-TRIAL.md)
 adds a PCI-guarded MPSGraph source for effective `73bf`, `73af`

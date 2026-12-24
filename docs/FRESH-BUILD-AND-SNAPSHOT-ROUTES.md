@@ -3,8 +3,12 @@
 **December 24 full synchronization update:** after the GPU/RenderBox base
 described here, use the [current full-sync build and native snapshot guide](CHRISTMAS-METAL-SYNC.md)
 for the complete WindowServer queue, SDR/HDR ring, commit-time Managed sync
-and completed-wait candidate. All 13 outputs were independently rebuilt;
-only the Radeon VII output has the new flicker-free hardware result.
+and completed-wait candidate. All 13 outputs were independently rebuilt.
+Radeon VII has the verified installed-output result; dogansan now
+[reports a flicker-free SDR hardware test on Z790/RX 6800 XT](DECEMBER-24-RX6800XT-SDR.md)
+(XID `62987`, Metal `133,000`, Reduce Transparency off). HDR cursor
+artifacts remain open; the RX 6800 XT verification artifacts are
+pending. The other eleven outputs await their own hardware tests.
 
 Start here when deciding whether to build a new HAO image or add a later
 graphics trial to an already booted one. This page connects the complete
@@ -145,7 +149,8 @@ branch is a different base, even at effective `1002:73bf`.
 
 ## What remains unqualified
 
-Only the Radeon VII ring-sync snapshot has a physical **improvement** report.
+At the earlier ring-only checkpoint, only the Radeon VII snapshot had a
+physical **improvement** report.
 The RX 6800 XT exact-input candidate has a separate [contributor-reported
 physical boot](../evidence/navi21-z790-ringsync-physical-26b131.json), but no
 reported flicker improvement. The RX 6900 XT exact-input candidate also
@@ -154,3 +159,9 @@ tester reports no flicker improvement and possible slight worsening. All ten gen
 outputs remain unbooted on their target GPUs. The family build
 records demonstrate offline repeatability and expected HAO file scope,
 not a completed target BootKC, board EFI, acceleration or flicker fix.
+
+For the later **December 24 full-sync** implementation, use the
+[current target table](CHRISTMAS-METAL-SYNC.md#targets-and-carriers).
+Dogansan now [reports flicker-free SDR on RX 6800 XT/Z790](DECEMBER-24-RX6800XT-SDR.md)
+with Reduce Transparency off, XID `62987` and Metal `133,000`. HDR cursor
+artifacts remain open and installed-output verification artifacts are pending.

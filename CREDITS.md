@@ -20,6 +20,9 @@
   [RX 6800 XT OpenCL and MPSGraph source and hashes](https://github.com/kgp-macPro/HAO-Graphics-Stacks/pull/1)
   and physically tested that Z790 graphics configuration, including a
   [reported boot of the later ring-sync trial](evidence/navi21-z790-ringsync-physical-26b131.json).
+  He subsequently [reported flicker-free SDR with the December 24 full-sync
+  adaptation](docs/DECEMBER-24-RX6800XT-SDR.md), retaining a reported Metal score
+  of 133,000. HDR cursor artifacts remain open; verification artifacts are pending.
 - **[proshkin2019](https://github.com/proshkin2019):** Published the
   [dual-surface ring-sync source](https://github.com/nullmoth/liberator/issues/88#issuecomment-7957288840)
   used in local HAO trials. Derived source and helpers retain his Kit's

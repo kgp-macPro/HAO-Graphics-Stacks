@@ -3,8 +3,18 @@
 **December 24 full synchronization update:** after the GPU/RenderBox base
 described here, use the [current full-sync build and native snapshot guide](CHRISTMAS-METAL-SYNC.md)
 for the complete WindowServer queue, SDR/HDR ring, commit-time Managed sync
-and completed-wait candidate. All 13 outputs were independently rebuilt;
-only the Radeon VII output has the new flicker-free hardware result.
+and completed-wait candidate. All 13 outputs were independently rebuilt.
+Radeon VII has the verified installed-output result; dogansan now
+[reports a flicker-free SDR hardware test on Z790/RX 6800 XT](DECEMBER-24-RX6800XT-SDR.md)
+(XID `62987`, Metal `133,000`, Reduce Transparency off). HDR cursor
+artifacts remain open; the RX 6800 XT verification artifacts are
+pending. The other eleven outputs await their own hardware tests.
+
+The [current SDR/HDR report](DECEMBER-24-RX6800XT-SDR.md) associates the
+new hardware observation with dogansan's exact MPSGraph branch, pending
+installed-output verification. It does not qualify the generic shared
+Navi 21 carrier or another card/ID.
+
 The older ring-sync column below records the December 23 checkpoint; use the current 13-target table for the December 24 full-sync outputs and hashes.
 
 This matrix is the publication gate for the **built HAO GPU candidates**, not
@@ -28,6 +38,9 @@ later, driver-specific experiment and has a different result on each card.
 | Vega 10 RX Vega 56/64, `1002:687f` | [five-bundle role guide](AMD-LEGACY-HAO-ROLE.md) | source and guard staged | Metal-bundle carrier built twice; 3 files | unbooted |
 | Shared Navi 21 RX 6800/6800 XT/6900 XT/6950 XT, `1002:73bf/73af/73a5` | [role](OFFLINE-EXTENSIONS-ROLES.md), [PCI audit](AMD-KERNEL-PCI-BINDING.md) | source and guard staged | ten-file shared carrier built twice; separate [RX 6900 XT 11-file-input carrier](../evidence/navi21-rx6900xt-ringsync-offline-26b131.json) built twice with 12/12 signature checks | RX 6800 XT and [RX 6900 XT](../evidence/navi21-rx6900xt-ringsync-physical-26b131.json) have separate exact-input ring-sync boot reports; RX 6900 XT passed compute tests but reported no flicker improvement; generic carrier unbooted |
 | Navi 23 RX 6600/6600 XT, `1002:73ff` | [role](OFFLINE-EXTENSIONS-ROLES.md) | source and guard staged | Metal-bundle carrier built twice; 3 files | unbooted |
+
+**Earlier ring-only checkpoint:** the following paragraph retains the
+December 23 results; use the full-sync status above for December 24.
 
 The three **physical branches** remain distinct: the X299 Radeon VII
 `1002:66af` [ring-sync snapshot](AMD-RINGSYNC-TRIAL.md#radeon-vii-physical-result-december-23)

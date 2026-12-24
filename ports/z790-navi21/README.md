@@ -1,5 +1,11 @@
 # Z790 / RX 6800 XT HAO port: source and EFI build path
 
+**December 24 full-sync hardware update:** dogansan [reports a flicker-free
+SDR desktop](../../docs/DECEMBER-24-RX6800XT-SDR.md) on Z790/Gigabyte RX 6800 XT,
+`26B131`, XID `62987`, Reduce Transparency off, Geekbench 7 Metal **133,000**.
+**HDR cursor-following black boxes remain open.** Verification artifacts,
+including the installed-output match and strict signature, are pending.
+
 The [single current build guide](BUILD.md) records dogansan's completed
 Navi 21 image audit, guarded ADATA transfer and first physical boot reports.
 After the Language Chooser fix and storage isolation for setup, dogansan

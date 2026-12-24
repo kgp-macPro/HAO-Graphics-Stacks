@@ -3,8 +3,12 @@
 **December 24 full synchronization update:** after the GPU/RenderBox base
 described here, use the [current full-sync build and native snapshot guide](../../docs/CHRISTMAS-METAL-SYNC.md)
 for the complete WindowServer queue, SDR/HDR ring, commit-time Managed sync
-and completed-wait candidate. All 13 outputs were independently rebuilt;
-only the Radeon VII output has the new flicker-free hardware result.
+and completed-wait candidate. All 13 outputs were independently rebuilt.
+Radeon VII has the verified installed-output result; dogansan now
+[reports a flicker-free SDR hardware test on Z790/RX 6800 XT](../../docs/DECEMBER-24-RX6800XT-SDR.md)
+(XID `62987`, Metal `133,000`, Reduce Transparency off). HDR cursor
+artifacts remain open; the RX 6800 XT verification artifacts are
+pending. The other eleven outputs await their own hardware tests.
 
 This is the **single current installation sequence** for the ASUS ROG Maximus
 Z790 Dark Hero, i5-14600K and Gigabyte RX 6800 XT (`1002:73bf`, revision
@@ -116,7 +120,7 @@ tests explicitly.
 | 4. Assemble a new 100 GiB file image and matching EFI | **Reported complete for `navi21-2`, including the separate read-only audit.** | Rebuilt BootKC and image-specific EFI binding, CryptexFixup, `-crypt_force_avx`, `-v` and no `-radvesa`; installed bundle files, signatures, compiler pairing, EFI and image hashes checked offline. |
 | 5. Transfer and boot on the dedicated ADATA SU630 | **Transfer, readback and first desktop reported complete.** The Language Chooser and storage-isolation trials preceded the successful boot. | Keep the ADATA image and edited EFI unchanged as the working baseline. |
 | 6. Qualify Navi 21 and restore desktop functions | **Physical RX 6800 XT desktop, Metal readback, OpenCL, complete 11-file shared MPSGraph trial and scoped RenderBox boot reported.** Finder navigation, icons, Control Center, widgets and menu bar graphics work in later snapshots; Glass hover/modal flicker remains with Reduce Transparency off. | Follow the [post-boot plan](POST-BOOT.md), the [RenderBox trial](RENDERBOX-TRIAL.md), and the [compute trial](../../docs/NAVI21-COMPUTE-TRIAL.md) on the booted Golden Gate system. Long-uptime responsiveness of scoped XID `41850` remains under test. |
-| 7. Full RX 6800 XT Metal synchronization (December 24) | **Current complete candidate built twice, signatures and hashes matched; new RX 6800 XT hardware test pending.** The earlier ring-only HDR/Geekbench result is historical. | Follow [Step 7](#step-7-full-rx-6800-xt-metal-synchronization): Route A for a new/11-file MPSGraph base, Route B for the existing 12-file ring base. Install only the final full-sync overlay, then verify 12/12 and activation. |
+| 7. Full RX 6800 XT Metal synchronization (December 24) | **Candidate built twice; contributor now reports physical SDR success on XID 62987, Metal 133,000, Reduce Transparency off.** HDR cursor artifacts remain open; installed-output verification artifacts are pending. [Current report](../../docs/DECEMBER-24-RX6800XT-SDR.md). | Follow [Step 7](#step-7-full-rx-6800-xt-metal-synchronization): Route A for a new/11-file MPSGraph base, Route B for the existing 12-file ring base. Install only the final full-sync overlay, then verify 12/12 and activation. |
 
 This table is the gate order. A successful intermediate command does not
 authorize the next disk operation. The initial X299 Radeon VII image included
@@ -474,7 +478,11 @@ commit-time Managed-buffer correction and bounded completed waiting.
 The initial image does **not** contain the later complete current desktop
 state. This final userspace snapshot follows the base build; it does not
 replace GPU kernel integration or relink BootKC. Existing OpenCL and the
-MPSGraph helper must remain intact. The new full-sync output is still untested on RX 6800 XT. Dogansan's earlier HDR/Geekbench ring-only result is not a hardware result for this new output.
+MPSGraph helper must remain intact. Dogansan now [reports a physical SDR
+success on XID 62987](../../docs/DECEMBER-24-RX6800XT-SDR.md), with Reduce
+Transparency off and Geekbench 7 Metal 133,000. HDR cursor-following black
+boxes remain open. The installed-output identity, strict signature and
+activation log are still pending; the earlier ring-only result stays separate.
 
 ### 7.2 Set paths and inspect the installed input
 
@@ -668,9 +676,17 @@ and moving mouse periods. Retest Metal render/compute, MPSGraph, OpenCL,
 full Geekbench Metal/OpenCL, widgets, dynamic icons, iWork/iCloud and
 responsiveness. Keep new uptime and restart results separate.
 
+Record **SDR and HDR separately**, including display settings, stationary
+and moving cursor periods and the same UI triggers. The current SDR success
+does not close the reported HDR cursor-following black-box issue.
+
 **Do not reapply the older MPSGraph overlay afterwards.** It would replace
 the new driver/signature. Instead verify its retained helper and the existing
-OpenCL manifest. Radeon VII success is not an RX 6800 XT result. Report this candidate's new snapshot and complete checks before marking it physically tested.
+OpenCL manifest. Dogansan's [preliminary SDR success](../../docs/DECEMBER-24-RX6800XT-SDR.md)
+is recorded as contributor-reported; supply these complete checks to verify
+its identity with the published output. Test SDR and HDR separately: cursor-
+following black boxes remain reported in HDR. Keep benchmark files, settings,
+restart and uptime results specific to this snapshot.
 
 ### 7.8 Roll back to the same recorded stable snapshot
 
