@@ -42,6 +42,17 @@ Its visual improvement and installed 12/12 file check are not yet reported.
 A signed offline build does not establish an accelerated Intel boot or a
 universal flicker fix.
 
+**Immediate flicker-free setting observed on Radeon VII/X299:** In **System
+Settings → Accessibility → Display**, turn **Reduce Transparency** **on**
+(German UI: **Systemeinstellungen → Bedienungshilfen → Anzeige → Transparenz
+reduzieren**). The owner repeated the switch on/off three times on ring-sync
+snapshot XID `925717`: visible flicker in the tested UI, including Spotlight
+and Apps, disappeared when on and returned when off. No reboot or System
+snapshot change was needed. Dock, menu bar and affected window backgrounds
+became dark and opaque on that installation. This reversible user setting
+does not fix transparent Glass and is **not a hardware result for the ten
+offline family candidates**. [Physical observation and limits](docs/AMD-RINGSYNC-TRIAL.md#reduce-transparency-accessibility-workaround-on-x299).
+
 ## Current scoped RenderBox source update
 
 The corrected host policy and FileProvider initialization fix are integrated

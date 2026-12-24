@@ -358,6 +358,25 @@ four times after opening, then settle. All tested apps work. This is a
 **substantial physical improvement**, not a complete flicker correction or a
 long-uptime qualification of the new Metal snapshot.
 
+### Reduce Transparency accessibility workaround on X299
+
+On this booted **Radeon VII/X299** ring-sync snapshot XID `925717`, the owner
+found a reproducible flicker-free setting for the tested UI: open **System
+Settings → Accessibility → Display → Reduce Transparency** and turn it
+**on**. In the German interface, use **Systemeinstellungen →
+Bedienungshilfen → Anzeige → Transparenz reduzieren**. In three same-boot
+on/off comparisons, visible flicker including Spotlight and Apps disappeared
+when on and returned when off. The effect was immediate; it required no
+reboot, HAO patch or System snapshot change. On this installation the Dock,
+menu bar and affected window backgrounds became dark and opaque. Turn the
+switch off to restore live transparency.
+
+**Increase Contrast**, directly above that switch, attenuated the visible
+Apps background changes but did not remove them. These are physical display
+observations and a reversible user-setting workaround, not a Metal or
+RenderBox fix. No same-setting test result is claimed here for the RX 6800
+XT, RX 6900 XT, generic AMD/Intel candidates or all Golden Gate builds.
+
 Only a physical result for the **exact installed output** can move another
 candidate from offline to tested. Do not attribute this Radeon VII result to
 RX 6800 XT, other AMD GPUs, Intel GPUs or every Glass surface.
