@@ -1,0 +1,21 @@
+{
+  "host": "Intel X299; no M1",
+  "results": {
+    "radeonvii": {
+      "final_bundle": "12/12 file hashes, full modes/symlinks and final manifest equal published full-sync reference",
+      "intermediate": "built offline from published legacy stager; not installed",
+      "runtime_scope": "offline rebuild; no additional hardware boot or installation performed",
+      "starting_point": "verified 11-file MPSGraph container",
+      "strict_signature": "PASS on input and output"
+    },
+    "rx6800xt-mpsgraph": {
+      "final_bundle": "12/12 file hashes, full modes/symlinks and final manifest equal published full-sync reference",
+      "intermediate": "built offline from published legacy stager; not installed",
+      "runtime_scope": "offline rebuild; no additional hardware boot or installation performed",
+      "starting_point": "verified 11-file MPSGraph container",
+      "strict_signature": "PASS on input and output"
+    }
+  },
+  "status": "Main-guide 11-file routes rebuilt offline and matched published final full-sync output; no installed System changed",
+  "target_build": "26B131"
+}

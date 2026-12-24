@@ -253,7 +253,25 @@ installed=/System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle
 overlay="$out/overlay"
 ```
 
-Use X5000 for Vega 10/Radeon VII. For an existing RenderBox ring carrier:
+Use X5000 for Vega 10/Radeon VII. The final `--which input` command above is
+for an **already installed ring-sync input**, which is what the upgrade
+record describes. For a fresh role or eleven-file MPSGraph installation,
+use the following input gate instead; the offline intermediate is not installed:
+
+- A direct family output created by `build_family_metal_sync.py`: check the
+  installed raw role bundle with `check_ringsync_bundle.py --record
+  "$out/base-build-record.json" --bundle "$installed" --which input`
+  (the exact input count is recorded in that base record).
+- An eleven-file MPSGraph route created using `base` above: check the
+  installed bundle with `check_ringsync_bundle.py --record
+  "$base/source-record.json" --bundle "$installed" --which input`; require
+  **11/11**. Do not compare it to the final record's twelve-file intermediate
+  input. Both main [X299](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/BUILD.md#final-radeon-vii-full-synchronization-fresh-builds-and-existing-systems)
+  and [Z790](../ports/z790-navi21/BUILD.md#step-7-full-rx-6800-xt-metal-synchronization)
+  guides now contain these routes and all deployment commands directly.
+
+Always check the final complete container with `--which output`, then the
+installed output after reboot. For an existing RenderBox ring carrier:
 
 ```sh
 container="$out/complete-framework/System/Library/PrivateFrameworks/RenderBox.framework"
