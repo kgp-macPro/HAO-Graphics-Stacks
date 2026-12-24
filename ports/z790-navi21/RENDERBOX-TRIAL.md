@@ -114,7 +114,13 @@ Review the candidate and HAO's exact file plan before changing a snapshot:
 cat "$candidate/source-record.json"
 cat "$candidate/overlay/manifest.json"
 diskutil apfs listSnapshots /
-sudo python3.14 -I "$hao/tools/hao/hao" patch "$candidate/overlay" --live --dry-run
+snapshot="$gfx/tools/snapshots/snapshot.py"
+state="${candidate}-snapshot"
+fallback_uuid="REPLACE_WITH_YOUR_STABLE_SNAPSHOT_UUID"
+fallback_xid=REPLACE_WITH_YOUR_STABLE_XID
+sudo python3.14 -I -B "$snapshot" --check --hao "$hao" \
+  --overlay "$candidate/overlay" --state "$state" \
+  --fallback-uuid "$fallback_uuid" --fallback-xid "$fallback_xid"
 ```
 
 The dry run should list exactly the four RenderBox paths in the manifest:
@@ -124,14 +130,19 @@ booting snapshot is unclear, or the dry run fails, stop and preserve the
 output. Keep the existing EFI unchanged.
 
 After reviewing that plan and confirming the existing ADATA fallback, the
-physical trial uses the same local overlay with HAO live patch, followed by
-one reboot:
+current procedure uses the same local overlay with the
+[native helper](../../docs/SNAPSHOT-ROLLBACK.md), followed by one reboot.
+The fallback placeholders must name your own verified Snapshot UUID/XID.
+Add the previous `--inherit-state` at the first check if that fallback was
+a native deployment. Then deploy:
 
 ```sh
-sudo python3.14 -I "$hao/tools/hao/hao" patch "$candidate/overlay" --live --i-have-a-backup
-sudo python3.14 -I "$hao/tools/hao/hao" patch --list --live
+sudo python3.14 -I -B "$snapshot" --deploy --state "$state"
+diskutil apfs listSnapshots /
 ```
 
+After boot, run `python3.14 -I -B "$snapshot" --verify --state "$state"`.
+Rollback is `sudo python3.14 -I -B "$snapshot" --rollback --state "$state"`.
 The snapshot must be new; **do not replace the earlier booting snapshot**.
 For `iconservices`, verify that the helper maps in the live agent and check
 fresh Finder/Dock app icons. Then perform the cache recovery below only if
@@ -179,10 +190,13 @@ before running the recovery.
 
 After the IconServices and cache stage works, preserve that snapshot and
 repeat the same source build in a **new** work directory with `status`. The
-same HAO dry-run and live-patch checks apply:
+same native check and deployment apply. After booting and testing the first
+candidate, record its state as `previous_state` and its actual UUID/XID as
+the new fallback. Do not use the pre-IconServices fallback for this stage:
 
 ```sh
 profile=status
+previous_state="$state"
 candidate="$work/renderbox-navi21-status-1"
 (
 set -e
@@ -193,19 +207,27 @@ python3.14 -I -B "$gfx/tools/stage_navi21_renderbox.py" \
 cat "$candidate/source-record.json"
 cat "$candidate/overlay/manifest.json"
 diskutil apfs listSnapshots /
-sudo python3.14 -I "$hao/tools/hao/hao" patch "$candidate/overlay" --live --dry-run
 )
+state="${candidate}-snapshot"
+fallback_uuid="REPLACE_WITH_YOUR_VERIFIED_ICONS_SNAPSHOT_UUID"
+fallback_xid=REPLACE_WITH_YOUR_VERIFIED_ICONS_XID
+sudo python3.14 -I -B "$snapshot" --check --hao "$hao" \
+  --overlay "$candidate/overlay" --state "$state" \
+  --fallback-uuid "$fallback_uuid" --fallback-xid "$fallback_xid" \
+  --inherit-state "$previous_state"
 ```
 
 Apply only after the dry run lists the four expected RenderBox paths and the
 earlier booting snapshot is available:
 
 ```sh
-sudo python3.14 -I "$hao/tools/hao/hao" patch "$candidate/overlay" --live --i-have-a-backup
-sudo python3.14 -I "$hao/tools/hao/hao" patch --list --live
+sudo python3.14 -I -B "$snapshot" --deploy --state "$state"
+diskutil apfs listSnapshots /
 ```
 
-After reboot, inspect `MenuBarAgent`, `Dock`, `ControlCenter` and
+After reboot, run `python3.14 -I -B "$snapshot" --verify --state "$state"`.
+Use the same `--rollback --state "$state"` command to return to the recorded
+IconServices fallback. Inspect `MenuBarAgent`, `Dock`, `ControlCenter` and
 `iconservicesagent` mappings; check the network/Wi-Fi
 status icon and dropdown, live Calendar tile, Liquid Glass, System Settings,
 widgets and any flicker or lag separately. Dogansan reports that the first

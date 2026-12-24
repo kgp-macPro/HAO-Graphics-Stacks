@@ -211,25 +211,25 @@ give different output bytes and must be investigated before a physical test.
 
 ## Snapshot trial on a dedicated test installation
 
-HAO's ordinary `patch --live` classifier conservatively defers **all**
-paths under `System/Library/Extensions`, including this userspace `.bundle`.
-The overlay therefore declares the installer phase. The checked HAO code
-accepts `--installer --live`, which bypasses that blanket classification
-while using the same read-write System mount, transactional backup and new
-boot snapshot. This combination has been exercised with `--root` on disposable
-trees and as a read-only `--live --dry-run` on the X299. The owner's production
+The current procedure uses the repository's [native snapshot helper](SNAPSHOT-ROLLBACK.md)
+with `--check`, `--deploy` and `--rollback`. It uses HAO's filesystem journal
+on the mounted System volume and selects a fixed stable UUID with native
+`bless`; it does not use HAO's live snapshot backend. The overlay still
+declares the installer phase for filesystem staging of the userspace bundle.
+The earlier HAO-live procedure remains part of the historical test record.
+The owner's production
 X299 booted the Radeon VII variant as recorded below; dogansan now reports
 booting the RX 6800 XT variant on Z790. His forum report does not include the
 HAO apply log or installed 12/12 hash check. The RX 6900 XT variant also has
 the [reported physical snapshot](../evidence/navi21-rx6900xt-ringsync-physical-26b131.json):
 three writes, a booted XID and installed 12/12 strict signature check.
-This mode does not link a BootKC. The builders do not edit SIP, AMFI,
-OpenCore security settings or any boot policy. Do not apply this mode to a
-kernel `.kext` by analogy.
+This procedure does not link a BootKC. Neither the builders nor the helper
+edit SIP, AMFI or OpenCore security settings. The helper refuses kernel
+`.kext` writes and checks the existing HAO filesystem prerequisites.
 
 Keep the current bootable snapshot as fallback. Verify the base input with
 the read-only checker above and record the current snapshot and any installed
-scoped RenderBox file hashes. Then run the HAO dry run on the **target** Mac:
+scoped RenderBox file hashes. Then run the native check on the **target** Mac:
 
 For galisrule's RX 6900 XT, the pre-trial baseline is the combined
 MPSGraph-plus-OpenCL snapshot XID `203970`; the prior Metal-only XID
@@ -246,11 +246,20 @@ than assuming that extra snapshot exists.
 
 ```sh
 diskutil apfs listSnapshots /
-sudo "$py" -I "$hao/tools/hao/hao" patch "$out/overlay" \
-  --installer --live --dry-run --i-have-a-backup --show
+snapshot="$gfx/tools/snapshots/snapshot.py"
+state="${out}-snapshot"
+fallback_uuid="REPLACE_WITH_YOUR_VERIFIED_COMPUTE_AND_SCOPED_RENDERBOX_SNAPSHOT_UUID"
+fallback_xid=REPLACE_WITH_YOUR_STABLE_XID
+sudo "$py" -I -B "$snapshot" --check --hao "$hao" \
+  --overlay "$out/overlay" --state "$state" \
+  --fallback-uuid "$fallback_uuid" --fallback-xid "$fallback_xid"
 ```
 
-It must report exactly three writes under the intended `X5000` or `X6000`
+If the baseline was a previous native deployment, add its
+`--inherit-state /path/to/previous-state` to that first check so the combined
+MPSGraph/OpenCL baseline is retained. The candidate must already contain the
+matching scoped RenderBox; do not assume its presence from a Metal benchmark.
+The new overlay must report exactly three writes under the intended `X5000` or `X6000`
 MTL bundle and no OpenCL, RenderBox or kernel path. For the RX 6900 XT,
 the three paths are `libHAORingSync.dylib`, `AMDRadeonX6000MTLDriver` and
 `CodeResources`, with no change to `libHAOMPSGraphHeap.dylib`. If it reports
@@ -258,11 +267,10 @@ a different plan, stop. On a dedicated test installation with a known rollback r
 the new System snapshot and **reboot before testing**:
 
 ```sh
-sudo "$py" -I "$hao/tools/hao/hao" patch "$out/overlay" \
-  --installer --live --i-have-a-backup --show
+sudo "$py" -I -B "$snapshot" --deploy --state "$state"
 ```
 
-Record the `hao-...` patch ID, new snapshot name and XID. After boot, check
+Record `deployed.json`, the new snapshot UUID, name and XID. After boot, check
 the active snapshot and exact installed output. The currently running
 WindowServer must have restarted in the new boot to load the driver; an
 in-place test before reboot has no value. On RX 6900 XT, also recheck the
@@ -271,19 +279,16 @@ either benchmark.
 
 ```sh
 diskutil apfs listSnapshots /
+"$py" -I -B "$snapshot" --verify --state "$state"
 "$py" -I -B "$gfx/tools/check_ringsync_bundle.py" \
   --record "$out/source-record.json" --bundle "$bundle" --which output
 ```
 
-If the new snapshot cannot boot or the UI regresses, select the previously
-recorded known-good snapshot through the tested maintenance/recovery path.
-For a booted test system, use the
-[rollback procedure](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/SNAPSHOT-ROLLBACK.md)
-with the exact newest patch ID/state directory. HAO may select a new restored
-snapshot with a different XID. Verify that result and the restored baseline
-hashes; do not assume direct return to the old XID. Do not combine `--revert`
-with `--dry-run` in the inspected CLI. Preserve the known-good RenderBox
-snapshot.
+To roll back, run `sudo "$py" -I -B "$snapshot" --rollback --state "$state"`.
+It selects the recorded stable UUID, preserving the compute/scoped RenderBox
+baseline and creating no replacement snapshot. Follow the
+[native rollback guide](SNAPSHOT-ROLLBACK.md) for a compatible maintenance
+boot if the candidate cannot start. Preserve the state and known-good snapshot.
 
 ## Physical qualification to request from each tester
 

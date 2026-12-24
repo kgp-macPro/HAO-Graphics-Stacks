@@ -104,22 +104,30 @@ update="$HOME/renderbox-${variant}-scoped-update-1" # must not exist
 python3.14 -I -B "$gfx/tools/stage_renderbox_postinstall.py" \
   --candidate "$candidate" --variant "$variant" --output "$update"
 cat "$update/manifest.json"
-sudo python3.14 -I "$hao/tools/hao/hao" \
-  patch "$update" --live --dry-run
+snapshot="$gfx/tools/snapshots/snapshot.py"
+state="${update}-snapshot"
+fallback_uuid="REPLACE_WITH_YOUR_STABLE_SNAPSHOT_UUID"
+fallback_xid=REPLACE_WITH_YOUR_STABLE_XID
+sudo python3.14 -I -B "$snapshot" --check --hao "$hao" \
+  --overlay "$update" --state "$state" \
+  --fallback-uuid "$fallback_uuid" --fallback-xid "$fallback_xid"
 ```
 
-The HAO dry run must list exactly those three paths. Review the current
-snapshot and backup route before applying on a dedicated test installation:
+The check must list exactly those three new overlay paths. Follow the
+[native snapshot guide](SNAPSHOT-ROLLBACK.md) to identify your own stable
+Snapshot UUID/XID. If it is a previous native deployment, add its
+`--inherit-state /path/to/previous-state` at the first check. Review the plan
+and backup route before deploying on a dedicated test installation:
 
 ```sh
 diskutil apfs listSnapshots /
-sudo python3.14 -I "$hao/tools/hao/hao" \
-  patch "$update" --live --i-have-a-backup
+sudo python3.14 -I -B "$snapshot" --deploy --state "$state"
 ```
 
-Reboot to test the selected snapshot. Check the first-login clock,
+Reboot, then run `python3.14 -I -B "$snapshot" --verify --state "$state"`.
+Check the first-login clock,
 icons, status graphics, widgets, app windows, iCloud Settings, FileProvider
 launches, GPU-client growth and responsiveness over the previous failure
-window. If it fails, boot the preserved earlier snapshot. HAO's live patch
-also reports its revert command for a still-bootable system. Do not treat a
+window. Rollback is `sudo python3.14 -I -B "$snapshot" --rollback --state "$state"`;
+it selects the same fixed stable UUID without creating a replacement. Do not treat a
 successful source build or an immediate UI result as a long-uptime result.

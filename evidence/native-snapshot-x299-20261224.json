@@ -1,0 +1,47 @@
+{
+  "backing_restored": true,
+  "baseline_entries": 11123,
+  "candidate": {
+    "LimitingContainerShrink": false,
+    "Purgeable": true,
+    "RevertTo": false,
+    "RootTo": true,
+    "SnapshotName": "com.apple.bless.9FB2EE74-D8E4-4507-88FA-E3F17CBC5D0C",
+    "SnapshotUUID": "CE3D283B-02B8-4D17-979E-40E908AAE07A",
+    "SnapshotXID": 969079
+  },
+  "candidate_boot_test": "pending",
+  "candidate_changed_paths": [
+    "usr/lib/windowserver_filter.dylib"
+  ],
+  "candidate_signature_paths": [
+    "System/Library/PrivateFrameworks/RenderBox.framework",
+    "usr/lib/windowserver_filter.dylib"
+  ],
+  "date": "2026-12-24",
+  "fallback": {
+    "SnapshotName": "com.apple.bless.96E50264-9C64-44B3-8AF6-44DDA362E298",
+    "SnapshotUUID": "BC00B3E1-5908-46F7-ABC1-383F3F921977",
+    "SnapshotXID": 925717
+  },
+  "format": 1,
+  "host": "physical Intel X299, Golden Gate 26B131",
+  "inherited_overlay_extension": "offline tests only; no cumulative hardware boot claimed",
+  "native_operation_source_sha256": "45c6b28b5ea7599b9b126178a95023a83c7d8f090abf3931db526764ecfe0484",
+  "no_reboot_initiated": true,
+  "offline_transaction_tests": 14,
+  "overlay_paths": [
+    "usr/lib/windowserver_filter.dylib"
+  ],
+  "preboot_sha256": {
+    "Library/Preferences/SystemConfiguration/com.apple.Boot.plist": "036e6f687ff62d7e43738c4853cbbb7ee99a1163e759dc8ae621dfae9d6f2bb6",
+    "System/Library/CoreServices/SystemVersion.plist": "fa02f0335ec2ea819643577d8a68c2ceeac76e36fafbad6fd7aa5c096782650b",
+    "System/Library/CoreServices/boot.efi": "016ccd2dde70411ed45b2603d14a5917cc1ce9bda866f086421e8d8e4f22a6cc",
+    "boot/System/Library/CoreServices/SystemVersion.plist": "fa02f0335ec2ea819643577d8a68c2ceeac76e36fafbad6fd7aa5c096782650b",
+    "boot/System/Library/KernelCollections/BootKernelExtensions.kc": "cd16f7f9b706916fddcfa22e560b5c8c2e33bb5dd717872a84492defd9b28d5d",
+    "cryptex1/current/SystemVersion.plist": "fa02f0335ec2ea819643577d8a68c2ceeac76e36fafbad6fd7aa5c096782650b"
+  },
+  "published_helper_sha256": "600e200dfbf1097dc91ac9f71688e8450d02ff4624a928a4d2e1d12e79a39d22",
+  "recorded_preboot_unchanged": true,
+  "security_settings": "No SIP, AMFI, authenticated-root, EFI or BootKC settings changed."
+}

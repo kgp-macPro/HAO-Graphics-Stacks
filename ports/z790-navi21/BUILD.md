@@ -491,11 +491,19 @@ diskutil apfs listSnapshots /
 "$py" -I -B "$gfx/tools/check_ringsync_bundle.py" \
   --record "$out/source-record.json" --bundle "$bundle" --which input
 cat "$out/overlay/manifest.json"
-sudo "$py" -I "$hao/tools/hao/hao" patch "$out/overlay" \
-  --installer --live --dry-run --i-have-a-backup --show
+snapshot="$gfx/tools/snapshots/snapshot.py"
+state="${out}-snapshot"
+fallback_uuid="REPLACE_WITH_YOUR_VERIFIED_COMPUTE_AND_SCOPED_RENDERBOX_SNAPSHOT_UUID"
+fallback_xid=REPLACE_WITH_YOUR_STABLE_XID
+sudo "$py" -I -B "$snapshot" --check --hao "$hao" \
+  --overlay "$out/overlay" --state "$state" \
+  --fallback-uuid "$fallback_uuid" --fallback-xid "$fallback_xid"
 ```
 
-The builder and checker must confirm **11/11 exact input files** and a strict
+Follow the [native snapshot guide](../../docs/SNAPSHOT-ROLLBACK.md) for your
+own Snapshot UUID/XID. If the combined compute/RenderBox baseline was a
+previous native deployment, add its `--inherit-state /path/to/previous-state`
+to the first check. The builder and checker must confirm **11/11 exact input files** and a strict
 bundle signature. An older `navi21-2` bundle, dogansan's earlier private
 MPSGraph patch, or an unexpected signature must stop here. The dry run
 must name exactly three X6000 Metal-bundle paths: the main driver, new
@@ -510,14 +518,14 @@ Only if the input check, dry-run scope and fallback all pass, create a **new**
 test snapshot and reboot before evaluating the change:
 
 ```sh
-sudo "$py" -I "$hao/tools/hao/hao" patch "$out/overlay" \
-  --installer --live --i-have-a-backup --show
+sudo "$py" -I -B "$snapshot" --deploy --state "$state"
 ```
 
 Reboot into the newly selected snapshot. Then run:
 
 ```sh
 diskutil apfs listSnapshots /
+"$py" -I -B "$snapshot" --verify --state "$state"
 "$py" -I -B "$gfx/tools/check_ringsync_bundle.py" \
   --record "$out/source-record.json" --bundle "$bundle" --which output
 ```
@@ -527,14 +535,12 @@ The installed bundle must pass
 Control Center, Terminal and Finder flicker triggers with transparency on;
 check DisplayPort, Metal render/compute readback, the MPSGraph workloads,
 OpenCL, widgets, dynamic icons, iWork and responsiveness across restarts.
-Record the HAO patch ID, new snapshot name/XID and any regressions. Do not
+Record the native receipt, new snapshot UUID/name/XID and any regressions. Do not
 reapply the older MPSGraph overlay: it would replace this newly signed Metal
-driver. If the test cannot boot, select the preserved snapshot from the
-working recovery path; HAO's newest-patch revert is for a still-bootable
-system after checking its exact patch ID and state. Follow the
-[rollback verification procedure](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/SNAPSHOT-ROLLBACK.md):
-HAO may create a new restored-volume snapshot instead of returning to the
-old XID, and `--revert --dry-run` must not be used with the inspected CLI.
+driver. Rollback is `sudo "$py" -I -B "$snapshot" --rollback --state "$state"`;
+it selects the same fixed stable UUID. Follow the
+[native rollback procedure](../../docs/SNAPSHOT-ROLLBACK.md), including the
+compatible maintenance route if the candidate cannot boot.
 The Radeon VII improvement is not
 an RX 6800 XT test result.
 

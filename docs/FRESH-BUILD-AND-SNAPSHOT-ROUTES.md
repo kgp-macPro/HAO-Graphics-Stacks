@@ -97,11 +97,12 @@ system has not been independently replayed as one new image.
 
 ## An already installed Golden Gate system
 
-Read the [snapshot rollback procedure](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/SNAPSHOT-ROLLBACK.md)
-before applying a trial. HAO's restore may produce a new stable snapshot with
-a different XID; its earlier native `bless --snapshot UUID` selection route
-is a different mechanism. Record the exact patch/state and fallback identity.
-Do not combine `--revert` and `--dry-run` in the inspected HAO CLI.
+Use the supplied [native snapshot procedure](SNAPSHOT-ROLLBACK.md):
+`--check` binds a new state to your verified stable UUID/XID;
+`--deploy` creates and verifies a separate candidate;
+`--rollback` selects that same stable UUID without creating a replacement.
+Record the state and fallback identity. A subsequent stage based on a
+verified native candidate uses `--inherit-state` to retain its earlier fixes.
 
 1. Keep a working boot snapshot and a real backup. Confirm build `26B131`
    and identify the installed GPU driver by **all file hashes**, not its
@@ -114,18 +115,18 @@ Do not combine `--revert` and `--dry-run` in the inspected HAO CLI.
    missing, a four-file userspace overlay cannot supply them. Work on
    the target-specific boot integration first; a full OS reinstall is not
    implied, but this repository has no universal live BootKC replacement.
-3. Run HAO's read-only live dry run against the **same output**. AMD direct
+3. Run the native helper's `--check` against the **same output**. AMD direct
    Metal carriers use an installer-phase **three-file** overlay under the
    X5000/X6000 userspace MTL bundle. Intel and Polaris post-install
    candidates use **four RenderBox paths** and preserve
    `Resources/default.metallib`; a first scoped RenderBox installation has
    its own five-file route. No ring-sync snapshot may unexpectedly contain
-   kernel, EFI or shader-resource paths. HAO's `--installer --live` mode for
-   a userspace MTL bundle must not be copied to a `.kext` procedure.
+   kernel, EFI or shader-resource paths. The helper refuses `.kext` writes;
+   its userspace procedure cannot replace board-specific BootKC integration.
 4. Only with matching input, correct plan and a recoverable fallback, apply
-   that inspected overlay as a **new** System snapshot. Reboot before
+   that inspected state using `--deploy` as a **new** System snapshot. Reboot before
    evaluating it. Check the active snapshot, `--which output` file hashes,
-   strict signature, Metal readback, RenderBox/UI functions and the same
+   the native `--verify`, strict signature, Metal readback, RenderBox/UI functions and the same
    flicker trigger with transparency on. Repeat after further restarts and
    across the prior failure interval. Record a visual or functional
    regression separately from a successful file installation.

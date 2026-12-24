@@ -166,8 +166,13 @@ framework=/System/Library/PrivateFrameworks/RenderBox.framework
 "$py" -B "$gfx/tools/check_renderbox_ringsync.py" \
   --record "$out/source-record.json" --framework "$framework" --which input
 diskutil apfs listSnapshots /
-sudo "$py" -I "$hao/tools/hao/hao" patch "$out/post-install-overlay" \
-  --live --dry-run --i-have-a-backup --show
+snapshot="$gfx/tools/snapshots/snapshot.py"
+state="${out}-snapshot"
+fallback_uuid="REPLACE_WITH_YOUR_STABLE_SNAPSHOT_UUID"
+fallback_xid=REPLACE_WITH_YOUR_STABLE_XID
+sudo "$py" -I -B "$snapshot" --check --hao "$hao" \
+  --overlay "$out/post-install-overlay" --state "$state" \
+  --fallback-uuid "$fallback_uuid" --fallback-xid "$fallback_xid"
 ```
 
 The dry run must show **four RenderBox paths**: `RenderBox`, `rbfix.dylib`,
@@ -176,16 +181,26 @@ resource or kernel path. For a first scoped RenderBox install, use the
 five-file `first-install-overlay` only after the base GPU and its RenderBox
 guard are qualified on the card.
 
-For a direct Metal carrier, run the exact input check and an installer-phase
-dry run instead:
+Use the [native snapshot guide](SNAPSHOT-ROLLBACK.md) to identify the actual
+Snapshot UUID/XID. If the fallback is a previous native deployment, add its
+`--inherit-state /path/to/previous-state` at the first check. For a first
+RenderBox install, substitute `"$out/first-install-overlay"` in that command;
+its new file scope is five paths, not four.
+
+For a direct Metal carrier, run the exact input check and native check instead:
 
 ```sh
 bundle=/System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle
 "$py" -B "$gfx/tools/check_ringsync_bundle.py" \
   --record "$out/source-record.json" --bundle "$bundle" --which input
 diskutil apfs listSnapshots /
-sudo "$py" -I "$hao/tools/hao/hao" patch "$out/overlay" \
-  --installer --live --dry-run --i-have-a-backup --show
+snapshot="$gfx/tools/snapshots/snapshot.py"
+state="${out}-snapshot"
+fallback_uuid="REPLACE_WITH_YOUR_STABLE_SNAPSHOT_UUID"
+fallback_xid=REPLACE_WITH_YOUR_STABLE_XID
+sudo "$py" -I -B "$snapshot" --check --hao "$hao" \
+  --overlay "$out/overlay" --state "$state" \
+  --fallback-uuid "$fallback_uuid" --fallback-xid "$fallback_xid"
 ```
 
 Use the X5000 bundle for Vega 10. For shared Navi 21 or Navi 23, the dry run
@@ -197,10 +212,9 @@ System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/Frameworks/lib
 System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/_CodeSignature/CodeResources
 ```
 
-`--installer --live` is necessary
-for this userspace bundle because HAO's normal live classifier defers all
-`System/Library/Extensions` paths. It does **not** link a BootKC and must
-never be copied to a kernel `.kext` procedure.
+The helper stages userspace files using HAO's filesystem journal on a mounted
+System volume and selects native snapshot UUIDs. It does **not** use HAO's
+live snapshot backend or link a BootKC. Kernel `.kext` paths are refused.
 
 If the exact input check or dry-run scope fails, stop; do not force this
 overlay. For a direct Metal carrier, first establish the published pinned
@@ -209,8 +223,15 @@ exact-input branch from the installed base. The current family stager accepts
 only the published role and cannot silently adapt its output to a different
 installed driver. Once the tester
 has a recoverable installation and the correct four- or three-file plan,
-the corresponding HAO command without `--dry-run` creates a new boot
-snapshot. **Reboot before judging the effect.** Check the active snapshot,
+deploy the checked state:
+
+```sh
+sudo "$py" -I -B "$snapshot" --deploy --state "$state"
+diskutil apfs listSnapshots /
+```
+
+**Reboot before judging the effect.** Then run
+`"$py" -I -B "$snapshot" --verify --state "$state"`. Check the active snapshot,
 the complete output with `--which output`, strict signature, WindowServer
 hook log, DisplayPort/HDMI, Metal render/compute readback, Finder/Dock,
 widgets, dynamic icons, Spotlight, AppleMonitorCenter and stability over
@@ -219,21 +240,21 @@ snapshot for recovery. A newly signed helper or `hao patch` success is not
 a hardware acceleration or flicker result.
 
 The ring-sync builder and patch procedure do not change SIP, authenticated
-root, AMFI or OpenCore security settings. HAO's live snapshot operation
+root, AMFI or OpenCore security settings. This native snapshot operation
 requires SIP to allow unrestricted filesystem access (`0x2`) and
 unauthenticated root (`0x800`), and the System volume must be writable and
-unsealed. These are requirements of the existing HAO live-patch mechanism,
-not extra ring-sync settings. Use `hao patch --probe` to check the target
-before applying; do not change security settings just to force a failed
-input check or patch. If a
-booted trial needs to be undone, follow the
-[rollback procedure](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/SNAPSHOT-ROLLBACK.md)
-with its exact `hao-...` patch ID and state directory. HAO may create a new
-snapshot of the restored volume when the old snapshot cannot be selected;
-verify the returned UUID/XID and restored baseline hashes. Do not combine
-`--revert` with `--dry-run` in the inspected CLI. If the trial cannot boot,
-use the tested maintenance/recovery path and the recorded known-good
-snapshot. Keep that snapshot intact throughout the test.
+unsealed. These are the existing HAO filesystem prerequisites, not extra
+ring-sync settings. The helper checks them; do not change security settings
+to force a failed input check or deployment. To undo the trial, use:
+
+```sh
+sudo "$py" -I -B "$snapshot" --rollback --state "$state"
+```
+
+It selects the fixed stable UUID without creating a replacement snapshot.
+Follow the [native rollback guide](SNAPSHOT-ROLLBACK.md), including the
+compatible maintenance path if the candidate cannot boot. Preserve the state
+and stable snapshot throughout the test.
 
 The X299's exact Radeon VII and dogansan's exact RX 6800 XT routes remain in
 the [physical-branch guide](AMD-RINGSYNC-TRIAL.md). Neither branch should

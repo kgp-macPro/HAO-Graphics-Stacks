@@ -273,21 +273,27 @@ cat "$mps/overlay/manifest.json"
 Both outputs contain Apple-derived files and must remain local. The build
 script creates neither a snapshot nor an installed patch. On a booted
 `26B131` test installation with a known bootable fallback, inspect the
-11-file manifest and run HAO's read-only dry run:
+11-file manifest and bind a new [native snapshot state](SNAPSHOT-ROLLBACK.md).
+Replace the fallback placeholders with the actual Snapshot UUID/XID of your
+verified bootable baseline:
 
 ```sh
-sudo "$py" -I "$hao/tools/hao/hao" patch "$mps/overlay" \
-  --installer --live --dry-run --i-have-a-backup --show
+snapshot="$gfx/tools/snapshots/snapshot.py"
+mps_state="${mps}-snapshot"
+fallback_uuid="REPLACE_WITH_YOUR_STABLE_SNAPSHOT_UUID"
+fallback_xid=REPLACE_WITH_YOUR_STABLE_XID
+sudo "$py" -I -B "$snapshot" --check --hao "$hao" \
+  --overlay "$mps/overlay" --state "$mps_state" \
+  --fallback-uuid "$fallback_uuid" --fallback-xid "$fallback_xid"
 ```
 
-HAO's default live classifier defers every path under
-`System/Library/Extensions`, including this userspace Metal `.bundle`.
-`--installer --live` selects those files while retaining the live System
-snapshot backend; it does not itself link a BootKC. The combined mode was
-checked in HAO source and exercised with `--installer --root` on a disposable
-System tree. A new [ring-sync trial](AMD-RINGSYNC-TRIAL.md) uses the same
-three-file snapshot route on top of the exact physically tested MPSGraph
-bundle. Only after the target Mac's dry-run plan lists the intended MTL
+The native helper uses HAO's filesystem journal on an explicitly mounted
+System volume and native UUID selection; it does not use HAO's live snapshot
+backend or link a BootKC. It refuses kernel/EFI writes and verifies strict
+signatures. If your baseline came from a previous native deployment, add
+its `--inherit-state /path/to/previous-state` to the first check.
+A [ring-sync trial](AMD-RINGSYNC-TRIAL.md) remains a separate stage on top
+of the exact MPSGraph bundle. Only after the target Mac's plan lists the intended MTL
 bundle files (the main driver, `libHAOMPSGraphHeap.dylib` and
 `_CodeSignature/CodeResources` are the expected changes on an otherwise
 matching ten-file base), apply the overlay
@@ -295,16 +301,16 @@ as a new, recoverable System snapshot and reboot into it. This is a
 post-install test; it does not rebuild or write the installation image:
 
 ```sh
-sudo "$py" -I "$hao/tools/hao/hao" patch "$mps/overlay" \
-  --installer --live --i-have-a-backup --show
+sudo "$py" -I -B "$snapshot" --deploy --state "$mps_state"
 ```
 
-Record the HAO patch ID and new snapshot, then reboot. Verify the installed
+Record `deployed.json` and the new snapshot, then reboot. Verify the installed
 bundle's strict signature and all eleven manifest hashes before running Metal
 readback and Geekbench 7 Metal:
 
 ```sh
 /usr/bin/codesign --verify --deep --strict --verbose=2 "$bundle"
+"$py" -I -B "$snapshot" --verify --state "$mps_state"
 python3 - "$mps/overlay/manifest.json" <<'PY'
 import hashlib, json, pathlib, sys
 files = json.load(open(sys.argv[1]))["files"]
@@ -333,30 +339,41 @@ The OpenCL output above contains exactly 24 paths in the OpenCL/OpenGL
 frameworks and two compiler LaunchAgents. It contains no X6000 Metal driver,
 RenderBox, kernel extension or EFI file. On an already booted `26B131` test
 installation, preserve the current working snapshot and backup, then inspect
-the plan **after a reboot from any earlier live patch**:
+the plan **after booting and testing the preceding Metal snapshot**. Set
+the fallback to that verified snapshot's actual UUID/XID, not the earlier
+pre-MPSGraph baseline. If it was deployed using the native command above,
+retain its state with `--inherit-state "$mps_state"`:
 
 ```sh
 diskutil apfs listSnapshots /
-sudo "$py" -I "$hao/tools/hao/hao" patch "$opencl/overlay" \
-  --live --dry-run --i-have-a-backup --show
+opencl_state="${opencl}-snapshot"
+fallback_uuid="REPLACE_WITH_YOUR_VERIFIED_METAL_SNAPSHOT_UUID"
+fallback_xid=REPLACE_WITH_YOUR_VERIFIED_METAL_XID
+sudo "$py" -I -B "$snapshot" --check --hao "$hao" \
+  --overlay "$opencl/overlay" --state "$opencl_state" \
+  --fallback-uuid "$fallback_uuid" --fallback-xid "$fallback_xid" \
+  --inherit-state "$mps_state"
 ```
 
-The plan must account for all 24 manifest paths as writes or already current,
-with none deferred and no path outside that set. If it differs, stop. The
-OpenCL overlay does not need `--installer --live`: that special option is for
-the userspace X6000 Metal bundle under `System/Library/Extensions` above.
+The new overlay must account for all 24 OpenCL manifest paths as writes or
+already current, with none deferred. The retained MPSGraph paths must match
+the fallback and appear as already current there. They are carried into the
+new candidate, not replaced with the old ten-file driver. If Metal was
+installed with the historical HAO-live procedure rather than the native
+helper, omit `--inherit-state` and keep that historical journal; the check
+still refuses unrelated backing-volume differences.
 Only after reviewing a matching plan and a recoverable fallback, apply the
 OpenCL overlay as its **own** System snapshot:
 
 ```sh
-sudo "$py" -I "$hao/tools/hao/hao" patch "$opencl/overlay" \
-  --live --i-have-a-backup --show
+sudo "$py" -I -B "$snapshot" --deploy --state "$opencl_state"
 ```
 
-Record the HAO patch ID and new snapshot, then reboot. Verify the 24 installed
+Record the native receipt and new snapshot, then reboot. Verify the 24 installed
 files against the locally built manifest:
 
 ```sh
+"$py" -I -B "$snapshot" --verify --state "$opencl_state"
 python3 - "$opencl/overlay/manifest.json" <<'PY'
 import hashlib, json, pathlib, sys
 files = json.load(open(sys.argv[1]))["files"]
@@ -375,13 +392,11 @@ PY
 Then test OpenCL compilation and readback and run Geekbench 7 **OpenCL** on
 the target card. Report all workloads, failures, the active snapshot and
 the previous snapshot separately from the Metal result. If the system still
-boots but regresses, follow the
-[rollback procedure](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/SNAPSHOT-ROLLBACK.md)
-with the exact newest patch ID and its state directory. HAO may create a new
-snapshot of the restored volume rather than select the earlier XID; verify
-the restored baseline hashes after boot. Do not combine `--revert` with
-`--dry-run` in the inspected CLI. If it cannot boot, use the tested
-maintenance/recovery path and the recorded working snapshot.
+boots but regresses, use `sudo "$py" -I -B "$snapshot" --rollback --state "$opencl_state"`
+to select the recorded Metal fallback UUID. For the MPSGraph stage use
+`--state "$mps_state"` instead. Keep both states and follow the
+[native rollback guide](SNAPSHOT-ROLLBACK.md), including the compatible
+maintenance/recovery route if the candidate cannot boot.
 
 Radeon VII is a separate X5000/GFX9 implementation with its own
 [MPSGraph source and physical result](https://github.com/kgp-macPro/HAO-X299/blob/main/tools/mpsgraph-heap/README.md).

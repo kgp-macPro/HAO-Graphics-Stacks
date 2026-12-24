@@ -18,12 +18,12 @@ and driver hashes, then points to the exact X299, Z790, Intel or AMD build
 and post-install steps. An offline GPU role alone cannot add its kernel
 members to an already booted System snapshot.
 
-**Snapshot rollback correction — December 24:** HAO's live revert may create
-a new snapshot of the restored volume when selecting the previous snapshot
-is refused. Verify the actual UUID/XID, exact patch/state and restored hashes.
-Do not use `--revert --dry-run` with the inspected CLI. Read the
-[rollback procedure and mechanism distinction](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/SNAPSHOT-ROLLBACK.md)
-before undoing a trial.
+**Native snapshot deployment and rollback — December 24:** the supplied
+[`--check` / `--deploy` / `--rollback` helper](docs/SNAPSHOT-ROLLBACK.md)
+uses native `bless --snapshot UUID` with a fixed, verified stable fallback.
+The current post-install guides use this helper rather than HAO's live
+revert. Native selection and a one-file deployment have been exercised on
+the physical X299; each GPU retains its separately documented test status.
 
 ## Significant Intel HD/UHD and RenderBox ring-sync breakthrough
 
