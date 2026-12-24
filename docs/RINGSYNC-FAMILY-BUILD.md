@@ -1,5 +1,12 @@
 # Family ring-sync source builds and snapshot trials on `26B131`
 
+**December 24 full synchronization update:** after the GPU/RenderBox base
+described here, use the [current full-sync build and native snapshot guide](CHRISTMAS-METAL-SYNC.md)
+for the complete WindowServer queue, SDR/HDR ring, commit-time Managed sync
+and completed-wait candidate. All 13 outputs were independently rebuilt;
+only the Radeon VII output has the new flicker-free hardware result.
+The older ring-only builds below are retained as offline input/history; do not install an intermediate when following the current full-sync route.
+
 **Significant offline integration result:** six Intel HD/UHD/Iris families,
 Polaris, Vega 10, shared Navi 21 and Navi 23 now have separately staged
 ring-sync source candidates. All **10/10** outputs were rebuilt twice on the

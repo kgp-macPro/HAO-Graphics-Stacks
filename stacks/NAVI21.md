@@ -1,5 +1,11 @@
 # Navi 21 on HAO Golden Gate 26B131
 
+**December 24 full synchronization update:** after the GPU/RenderBox base
+described here, use the [current full-sync build and native snapshot guide](../docs/CHRISTMAS-METAL-SYNC.md)
+for the complete WindowServer queue, SDR/HDR ring, commit-time Managed sync
+and completed-wait candidate. All 13 outputs were independently rebuilt;
+only the Radeon VII output has the new flicker-free hardware result.
+
 **Shared family ring-sync candidate:** the ten-file Navi 21 role and its
 separate three-file Metal overlay were built twice with matching hashes for
 the documented `73bf`, `73af` and `73a5` scope. See the [family build and

@@ -1,5 +1,11 @@
 # Ivy Bridge HD 4000 — Golden Gate 26B131 source candidate
 
+**December 24 full synchronization update:** after the GPU/RenderBox base
+described here, use the [current full-sync build and native snapshot guide](../CHRISTMAS-METAL-SYNC.md)
+for the complete WindowServer queue, SDR/HDR ring, commit-time Managed sync
+and completed-wait candidate. All 13 outputs were independently rebuilt;
+only the Radeon VII output has the new flicker-free hardware result.
+
 **Ring-sync and RenderBox extension:** This family has a separately built,
 twice-matched offline RenderBox carrier with signed first-install and
 post-install overlays. Its Metal driver remains byte-identical; the scoped

@@ -25,7 +25,39 @@ The current post-install guides use this helper rather than HAO's live
 revert. Native selection and a one-file deployment have been exercised on
 the physical X299; each GPU retains its separately documented test status.
 
-## Significant Intel HD/UHD and RenderBox ring-sync breakthrough
+## December 24 breakthrough: flicker-free transparent Glass on Radeon VII
+
+**A Christmas present from [proshkin2019](https://github.com/proshkin2019) to
+all of us:** our HAO adaptation of his
+[v20 Metal/ring-sync package](https://github.com/nullmoth/liberator/issues/88#issuecomment-8030911703)
+has produced an owner-reported **flicker-free Spotlight, Apps,
+AppleMonitorCenter and Magic EFI Plus** result on the physical Radeon VII/X299
+under `26B131`, with **Reduce Transparency and Increase Contrast both off**.
+The scoped RenderBox and MPSGraph helper remain unchanged; no diagnostic filter
+is carried into the successful snapshot. [Watch the demonstration](https://youtu.be/85fCpgX5zas).
+
+The full installed inventory/signatures and **12/12 Metal files** passed.
+Metal render/compute, private heap, MPSGraph and OpenCL readback also passed.
+The new snapshot has its own uptime; this does not inherit the earlier
+48-hour scoped RenderBox result. [Physical evidence](evidence/radeonvii-christmas-metal-sync-physical-26b131.json).
+
+The complete successful HAO synchronization combination — shared WindowServer
+queue, SDR/HDR ring tracking, commit-time Managed notification and bounded
+completed waiting — is integrated in **13/13 independently rebuilt outputs**:
+the ten supported family candidates plus Radeon VII and the two exact
+RX 6800 XT/RX 6900 XT MPSGraph configurations. All ten family role-to-final
+build routes were exercised. **The other twelve outputs need their own
+hardware tests.** Unsupported macOS GPU models are not added.
+
+**Start here:** [current full-sync build, exact inputs, hashes and native
+snapshot-update/rollback guide](docs/CHRISTMAS-METAL-SYNC.md)
+· [13-way build evidence](evidence/christmas-metal-sync-offline-26b131.json)
+· [offline HAO scope checks](evidence/christmas-metal-sync-offline-scope-26b131.json).
+
+## December 23 checkpoint: Intel HD/UHD and RenderBox ring-sync
+
+The following checkpoint records the earlier ring-only implementation.
+Use the December 24 guide above for the complete current synchronization output.
 
 We resolved the Metal-driver header-space obstacle without changing EFI,
 BootKC or boot-policy settings: the scoped RenderBox helper carries
@@ -322,6 +354,12 @@ changes the licensing of NullMoth, RX4Darwin or Apple software.
   `CoreDisplay Assembly` surfaces. We adapted that source locally for the
   HAO Radeon VII and RX 6800 XT trials and the separate offline Intel/AMD
   family candidates; his report did not test HAO.
+  The HAO adaptation of his [v20 Metal/ring-sync package](https://github.com/nullmoth/liberator/issues/88#issuecomment-8030911703)
+  brought the December 24 flicker-free Radeon VII result. We combined its
+  queue, dual-ring, commit-time Managed sync and completed-wait mechanisms
+  while retaining scoped RenderBox. The [video](https://youtu.be/85fCpgX5zas)
+  and [exact result](docs/CHRISTMAS-METAL-SYNC.md) distinguish that physical
+  result from the untested family candidates.
   His PolyForm Noncommercial license remains in force for the derived helper.
 - **NullMoth Systems:** [Liberator](https://github.com/nullmoth/liberator)
   informed our RenderBox comparison; its separate GPU research is linked as

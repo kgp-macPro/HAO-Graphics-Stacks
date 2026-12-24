@@ -1,5 +1,11 @@
 # Golden Gate 26B131 graphics: fresh build or existing installation
 
+**December 24 full synchronization update:** after the GPU/RenderBox base
+described here, use the [current full-sync build and native snapshot guide](CHRISTMAS-METAL-SYNC.md)
+for the complete WindowServer queue, SDR/HDR ring, commit-time Managed sync
+and completed-wait candidate. All 13 outputs were independently rebuilt;
+only the Radeon VII output has the new flicker-free hardware result.
+
 Start here when deciding whether to build a new HAO image or add a later
 graphics trial to an already booted one. This page connects the complete
 [X299/Radeon VII build](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/BUILD.md),

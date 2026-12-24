@@ -1,0 +1,388 @@
+{
+  "results": {
+    "broadwell": {
+      "first-install-overlay": {
+        "already_current": [
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources/default.metallib",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib"
+        ],
+        "attributes": [],
+        "deferred": [],
+        "expected_manifest_paths": [
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources/default.metallib",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/libHAORingSync.dylib",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib"
+        ],
+        "write": [
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/libHAORingSync.dylib"
+        ]
+      },
+      "post-install-overlay": {
+        "already_current": [
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib"
+        ],
+        "attributes": [],
+        "deferred": [],
+        "expected_manifest_paths": [
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/libHAORingSync.dylib",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib"
+        ],
+        "write": [
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/libHAORingSync.dylib"
+        ]
+      }
+    },
+    "haswell": {
+      "first-install-overlay": {
+        "already_current": [
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources/default.metallib",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib"
+        ],
+        "attributes": [],
+        "deferred": [],
+        "expected_manifest_paths": [
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources/default.metallib",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/libHAORingSync.dylib",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib"
+        ],
+        "write": [
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/libHAORingSync.dylib"
+        ]
+      },
+      "post-install-overlay": {
+        "already_current": [
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib"
+        ],
+        "attributes": [],
+        "deferred": [],
+        "expected_manifest_paths": [
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/libHAORingSync.dylib",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib"
+        ],
+        "write": [
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/libHAORingSync.dylib"
+        ]
+      }
+    },
+    "ice": {
+      "first-install-overlay": {
+        "already_current": [
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources/default.metallib",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib"
+        ],
+        "attributes": [],
+        "deferred": [],
+        "expected_manifest_paths": [
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources/default.metallib",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/libHAORingSync.dylib",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib"
+        ],
+        "write": [
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/libHAORingSync.dylib"
+        ]
+      },
+      "post-install-overlay": {
+        "already_current": [
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib"
+        ],
+        "attributes": [],
+        "deferred": [],
+        "expected_manifest_paths": [
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/libHAORingSync.dylib",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib"
+        ],
+        "write": [
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/libHAORingSync.dylib"
+        ]
+      }
+    },
+    "ivybridge": {
+      "first-install-overlay": {
+        "already_current": [
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources/default.metallib",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib"
+        ],
+        "attributes": [],
+        "deferred": [],
+        "expected_manifest_paths": [
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources/default.metallib",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/libHAORingSync.dylib",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib"
+        ],
+        "write": [
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/libHAORingSync.dylib"
+        ]
+      },
+      "post-install-overlay": {
+        "already_current": [
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib"
+        ],
+        "attributes": [],
+        "deferred": [],
+        "expected_manifest_paths": [
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/libHAORingSync.dylib",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib"
+        ],
+        "write": [
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/libHAORingSync.dylib"
+        ]
+      }
+    },
+    "kaby": {
+      "first-install-overlay": {
+        "already_current": [
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources/default.metallib",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib"
+        ],
+        "attributes": [],
+        "deferred": [],
+        "expected_manifest_paths": [
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources/default.metallib",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/libHAORingSync.dylib",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib"
+        ],
+        "write": [
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/libHAORingSync.dylib"
+        ]
+      },
+      "post-install-overlay": {
+        "already_current": [
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib"
+        ],
+        "attributes": [],
+        "deferred": [],
+        "expected_manifest_paths": [
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/libHAORingSync.dylib",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib"
+        ],
+        "write": [
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/libHAORingSync.dylib"
+        ]
+      }
+    },
+    "navi21-shared": {
+      "overlay": {
+        "already_current": [],
+        "attributes": [],
+        "deferred": [],
+        "expected_manifest_paths": [
+          "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/Frameworks/libHAORingSync.dylib",
+          "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/MacOS/AMDRadeonX6000MTLDriver",
+          "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/_CodeSignature/CodeResources"
+        ],
+        "write": [
+          "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/Frameworks/libHAORingSync.dylib",
+          "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/MacOS/AMDRadeonX6000MTLDriver",
+          "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/_CodeSignature/CodeResources"
+        ]
+      }
+    },
+    "navi23-73ff": {
+      "overlay": {
+        "already_current": [],
+        "attributes": [],
+        "deferred": [],
+        "expected_manifest_paths": [
+          "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/Frameworks/libHAORingSync.dylib",
+          "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/MacOS/AMDRadeonX6000MTLDriver",
+          "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/_CodeSignature/CodeResources"
+        ],
+        "write": [
+          "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/Frameworks/libHAORingSync.dylib",
+          "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/MacOS/AMDRadeonX6000MTLDriver",
+          "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/_CodeSignature/CodeResources"
+        ]
+      }
+    },
+    "polaris-67xx": {
+      "first-install-overlay": {
+        "already_current": [
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources/default.metallib",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib"
+        ],
+        "attributes": [],
+        "deferred": [],
+        "expected_manifest_paths": [
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources/default.metallib",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/libHAORingSync.dylib",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib"
+        ],
+        "write": [
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/libHAORingSync.dylib"
+        ]
+      },
+      "post-install-overlay": {
+        "already_current": [
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib"
+        ],
+        "attributes": [],
+        "deferred": [],
+        "expected_manifest_paths": [
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/libHAORingSync.dylib",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib"
+        ],
+        "write": [
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/libHAORingSync.dylib"
+        ]
+      }
+    },
+    "radeonvii": {
+      "overlay": {
+        "already_current": [],
+        "attributes": [],
+        "deferred": [],
+        "expected_manifest_paths": [
+          "System/Library/Extensions/AMDRadeonX5000MTLDriver.bundle/Contents/Frameworks/libHAORingSync.dylib",
+          "System/Library/Extensions/AMDRadeonX5000MTLDriver.bundle/Contents/MacOS/AMDRadeonX5000MTLDriver",
+          "System/Library/Extensions/AMDRadeonX5000MTLDriver.bundle/Contents/_CodeSignature/CodeResources"
+        ],
+        "write": [
+          "System/Library/Extensions/AMDRadeonX5000MTLDriver.bundle/Contents/Frameworks/libHAORingSync.dylib",
+          "System/Library/Extensions/AMDRadeonX5000MTLDriver.bundle/Contents/MacOS/AMDRadeonX5000MTLDriver",
+          "System/Library/Extensions/AMDRadeonX5000MTLDriver.bundle/Contents/_CodeSignature/CodeResources"
+        ]
+      }
+    },
+    "rx6800xt-mpsgraph": {
+      "overlay": {
+        "already_current": [],
+        "attributes": [],
+        "deferred": [],
+        "expected_manifest_paths": [
+          "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/Frameworks/libHAORingSync.dylib",
+          "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/MacOS/AMDRadeonX6000MTLDriver",
+          "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/_CodeSignature/CodeResources"
+        ],
+        "write": [
+          "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/Frameworks/libHAORingSync.dylib",
+          "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/MacOS/AMDRadeonX6000MTLDriver",
+          "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/_CodeSignature/CodeResources"
+        ]
+      }
+    },
+    "rx6900xt-mpsgraph": {
+      "overlay": {
+        "already_current": [],
+        "attributes": [],
+        "deferred": [],
+        "expected_manifest_paths": [
+          "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/Frameworks/libHAORingSync.dylib",
+          "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/MacOS/AMDRadeonX6000MTLDriver",
+          "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/_CodeSignature/CodeResources"
+        ],
+        "write": [
+          "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/Frameworks/libHAORingSync.dylib",
+          "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/MacOS/AMDRadeonX6000MTLDriver",
+          "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/_CodeSignature/CodeResources"
+        ]
+      }
+    },
+    "skylake": {
+      "first-install-overlay": {
+        "already_current": [
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources/default.metallib",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib"
+        ],
+        "attributes": [],
+        "deferred": [],
+        "expected_manifest_paths": [
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources/default.metallib",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/libHAORingSync.dylib",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib"
+        ],
+        "write": [
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/libHAORingSync.dylib"
+        ]
+      },
+      "post-install-overlay": {
+        "already_current": [
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib"
+        ],
+        "attributes": [],
+        "deferred": [],
+        "expected_manifest_paths": [
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/libHAORingSync.dylib",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib"
+        ],
+        "write": [
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources",
+          "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/libHAORingSync.dylib"
+        ]
+      }
+    },
+    "vega10-687f": {
+      "overlay": {
+        "already_current": [],
+        "attributes": [],
+        "deferred": [],
+        "expected_manifest_paths": [
+          "System/Library/Extensions/AMDRadeonX5000MTLDriver.bundle/Contents/Frameworks/libHAORingSync.dylib",
+          "System/Library/Extensions/AMDRadeonX5000MTLDriver.bundle/Contents/MacOS/AMDRadeonX5000MTLDriver",
+          "System/Library/Extensions/AMDRadeonX5000MTLDriver.bundle/Contents/_CodeSignature/CodeResources"
+        ],
+        "write": [
+          "System/Library/Extensions/AMDRadeonX5000MTLDriver.bundle/Contents/Frameworks/libHAORingSync.dylib",
+          "System/Library/Extensions/AMDRadeonX5000MTLDriver.bundle/Contents/MacOS/AMDRadeonX5000MTLDriver",
+          "System/Library/Extensions/AMDRadeonX5000MTLDriver.bundle/Contents/_CodeSignature/CodeResources"
+        ]
+      }
+    }
+  },
+  "scope": "Offline HAO filesystem plan against pinned local input trees; no active System, native snapshot deployment or hardware boot performed",
+  "target_build": "26B131"
+}

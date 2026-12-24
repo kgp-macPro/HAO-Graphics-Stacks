@@ -1,5 +1,11 @@
 # Z790 / Navi 21: physical post-boot results and remaining checks
 
+**December 24 full synchronization update:** after the GPU/RenderBox base
+described here, use the [current full-sync build and native snapshot guide](../../docs/CHRISTMAS-METAL-SYNC.md)
+for the complete WindowServer queue, SDR/HDR ring, commit-time Managed sync
+and completed-wait candidate. All 13 outputs were independently rebuilt;
+only the Radeon VII output has the new flicker-free hardware result.
+
 **Later RX 6800 XT ring-sync trial:** dogansan [reports a clean boot](../../evidence/navi21-z790-ringsync-physical-26b131.json)
 of snapshot `com.apple.bless.C77BCD84-6A51-458C-9DBC-AE3F9FF912CD` on
 `26B131`, active HDR with a synchronized `CoreDisplay Assembly` four-buffer

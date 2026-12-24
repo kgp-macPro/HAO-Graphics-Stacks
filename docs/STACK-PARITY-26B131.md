@@ -1,5 +1,12 @@
 # GPU candidate parity and installation boundaries on `26B131`
 
+**December 24 full synchronization update:** after the GPU/RenderBox base
+described here, use the [current full-sync build and native snapshot guide](CHRISTMAS-METAL-SYNC.md)
+for the complete WindowServer queue, SDR/HDR ring, commit-time Managed sync
+and completed-wait candidate. All 13 outputs were independently rebuilt;
+only the Radeon VII output has the new flicker-free hardware result.
+The older ring-sync column below records the December 23 checkpoint; use the current 13-target table for the December 24 full-sync outputs and hashes.
+
 This matrix is the publication gate for the **built HAO GPU candidates**, not
 a claim that one Metal patch works on every GPU. All builds described here
 run on the Intel X299 and keep Apple binaries in local build storage. The

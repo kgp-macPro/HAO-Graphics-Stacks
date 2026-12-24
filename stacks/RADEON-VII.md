@@ -1,5 +1,11 @@
 # Radeon VII (Vega 20) on HAO Golden Gate
 
+**December 24 full synchronization update:** after the GPU/RenderBox base
+described here, use the [current full-sync build and native snapshot guide](../docs/CHRISTMAS-METAL-SYNC.md)
+for the complete WindowServer queue, SDR/HDR ring, commit-time Managed sync
+and completed-wait candidate. All 13 outputs were independently rebuilt;
+only the Radeon VII output has the new flicker-free hardware result.
+
 **Status:** physically tested on the owner's ASUS WS X299 Sage/10G,
 Golden Gate 27.2.1 (`26B131`), GPU PCI `1002:66af`.
 

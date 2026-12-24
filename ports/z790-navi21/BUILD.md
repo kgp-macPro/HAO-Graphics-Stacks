@@ -1,5 +1,11 @@
 # Z790 / RX 6800 XT: HAO Golden Gate build
 
+**December 24 full synchronization update:** after the GPU/RenderBox base
+described here, use the [current full-sync build and native snapshot guide](../../docs/CHRISTMAS-METAL-SYNC.md)
+for the complete WindowServer queue, SDR/HDR ring, commit-time Managed sync
+and completed-wait candidate. All 13 outputs were independently rebuilt;
+only the Radeon VII output has the new flicker-free hardware result.
+
 This is the **single current installation sequence** for the ASUS ROG Maximus
 Z790 Dark Hero, i5-14600K and Gigabyte RX 6800 XT (`1002:73bf`, revision
 `c1`). Target macOS is Golden Gate `27.2.1 (26B131)`; the Intel Tahoe donor is

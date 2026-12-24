@@ -1,5 +1,11 @@
 # Radeon RX Vega 56/64 (`1002:687f`) on HAO Golden Gate `26B131`
 
+**December 24 full synchronization update:** after the GPU/RenderBox base
+described here, use the [current full-sync build and native snapshot guide](../docs/CHRISTMAS-METAL-SYNC.md)
+for the complete WindowServer queue, SDR/HDR ring, commit-time Managed sync
+and completed-wait candidate. All 13 outputs were independently rebuilt;
+only the Radeon VII output has the new flicker-free hardware result.
+
 **New offline ring-sync trial:** the `1002:687f` role and a three-file
 Metal-bundle carrier were independently rebuilt with matching hashes and
 strict signatures. The [build and snapshot guide](../docs/RINGSYNC-FAMILY-BUILD.md)

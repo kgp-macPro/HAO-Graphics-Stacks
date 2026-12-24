@@ -24,6 +24,14 @@
   [dual-surface ring-sync source](https://github.com/nullmoth/liberator/issues/88#issuecomment-7957288840)
   used in local HAO trials. Derived source and helpers retain his Kit's
   PolyForm Noncommercial terms and remain in local build storage.
+  His [v20 Metal/ring-sync package](https://github.com/nullmoth/liberator/issues/88#issuecomment-8030911703)
+  supplied the synchronization mechanisms combined in the HAO adaptation
+  that produced the first flicker-free transparent-Glass Radeon VII/X299
+  result on December 24. This combines queue, SDR/HDR ring tracking,
+  commit-time Managed notifications and completed waiting; the v20 Metal
+  source itself is byte-identical to the earlier Kit. KGP performed the
+  physical tests; Codex assisted the HAO adaptation, build integration and
+  verification. [Physical record and video](docs/CHRISTMAS-METAL-SYNC.md).
 - **NullMoth Systems:** [Liberator](https://github.com/nullmoth/liberator)
   informed the RenderBox comparison. NullMoth's
   [Navi 22/24 and RDNA 3 work](https://github.com/nullmoth/nvidia-macos-driver)

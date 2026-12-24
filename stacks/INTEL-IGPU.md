@@ -1,5 +1,11 @@
 # Intel integrated graphics on HAO Golden Gate
 
+**December 24 full synchronization update:** after the GPU/RenderBox base
+described here, use the [current full-sync build and native snapshot guide](../docs/CHRISTMAS-METAL-SYNC.md)
+for the complete WindowServer queue, SDR/HDR ring, commit-time Managed sync
+and completed-wait candidate. All 13 outputs were independently rebuilt;
+only the Radeon VII output has the new flicker-free hardware result.
+
 Six **different Intel graphics families** now have offline source candidates
 with paired driver/RenderBox outputs. They are not a common installable driver,
 and no Apple graphics binary is redistributed here. The exact build, security

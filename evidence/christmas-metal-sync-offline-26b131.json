@@ -1,0 +1,2277 @@
+{
+  "build_host": "Intel X299; no M1",
+  "engine": "WindowServer queue + SDR/HDR ring + commit Managed sync + 25 ms completed wait",
+  "results": {
+    "broadwell": {
+      "carrier": "renderbox",
+      "carrier_text_unchanged": true,
+      "dependencies_unchanged": true,
+      "engine": "Intel",
+      "fresh_role_to_final_route": "PASS: rebuilt from pinned role and scoped RenderBox inputs; complete output and manifests equal independent pair",
+      "hardware_result": "not established for this output",
+      "helper_sha256": "d774772196e1c98da0fb41d6e0970d9d99c7c51682e47decc7fc4e0475a3f5fc",
+      "independent_rebuild": "all files, hashes, modes, symlinks and overlays identical",
+      "input_hashes": {
+        "RenderBox": "6eea7ee1a78a1f6c795453332c8c4e7b682668cb27df77b017656ecb955a97fa",
+        "Resources/default.metallib": "ebd2ecbe8ef7fb1e1610fcce3228df06f110df8c647658c2077406302666a403",
+        "_CodeSignature/CodeResources": "656ca1ba99f368c504255391853479a530f7cac8ae944f104e9823ab4274bfe5",
+        "libHAORingSync.dylib": "939ecf99c0e2e0d98a161d5f6e486d9e139a149e51fc9e566a77e033ba9fd7a6",
+        "rbfix.dylib": "e2e4c6c3394f5baf0c8ea9cf67887766389bb1f2f41217fed5cdad5aeb6ccc4b"
+      },
+      "output_hashes": {
+        "RenderBox": "0c1d6239425b2a725d2529b56cbbcb5c6cb6b98753b8c7a0b368b3095fab0600",
+        "Resources/default.metallib": "ebd2ecbe8ef7fb1e1610fcce3228df06f110df8c647658c2077406302666a403",
+        "_CodeSignature/CodeResources": "99b62b49bf519bdf4051df75ef85be7a3be7ba156ff8e08599b1e92f6e4ed7a1",
+        "libHAORingSync.dylib": "d774772196e1c98da0fb41d6e0970d9d99c7c51682e47decc7fc4e0475a3f5fc",
+        "rbfix.dylib": "e2e4c6c3394f5baf0c8ea9cf67887766389bb1f2f41217fed5cdad5aeb6ccc4b"
+      },
+      "output_inventory": {
+        "RenderBox": {
+          "kind": "link",
+          "mode": "0755",
+          "target": "Versions/Current/RenderBox"
+        },
+        "Resources": {
+          "kind": "link",
+          "mode": "0755",
+          "target": "Versions/Current/Resources"
+        },
+        "Versions": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Versions/A": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Versions/A/RenderBox": {
+          "kind": "file",
+          "mode": "0755",
+          "sha256": "0c1d6239425b2a725d2529b56cbbcb5c6cb6b98753b8c7a0b368b3095fab0600"
+        },
+        "Versions/A/Resources": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Versions/A/Resources/Info.plist": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "ed6b3f5ba921ca3465b1c8d2e7c4bc76f4b5238d89e82f840e781385580a0e41"
+        },
+        "Versions/A/Resources/archive.metallib": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "a80e810e9185a1226113d6f229ac960a243980fbaa20c2db728be0e495c020b3"
+        },
+        "Versions/A/Resources/default.metallib": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "ebd2ecbe8ef7fb1e1610fcce3228df06f110df8c647658c2077406302666a403"
+        },
+        "Versions/A/Resources/version.plist": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "432c57baf5cac5ef6c02b48995c0b632424a11c7c6182b3a88cc7131c9983ef1"
+        },
+        "Versions/A/_CodeSignature": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Versions/A/_CodeSignature/CodeResources": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "99b62b49bf519bdf4051df75ef85be7a3be7ba156ff8e08599b1e92f6e4ed7a1"
+        },
+        "Versions/A/libHAORingSync.dylib": {
+          "kind": "file",
+          "mode": "0755",
+          "sha256": "d774772196e1c98da0fb41d6e0970d9d99c7c51682e47decc7fc4e0475a3f5fc"
+        },
+        "Versions/A/rbfix.dylib": {
+          "kind": "file",
+          "mode": "0755",
+          "sha256": "e2e4c6c3394f5baf0c8ea9cf67887766389bb1f2f41217fed5cdad5aeb6ccc4b"
+        },
+        "Versions/Current": {
+          "kind": "link",
+          "mode": "0755",
+          "target": "A"
+        }
+      },
+      "overlays": {
+        "first-install-overlay": {
+          "file_count": 5,
+          "manifest_sha256": "a902bbacf924c77908bc92b05ae263cfcefb2bf0052e5f5652beb1a4b9f866f3",
+          "payload": {
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "0c1d6239425b2a725d2529b56cbbcb5c6cb6b98753b8c7a0b368b3095fab0600"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources/default.metallib": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0644",
+              "owner": "root:wheel",
+              "sha256": "ebd2ecbe8ef7fb1e1610fcce3228df06f110df8c647658c2077406302666a403"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0644",
+              "owner": "root:wheel",
+              "sha256": "99b62b49bf519bdf4051df75ef85be7a3be7ba156ff8e08599b1e92f6e4ed7a1"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/libHAORingSync.dylib": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "d774772196e1c98da0fb41d6e0970d9d99c7c51682e47decc7fc4e0475a3f5fc"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "e2e4c6c3394f5baf0c8ea9cf67887766389bb1f2f41217fed5cdad5aeb6ccc4b"
+            }
+          }
+        },
+        "post-install-overlay": {
+          "file_count": 4,
+          "manifest_sha256": "be4ea142d4fca3c6bf919eda658444b5d0d6850015228e1cf71f27fc6b351bff",
+          "payload": {
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "0c1d6239425b2a725d2529b56cbbcb5c6cb6b98753b8c7a0b368b3095fab0600"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0644",
+              "owner": "root:wheel",
+              "sha256": "99b62b49bf519bdf4051df75ef85be7a3be7ba156ff8e08599b1e92f6e4ed7a1"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/libHAORingSync.dylib": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "d774772196e1c98da0fb41d6e0970d9d99c7c51682e47decc7fc4e0475a3f5fc"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "e2e4c6c3394f5baf0c8ea9cf67887766389bb1f2f41217fed5cdad5aeb6ccc4b"
+            }
+          }
+        }
+      },
+      "source_sha256": "653600761a3d3e0ca8eae13aa94f1faa219d8d73dee1179fe7c45f549da840ea",
+      "strict_signatures": "PASS for both complete outputs",
+      "target": "broadwell",
+      "upstream_file_sha256": {
+        "Sources/amd_onequeue.m": "aae4e7b96446654cc0de7484314256d77dc23b6b8c1bafde7bfd1bc16d46e9d0",
+        "Sources/rs_copy_metallib.h": "f16072ed0b5e514152f57c61828914af06eb3efcc493e6b54b1ad14272284285",
+        "Upstream/LICENSE": "1b5c7a92697863d38fd2779af76732acfb8f521b758781eab057ad966701b0b7",
+        "Upstream/NOTICE.md": "306ca7fe1b2547ce402347f2a73103037213c4b4dddc944e816a2c915e3e20f3"
+      }
+    },
+    "haswell": {
+      "carrier": "renderbox",
+      "carrier_text_unchanged": true,
+      "dependencies_unchanged": true,
+      "engine": "Intel",
+      "fresh_role_to_final_route": "PASS: rebuilt from pinned role and scoped RenderBox inputs; complete output and manifests equal independent pair",
+      "hardware_result": "not established for this output",
+      "helper_sha256": "d774772196e1c98da0fb41d6e0970d9d99c7c51682e47decc7fc4e0475a3f5fc",
+      "independent_rebuild": "all files, hashes, modes, symlinks and overlays identical",
+      "input_hashes": {
+        "RenderBox": "80d2d9242d422e19f73dee75a898a3010c81e25d82bd54ebe378ed33ef7e6ac7",
+        "Resources/default.metallib": "ebd2ecbe8ef7fb1e1610fcce3228df06f110df8c647658c2077406302666a403",
+        "_CodeSignature/CodeResources": "2946755c09350fcf2efcf1b4da80f0c258aa47c7607b844d2565696a48c36741",
+        "libHAORingSync.dylib": "939ecf99c0e2e0d98a161d5f6e486d9e139a149e51fc9e566a77e033ba9fd7a6",
+        "rbfix.dylib": "bf912d42c2920f22fea94e8f4670b79e1952a76071afd53a6296e5fa1b8e6fc0"
+      },
+      "output_hashes": {
+        "RenderBox": "88551d862c0416f9655bc13be23b5e34627f57e1a755d670cc6186963dc04ed7",
+        "Resources/default.metallib": "ebd2ecbe8ef7fb1e1610fcce3228df06f110df8c647658c2077406302666a403",
+        "_CodeSignature/CodeResources": "a00ee11844cb5034b960eabcb16e7e00eb32c4ef1733b2ce9d3b76a6d4abe6a1",
+        "libHAORingSync.dylib": "d774772196e1c98da0fb41d6e0970d9d99c7c51682e47decc7fc4e0475a3f5fc",
+        "rbfix.dylib": "bf912d42c2920f22fea94e8f4670b79e1952a76071afd53a6296e5fa1b8e6fc0"
+      },
+      "output_inventory": {
+        "RenderBox": {
+          "kind": "link",
+          "mode": "0755",
+          "target": "Versions/Current/RenderBox"
+        },
+        "Resources": {
+          "kind": "link",
+          "mode": "0755",
+          "target": "Versions/Current/Resources"
+        },
+        "Versions": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Versions/A": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Versions/A/RenderBox": {
+          "kind": "file",
+          "mode": "0755",
+          "sha256": "88551d862c0416f9655bc13be23b5e34627f57e1a755d670cc6186963dc04ed7"
+        },
+        "Versions/A/Resources": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Versions/A/Resources/Info.plist": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "ed6b3f5ba921ca3465b1c8d2e7c4bc76f4b5238d89e82f840e781385580a0e41"
+        },
+        "Versions/A/Resources/archive.metallib": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "a80e810e9185a1226113d6f229ac960a243980fbaa20c2db728be0e495c020b3"
+        },
+        "Versions/A/Resources/default.metallib": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "ebd2ecbe8ef7fb1e1610fcce3228df06f110df8c647658c2077406302666a403"
+        },
+        "Versions/A/Resources/version.plist": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "432c57baf5cac5ef6c02b48995c0b632424a11c7c6182b3a88cc7131c9983ef1"
+        },
+        "Versions/A/_CodeSignature": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Versions/A/_CodeSignature/CodeResources": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "a00ee11844cb5034b960eabcb16e7e00eb32c4ef1733b2ce9d3b76a6d4abe6a1"
+        },
+        "Versions/A/libHAORingSync.dylib": {
+          "kind": "file",
+          "mode": "0755",
+          "sha256": "d774772196e1c98da0fb41d6e0970d9d99c7c51682e47decc7fc4e0475a3f5fc"
+        },
+        "Versions/A/rbfix.dylib": {
+          "kind": "file",
+          "mode": "0755",
+          "sha256": "bf912d42c2920f22fea94e8f4670b79e1952a76071afd53a6296e5fa1b8e6fc0"
+        },
+        "Versions/Current": {
+          "kind": "link",
+          "mode": "0755",
+          "target": "A"
+        }
+      },
+      "overlays": {
+        "first-install-overlay": {
+          "file_count": 5,
+          "manifest_sha256": "3766222e5442e3a63dc6fb8138bd2d26e89960883ec34a78e20c4dca77f9e60d",
+          "payload": {
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "88551d862c0416f9655bc13be23b5e34627f57e1a755d670cc6186963dc04ed7"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources/default.metallib": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0644",
+              "owner": "root:wheel",
+              "sha256": "ebd2ecbe8ef7fb1e1610fcce3228df06f110df8c647658c2077406302666a403"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0644",
+              "owner": "root:wheel",
+              "sha256": "a00ee11844cb5034b960eabcb16e7e00eb32c4ef1733b2ce9d3b76a6d4abe6a1"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/libHAORingSync.dylib": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "d774772196e1c98da0fb41d6e0970d9d99c7c51682e47decc7fc4e0475a3f5fc"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "bf912d42c2920f22fea94e8f4670b79e1952a76071afd53a6296e5fa1b8e6fc0"
+            }
+          }
+        },
+        "post-install-overlay": {
+          "file_count": 4,
+          "manifest_sha256": "5600cff69aa4b5fcbd157eb6f6a46a45a9ab70b284ecc4fbe73b97b91cc9f512",
+          "payload": {
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "88551d862c0416f9655bc13be23b5e34627f57e1a755d670cc6186963dc04ed7"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0644",
+              "owner": "root:wheel",
+              "sha256": "a00ee11844cb5034b960eabcb16e7e00eb32c4ef1733b2ce9d3b76a6d4abe6a1"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/libHAORingSync.dylib": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "d774772196e1c98da0fb41d6e0970d9d99c7c51682e47decc7fc4e0475a3f5fc"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "bf912d42c2920f22fea94e8f4670b79e1952a76071afd53a6296e5fa1b8e6fc0"
+            }
+          }
+        }
+      },
+      "source_sha256": "653600761a3d3e0ca8eae13aa94f1faa219d8d73dee1179fe7c45f549da840ea",
+      "strict_signatures": "PASS for both complete outputs",
+      "target": "haswell",
+      "upstream_file_sha256": {
+        "Sources/amd_onequeue.m": "aae4e7b96446654cc0de7484314256d77dc23b6b8c1bafde7bfd1bc16d46e9d0",
+        "Sources/rs_copy_metallib.h": "f16072ed0b5e514152f57c61828914af06eb3efcc493e6b54b1ad14272284285",
+        "Upstream/LICENSE": "1b5c7a92697863d38fd2779af76732acfb8f521b758781eab057ad966701b0b7",
+        "Upstream/NOTICE.md": "306ca7fe1b2547ce402347f2a73103037213c4b4dddc944e816a2c915e3e20f3"
+      }
+    },
+    "ice": {
+      "carrier": "renderbox",
+      "carrier_text_unchanged": true,
+      "dependencies_unchanged": true,
+      "engine": "Intel",
+      "fresh_role_to_final_route": "PASS: rebuilt from pinned role and scoped RenderBox inputs; complete output and manifests equal independent pair",
+      "hardware_result": "not established for this output",
+      "helper_sha256": "d774772196e1c98da0fb41d6e0970d9d99c7c51682e47decc7fc4e0475a3f5fc",
+      "independent_rebuild": "all files, hashes, modes, symlinks and overlays identical",
+      "input_hashes": {
+        "RenderBox": "0f4742b7d01d3850162ff09afda58236b2614872b95f70af285a7d394def11cd",
+        "Resources/default.metallib": "ebd2ecbe8ef7fb1e1610fcce3228df06f110df8c647658c2077406302666a403",
+        "_CodeSignature/CodeResources": "e0fbf6459a713dc4fe0af3529097fd3b2fe6c9a92473659f8528a06fbb769e5d",
+        "libHAORingSync.dylib": "939ecf99c0e2e0d98a161d5f6e486d9e139a149e51fc9e566a77e033ba9fd7a6",
+        "rbfix.dylib": "a9afb217aba2c751ea5761b0376630229707a3adc108939f548c41e49d3addc9"
+      },
+      "output_hashes": {
+        "RenderBox": "18d931afbb533cae800529e35c15cb190345ff7cf55bb928efade481053641dc",
+        "Resources/default.metallib": "ebd2ecbe8ef7fb1e1610fcce3228df06f110df8c647658c2077406302666a403",
+        "_CodeSignature/CodeResources": "417c848e60df043d86bf5731ff04ccbbf902cfb47ecb8fab7bf315a3ab0760ea",
+        "libHAORingSync.dylib": "d774772196e1c98da0fb41d6e0970d9d99c7c51682e47decc7fc4e0475a3f5fc",
+        "rbfix.dylib": "a9afb217aba2c751ea5761b0376630229707a3adc108939f548c41e49d3addc9"
+      },
+      "output_inventory": {
+        "RenderBox": {
+          "kind": "link",
+          "mode": "0755",
+          "target": "Versions/Current/RenderBox"
+        },
+        "Resources": {
+          "kind": "link",
+          "mode": "0755",
+          "target": "Versions/Current/Resources"
+        },
+        "Versions": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Versions/A": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Versions/A/RenderBox": {
+          "kind": "file",
+          "mode": "0755",
+          "sha256": "18d931afbb533cae800529e35c15cb190345ff7cf55bb928efade481053641dc"
+        },
+        "Versions/A/Resources": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Versions/A/Resources/Info.plist": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "ed6b3f5ba921ca3465b1c8d2e7c4bc76f4b5238d89e82f840e781385580a0e41"
+        },
+        "Versions/A/Resources/archive.metallib": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "a80e810e9185a1226113d6f229ac960a243980fbaa20c2db728be0e495c020b3"
+        },
+        "Versions/A/Resources/default.metallib": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "ebd2ecbe8ef7fb1e1610fcce3228df06f110df8c647658c2077406302666a403"
+        },
+        "Versions/A/Resources/version.plist": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "432c57baf5cac5ef6c02b48995c0b632424a11c7c6182b3a88cc7131c9983ef1"
+        },
+        "Versions/A/_CodeSignature": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Versions/A/_CodeSignature/CodeResources": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "417c848e60df043d86bf5731ff04ccbbf902cfb47ecb8fab7bf315a3ab0760ea"
+        },
+        "Versions/A/libHAORingSync.dylib": {
+          "kind": "file",
+          "mode": "0755",
+          "sha256": "d774772196e1c98da0fb41d6e0970d9d99c7c51682e47decc7fc4e0475a3f5fc"
+        },
+        "Versions/A/rbfix.dylib": {
+          "kind": "file",
+          "mode": "0755",
+          "sha256": "a9afb217aba2c751ea5761b0376630229707a3adc108939f548c41e49d3addc9"
+        },
+        "Versions/Current": {
+          "kind": "link",
+          "mode": "0755",
+          "target": "A"
+        }
+      },
+      "overlays": {
+        "first-install-overlay": {
+          "file_count": 5,
+          "manifest_sha256": "b6b139a38d13c33813ecc5042d6adfbd89913f72f9a6d6ef83eb1594c21c774e",
+          "payload": {
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "18d931afbb533cae800529e35c15cb190345ff7cf55bb928efade481053641dc"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources/default.metallib": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0644",
+              "owner": "root:wheel",
+              "sha256": "ebd2ecbe8ef7fb1e1610fcce3228df06f110df8c647658c2077406302666a403"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0644",
+              "owner": "root:wheel",
+              "sha256": "417c848e60df043d86bf5731ff04ccbbf902cfb47ecb8fab7bf315a3ab0760ea"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/libHAORingSync.dylib": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "d774772196e1c98da0fb41d6e0970d9d99c7c51682e47decc7fc4e0475a3f5fc"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "a9afb217aba2c751ea5761b0376630229707a3adc108939f548c41e49d3addc9"
+            }
+          }
+        },
+        "post-install-overlay": {
+          "file_count": 4,
+          "manifest_sha256": "9a8450537524dbeb0dd1bc4cde245f9a582f1e853c0af10fbca352b23ed0847a",
+          "payload": {
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "18d931afbb533cae800529e35c15cb190345ff7cf55bb928efade481053641dc"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0644",
+              "owner": "root:wheel",
+              "sha256": "417c848e60df043d86bf5731ff04ccbbf902cfb47ecb8fab7bf315a3ab0760ea"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/libHAORingSync.dylib": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "d774772196e1c98da0fb41d6e0970d9d99c7c51682e47decc7fc4e0475a3f5fc"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "a9afb217aba2c751ea5761b0376630229707a3adc108939f548c41e49d3addc9"
+            }
+          }
+        }
+      },
+      "source_sha256": "653600761a3d3e0ca8eae13aa94f1faa219d8d73dee1179fe7c45f549da840ea",
+      "strict_signatures": "PASS for both complete outputs",
+      "target": "ice",
+      "upstream_file_sha256": {
+        "Sources/amd_onequeue.m": "aae4e7b96446654cc0de7484314256d77dc23b6b8c1bafde7bfd1bc16d46e9d0",
+        "Sources/rs_copy_metallib.h": "f16072ed0b5e514152f57c61828914af06eb3efcc493e6b54b1ad14272284285",
+        "Upstream/LICENSE": "1b5c7a92697863d38fd2779af76732acfb8f521b758781eab057ad966701b0b7",
+        "Upstream/NOTICE.md": "306ca7fe1b2547ce402347f2a73103037213c4b4dddc944e816a2c915e3e20f3"
+      }
+    },
+    "ivybridge": {
+      "carrier": "renderbox",
+      "carrier_text_unchanged": true,
+      "dependencies_unchanged": true,
+      "engine": "Intel",
+      "fresh_role_to_final_route": "PASS: rebuilt from pinned role and scoped RenderBox inputs; complete output and manifests equal independent pair",
+      "hardware_result": "not established for this output",
+      "helper_sha256": "d774772196e1c98da0fb41d6e0970d9d99c7c51682e47decc7fc4e0475a3f5fc",
+      "independent_rebuild": "all files, hashes, modes, symlinks and overlays identical",
+      "input_hashes": {
+        "RenderBox": "b9eaf438eb2c348eb4504d15a23859bf0bae994560757a36438549251718dae7",
+        "Resources/default.metallib": "ebd2ecbe8ef7fb1e1610fcce3228df06f110df8c647658c2077406302666a403",
+        "_CodeSignature/CodeResources": "0d30fccad9f2adc83c21f399971044e32dfeaac0a9a40dc48d1ffdfed47cca60",
+        "libHAORingSync.dylib": "939ecf99c0e2e0d98a161d5f6e486d9e139a149e51fc9e566a77e033ba9fd7a6",
+        "rbfix.dylib": "f0c067dd5b2118807c8b0287ad4d4095ac659f3ab162d8b119e74e8e3ea92a30"
+      },
+      "output_hashes": {
+        "RenderBox": "8fc05b0a95b5092b6fa54f6bd75223c9d6fc9d529baa7bad2b18bf8dd1e7010d",
+        "Resources/default.metallib": "ebd2ecbe8ef7fb1e1610fcce3228df06f110df8c647658c2077406302666a403",
+        "_CodeSignature/CodeResources": "453f2a1b359fa9be6aab87b36b38c5bad51bc23b096f9a9a800b5cf323c96771",
+        "libHAORingSync.dylib": "d774772196e1c98da0fb41d6e0970d9d99c7c51682e47decc7fc4e0475a3f5fc",
+        "rbfix.dylib": "f0c067dd5b2118807c8b0287ad4d4095ac659f3ab162d8b119e74e8e3ea92a30"
+      },
+      "output_inventory": {
+        "RenderBox": {
+          "kind": "link",
+          "mode": "0755",
+          "target": "Versions/Current/RenderBox"
+        },
+        "Resources": {
+          "kind": "link",
+          "mode": "0755",
+          "target": "Versions/Current/Resources"
+        },
+        "Versions": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Versions/A": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Versions/A/RenderBox": {
+          "kind": "file",
+          "mode": "0755",
+          "sha256": "8fc05b0a95b5092b6fa54f6bd75223c9d6fc9d529baa7bad2b18bf8dd1e7010d"
+        },
+        "Versions/A/Resources": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Versions/A/Resources/Info.plist": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "ed6b3f5ba921ca3465b1c8d2e7c4bc76f4b5238d89e82f840e781385580a0e41"
+        },
+        "Versions/A/Resources/archive.metallib": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "a80e810e9185a1226113d6f229ac960a243980fbaa20c2db728be0e495c020b3"
+        },
+        "Versions/A/Resources/default.metallib": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "ebd2ecbe8ef7fb1e1610fcce3228df06f110df8c647658c2077406302666a403"
+        },
+        "Versions/A/Resources/version.plist": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "432c57baf5cac5ef6c02b48995c0b632424a11c7c6182b3a88cc7131c9983ef1"
+        },
+        "Versions/A/_CodeSignature": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Versions/A/_CodeSignature/CodeResources": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "453f2a1b359fa9be6aab87b36b38c5bad51bc23b096f9a9a800b5cf323c96771"
+        },
+        "Versions/A/libHAORingSync.dylib": {
+          "kind": "file",
+          "mode": "0755",
+          "sha256": "d774772196e1c98da0fb41d6e0970d9d99c7c51682e47decc7fc4e0475a3f5fc"
+        },
+        "Versions/A/rbfix.dylib": {
+          "kind": "file",
+          "mode": "0755",
+          "sha256": "f0c067dd5b2118807c8b0287ad4d4095ac659f3ab162d8b119e74e8e3ea92a30"
+        },
+        "Versions/Current": {
+          "kind": "link",
+          "mode": "0755",
+          "target": "A"
+        }
+      },
+      "overlays": {
+        "first-install-overlay": {
+          "file_count": 5,
+          "manifest_sha256": "e5cf5e936325a357be6b24db7de019a79f223b941f8b3e64ae68df8424a02875",
+          "payload": {
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "8fc05b0a95b5092b6fa54f6bd75223c9d6fc9d529baa7bad2b18bf8dd1e7010d"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources/default.metallib": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0644",
+              "owner": "root:wheel",
+              "sha256": "ebd2ecbe8ef7fb1e1610fcce3228df06f110df8c647658c2077406302666a403"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0644",
+              "owner": "root:wheel",
+              "sha256": "453f2a1b359fa9be6aab87b36b38c5bad51bc23b096f9a9a800b5cf323c96771"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/libHAORingSync.dylib": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "d774772196e1c98da0fb41d6e0970d9d99c7c51682e47decc7fc4e0475a3f5fc"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "f0c067dd5b2118807c8b0287ad4d4095ac659f3ab162d8b119e74e8e3ea92a30"
+            }
+          }
+        },
+        "post-install-overlay": {
+          "file_count": 4,
+          "manifest_sha256": "51f31edefb9d5cb146ffc8f36805e7dde4f6ec7d33bcf338f392220899690d1f",
+          "payload": {
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "8fc05b0a95b5092b6fa54f6bd75223c9d6fc9d529baa7bad2b18bf8dd1e7010d"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0644",
+              "owner": "root:wheel",
+              "sha256": "453f2a1b359fa9be6aab87b36b38c5bad51bc23b096f9a9a800b5cf323c96771"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/libHAORingSync.dylib": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "d774772196e1c98da0fb41d6e0970d9d99c7c51682e47decc7fc4e0475a3f5fc"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "f0c067dd5b2118807c8b0287ad4d4095ac659f3ab162d8b119e74e8e3ea92a30"
+            }
+          }
+        }
+      },
+      "source_sha256": "653600761a3d3e0ca8eae13aa94f1faa219d8d73dee1179fe7c45f549da840ea",
+      "strict_signatures": "PASS for both complete outputs",
+      "target": "ivybridge",
+      "upstream_file_sha256": {
+        "Sources/amd_onequeue.m": "aae4e7b96446654cc0de7484314256d77dc23b6b8c1bafde7bfd1bc16d46e9d0",
+        "Sources/rs_copy_metallib.h": "f16072ed0b5e514152f57c61828914af06eb3efcc493e6b54b1ad14272284285",
+        "Upstream/LICENSE": "1b5c7a92697863d38fd2779af76732acfb8f521b758781eab057ad966701b0b7",
+        "Upstream/NOTICE.md": "306ca7fe1b2547ce402347f2a73103037213c4b4dddc944e816a2c915e3e20f3"
+      }
+    },
+    "kaby": {
+      "carrier": "renderbox",
+      "carrier_text_unchanged": true,
+      "dependencies_unchanged": true,
+      "engine": "Intel",
+      "fresh_role_to_final_route": "PASS: rebuilt from pinned role and scoped RenderBox inputs; complete output and manifests equal independent pair",
+      "hardware_result": "not established for this output",
+      "helper_sha256": "d774772196e1c98da0fb41d6e0970d9d99c7c51682e47decc7fc4e0475a3f5fc",
+      "independent_rebuild": "all files, hashes, modes, symlinks and overlays identical",
+      "input_hashes": {
+        "RenderBox": "da8dd52d339c0409418f87be70a6d4a317cdf4c37701f6dcbbae1cc2aa5f4a88",
+        "Resources/default.metallib": "ebd2ecbe8ef7fb1e1610fcce3228df06f110df8c647658c2077406302666a403",
+        "_CodeSignature/CodeResources": "0c6efab61d9a56589c7edcba34a59db906b5ca2b0e25bb81e22d8066b4638c1a",
+        "libHAORingSync.dylib": "939ecf99c0e2e0d98a161d5f6e486d9e139a149e51fc9e566a77e033ba9fd7a6",
+        "rbfix.dylib": "e5f9b8f5198d17b0426058ce298f204d0f1d99ff015a8f79349321dbc692d032"
+      },
+      "output_hashes": {
+        "RenderBox": "be8c745080302c60a1274b7adc5f95cf05c69550b8ec1b5074953c6a17376881",
+        "Resources/default.metallib": "ebd2ecbe8ef7fb1e1610fcce3228df06f110df8c647658c2077406302666a403",
+        "_CodeSignature/CodeResources": "de225f554ee8eca0816b1ea14a9af013c30e9243e8058407a15517081c2d2876",
+        "libHAORingSync.dylib": "d774772196e1c98da0fb41d6e0970d9d99c7c51682e47decc7fc4e0475a3f5fc",
+        "rbfix.dylib": "e5f9b8f5198d17b0426058ce298f204d0f1d99ff015a8f79349321dbc692d032"
+      },
+      "output_inventory": {
+        "RenderBox": {
+          "kind": "link",
+          "mode": "0755",
+          "target": "Versions/Current/RenderBox"
+        },
+        "Resources": {
+          "kind": "link",
+          "mode": "0755",
+          "target": "Versions/Current/Resources"
+        },
+        "Versions": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Versions/A": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Versions/A/RenderBox": {
+          "kind": "file",
+          "mode": "0755",
+          "sha256": "be8c745080302c60a1274b7adc5f95cf05c69550b8ec1b5074953c6a17376881"
+        },
+        "Versions/A/Resources": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Versions/A/Resources/Info.plist": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "ed6b3f5ba921ca3465b1c8d2e7c4bc76f4b5238d89e82f840e781385580a0e41"
+        },
+        "Versions/A/Resources/archive.metallib": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "a80e810e9185a1226113d6f229ac960a243980fbaa20c2db728be0e495c020b3"
+        },
+        "Versions/A/Resources/default.metallib": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "ebd2ecbe8ef7fb1e1610fcce3228df06f110df8c647658c2077406302666a403"
+        },
+        "Versions/A/Resources/version.plist": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "432c57baf5cac5ef6c02b48995c0b632424a11c7c6182b3a88cc7131c9983ef1"
+        },
+        "Versions/A/_CodeSignature": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Versions/A/_CodeSignature/CodeResources": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "de225f554ee8eca0816b1ea14a9af013c30e9243e8058407a15517081c2d2876"
+        },
+        "Versions/A/libHAORingSync.dylib": {
+          "kind": "file",
+          "mode": "0755",
+          "sha256": "d774772196e1c98da0fb41d6e0970d9d99c7c51682e47decc7fc4e0475a3f5fc"
+        },
+        "Versions/A/rbfix.dylib": {
+          "kind": "file",
+          "mode": "0755",
+          "sha256": "e5f9b8f5198d17b0426058ce298f204d0f1d99ff015a8f79349321dbc692d032"
+        },
+        "Versions/Current": {
+          "kind": "link",
+          "mode": "0755",
+          "target": "A"
+        }
+      },
+      "overlays": {
+        "first-install-overlay": {
+          "file_count": 5,
+          "manifest_sha256": "1349957ed1164d747e28392571a87eb0ab419d40b2f9c5217305d201e3aebca9",
+          "payload": {
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "be8c745080302c60a1274b7adc5f95cf05c69550b8ec1b5074953c6a17376881"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources/default.metallib": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0644",
+              "owner": "root:wheel",
+              "sha256": "ebd2ecbe8ef7fb1e1610fcce3228df06f110df8c647658c2077406302666a403"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0644",
+              "owner": "root:wheel",
+              "sha256": "de225f554ee8eca0816b1ea14a9af013c30e9243e8058407a15517081c2d2876"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/libHAORingSync.dylib": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "d774772196e1c98da0fb41d6e0970d9d99c7c51682e47decc7fc4e0475a3f5fc"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "e5f9b8f5198d17b0426058ce298f204d0f1d99ff015a8f79349321dbc692d032"
+            }
+          }
+        },
+        "post-install-overlay": {
+          "file_count": 4,
+          "manifest_sha256": "b8c8e0f44f0f57eae50dab2088c03ee27b851a39ec965e77f8ffe7a2b4245eb6",
+          "payload": {
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "be8c745080302c60a1274b7adc5f95cf05c69550b8ec1b5074953c6a17376881"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0644",
+              "owner": "root:wheel",
+              "sha256": "de225f554ee8eca0816b1ea14a9af013c30e9243e8058407a15517081c2d2876"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/libHAORingSync.dylib": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "d774772196e1c98da0fb41d6e0970d9d99c7c51682e47decc7fc4e0475a3f5fc"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "e5f9b8f5198d17b0426058ce298f204d0f1d99ff015a8f79349321dbc692d032"
+            }
+          }
+        }
+      },
+      "source_sha256": "653600761a3d3e0ca8eae13aa94f1faa219d8d73dee1179fe7c45f549da840ea",
+      "strict_signatures": "PASS for both complete outputs",
+      "target": "kaby",
+      "upstream_file_sha256": {
+        "Sources/amd_onequeue.m": "aae4e7b96446654cc0de7484314256d77dc23b6b8c1bafde7bfd1bc16d46e9d0",
+        "Sources/rs_copy_metallib.h": "f16072ed0b5e514152f57c61828914af06eb3efcc493e6b54b1ad14272284285",
+        "Upstream/LICENSE": "1b5c7a92697863d38fd2779af76732acfb8f521b758781eab057ad966701b0b7",
+        "Upstream/NOTICE.md": "306ca7fe1b2547ce402347f2a73103037213c4b4dddc944e816a2c915e3e20f3"
+      }
+    },
+    "navi21-shared": {
+      "carrier": "metal",
+      "carrier_text_unchanged": true,
+      "dependencies_unchanged": true,
+      "engine": "GFX10",
+      "fresh_role_to_final_route": "PASS: rebuilt from pinned role and scoped RenderBox inputs; complete output and manifests equal independent pair",
+      "hardware_result": "not established for this output",
+      "helper_sha256": "fe1a21b51f18f6e4440aa1ca62f3597eb46fea4967e45522f0b6659c57786573",
+      "independent_rebuild": "all files, hashes, modes, symlinks and overlays identical",
+      "input_hashes": {
+        "Contents/Frameworks/libHAORingSync.dylib": "418ed36a3bc4d6e41064d048d0d6256dc103842efbaa334eac341c78f8e702cf",
+        "Contents/Info.plist": "30022d3b99692976453279d2eb0e05728f18e39f1bbd3ee5c4715305bea15197",
+        "Contents/MacOS/AMDRadeonX6000MTLDriver": "1dcd28a4944a58c2b2f9ef11812920fa6a94e1fa8c53f1e6ee08e4710c79671a",
+        "Contents/PkgInfo": "2dd3e1e3827dc32b1cebae2ef19750f5019320fe632b9641dcad8566044926b1",
+        "Contents/Resources/GFX10Statistics-analysis.js": "afebfd767c8c8db9ae03aac0639ea341b86bd2ac9fb949b927760646e90e7a9a",
+        "Contents/Resources/GFX10Statistics-counters.plist": "0c4ae8c0dc59301c632272893546db15ac67ffed54bade9676c6f53e8b946f97",
+        "Contents/Resources/GFX10Statistics-derived.js": "a4c0f3809c1fc4d16def015db8fe9c610da74ef04d5deb22c1a811040e439971",
+        "Contents/Resources/MPSPlugin_GFX10.dict": "8e602073a66bf8c17a8db34e3e7a6bf44c29b5e02ba0055c401c382183d04e81",
+        "Contents/Resources/TensileKernels_GFX10.plist": "6877d2476f9a21c7d2d6dd4a1f1d2945a3ac3a3468c7122cee0dd25dfd43e76c",
+        "Contents/_CodeSignature/CodeResources": "29fac968e2b55df04d1adec32f7fea6614e844fee3b9137189ed9f3321515e5e",
+        "Contents/version.plist": "f48d830893b0b66655ec1363ffda9ba0d5957497eeedcdb60145b9aaa0f69c40"
+      },
+      "output_hashes": {
+        "Contents/Frameworks/libHAORingSync.dylib": "fe1a21b51f18f6e4440aa1ca62f3597eb46fea4967e45522f0b6659c57786573",
+        "Contents/Info.plist": "30022d3b99692976453279d2eb0e05728f18e39f1bbd3ee5c4715305bea15197",
+        "Contents/MacOS/AMDRadeonX6000MTLDriver": "90645c6ad4898f9206c540eef0536f2dd19bf41844f69a2d63ab21c490bbb53a",
+        "Contents/PkgInfo": "2dd3e1e3827dc32b1cebae2ef19750f5019320fe632b9641dcad8566044926b1",
+        "Contents/Resources/GFX10Statistics-analysis.js": "afebfd767c8c8db9ae03aac0639ea341b86bd2ac9fb949b927760646e90e7a9a",
+        "Contents/Resources/GFX10Statistics-counters.plist": "0c4ae8c0dc59301c632272893546db15ac67ffed54bade9676c6f53e8b946f97",
+        "Contents/Resources/GFX10Statistics-derived.js": "a4c0f3809c1fc4d16def015db8fe9c610da74ef04d5deb22c1a811040e439971",
+        "Contents/Resources/MPSPlugin_GFX10.dict": "8e602073a66bf8c17a8db34e3e7a6bf44c29b5e02ba0055c401c382183d04e81",
+        "Contents/Resources/TensileKernels_GFX10.plist": "6877d2476f9a21c7d2d6dd4a1f1d2945a3ac3a3468c7122cee0dd25dfd43e76c",
+        "Contents/_CodeSignature/CodeResources": "56562322f35e043fada3ca470e7c8b6c91c3ff14a8c60b9b7ffc874155dd6eb5",
+        "Contents/version.plist": "f48d830893b0b66655ec1363ffda9ba0d5957497eeedcdb60145b9aaa0f69c40"
+      },
+      "output_inventory": {
+        "Contents": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Contents/Frameworks": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Contents/Frameworks/libHAORingSync.dylib": {
+          "kind": "file",
+          "mode": "0755",
+          "sha256": "fe1a21b51f18f6e4440aa1ca62f3597eb46fea4967e45522f0b6659c57786573"
+        },
+        "Contents/Info.plist": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "30022d3b99692976453279d2eb0e05728f18e39f1bbd3ee5c4715305bea15197"
+        },
+        "Contents/MacOS": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Contents/MacOS/AMDRadeonX6000MTLDriver": {
+          "kind": "file",
+          "mode": "0755",
+          "sha256": "90645c6ad4898f9206c540eef0536f2dd19bf41844f69a2d63ab21c490bbb53a"
+        },
+        "Contents/PkgInfo": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "2dd3e1e3827dc32b1cebae2ef19750f5019320fe632b9641dcad8566044926b1"
+        },
+        "Contents/Resources": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Contents/Resources/GFX10Statistics-analysis.js": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "afebfd767c8c8db9ae03aac0639ea341b86bd2ac9fb949b927760646e90e7a9a"
+        },
+        "Contents/Resources/GFX10Statistics-counters.plist": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "0c4ae8c0dc59301c632272893546db15ac67ffed54bade9676c6f53e8b946f97"
+        },
+        "Contents/Resources/GFX10Statistics-derived.js": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "a4c0f3809c1fc4d16def015db8fe9c610da74ef04d5deb22c1a811040e439971"
+        },
+        "Contents/Resources/MPSPlugin_GFX10.dict": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "8e602073a66bf8c17a8db34e3e7a6bf44c29b5e02ba0055c401c382183d04e81"
+        },
+        "Contents/Resources/TensileKernels_GFX10.plist": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "6877d2476f9a21c7d2d6dd4a1f1d2945a3ac3a3468c7122cee0dd25dfd43e76c"
+        },
+        "Contents/_CodeSignature": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Contents/_CodeSignature/CodeResources": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "56562322f35e043fada3ca470e7c8b6c91c3ff14a8c60b9b7ffc874155dd6eb5"
+        },
+        "Contents/version.plist": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "f48d830893b0b66655ec1363ffda9ba0d5957497eeedcdb60145b9aaa0f69c40"
+        }
+      },
+      "overlays": {
+        "overlay": {
+          "file_count": 3,
+          "manifest_sha256": "b3a30896ef08fd65709a76a7ac1dab5744bf1714732939d8d7e7b1ee3ab393c2",
+          "payload": {
+            "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/Frameworks/libHAORingSync.dylib": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "fe1a21b51f18f6e4440aa1ca62f3597eb46fea4967e45522f0b6659c57786573"
+            },
+            "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/MacOS/AMDRadeonX6000MTLDriver": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "90645c6ad4898f9206c540eef0536f2dd19bf41844f69a2d63ab21c490bbb53a"
+            },
+            "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/_CodeSignature/CodeResources": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0644",
+              "owner": "root:wheel",
+              "sha256": "56562322f35e043fada3ca470e7c8b6c91c3ff14a8c60b9b7ffc874155dd6eb5"
+            }
+          }
+        }
+      },
+      "source_sha256": "e81ecd682741924fb367c689ac8c7ce61835ff9d91710ad7043c23a9a9f772b9",
+      "strict_signatures": "PASS for both complete outputs",
+      "target": "navi21-shared",
+      "upstream_file_sha256": {
+        "Sources/amd_onequeue.m": "aae4e7b96446654cc0de7484314256d77dc23b6b8c1bafde7bfd1bc16d46e9d0",
+        "Sources/rs_copy_metallib.h": "f16072ed0b5e514152f57c61828914af06eb3efcc493e6b54b1ad14272284285",
+        "Upstream/LICENSE": "1b5c7a92697863d38fd2779af76732acfb8f521b758781eab057ad966701b0b7",
+        "Upstream/NOTICE.md": "306ca7fe1b2547ce402347f2a73103037213c4b4dddc944e816a2c915e3e20f3"
+      }
+    },
+    "navi23-73ff": {
+      "carrier": "metal",
+      "carrier_text_unchanged": true,
+      "dependencies_unchanged": true,
+      "engine": "GFX10",
+      "fresh_role_to_final_route": "PASS: rebuilt from pinned role and scoped RenderBox inputs; complete output and manifests equal independent pair",
+      "hardware_result": "not established for this output",
+      "helper_sha256": "fe1a21b51f18f6e4440aa1ca62f3597eb46fea4967e45522f0b6659c57786573",
+      "independent_rebuild": "all files, hashes, modes, symlinks and overlays identical",
+      "input_hashes": {
+        "Contents/Frameworks/libHAORingSync.dylib": "418ed36a3bc4d6e41064d048d0d6256dc103842efbaa334eac341c78f8e702cf",
+        "Contents/Info.plist": "30022d3b99692976453279d2eb0e05728f18e39f1bbd3ee5c4715305bea15197",
+        "Contents/MacOS/AMDRadeonX6000MTLDriver": "1dcd28a4944a58c2b2f9ef11812920fa6a94e1fa8c53f1e6ee08e4710c79671a",
+        "Contents/PkgInfo": "2dd3e1e3827dc32b1cebae2ef19750f5019320fe632b9641dcad8566044926b1",
+        "Contents/Resources/GFX10Statistics-analysis.js": "afebfd767c8c8db9ae03aac0639ea341b86bd2ac9fb949b927760646e90e7a9a",
+        "Contents/Resources/GFX10Statistics-counters.plist": "0c4ae8c0dc59301c632272893546db15ac67ffed54bade9676c6f53e8b946f97",
+        "Contents/Resources/GFX10Statistics-derived.js": "a4c0f3809c1fc4d16def015db8fe9c610da74ef04d5deb22c1a811040e439971",
+        "Contents/Resources/MPSPlugin_GFX10.dict": "8e602073a66bf8c17a8db34e3e7a6bf44c29b5e02ba0055c401c382183d04e81",
+        "Contents/Resources/TensileKernels_GFX10.plist": "6877d2476f9a21c7d2d6dd4a1f1d2945a3ac3a3468c7122cee0dd25dfd43e76c",
+        "Contents/_CodeSignature/CodeResources": "29fac968e2b55df04d1adec32f7fea6614e844fee3b9137189ed9f3321515e5e",
+        "Contents/version.plist": "f48d830893b0b66655ec1363ffda9ba0d5957497eeedcdb60145b9aaa0f69c40"
+      },
+      "output_hashes": {
+        "Contents/Frameworks/libHAORingSync.dylib": "fe1a21b51f18f6e4440aa1ca62f3597eb46fea4967e45522f0b6659c57786573",
+        "Contents/Info.plist": "30022d3b99692976453279d2eb0e05728f18e39f1bbd3ee5c4715305bea15197",
+        "Contents/MacOS/AMDRadeonX6000MTLDriver": "90645c6ad4898f9206c540eef0536f2dd19bf41844f69a2d63ab21c490bbb53a",
+        "Contents/PkgInfo": "2dd3e1e3827dc32b1cebae2ef19750f5019320fe632b9641dcad8566044926b1",
+        "Contents/Resources/GFX10Statistics-analysis.js": "afebfd767c8c8db9ae03aac0639ea341b86bd2ac9fb949b927760646e90e7a9a",
+        "Contents/Resources/GFX10Statistics-counters.plist": "0c4ae8c0dc59301c632272893546db15ac67ffed54bade9676c6f53e8b946f97",
+        "Contents/Resources/GFX10Statistics-derived.js": "a4c0f3809c1fc4d16def015db8fe9c610da74ef04d5deb22c1a811040e439971",
+        "Contents/Resources/MPSPlugin_GFX10.dict": "8e602073a66bf8c17a8db34e3e7a6bf44c29b5e02ba0055c401c382183d04e81",
+        "Contents/Resources/TensileKernels_GFX10.plist": "6877d2476f9a21c7d2d6dd4a1f1d2945a3ac3a3468c7122cee0dd25dfd43e76c",
+        "Contents/_CodeSignature/CodeResources": "56562322f35e043fada3ca470e7c8b6c91c3ff14a8c60b9b7ffc874155dd6eb5",
+        "Contents/version.plist": "f48d830893b0b66655ec1363ffda9ba0d5957497eeedcdb60145b9aaa0f69c40"
+      },
+      "output_inventory": {
+        "Contents": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Contents/Frameworks": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Contents/Frameworks/libHAORingSync.dylib": {
+          "kind": "file",
+          "mode": "0755",
+          "sha256": "fe1a21b51f18f6e4440aa1ca62f3597eb46fea4967e45522f0b6659c57786573"
+        },
+        "Contents/Info.plist": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "30022d3b99692976453279d2eb0e05728f18e39f1bbd3ee5c4715305bea15197"
+        },
+        "Contents/MacOS": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Contents/MacOS/AMDRadeonX6000MTLDriver": {
+          "kind": "file",
+          "mode": "0755",
+          "sha256": "90645c6ad4898f9206c540eef0536f2dd19bf41844f69a2d63ab21c490bbb53a"
+        },
+        "Contents/PkgInfo": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "2dd3e1e3827dc32b1cebae2ef19750f5019320fe632b9641dcad8566044926b1"
+        },
+        "Contents/Resources": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Contents/Resources/GFX10Statistics-analysis.js": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "afebfd767c8c8db9ae03aac0639ea341b86bd2ac9fb949b927760646e90e7a9a"
+        },
+        "Contents/Resources/GFX10Statistics-counters.plist": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "0c4ae8c0dc59301c632272893546db15ac67ffed54bade9676c6f53e8b946f97"
+        },
+        "Contents/Resources/GFX10Statistics-derived.js": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "a4c0f3809c1fc4d16def015db8fe9c610da74ef04d5deb22c1a811040e439971"
+        },
+        "Contents/Resources/MPSPlugin_GFX10.dict": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "8e602073a66bf8c17a8db34e3e7a6bf44c29b5e02ba0055c401c382183d04e81"
+        },
+        "Contents/Resources/TensileKernels_GFX10.plist": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "6877d2476f9a21c7d2d6dd4a1f1d2945a3ac3a3468c7122cee0dd25dfd43e76c"
+        },
+        "Contents/_CodeSignature": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Contents/_CodeSignature/CodeResources": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "56562322f35e043fada3ca470e7c8b6c91c3ff14a8c60b9b7ffc874155dd6eb5"
+        },
+        "Contents/version.plist": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "f48d830893b0b66655ec1363ffda9ba0d5957497eeedcdb60145b9aaa0f69c40"
+        }
+      },
+      "overlays": {
+        "overlay": {
+          "file_count": 3,
+          "manifest_sha256": "39f161ab962b3fa5f09efe85e26addd845786693d1b97ed6f70ad8ca4f603434",
+          "payload": {
+            "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/Frameworks/libHAORingSync.dylib": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "fe1a21b51f18f6e4440aa1ca62f3597eb46fea4967e45522f0b6659c57786573"
+            },
+            "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/MacOS/AMDRadeonX6000MTLDriver": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "90645c6ad4898f9206c540eef0536f2dd19bf41844f69a2d63ab21c490bbb53a"
+            },
+            "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/_CodeSignature/CodeResources": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0644",
+              "owner": "root:wheel",
+              "sha256": "56562322f35e043fada3ca470e7c8b6c91c3ff14a8c60b9b7ffc874155dd6eb5"
+            }
+          }
+        }
+      },
+      "source_sha256": "e81ecd682741924fb367c689ac8c7ce61835ff9d91710ad7043c23a9a9f772b9",
+      "strict_signatures": "PASS for both complete outputs",
+      "target": "navi23-73ff",
+      "upstream_file_sha256": {
+        "Sources/amd_onequeue.m": "aae4e7b96446654cc0de7484314256d77dc23b6b8c1bafde7bfd1bc16d46e9d0",
+        "Sources/rs_copy_metallib.h": "f16072ed0b5e514152f57c61828914af06eb3efcc493e6b54b1ad14272284285",
+        "Upstream/LICENSE": "1b5c7a92697863d38fd2779af76732acfb8f521b758781eab057ad966701b0b7",
+        "Upstream/NOTICE.md": "306ca7fe1b2547ce402347f2a73103037213c4b4dddc944e816a2c915e3e20f3"
+      }
+    },
+    "polaris-67xx": {
+      "carrier": "renderbox",
+      "carrier_text_unchanged": true,
+      "dependencies_unchanged": true,
+      "engine": "Bronze",
+      "fresh_role_to_final_route": "PASS: rebuilt from pinned role and scoped RenderBox inputs; complete output and manifests equal independent pair",
+      "hardware_result": "not established for this output",
+      "helper_sha256": "6a233680d209426e9037143c7c7b705580a36e5f01255eb32bdcfd32d094cb1e",
+      "independent_rebuild": "all files, hashes, modes, symlinks and overlays identical",
+      "input_hashes": {
+        "RenderBox": "603bcde83fe9f28114d599b872cd76b9d5f48795f740cfa4812e75ebc63af9e6",
+        "Resources/default.metallib": "50f771b5b2564d36ab25e80b9642cf5e97fbe86e715befea1e37d8ec29252230",
+        "_CodeSignature/CodeResources": "94cfe9a0250030f3568d0979743009538b3922f047115db90d4b7595535af82e",
+        "libHAORingSync.dylib": "2e014577c00beaba35972cc1f17f1ec85d73a888f5361ebc1d5ad2c4d3bbb67c",
+        "rbfix.dylib": "7fbfbbb9e6db0255435a095c8dc0029c1b8a965a36186d24827783bac301cbb1"
+      },
+      "output_hashes": {
+        "RenderBox": "35e0b03162b79ef370b4566e2282ba8531ee818d29b98fa0212a629836b53a2b",
+        "Resources/default.metallib": "50f771b5b2564d36ab25e80b9642cf5e97fbe86e715befea1e37d8ec29252230",
+        "_CodeSignature/CodeResources": "c42bece8a58c9c2c7a00ac808294e71732b108f50d544acb66f6a6b844a9993c",
+        "libHAORingSync.dylib": "6a233680d209426e9037143c7c7b705580a36e5f01255eb32bdcfd32d094cb1e",
+        "rbfix.dylib": "7fbfbbb9e6db0255435a095c8dc0029c1b8a965a36186d24827783bac301cbb1"
+      },
+      "output_inventory": {
+        "RenderBox": {
+          "kind": "link",
+          "mode": "0755",
+          "target": "Versions/Current/RenderBox"
+        },
+        "Resources": {
+          "kind": "link",
+          "mode": "0755",
+          "target": "Versions/Current/Resources"
+        },
+        "Versions": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Versions/A": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Versions/A/RenderBox": {
+          "kind": "file",
+          "mode": "0755",
+          "sha256": "35e0b03162b79ef370b4566e2282ba8531ee818d29b98fa0212a629836b53a2b"
+        },
+        "Versions/A/Resources": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Versions/A/Resources/Info.plist": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "ed6b3f5ba921ca3465b1c8d2e7c4bc76f4b5238d89e82f840e781385580a0e41"
+        },
+        "Versions/A/Resources/archive.metallib": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "a80e810e9185a1226113d6f229ac960a243980fbaa20c2db728be0e495c020b3"
+        },
+        "Versions/A/Resources/default.metallib": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "50f771b5b2564d36ab25e80b9642cf5e97fbe86e715befea1e37d8ec29252230"
+        },
+        "Versions/A/Resources/version.plist": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "432c57baf5cac5ef6c02b48995c0b632424a11c7c6182b3a88cc7131c9983ef1"
+        },
+        "Versions/A/_CodeSignature": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Versions/A/_CodeSignature/CodeResources": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "c42bece8a58c9c2c7a00ac808294e71732b108f50d544acb66f6a6b844a9993c"
+        },
+        "Versions/A/libHAORingSync.dylib": {
+          "kind": "file",
+          "mode": "0755",
+          "sha256": "6a233680d209426e9037143c7c7b705580a36e5f01255eb32bdcfd32d094cb1e"
+        },
+        "Versions/A/rbfix.dylib": {
+          "kind": "file",
+          "mode": "0755",
+          "sha256": "7fbfbbb9e6db0255435a095c8dc0029c1b8a965a36186d24827783bac301cbb1"
+        },
+        "Versions/Current": {
+          "kind": "link",
+          "mode": "0755",
+          "target": "A"
+        }
+      },
+      "overlays": {
+        "first-install-overlay": {
+          "file_count": 5,
+          "manifest_sha256": "8a40bc90fa9d0a42665adcfc8a1fec33fa67bac7298f25dc6b2b432abacf9c55",
+          "payload": {
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "35e0b03162b79ef370b4566e2282ba8531ee818d29b98fa0212a629836b53a2b"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources/default.metallib": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0644",
+              "owner": "root:wheel",
+              "sha256": "50f771b5b2564d36ab25e80b9642cf5e97fbe86e715befea1e37d8ec29252230"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0644",
+              "owner": "root:wheel",
+              "sha256": "c42bece8a58c9c2c7a00ac808294e71732b108f50d544acb66f6a6b844a9993c"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/libHAORingSync.dylib": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "6a233680d209426e9037143c7c7b705580a36e5f01255eb32bdcfd32d094cb1e"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "7fbfbbb9e6db0255435a095c8dc0029c1b8a965a36186d24827783bac301cbb1"
+            }
+          }
+        },
+        "post-install-overlay": {
+          "file_count": 4,
+          "manifest_sha256": "c4bfe67aa319e41225c817562b5f13f9d19f8b514b90af21c9be99607cce6eee",
+          "payload": {
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "35e0b03162b79ef370b4566e2282ba8531ee818d29b98fa0212a629836b53a2b"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0644",
+              "owner": "root:wheel",
+              "sha256": "c42bece8a58c9c2c7a00ac808294e71732b108f50d544acb66f6a6b844a9993c"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/libHAORingSync.dylib": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "6a233680d209426e9037143c7c7b705580a36e5f01255eb32bdcfd32d094cb1e"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "7fbfbbb9e6db0255435a095c8dc0029c1b8a965a36186d24827783bac301cbb1"
+            }
+          }
+        }
+      },
+      "source_sha256": "350e8bd3b7552367f75448fa3f1755e36934fee329590cc3f182dce89bca9907",
+      "strict_signatures": "PASS for both complete outputs",
+      "target": "polaris-67xx",
+      "upstream_file_sha256": {
+        "Sources/amd_onequeue.m": "aae4e7b96446654cc0de7484314256d77dc23b6b8c1bafde7bfd1bc16d46e9d0",
+        "Sources/rs_copy_metallib.h": "f16072ed0b5e514152f57c61828914af06eb3efcc493e6b54b1ad14272284285",
+        "Upstream/LICENSE": "1b5c7a92697863d38fd2779af76732acfb8f521b758781eab057ad966701b0b7",
+        "Upstream/NOTICE.md": "306ca7fe1b2547ce402347f2a73103037213c4b4dddc944e816a2c915e3e20f3"
+      }
+    },
+    "radeonvii": {
+      "carrier": "metal",
+      "carrier_text_unchanged": true,
+      "dependencies_unchanged": true,
+      "engine": "GFX9",
+      "hardware_result": "12/12 payload files equal physically tested Radeon VII XID 972053; see separate physical evidence",
+      "helper_sha256": "654d55a97dd8fa2e4d4eebd46ccd53f520edef8da70aa571fcee9e42b8371297",
+      "independent_rebuild": "all files, hashes, modes, symlinks and overlays identical",
+      "input_hashes": {
+        "Contents/Frameworks/libHAOMPSGraphHeap.dylib": "ca0694b05de412fe560bc000b76ace1e9996b4e2f21af01cfe28078df4191a6d",
+        "Contents/Frameworks/libHAORingSync.dylib": "cf8a7749d65289b0ad186bcb1d39000d80c7904f8d759e67d3af2b1d1e4c3b0e",
+        "Contents/Info.plist": "1f8cf2ca2ba454a13915ff1e230daca0e3ab2c9be80028dc22392a163f67206e",
+        "Contents/MacOS/AMDRadeonX5000MTLDriver": "34374c2b031e48c3a27c6084678df10dfabb48d3b90c7fe4d82fccd087e9ab29",
+        "Contents/PkgInfo": "2dd3e1e3827dc32b1cebae2ef19750f5019320fe632b9641dcad8566044926b1",
+        "Contents/Resources/GFX9Statistics-analysis.js": "b5b16da852ef1e2b6860e995ab3e19b299bfbbb802d5787155936c8e432cd8df",
+        "Contents/Resources/GFX9Statistics-counters.plist": "a1ddb62b1821456adc17d0f224002f7e48113017ab900dec631de5108b36247e",
+        "Contents/Resources/GFX9Statistics-derived.js": "3007db830a961a56e7f91941593ee204790ccbc23f274ef7551790d04e0b99ac",
+        "Contents/Resources/MPSPlugin_GFX9.dict": "d087c618ce70bea39e93f984cbb09f2831d1c758457e3a65d3d5c2f0405068bb",
+        "Contents/Resources/TensileKernels_GFX9.plist": "abd5b47da3ddb23a10609f577f90abef4d3757407fabf1b323f443a53e85813a",
+        "Contents/_CodeSignature/CodeResources": "e3096cc07f4e0d20b303f8f70994e51b6d8bb12090ab0fb83208933e34eb4ac8",
+        "Contents/version.plist": "f48d830893b0b66655ec1363ffda9ba0d5957497eeedcdb60145b9aaa0f69c40"
+      },
+      "output_hashes": {
+        "Contents/Frameworks/libHAOMPSGraphHeap.dylib": "ca0694b05de412fe560bc000b76ace1e9996b4e2f21af01cfe28078df4191a6d",
+        "Contents/Frameworks/libHAORingSync.dylib": "654d55a97dd8fa2e4d4eebd46ccd53f520edef8da70aa571fcee9e42b8371297",
+        "Contents/Info.plist": "1f8cf2ca2ba454a13915ff1e230daca0e3ab2c9be80028dc22392a163f67206e",
+        "Contents/MacOS/AMDRadeonX5000MTLDriver": "29dad7a39942b8b0e7e252f6f98f8ded324aab765ed40fc648ea2480fd72971b",
+        "Contents/PkgInfo": "2dd3e1e3827dc32b1cebae2ef19750f5019320fe632b9641dcad8566044926b1",
+        "Contents/Resources/GFX9Statistics-analysis.js": "b5b16da852ef1e2b6860e995ab3e19b299bfbbb802d5787155936c8e432cd8df",
+        "Contents/Resources/GFX9Statistics-counters.plist": "a1ddb62b1821456adc17d0f224002f7e48113017ab900dec631de5108b36247e",
+        "Contents/Resources/GFX9Statistics-derived.js": "3007db830a961a56e7f91941593ee204790ccbc23f274ef7551790d04e0b99ac",
+        "Contents/Resources/MPSPlugin_GFX9.dict": "d087c618ce70bea39e93f984cbb09f2831d1c758457e3a65d3d5c2f0405068bb",
+        "Contents/Resources/TensileKernels_GFX9.plist": "abd5b47da3ddb23a10609f577f90abef4d3757407fabf1b323f443a53e85813a",
+        "Contents/_CodeSignature/CodeResources": "7f6cece951d1bf6009689ea93e26f4586a5dbfd26585c5cb55b644e8f8ef2a9a",
+        "Contents/version.plist": "f48d830893b0b66655ec1363ffda9ba0d5957497eeedcdb60145b9aaa0f69c40"
+      },
+      "output_inventory": {
+        "Contents": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Contents/Frameworks": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Contents/Frameworks/libHAOMPSGraphHeap.dylib": {
+          "kind": "file",
+          "mode": "0755",
+          "sha256": "ca0694b05de412fe560bc000b76ace1e9996b4e2f21af01cfe28078df4191a6d"
+        },
+        "Contents/Frameworks/libHAORingSync.dylib": {
+          "kind": "file",
+          "mode": "0755",
+          "sha256": "654d55a97dd8fa2e4d4eebd46ccd53f520edef8da70aa571fcee9e42b8371297"
+        },
+        "Contents/Info.plist": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "1f8cf2ca2ba454a13915ff1e230daca0e3ab2c9be80028dc22392a163f67206e"
+        },
+        "Contents/MacOS": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Contents/MacOS/AMDRadeonX5000MTLDriver": {
+          "kind": "file",
+          "mode": "0755",
+          "sha256": "29dad7a39942b8b0e7e252f6f98f8ded324aab765ed40fc648ea2480fd72971b"
+        },
+        "Contents/PkgInfo": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "2dd3e1e3827dc32b1cebae2ef19750f5019320fe632b9641dcad8566044926b1"
+        },
+        "Contents/Resources": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Contents/Resources/GFX9Statistics-analysis.js": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "b5b16da852ef1e2b6860e995ab3e19b299bfbbb802d5787155936c8e432cd8df"
+        },
+        "Contents/Resources/GFX9Statistics-counters.plist": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "a1ddb62b1821456adc17d0f224002f7e48113017ab900dec631de5108b36247e"
+        },
+        "Contents/Resources/GFX9Statistics-derived.js": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "3007db830a961a56e7f91941593ee204790ccbc23f274ef7551790d04e0b99ac"
+        },
+        "Contents/Resources/MPSPlugin_GFX9.dict": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "d087c618ce70bea39e93f984cbb09f2831d1c758457e3a65d3d5c2f0405068bb"
+        },
+        "Contents/Resources/TensileKernels_GFX9.plist": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "abd5b47da3ddb23a10609f577f90abef4d3757407fabf1b323f443a53e85813a"
+        },
+        "Contents/_CodeSignature": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Contents/_CodeSignature/CodeResources": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "7f6cece951d1bf6009689ea93e26f4586a5dbfd26585c5cb55b644e8f8ef2a9a"
+        },
+        "Contents/version.plist": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "f48d830893b0b66655ec1363ffda9ba0d5957497eeedcdb60145b9aaa0f69c40"
+        }
+      },
+      "overlays": {
+        "overlay": {
+          "file_count": 3,
+          "manifest_sha256": "60434dee9f4194d881eba9d7ae5fea4c43747b17b904a100e834cecd18f48517",
+          "payload": {
+            "System/Library/Extensions/AMDRadeonX5000MTLDriver.bundle/Contents/Frameworks/libHAORingSync.dylib": {
+              "flags": [],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "654d55a97dd8fa2e4d4eebd46ccd53f520edef8da70aa571fcee9e42b8371297"
+            },
+            "System/Library/Extensions/AMDRadeonX5000MTLDriver.bundle/Contents/MacOS/AMDRadeonX5000MTLDriver": {
+              "flags": [],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "29dad7a39942b8b0e7e252f6f98f8ded324aab765ed40fc648ea2480fd72971b"
+            },
+            "System/Library/Extensions/AMDRadeonX5000MTLDriver.bundle/Contents/_CodeSignature/CodeResources": {
+              "flags": [],
+              "mode": "0644",
+              "owner": "root:wheel",
+              "sha256": "7f6cece951d1bf6009689ea93e26f4586a5dbfd26585c5cb55b644e8f8ef2a9a"
+            }
+          }
+        }
+      },
+      "source_sha256": "d8d917bceff099b8098ca136765150154363166b8ef401bb1691d45775d877f0",
+      "strict_signatures": "PASS for both complete outputs",
+      "target": "radeonvii",
+      "upstream_file_sha256": {
+        "Sources/amd_onequeue.m": "aae4e7b96446654cc0de7484314256d77dc23b6b8c1bafde7bfd1bc16d46e9d0",
+        "Sources/rs_copy_metallib.h": "f16072ed0b5e514152f57c61828914af06eb3efcc493e6b54b1ad14272284285",
+        "Upstream/LICENSE": "1b5c7a92697863d38fd2779af76732acfb8f521b758781eab057ad966701b0b7",
+        "Upstream/NOTICE.md": "306ca7fe1b2547ce402347f2a73103037213c4b4dddc944e816a2c915e3e20f3"
+      }
+    },
+    "rx6800xt-mpsgraph": {
+      "carrier": "metal",
+      "carrier_text_unchanged": true,
+      "dependencies_unchanged": true,
+      "engine": "GFX10",
+      "hardware_result": "not established for this output",
+      "helper_sha256": "fe1a21b51f18f6e4440aa1ca62f3597eb46fea4967e45522f0b6659c57786573",
+      "independent_rebuild": "all files, hashes, modes, symlinks and overlays identical",
+      "input_hashes": {
+        "Contents/Frameworks/libHAOMPSGraphHeap.dylib": "3f9aaa7f7d23b7b5dd4b3805872a3db0bd2c5bdd0538a85864ab54e4aa187d5c",
+        "Contents/Frameworks/libHAORingSync.dylib": "418ed36a3bc4d6e41064d048d0d6256dc103842efbaa334eac341c78f8e702cf",
+        "Contents/Info.plist": "30022d3b99692976453279d2eb0e05728f18e39f1bbd3ee5c4715305bea15197",
+        "Contents/MacOS/AMDRadeonX6000MTLDriver": "16b559cbd9e35ef1df44895828987ace842c691d7e9f9fc19ff0a39ea0529fdd",
+        "Contents/PkgInfo": "2dd3e1e3827dc32b1cebae2ef19750f5019320fe632b9641dcad8566044926b1",
+        "Contents/Resources/GFX10Statistics-analysis.js": "afebfd767c8c8db9ae03aac0639ea341b86bd2ac9fb949b927760646e90e7a9a",
+        "Contents/Resources/GFX10Statistics-counters.plist": "0c4ae8c0dc59301c632272893546db15ac67ffed54bade9676c6f53e8b946f97",
+        "Contents/Resources/GFX10Statistics-derived.js": "a4c0f3809c1fc4d16def015db8fe9c610da74ef04d5deb22c1a811040e439971",
+        "Contents/Resources/MPSPlugin_GFX10.dict": "8e602073a66bf8c17a8db34e3e7a6bf44c29b5e02ba0055c401c382183d04e81",
+        "Contents/Resources/TensileKernels_GFX10.plist": "6877d2476f9a21c7d2d6dd4a1f1d2945a3ac3a3468c7122cee0dd25dfd43e76c",
+        "Contents/_CodeSignature/CodeResources": "f7adde11301fec772cb763536e8f482d024678489b5e49c07ef72df2202e10b9",
+        "Contents/version.plist": "f48d830893b0b66655ec1363ffda9ba0d5957497eeedcdb60145b9aaa0f69c40"
+      },
+      "output_hashes": {
+        "Contents/Frameworks/libHAOMPSGraphHeap.dylib": "3f9aaa7f7d23b7b5dd4b3805872a3db0bd2c5bdd0538a85864ab54e4aa187d5c",
+        "Contents/Frameworks/libHAORingSync.dylib": "fe1a21b51f18f6e4440aa1ca62f3597eb46fea4967e45522f0b6659c57786573",
+        "Contents/Info.plist": "30022d3b99692976453279d2eb0e05728f18e39f1bbd3ee5c4715305bea15197",
+        "Contents/MacOS/AMDRadeonX6000MTLDriver": "f579dad559bed35da067d9890e79a65a3d9a9712da641e593947d94e45350641",
+        "Contents/PkgInfo": "2dd3e1e3827dc32b1cebae2ef19750f5019320fe632b9641dcad8566044926b1",
+        "Contents/Resources/GFX10Statistics-analysis.js": "afebfd767c8c8db9ae03aac0639ea341b86bd2ac9fb949b927760646e90e7a9a",
+        "Contents/Resources/GFX10Statistics-counters.plist": "0c4ae8c0dc59301c632272893546db15ac67ffed54bade9676c6f53e8b946f97",
+        "Contents/Resources/GFX10Statistics-derived.js": "a4c0f3809c1fc4d16def015db8fe9c610da74ef04d5deb22c1a811040e439971",
+        "Contents/Resources/MPSPlugin_GFX10.dict": "8e602073a66bf8c17a8db34e3e7a6bf44c29b5e02ba0055c401c382183d04e81",
+        "Contents/Resources/TensileKernels_GFX10.plist": "6877d2476f9a21c7d2d6dd4a1f1d2945a3ac3a3468c7122cee0dd25dfd43e76c",
+        "Contents/_CodeSignature/CodeResources": "2983f5a22a8ce269e14c2e1ec08ae4ca6ad8ba1afbf10dc82d9aad42a549abdb",
+        "Contents/version.plist": "f48d830893b0b66655ec1363ffda9ba0d5957497eeedcdb60145b9aaa0f69c40"
+      },
+      "output_inventory": {
+        "Contents": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Contents/Frameworks": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Contents/Frameworks/libHAOMPSGraphHeap.dylib": {
+          "kind": "file",
+          "mode": "0755",
+          "sha256": "3f9aaa7f7d23b7b5dd4b3805872a3db0bd2c5bdd0538a85864ab54e4aa187d5c"
+        },
+        "Contents/Frameworks/libHAORingSync.dylib": {
+          "kind": "file",
+          "mode": "0755",
+          "sha256": "fe1a21b51f18f6e4440aa1ca62f3597eb46fea4967e45522f0b6659c57786573"
+        },
+        "Contents/Info.plist": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "30022d3b99692976453279d2eb0e05728f18e39f1bbd3ee5c4715305bea15197"
+        },
+        "Contents/MacOS": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Contents/MacOS/AMDRadeonX6000MTLDriver": {
+          "kind": "file",
+          "mode": "0755",
+          "sha256": "f579dad559bed35da067d9890e79a65a3d9a9712da641e593947d94e45350641"
+        },
+        "Contents/PkgInfo": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "2dd3e1e3827dc32b1cebae2ef19750f5019320fe632b9641dcad8566044926b1"
+        },
+        "Contents/Resources": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Contents/Resources/GFX10Statistics-analysis.js": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "afebfd767c8c8db9ae03aac0639ea341b86bd2ac9fb949b927760646e90e7a9a"
+        },
+        "Contents/Resources/GFX10Statistics-counters.plist": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "0c4ae8c0dc59301c632272893546db15ac67ffed54bade9676c6f53e8b946f97"
+        },
+        "Contents/Resources/GFX10Statistics-derived.js": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "a4c0f3809c1fc4d16def015db8fe9c610da74ef04d5deb22c1a811040e439971"
+        },
+        "Contents/Resources/MPSPlugin_GFX10.dict": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "8e602073a66bf8c17a8db34e3e7a6bf44c29b5e02ba0055c401c382183d04e81"
+        },
+        "Contents/Resources/TensileKernels_GFX10.plist": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "6877d2476f9a21c7d2d6dd4a1f1d2945a3ac3a3468c7122cee0dd25dfd43e76c"
+        },
+        "Contents/_CodeSignature": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Contents/_CodeSignature/CodeResources": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "2983f5a22a8ce269e14c2e1ec08ae4ca6ad8ba1afbf10dc82d9aad42a549abdb"
+        },
+        "Contents/version.plist": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "f48d830893b0b66655ec1363ffda9ba0d5957497eeedcdb60145b9aaa0f69c40"
+        }
+      },
+      "overlays": {
+        "overlay": {
+          "file_count": 3,
+          "manifest_sha256": "d8e2364bdcc38ee52b67722cf768a5242be6cc1f22d3e547faee6c0ca532f6a5",
+          "payload": {
+            "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/Frameworks/libHAORingSync.dylib": {
+              "flags": [],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "fe1a21b51f18f6e4440aa1ca62f3597eb46fea4967e45522f0b6659c57786573"
+            },
+            "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/MacOS/AMDRadeonX6000MTLDriver": {
+              "flags": [],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "f579dad559bed35da067d9890e79a65a3d9a9712da641e593947d94e45350641"
+            },
+            "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/_CodeSignature/CodeResources": {
+              "flags": [],
+              "mode": "0644",
+              "owner": "root:wheel",
+              "sha256": "2983f5a22a8ce269e14c2e1ec08ae4ca6ad8ba1afbf10dc82d9aad42a549abdb"
+            }
+          }
+        }
+      },
+      "source_sha256": "e81ecd682741924fb367c689ac8c7ce61835ff9d91710ad7043c23a9a9f772b9",
+      "strict_signatures": "PASS for both complete outputs",
+      "target": "rx6800xt-mpsgraph",
+      "upstream_file_sha256": {
+        "Sources/amd_onequeue.m": "aae4e7b96446654cc0de7484314256d77dc23b6b8c1bafde7bfd1bc16d46e9d0",
+        "Sources/rs_copy_metallib.h": "f16072ed0b5e514152f57c61828914af06eb3efcc493e6b54b1ad14272284285",
+        "Upstream/LICENSE": "1b5c7a92697863d38fd2779af76732acfb8f521b758781eab057ad966701b0b7",
+        "Upstream/NOTICE.md": "306ca7fe1b2547ce402347f2a73103037213c4b4dddc944e816a2c915e3e20f3"
+      }
+    },
+    "rx6900xt-mpsgraph": {
+      "carrier": "metal",
+      "carrier_text_unchanged": true,
+      "dependencies_unchanged": true,
+      "engine": "GFX10",
+      "hardware_result": "not established for this output",
+      "helper_sha256": "fe1a21b51f18f6e4440aa1ca62f3597eb46fea4967e45522f0b6659c57786573",
+      "independent_rebuild": "all files, hashes, modes, symlinks and overlays identical",
+      "input_hashes": {
+        "Contents/Frameworks/libHAOMPSGraphHeap.dylib": "3f9aaa7f7d23b7b5dd4b3805872a3db0bd2c5bdd0538a85864ab54e4aa187d5c",
+        "Contents/Frameworks/libHAORingSync.dylib": "418ed36a3bc4d6e41064d048d0d6256dc103842efbaa334eac341c78f8e702cf",
+        "Contents/Info.plist": "30022d3b99692976453279d2eb0e05728f18e39f1bbd3ee5c4715305bea15197",
+        "Contents/MacOS/AMDRadeonX6000MTLDriver": "16b559cbd9e35ef1df44895828987ace842c691d7e9f9fc19ff0a39ea0529fdd",
+        "Contents/PkgInfo": "2dd3e1e3827dc32b1cebae2ef19750f5019320fe632b9641dcad8566044926b1",
+        "Contents/Resources/GFX10Statistics-analysis.js": "afebfd767c8c8db9ae03aac0639ea341b86bd2ac9fb949b927760646e90e7a9a",
+        "Contents/Resources/GFX10Statistics-counters.plist": "0c4ae8c0dc59301c632272893546db15ac67ffed54bade9676c6f53e8b946f97",
+        "Contents/Resources/GFX10Statistics-derived.js": "a4c0f3809c1fc4d16def015db8fe9c610da74ef04d5deb22c1a811040e439971",
+        "Contents/Resources/MPSPlugin_GFX10.dict": "8e602073a66bf8c17a8db34e3e7a6bf44c29b5e02ba0055c401c382183d04e81",
+        "Contents/Resources/TensileKernels_GFX10.plist": "6877d2476f9a21c7d2d6dd4a1f1d2945a3ac3a3468c7122cee0dd25dfd43e76c",
+        "Contents/_CodeSignature/CodeResources": "f7adde11301fec772cb763536e8f482d024678489b5e49c07ef72df2202e10b9",
+        "Contents/version.plist": "f48d830893b0b66655ec1363ffda9ba0d5957497eeedcdb60145b9aaa0f69c40"
+      },
+      "output_hashes": {
+        "Contents/Frameworks/libHAOMPSGraphHeap.dylib": "3f9aaa7f7d23b7b5dd4b3805872a3db0bd2c5bdd0538a85864ab54e4aa187d5c",
+        "Contents/Frameworks/libHAORingSync.dylib": "fe1a21b51f18f6e4440aa1ca62f3597eb46fea4967e45522f0b6659c57786573",
+        "Contents/Info.plist": "30022d3b99692976453279d2eb0e05728f18e39f1bbd3ee5c4715305bea15197",
+        "Contents/MacOS/AMDRadeonX6000MTLDriver": "f579dad559bed35da067d9890e79a65a3d9a9712da641e593947d94e45350641",
+        "Contents/PkgInfo": "2dd3e1e3827dc32b1cebae2ef19750f5019320fe632b9641dcad8566044926b1",
+        "Contents/Resources/GFX10Statistics-analysis.js": "afebfd767c8c8db9ae03aac0639ea341b86bd2ac9fb949b927760646e90e7a9a",
+        "Contents/Resources/GFX10Statistics-counters.plist": "0c4ae8c0dc59301c632272893546db15ac67ffed54bade9676c6f53e8b946f97",
+        "Contents/Resources/GFX10Statistics-derived.js": "a4c0f3809c1fc4d16def015db8fe9c610da74ef04d5deb22c1a811040e439971",
+        "Contents/Resources/MPSPlugin_GFX10.dict": "8e602073a66bf8c17a8db34e3e7a6bf44c29b5e02ba0055c401c382183d04e81",
+        "Contents/Resources/TensileKernels_GFX10.plist": "6877d2476f9a21c7d2d6dd4a1f1d2945a3ac3a3468c7122cee0dd25dfd43e76c",
+        "Contents/_CodeSignature/CodeResources": "2983f5a22a8ce269e14c2e1ec08ae4ca6ad8ba1afbf10dc82d9aad42a549abdb",
+        "Contents/version.plist": "f48d830893b0b66655ec1363ffda9ba0d5957497eeedcdb60145b9aaa0f69c40"
+      },
+      "output_inventory": {
+        "Contents": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Contents/Frameworks": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Contents/Frameworks/libHAOMPSGraphHeap.dylib": {
+          "kind": "file",
+          "mode": "0755",
+          "sha256": "3f9aaa7f7d23b7b5dd4b3805872a3db0bd2c5bdd0538a85864ab54e4aa187d5c"
+        },
+        "Contents/Frameworks/libHAORingSync.dylib": {
+          "kind": "file",
+          "mode": "0755",
+          "sha256": "fe1a21b51f18f6e4440aa1ca62f3597eb46fea4967e45522f0b6659c57786573"
+        },
+        "Contents/Info.plist": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "30022d3b99692976453279d2eb0e05728f18e39f1bbd3ee5c4715305bea15197"
+        },
+        "Contents/MacOS": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Contents/MacOS/AMDRadeonX6000MTLDriver": {
+          "kind": "file",
+          "mode": "0755",
+          "sha256": "f579dad559bed35da067d9890e79a65a3d9a9712da641e593947d94e45350641"
+        },
+        "Contents/PkgInfo": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "2dd3e1e3827dc32b1cebae2ef19750f5019320fe632b9641dcad8566044926b1"
+        },
+        "Contents/Resources": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Contents/Resources/GFX10Statistics-analysis.js": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "afebfd767c8c8db9ae03aac0639ea341b86bd2ac9fb949b927760646e90e7a9a"
+        },
+        "Contents/Resources/GFX10Statistics-counters.plist": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "0c4ae8c0dc59301c632272893546db15ac67ffed54bade9676c6f53e8b946f97"
+        },
+        "Contents/Resources/GFX10Statistics-derived.js": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "a4c0f3809c1fc4d16def015db8fe9c610da74ef04d5deb22c1a811040e439971"
+        },
+        "Contents/Resources/MPSPlugin_GFX10.dict": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "8e602073a66bf8c17a8db34e3e7a6bf44c29b5e02ba0055c401c382183d04e81"
+        },
+        "Contents/Resources/TensileKernels_GFX10.plist": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "6877d2476f9a21c7d2d6dd4a1f1d2945a3ac3a3468c7122cee0dd25dfd43e76c"
+        },
+        "Contents/_CodeSignature": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Contents/_CodeSignature/CodeResources": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "2983f5a22a8ce269e14c2e1ec08ae4ca6ad8ba1afbf10dc82d9aad42a549abdb"
+        },
+        "Contents/version.plist": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "f48d830893b0b66655ec1363ffda9ba0d5957497eeedcdb60145b9aaa0f69c40"
+        }
+      },
+      "overlays": {
+        "overlay": {
+          "file_count": 3,
+          "manifest_sha256": "43861becae32836452d813daa733144adba76d06889911f3c809f18063c1b2df",
+          "payload": {
+            "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/Frameworks/libHAORingSync.dylib": {
+              "flags": [],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "fe1a21b51f18f6e4440aa1ca62f3597eb46fea4967e45522f0b6659c57786573"
+            },
+            "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/MacOS/AMDRadeonX6000MTLDriver": {
+              "flags": [],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "f579dad559bed35da067d9890e79a65a3d9a9712da641e593947d94e45350641"
+            },
+            "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/_CodeSignature/CodeResources": {
+              "flags": [],
+              "mode": "0644",
+              "owner": "root:wheel",
+              "sha256": "2983f5a22a8ce269e14c2e1ec08ae4ca6ad8ba1afbf10dc82d9aad42a549abdb"
+            }
+          }
+        }
+      },
+      "source_sha256": "e81ecd682741924fb367c689ac8c7ce61835ff9d91710ad7043c23a9a9f772b9",
+      "strict_signatures": "PASS for both complete outputs",
+      "target": "rx6900xt-mpsgraph",
+      "upstream_file_sha256": {
+        "Sources/amd_onequeue.m": "aae4e7b96446654cc0de7484314256d77dc23b6b8c1bafde7bfd1bc16d46e9d0",
+        "Sources/rs_copy_metallib.h": "f16072ed0b5e514152f57c61828914af06eb3efcc493e6b54b1ad14272284285",
+        "Upstream/LICENSE": "1b5c7a92697863d38fd2779af76732acfb8f521b758781eab057ad966701b0b7",
+        "Upstream/NOTICE.md": "306ca7fe1b2547ce402347f2a73103037213c4b4dddc944e816a2c915e3e20f3"
+      }
+    },
+    "skylake": {
+      "carrier": "renderbox",
+      "carrier_text_unchanged": true,
+      "dependencies_unchanged": true,
+      "engine": "Intel",
+      "fresh_role_to_final_route": "PASS: rebuilt from pinned role and scoped RenderBox inputs; complete output and manifests equal independent pair",
+      "hardware_result": "not established for this output",
+      "helper_sha256": "d774772196e1c98da0fb41d6e0970d9d99c7c51682e47decc7fc4e0475a3f5fc",
+      "independent_rebuild": "all files, hashes, modes, symlinks and overlays identical",
+      "input_hashes": {
+        "RenderBox": "1992b89bd4b918689b9616325313f4f2aa0ce3f8765dac5c058fef85394c119f",
+        "Resources/default.metallib": "ebd2ecbe8ef7fb1e1610fcce3228df06f110df8c647658c2077406302666a403",
+        "_CodeSignature/CodeResources": "ef888925dbffca2f5633b886717a464ee4540533a58c46843a41ed2574794b2d",
+        "libHAORingSync.dylib": "939ecf99c0e2e0d98a161d5f6e486d9e139a149e51fc9e566a77e033ba9fd7a6",
+        "rbfix.dylib": "28c460d79ebec249d180225a62525db296ad76abb0fca4df7e9023b609b6c44c"
+      },
+      "output_hashes": {
+        "RenderBox": "039862a9239b94b07f4bfb6a813421e6d4abcff3afb8af7b76b082ef3833d169",
+        "Resources/default.metallib": "ebd2ecbe8ef7fb1e1610fcce3228df06f110df8c647658c2077406302666a403",
+        "_CodeSignature/CodeResources": "d1bc68559adf665132933af9740ba4acc291a7a7d87cd8d1ebb07d76d3eed69f",
+        "libHAORingSync.dylib": "d774772196e1c98da0fb41d6e0970d9d99c7c51682e47decc7fc4e0475a3f5fc",
+        "rbfix.dylib": "28c460d79ebec249d180225a62525db296ad76abb0fca4df7e9023b609b6c44c"
+      },
+      "output_inventory": {
+        "RenderBox": {
+          "kind": "link",
+          "mode": "0755",
+          "target": "Versions/Current/RenderBox"
+        },
+        "Resources": {
+          "kind": "link",
+          "mode": "0755",
+          "target": "Versions/Current/Resources"
+        },
+        "Versions": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Versions/A": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Versions/A/RenderBox": {
+          "kind": "file",
+          "mode": "0755",
+          "sha256": "039862a9239b94b07f4bfb6a813421e6d4abcff3afb8af7b76b082ef3833d169"
+        },
+        "Versions/A/Resources": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Versions/A/Resources/Info.plist": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "ed6b3f5ba921ca3465b1c8d2e7c4bc76f4b5238d89e82f840e781385580a0e41"
+        },
+        "Versions/A/Resources/archive.metallib": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "a80e810e9185a1226113d6f229ac960a243980fbaa20c2db728be0e495c020b3"
+        },
+        "Versions/A/Resources/default.metallib": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "ebd2ecbe8ef7fb1e1610fcce3228df06f110df8c647658c2077406302666a403"
+        },
+        "Versions/A/Resources/version.plist": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "432c57baf5cac5ef6c02b48995c0b632424a11c7c6182b3a88cc7131c9983ef1"
+        },
+        "Versions/A/_CodeSignature": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Versions/A/_CodeSignature/CodeResources": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "d1bc68559adf665132933af9740ba4acc291a7a7d87cd8d1ebb07d76d3eed69f"
+        },
+        "Versions/A/libHAORingSync.dylib": {
+          "kind": "file",
+          "mode": "0755",
+          "sha256": "d774772196e1c98da0fb41d6e0970d9d99c7c51682e47decc7fc4e0475a3f5fc"
+        },
+        "Versions/A/rbfix.dylib": {
+          "kind": "file",
+          "mode": "0755",
+          "sha256": "28c460d79ebec249d180225a62525db296ad76abb0fca4df7e9023b609b6c44c"
+        },
+        "Versions/Current": {
+          "kind": "link",
+          "mode": "0755",
+          "target": "A"
+        }
+      },
+      "overlays": {
+        "first-install-overlay": {
+          "file_count": 5,
+          "manifest_sha256": "e25f92d2a7cd2f397ce636c37624cc075a258aa4fa3078e7d95b0529fe1c4edc",
+          "payload": {
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "039862a9239b94b07f4bfb6a813421e6d4abcff3afb8af7b76b082ef3833d169"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources/default.metallib": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0644",
+              "owner": "root:wheel",
+              "sha256": "ebd2ecbe8ef7fb1e1610fcce3228df06f110df8c647658c2077406302666a403"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0644",
+              "owner": "root:wheel",
+              "sha256": "d1bc68559adf665132933af9740ba4acc291a7a7d87cd8d1ebb07d76d3eed69f"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/libHAORingSync.dylib": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "d774772196e1c98da0fb41d6e0970d9d99c7c51682e47decc7fc4e0475a3f5fc"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "28c460d79ebec249d180225a62525db296ad76abb0fca4df7e9023b609b6c44c"
+            }
+          }
+        },
+        "post-install-overlay": {
+          "file_count": 4,
+          "manifest_sha256": "56328f87815a8b07c301d23ff495240f3957abbf23cd39391a0a766179bb6e69",
+          "payload": {
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "039862a9239b94b07f4bfb6a813421e6d4abcff3afb8af7b76b082ef3833d169"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0644",
+              "owner": "root:wheel",
+              "sha256": "d1bc68559adf665132933af9740ba4acc291a7a7d87cd8d1ebb07d76d3eed69f"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/libHAORingSync.dylib": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "d774772196e1c98da0fb41d6e0970d9d99c7c51682e47decc7fc4e0475a3f5fc"
+            },
+            "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "28c460d79ebec249d180225a62525db296ad76abb0fca4df7e9023b609b6c44c"
+            }
+          }
+        }
+      },
+      "source_sha256": "653600761a3d3e0ca8eae13aa94f1faa219d8d73dee1179fe7c45f549da840ea",
+      "strict_signatures": "PASS for both complete outputs",
+      "target": "skylake",
+      "upstream_file_sha256": {
+        "Sources/amd_onequeue.m": "aae4e7b96446654cc0de7484314256d77dc23b6b8c1bafde7bfd1bc16d46e9d0",
+        "Sources/rs_copy_metallib.h": "f16072ed0b5e514152f57c61828914af06eb3efcc493e6b54b1ad14272284285",
+        "Upstream/LICENSE": "1b5c7a92697863d38fd2779af76732acfb8f521b758781eab057ad966701b0b7",
+        "Upstream/NOTICE.md": "306ca7fe1b2547ce402347f2a73103037213c4b4dddc944e816a2c915e3e20f3"
+      }
+    },
+    "vega10-687f": {
+      "carrier": "metal",
+      "carrier_text_unchanged": true,
+      "dependencies_unchanged": true,
+      "engine": "GFX9",
+      "fresh_role_to_final_route": "PASS: rebuilt from pinned role and scoped RenderBox inputs; complete output and manifests equal independent pair",
+      "hardware_result": "not established for this output",
+      "helper_sha256": "654d55a97dd8fa2e4d4eebd46ccd53f520edef8da70aa571fcee9e42b8371297",
+      "independent_rebuild": "all files, hashes, modes, symlinks and overlays identical",
+      "input_hashes": {
+        "Contents/Frameworks/libHAORingSync.dylib": "fe7211dd5ef3a8324eb304af6f215fae08d4ecfdf3e15da7eb570f6517dfdf0b",
+        "Contents/Info.plist": "1f8cf2ca2ba454a13915ff1e230daca0e3ab2c9be80028dc22392a163f67206e",
+        "Contents/MacOS/AMDRadeonX5000MTLDriver": "31a476326312ab061f1664b3fe397d1963483c40bb20970f2059f832135b6c1d",
+        "Contents/PkgInfo": "2dd3e1e3827dc32b1cebae2ef19750f5019320fe632b9641dcad8566044926b1",
+        "Contents/Resources/GFX9Statistics-analysis.js": "b5b16da852ef1e2b6860e995ab3e19b299bfbbb802d5787155936c8e432cd8df",
+        "Contents/Resources/GFX9Statistics-counters.plist": "a1ddb62b1821456adc17d0f224002f7e48113017ab900dec631de5108b36247e",
+        "Contents/Resources/GFX9Statistics-derived.js": "3007db830a961a56e7f91941593ee204790ccbc23f274ef7551790d04e0b99ac",
+        "Contents/Resources/MPSPlugin_GFX9.dict": "d087c618ce70bea39e93f984cbb09f2831d1c758457e3a65d3d5c2f0405068bb",
+        "Contents/Resources/TensileKernels_GFX9.plist": "abd5b47da3ddb23a10609f577f90abef4d3757407fabf1b323f443a53e85813a",
+        "Contents/_CodeSignature/CodeResources": "acc844c4efad2cef440ea8e86b8db959998e1abedb0513a92a2ed9db74cee70c",
+        "Contents/version.plist": "f48d830893b0b66655ec1363ffda9ba0d5957497eeedcdb60145b9aaa0f69c40"
+      },
+      "output_hashes": {
+        "Contents/Frameworks/libHAORingSync.dylib": "654d55a97dd8fa2e4d4eebd46ccd53f520edef8da70aa571fcee9e42b8371297",
+        "Contents/Info.plist": "1f8cf2ca2ba454a13915ff1e230daca0e3ab2c9be80028dc22392a163f67206e",
+        "Contents/MacOS/AMDRadeonX5000MTLDriver": "ab419b66c1b6027b7d6943d8c568dbf1d17b4a4e62d5f048f8b6f53e3f9b713b",
+        "Contents/PkgInfo": "2dd3e1e3827dc32b1cebae2ef19750f5019320fe632b9641dcad8566044926b1",
+        "Contents/Resources/GFX9Statistics-analysis.js": "b5b16da852ef1e2b6860e995ab3e19b299bfbbb802d5787155936c8e432cd8df",
+        "Contents/Resources/GFX9Statistics-counters.plist": "a1ddb62b1821456adc17d0f224002f7e48113017ab900dec631de5108b36247e",
+        "Contents/Resources/GFX9Statistics-derived.js": "3007db830a961a56e7f91941593ee204790ccbc23f274ef7551790d04e0b99ac",
+        "Contents/Resources/MPSPlugin_GFX9.dict": "d087c618ce70bea39e93f984cbb09f2831d1c758457e3a65d3d5c2f0405068bb",
+        "Contents/Resources/TensileKernels_GFX9.plist": "abd5b47da3ddb23a10609f577f90abef4d3757407fabf1b323f443a53e85813a",
+        "Contents/_CodeSignature/CodeResources": "b79747f9079e009c9e7a0039737fecf3591682f5aea7e9fd89aa7b02eebc0816",
+        "Contents/version.plist": "f48d830893b0b66655ec1363ffda9ba0d5957497eeedcdb60145b9aaa0f69c40"
+      },
+      "output_inventory": {
+        "Contents": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Contents/Frameworks": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Contents/Frameworks/libHAORingSync.dylib": {
+          "kind": "file",
+          "mode": "0755",
+          "sha256": "654d55a97dd8fa2e4d4eebd46ccd53f520edef8da70aa571fcee9e42b8371297"
+        },
+        "Contents/Info.plist": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "1f8cf2ca2ba454a13915ff1e230daca0e3ab2c9be80028dc22392a163f67206e"
+        },
+        "Contents/MacOS": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Contents/MacOS/AMDRadeonX5000MTLDriver": {
+          "kind": "file",
+          "mode": "0755",
+          "sha256": "ab419b66c1b6027b7d6943d8c568dbf1d17b4a4e62d5f048f8b6f53e3f9b713b"
+        },
+        "Contents/PkgInfo": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "2dd3e1e3827dc32b1cebae2ef19750f5019320fe632b9641dcad8566044926b1"
+        },
+        "Contents/Resources": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Contents/Resources/GFX9Statistics-analysis.js": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "b5b16da852ef1e2b6860e995ab3e19b299bfbbb802d5787155936c8e432cd8df"
+        },
+        "Contents/Resources/GFX9Statistics-counters.plist": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "a1ddb62b1821456adc17d0f224002f7e48113017ab900dec631de5108b36247e"
+        },
+        "Contents/Resources/GFX9Statistics-derived.js": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "3007db830a961a56e7f91941593ee204790ccbc23f274ef7551790d04e0b99ac"
+        },
+        "Contents/Resources/MPSPlugin_GFX9.dict": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "d087c618ce70bea39e93f984cbb09f2831d1c758457e3a65d3d5c2f0405068bb"
+        },
+        "Contents/Resources/TensileKernels_GFX9.plist": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "abd5b47da3ddb23a10609f577f90abef4d3757407fabf1b323f443a53e85813a"
+        },
+        "Contents/_CodeSignature": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Contents/_CodeSignature/CodeResources": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "b79747f9079e009c9e7a0039737fecf3591682f5aea7e9fd89aa7b02eebc0816"
+        },
+        "Contents/version.plist": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "f48d830893b0b66655ec1363ffda9ba0d5957497eeedcdb60145b9aaa0f69c40"
+        }
+      },
+      "overlays": {
+        "overlay": {
+          "file_count": 3,
+          "manifest_sha256": "4bdede00d030d692668d9348e83a713959d629fc8368a647cd736aa2eae7a871",
+          "payload": {
+            "System/Library/Extensions/AMDRadeonX5000MTLDriver.bundle/Contents/Frameworks/libHAORingSync.dylib": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "654d55a97dd8fa2e4d4eebd46ccd53f520edef8da70aa571fcee9e42b8371297"
+            },
+            "System/Library/Extensions/AMDRadeonX5000MTLDriver.bundle/Contents/MacOS/AMDRadeonX5000MTLDriver": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "ab419b66c1b6027b7d6943d8c568dbf1d17b4a4e62d5f048f8b6f53e3f9b713b"
+            },
+            "System/Library/Extensions/AMDRadeonX5000MTLDriver.bundle/Contents/_CodeSignature/CodeResources": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0644",
+              "owner": "root:wheel",
+              "sha256": "b79747f9079e009c9e7a0039737fecf3591682f5aea7e9fd89aa7b02eebc0816"
+            }
+          }
+        }
+      },
+      "source_sha256": "d8d917bceff099b8098ca136765150154363166b8ef401bb1691d45775d877f0",
+      "strict_signatures": "PASS for both complete outputs",
+      "target": "vega10-687f",
+      "upstream_file_sha256": {
+        "Sources/amd_onequeue.m": "aae4e7b96446654cc0de7484314256d77dc23b6b8c1bafde7bfd1bc16d46e9d0",
+        "Sources/rs_copy_metallib.h": "f16072ed0b5e514152f57c61828914af06eb3efcc493e6b54b1ad14272284285",
+        "Upstream/LICENSE": "1b5c7a92697863d38fd2779af76732acfb8f521b758781eab057ad966701b0b7",
+        "Upstream/NOTICE.md": "306ca7fe1b2547ce402347f2a73103037213c4b4dddc944e816a2c915e3e20f3"
+      }
+    }
+  },
+  "status": "13/13 independent offline pairs match; Radeon VII physical result is separately scoped",
+  "target_build": "26B131",
+  "upstream": "proshkin2019 v20; required Metal source is byte-identical to the earlier Kit"
+}

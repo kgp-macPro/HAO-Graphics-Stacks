@@ -1,5 +1,11 @@
 # Intel family source builds for Golden Gate 26B131
 
+**December 24 full synchronization update:** after the GPU/RenderBox base
+described here, use the [current full-sync build and native snapshot guide](CHRISTMAS-METAL-SYNC.md)
+for the complete WindowServer queue, SDR/HDR ring, commit-time Managed sync
+and completed-wait candidate. All 13 outputs were independently rebuilt;
+only the Radeon VII output has the new flicker-free hardware result.
+
 This is the **offline build route**. It assembles graphics payloads and signed
 RenderBox snapshot overlays from source on an Intel X299. Hardware acceptance
 is still pending; the output is a source candidate for a board-specific HAO

@@ -1,5 +1,11 @@
 # Navi 23 `1002:73ff` on HAO Golden Gate `26B131`
 
+**December 24 full synchronization update:** after the GPU/RenderBox base
+described here, use the [current full-sync build and native snapshot guide](../docs/CHRISTMAS-METAL-SYNC.md)
+for the complete WindowServer queue, SDR/HDR ring, commit-time Managed sync
+and completed-wait candidate. All 13 outputs were independently rebuilt;
+only the Radeon VII output has the new flicker-free hardware result.
+
 **New offline ring-sync trial:** the `1002:73ff` role and a separate
 three-file Metal-bundle carrier were twice built with matching hashes and
 strict signatures. See the [build and snapshot guide](../docs/RINGSYNC-FAMILY-BUILD.md)

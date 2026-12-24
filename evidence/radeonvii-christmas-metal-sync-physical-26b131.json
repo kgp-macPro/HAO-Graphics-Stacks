@@ -1,0 +1,64 @@
+{
+  "accessibility": {
+    "increase_contrast": false,
+    "reduce_transparency": false,
+    "verification": "defaults read com.apple.universalaccess, both 0"
+  },
+  "candidate_snapshot_uuid": "469AB6D9-6AD9-4D10-AB55-1AF42C8D56B9",
+  "candidate_xid": 972053,
+  "fixed_stable_fallback_xid": 925717,
+  "functional_tests": {
+    "MPSGraph": "PASS: 64/64 floats",
+    "Metal render/compute": "PASS: 256 RGBA pixels and 64 words",
+    "OpenCL": "PASS: 256/256 words",
+    "private heap": "PASS: 64/64 words",
+    "raw shared heap negative reproducer": "Expected rejection: shared placement storage disallowed, as documented in X299 heap-probe guide"
+  },
+  "hardware": "Intel X299 / AMD Radeon VII 1002:66af",
+  "installed_bundle_check": "PASS 12/12 and strict signature",
+  "limits": [
+    "one Radeon VII/X299 configuration",
+    "no new physical result for the other twelve outputs",
+    "new snapshot does not inherit the earlier 48h15m scoped RenderBox uptime",
+    "new Geekbench reruns and repeated-boot/longer stability qualification pending"
+  ],
+  "native_snapshot_verification": "PASS: full inventory/signatures, fixed fallback, restored backing System and unchanged Preboot",
+  "output_hashes": {
+    "Contents/Frameworks/libHAOMPSGraphHeap.dylib": "ca0694b05de412fe560bc000b76ace1e9996b4e2f21af01cfe28078df4191a6d",
+    "Contents/Frameworks/libHAORingSync.dylib": "654d55a97dd8fa2e4d4eebd46ccd53f520edef8da70aa571fcee9e42b8371297",
+    "Contents/Info.plist": "1f8cf2ca2ba454a13915ff1e230daca0e3ab2c9be80028dc22392a163f67206e",
+    "Contents/MacOS/AMDRadeonX5000MTLDriver": "29dad7a39942b8b0e7e252f6f98f8ded324aab765ed40fc648ea2480fd72971b",
+    "Contents/PkgInfo": "2dd3e1e3827dc32b1cebae2ef19750f5019320fe632b9641dcad8566044926b1",
+    "Contents/Resources/GFX9Statistics-analysis.js": "b5b16da852ef1e2b6860e995ab3e19b299bfbbb802d5787155936c8e432cd8df",
+    "Contents/Resources/GFX9Statistics-counters.plist": "a1ddb62b1821456adc17d0f224002f7e48113017ab900dec631de5108b36247e",
+    "Contents/Resources/GFX9Statistics-derived.js": "3007db830a961a56e7f91941593ee204790ccbc23f274ef7551790d04e0b99ac",
+    "Contents/Resources/MPSPlugin_GFX9.dict": "d087c618ce70bea39e93f984cbb09f2831d1c758457e3a65d3d5c2f0405068bb",
+    "Contents/Resources/TensileKernels_GFX9.plist": "abd5b47da3ddb23a10609f577f90abef4d3757407fabf1b323f443a53e85813a",
+    "Contents/_CodeSignature/CodeResources": "7f6cece951d1bf6009689ea93e26f4586a5dbfd26585c5cb55b644e8f8ef2a9a",
+    "Contents/version.plist": "f48d830893b0b66655ec1363ffda9ba0d5957497eeedcdb60145b9aaa0f69c40"
+  },
+  "owner_visual_result": {
+    "AppleMonitorCenter": "reported flicker-free",
+    "Apps": "reported flicker-free",
+    "Magic EFI Plus": "reported flicker-free",
+    "Spotlight": "reported flicker-free; owner says briefly visible in recording"
+  },
+  "preserved": "scoped RenderBox, MPSGraph helper, OpenCL and original non-diagnostic WindowServer filter",
+  "reported_date": "2026-12-24",
+  "status": "First physical Radeon VII transparent-Glass success; longer uptime/Geekbench rerun/repeated reboot remain open",
+  "target_build": "26B131",
+  "upstream": {
+    "author": "proshkin2019",
+    "metal_source_sha256": "aae4e7b96446654cc0de7484314256d77dc23b6b8c1bafde7bfd1bc16d46e9d0",
+    "note": "Metal source byte-identical to earlier Community Kit; HAO adaptation combines queue, ring, commit synchronization and completed wait",
+    "project": "https://github.com/nullmoth/liberator",
+    "v20_comment": "https://github.com/nullmoth/liberator/issues/88#issuecomment-8030911703"
+  },
+  "video": {
+    "duration_seconds": 128.25333333333333,
+    "review": "overview samples and focused Apps comparison support visual report; not exhaustive 60-fps measurement",
+    "title": "macOS 27 Golden Gate on Intel: Flicker-Free Liquid Glass | HAO X299 + Radeon VII",
+    "url": "https://youtu.be/85fCpgX5zas"
+  },
+  "windowserver_activation": "GFX9_MtlDevice; queue=1 ring=1 dmfix=1; completed wait cap_us=25000"
+}
