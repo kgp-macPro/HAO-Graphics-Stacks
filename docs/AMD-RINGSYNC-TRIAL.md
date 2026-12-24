@@ -276,11 +276,14 @@ diskutil apfs listSnapshots /
 ```
 
 If the new snapshot cannot boot or the UI regresses, select the previously
-recorded known-good snapshot from recovery. For a booted, functioning test
-system, HAO documents its newest-patch revert route as
-`sudo "$py" -I "$hao/tools/hao/hao" patch --revert --live --i-have-a-backup`;
-verify the selected snapshot and patch record before using it. Do not
-overwrite the known-good RenderBox snapshot.
+recorded known-good snapshot through the tested maintenance/recovery path.
+For a booted test system, use the
+[rollback procedure](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/SNAPSHOT-ROLLBACK.md)
+with the exact newest patch ID/state directory. HAO may select a new restored
+snapshot with a different XID. Verify that result and the restored baseline
+hashes; do not assume direct return to the old XID. Do not combine `--revert`
+with `--dry-run` in the inspected CLI. Preserve the known-good RenderBox
+snapshot.
 
 ## Physical qualification to request from each tester
 

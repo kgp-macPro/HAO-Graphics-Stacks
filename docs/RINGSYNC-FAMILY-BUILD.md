@@ -226,11 +226,14 @@ unsealed. These are requirements of the existing HAO live-patch mechanism,
 not extra ring-sync settings. Use `hao patch --probe` to check the target
 before applying; do not change security settings just to force a failed
 input check or patch. If a
-booted trial needs to be undone, verify its `hao-...` patch record and use
-HAO's newest-patch revert route:
-`sudo "$py" -I "$hao/tools/hao/hao" patch --revert --live --i-have-a-backup`.
-If the trial cannot boot, select the previously recorded known-good snapshot
-from recovery. Keep that snapshot intact throughout the test.
+booted trial needs to be undone, follow the
+[rollback procedure](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/SNAPSHOT-ROLLBACK.md)
+with its exact `hao-...` patch ID and state directory. HAO may create a new
+snapshot of the restored volume when the old snapshot cannot be selected;
+verify the returned UUID/XID and restored baseline hashes. Do not combine
+`--revert` with `--dry-run` in the inspected CLI. If the trial cannot boot,
+use the tested maintenance/recovery path and the recorded known-good
+snapshot. Keep that snapshot intact throughout the test.
 
 The X299's exact Radeon VII and dogansan's exact RX 6800 XT routes remain in
 the [physical-branch guide](AMD-RINGSYNC-TRIAL.md). Neither branch should

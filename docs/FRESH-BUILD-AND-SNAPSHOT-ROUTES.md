@@ -97,6 +97,12 @@ system has not been independently replayed as one new image.
 
 ## An already installed Golden Gate system
 
+Read the [snapshot rollback procedure](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/SNAPSHOT-ROLLBACK.md)
+before applying a trial. HAO's restore may produce a new stable snapshot with
+a different XID; its earlier native `bless --snapshot UUID` selection route
+is a different mechanism. Record the exact patch/state and fallback identity.
+Do not combine `--revert` and `--dry-run` in the inspected HAO CLI.
+
 1. Keep a working boot snapshot and a real backup. Confirm build `26B131`
    and identify the installed GPU driver by **all file hashes**, not its
    marketing name. Use the family's source guide to build the local trial.

@@ -531,7 +531,11 @@ Record the HAO patch ID, new snapshot name/XID and any regressions. Do not
 reapply the older MPSGraph overlay: it would replace this newly signed Metal
 driver. If the test cannot boot, select the preserved snapshot from the
 working recovery path; HAO's newest-patch revert is for a still-bootable
-system after checking its patch record. The Radeon VII improvement is not
+system after checking its exact patch ID and state. Follow the
+[rollback verification procedure](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/SNAPSHOT-ROLLBACK.md):
+HAO may create a new restored-volume snapshot instead of returning to the
+old XID, and `--revert --dry-run` must not be used with the inspected CLI.
+The Radeon VII improvement is not
 an RX 6800 XT test result.
 
 ## Earlier records

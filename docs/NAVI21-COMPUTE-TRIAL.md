@@ -375,9 +375,13 @@ PY
 Then test OpenCL compilation and readback and run Geekbench 7 **OpenCL** on
 the target card. Report all workloads, failures, the active snapshot and
 the previous snapshot separately from the Metal result. If the system still
-boots but regresses, verify the newest HAO patch record before using
-`sudo "$py" -I "$hao/tools/hao/hao" patch --revert --live --i-have-a-backup`;
-if it cannot boot, select the preserved working snapshot from recovery.
+boots but regresses, follow the
+[rollback procedure](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/SNAPSHOT-ROLLBACK.md)
+with the exact newest patch ID and its state directory. HAO may create a new
+snapshot of the restored volume rather than select the earlier XID; verify
+the restored baseline hashes after boot. Do not combine `--revert` with
+`--dry-run` in the inspected CLI. If it cannot boot, use the tested
+maintenance/recovery path and the recorded working snapshot.
 
 Radeon VII is a separate X5000/GFX9 implementation with its own
 [MPSGraph source and physical result](https://github.com/kgp-macPro/HAO-X299/blob/main/tools/mpsgraph-heap/README.md).
