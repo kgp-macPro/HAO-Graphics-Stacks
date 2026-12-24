@@ -1,5 +1,6 @@
 {
-  "status": "offline source candidate only; RX 6900 XT hardware ring-sync test pending",
+  "status": "twice-matched offline source candidate; subsequent RX 6900 XT hardware boot and compute report recorded separately",
+  "subsequent_physical_report": "navi21-rx6900xt-ringsync-physical-26b131.json",
   "target": {
     "gpu": "AMD Radeon RX 6900 XT",
     "reported_pci_id": "1002:73bf",

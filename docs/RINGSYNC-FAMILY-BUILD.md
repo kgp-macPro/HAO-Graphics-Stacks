@@ -14,7 +14,9 @@ MPSGraph variant is different from the shared family candidate; he now
 [reports booting it](../evidence/navi21-z790-ringsync-physical-26b131.json)
 with HDR active, Geekbench 7 Metal `132,877` and flicker still present.
 The RX 6900 XT exact-input variant has a separate [offline 12/12 build](../evidence/navi21-rx6900xt-ringsync-offline-26b131.json)
-on its already tested 11-file MPSGraph base; its ring-sync hardware test is open.
+on its already tested 11-file MPSGraph base. Galisrule subsequently
+[reported a physical boot and passing compute tests](../evidence/navi21-rx6900xt-ringsync-physical-26b131.json),
+but no flicker improvement; this does not qualify the generic ten-file carrier.
 
 The upstream dual-surface tracking was published by
 [proshkin2019 in the Liberator Community Kit](https://github.com/nullmoth/liberator/issues/88#issuecomment-7957288840).

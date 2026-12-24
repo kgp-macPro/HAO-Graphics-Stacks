@@ -19,18 +19,22 @@ later, driver-specific experiment and has a different result on each card.
 | Ice Lake Iris Plus G4/G7, `8086:8a5a/8a5c/8a51/8a52/8a53` | [family guide](intel/ICE-LAKE.md), [role](OFFLINE-EXTENSIONS-ROLES.md) | independently rebuilt | RenderBox carrier built twice; 5 / 4 files | this package unbooted |
 | Polaris RX 560/570/580, `1002:67df/67ef/67ff/67e3` | [five-bundle role guide](AMD-LEGACY-HAO-ROLE.md) | guarded source built twice | RenderBox carrier built twice; 5 / 4 files | unbooted |
 | Vega 10 RX Vega 56/64, `1002:687f` | [five-bundle role guide](AMD-LEGACY-HAO-ROLE.md) | source and guard staged | Metal-bundle carrier built twice; 3 files | unbooted |
-| Shared Navi 21 RX 6800/6800 XT/6900 XT/6950 XT, `1002:73bf/73af/73a5` | [role](OFFLINE-EXTENSIONS-ROLES.md), [PCI audit](AMD-KERNEL-PCI-BINDING.md) | source and guard staged | ten-file shared carrier built twice; separate [RX 6900 XT 11-file-input carrier](../evidence/navi21-rx6900xt-ringsync-offline-26b131.json) built twice with 12/12 signature checks | RX 6800 XT has a reported exact-input ring-sync boot; RX 6900 XT has separate MPSGraph and OpenCL compute results but no ring-sync boot yet |
+| Shared Navi 21 RX 6800/6800 XT/6900 XT/6950 XT, `1002:73bf/73af/73a5` | [role](OFFLINE-EXTENSIONS-ROLES.md), [PCI audit](AMD-KERNEL-PCI-BINDING.md) | source and guard staged | ten-file shared carrier built twice; separate [RX 6900 XT 11-file-input carrier](../evidence/navi21-rx6900xt-ringsync-offline-26b131.json) built twice with 12/12 signature checks | RX 6800 XT and [RX 6900 XT](../evidence/navi21-rx6900xt-ringsync-physical-26b131.json) have separate exact-input ring-sync boot reports; RX 6900 XT passed compute tests but reported no flicker improvement; generic carrier unbooted |
 | Navi 23 RX 6600/6600 XT, `1002:73ff` | [role](OFFLINE-EXTENSIONS-ROLES.md) | source and guard staged | Metal-bundle carrier built twice; 3 files | unbooted |
 
-The two **physical branches** remain distinct: the X299 Radeon VII
+The three **physical branches** remain distinct: the X299 Radeon VII
 `1002:66af` [ring-sync snapshot](AMD-RINGSYNC-TRIAL.md#radeon-vii-physical-result-december-23)
 shows a strong but incomplete flicker improvement; dogansan's Z790 RX 6800 XT
 `1002:73bf` has the [exact 11-file MPSGraph result](NAVI21-COMPUTE-TRIAL.md)
 and now a [contributor-reported ring-sync boot](../evidence/navi21-z790-ringsync-physical-26b131.json)
 with HDR active, Geekbench 7 Metal `132,877` and flicker still present. The
 flicker change relative to his previous snapshot and installed 12/12 hashes
-remain unreported. Neither result qualifies the shared Navi 21 role or another
-card. The X299's stable scoped RenderBox files are unchanged by ring-sync.
+remain unreported. Galisrule's separate Z370 RX 6900 XT `1002:73bf`
+[ring-sync snapshot](../evidence/navi21-rx6900xt-ringsync-physical-26b131.json)
+booted with 12/12 installed files and passing Metal/OpenCL compute; he
+reports no visual improvement and possible slight worsening. None of these
+results qualifies the generic shared Navi 21 carrier or another card. The
+X299's stable scoped RenderBox files are unchanged by ring-sync.
 
 The family map in [`intel_gpu_families.json`](../tools/intel_gpu_families.json)
 excludes HD 510, HD 610, UHD 610 and Ice Lake G1/GT1. UHD 770 and Core Ultra

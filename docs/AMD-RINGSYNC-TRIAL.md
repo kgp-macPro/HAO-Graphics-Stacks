@@ -7,7 +7,13 @@ display flicker still occurs. Whether flicker improved is not yet known. See
 the separate [Radeon VII postboot record](../evidence/radeonvii-ringsync-physical-20261223.json)
 and [RX 6800 XT report](../evidence/navi21-z790-ringsync-physical-26b131.json).
 The [RX 6900 XT variant](../evidence/navi21-rx6900xt-ringsync-offline-26b131.json)
-is built and checked offline, with its hardware result still open. Both
+was built and checked offline. Galisrule subsequently [reported its physical
+boot and compute result](../evidence/navi21-rx6900xt-ringsync-physical-26b131.json):
+Metal and OpenCL tests passed, while flicker was not better by his impression
+and may be slightly worse. Hook registration and a controlled visual A/B
+remain open. His installed RenderBox profile and file hashes have not been
+reported, so the trial does not establish that the corrected scoped RenderBox
+preceded ring-sync on his machine. Both
 Navi 21 targets use Golden Gate `26B131`, reported `1002:73bf`, with
 the exact [physically tested 11-file shared Navi 21 MPSGraph bundle](NAVI21-COMPUTE-TRIAL.md).
 The Radeon VII target is the owner's Golden Gate `26B131` X299,
@@ -122,8 +128,8 @@ For galisrule's RX 6900 XT, **use this block, not the RX 6800 XT block**.
 The OpenCL overlay lives outside this bundle and remains installed. The
 builder does not infer a GPU model from the PCI ID: both cards report
 `1002:73bf`, and the active hook selects `WindowServer`'s GFX10 classes.
-This is an **offline-built, unbooted RX 6900 XT ring-sync trial**, not a
-physical fix claim. The output directory must be new:
+This source route later produced a physically booted RX 6900 XT trial, **not
+a confirmed flicker fix**. The output directory must be new:
 
 ```sh
 gfx="$HOME/HAO-Graphics-Stacks"
@@ -200,7 +206,7 @@ give different output bytes and must be investigated before a physical test.
 | Target | Overlay manifest SHA-256 | New helper SHA-256 | New driver SHA-256 |
 | --- | --- | --- | --- |
 | RX 6800 XT | `72e9e9bbedbdbecc16080951244e861ccc359ab18078573bedd5e33bf0af3019` | `418ed36a3bc4d6e41064d048d0d6256dc103842efbaa334eac341c78f8e702cf` | `16b559cbd9e35ef1df44895828987ace842c691d7e9f9fc19ff0a39ea0529fdd` |
-| RX 6900 XT (offline only) | `69cdc3e48b8f34e8b249e5611e49d9bb71072d2abca65e49598653717486f4a2` | `418ed36a3bc4d6e41064d048d0d6256dc103842efbaa334eac341c78f8e702cf` | `16b559cbd9e35ef1df44895828987ace842c691d7e9f9fc19ff0a39ea0529fdd` |
+| RX 6900 XT (subsequently booted) | `69cdc3e48b8f34e8b249e5611e49d9bb71072d2abca65e49598653717486f4a2` | `418ed36a3bc4d6e41064d048d0d6256dc103842efbaa334eac341c78f8e702cf` | `16b559cbd9e35ef1df44895828987ace842c691d7e9f9fc19ff0a39ea0529fdd` |
 | Radeon VII | `51048d1e5965174f33fd51905ebe5b29b183844f1c59cab427dda73cc240f54f` | `cf8a7749d65289b0ad186bcb1d39000d80c7904f8d759e67d3af2b1d1e4c3b0e` | `34374c2b031e48c3a27c6084678df10dfabb48d3b90c7fe4d82fccd087e9ab29` |
 
 ## Snapshot trial on a dedicated test installation
@@ -214,8 +220,9 @@ boot snapshot. This combination has been exercised with `--root` on disposable
 trees and as a read-only `--live --dry-run` on the X299. The owner's production
 X299 booted the Radeon VII variant as recorded below; dogansan now reports
 booting the RX 6800 XT variant on Z790. His forum report does not include the
-HAO apply log or installed 12/12 hash check. The RX 6900 XT variant has only
-the offline build, disposable-root apply and 12/12 signature checks so far.
+HAO apply log or installed 12/12 hash check. The RX 6900 XT variant also has
+the [reported physical snapshot](../evidence/navi21-rx6900xt-ringsync-physical-26b131.json):
+three writes, a booted XID and installed 12/12 strict signature check.
 This mode does not link a BootKC. The builders do not edit SIP, AMFI,
 OpenCore security settings or any boot policy. Do not apply this mode to a
 kernel `.kext` by analogy.
@@ -279,6 +286,10 @@ overwrite the known-good RenderBox snapshot.
 
 1. Report the exact GPU, effective PCI ID, OS build, active snapshot XID,
    installed 12/12 file check, RenderBox file hashes and `codesign` result.
+   Confirm runtime hook registration separately from installation with
+   `log show --last 2h --style compact --predicate 'process == "WindowServer" AND eventMessage CONTAINS[c] "hao-ringsync"'`.
+   Report either the `hooks installed` line or the `trial inactive` line;
+   installed helper bytes alone do not prove that the hooks ran.
 2. With **Reduce Transparency off**, capture the prior flicker and repeat
    the same actions after reboot. On RX 6800 XT, exercise Dock hover,
    Control Center, Terminal hover and Finder; on Radeon VII, repeatedly
@@ -291,6 +302,24 @@ overwrite the known-good RenderBox snapshot.
    Metal and the existing OpenCL probes; report the 11 workload outcomes
    on RX 6800 XT. Record crashes, GPU resets, WindowServer errors and
    responsiveness across several reboots and an extended uptime run.
+
+## RX 6900 XT physical result reported by galisrule
+
+Galisrule reports that the exact-input RX 6900 XT overlay booted in XID
+`208362` after HAO patch `hao-20261223-181829`. The installed bundle passed
+12/12 and strict signature checks. Metal, MPSGraph and OpenCL readback passed;
+Geekbench 7.1.0 Metal completed all 11 workloads at `135,923` and OpenCL at
+`120,762`. The preceding combined compute snapshot XID `203970` scored
+`136,904` Metal and `121,447` OpenCL. One run at each stage does not establish
+a performance trend. The OpenCL HAO dry run reported all 24 paths already
+current after the ring-sync boot; a separate direct 24/24 hash comparison was
+not reported. See the [complete contributor report and limits](../evidence/navi21-rx6900xt-ringsync-physical-26b131.json).
+
+With Reduce Transparency off, the tester reports **no flicker improvement**
+and possibly slightly worse flicker. His handheld clips were not a controlled
+same-trigger, same-camera comparison. HDR status and the `hao-ringsync`
+WindowServer hook installation log remain open. This is a **physical boot and
+compute pass**, not a visual correction. XID `203970` remains his fallback.
 
 ## RX 6800 XT physical boot reported by dogansan
 

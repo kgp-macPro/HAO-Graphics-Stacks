@@ -1,0 +1,64 @@
+{
+  "status": "contributor-reported RX 6900 XT ring-sync boot and compute pass; no flicker improvement reported",
+  "source": "galisrule private test report relayed by KGP; the reported .gb7 files and videos were not independently inspected",
+  "hardware": {
+    "gpu": "AMD Radeon RX 6900 XT",
+    "reported_pci_id": "1002:73bf",
+    "cpu": "Intel Core i9-9900K",
+    "board": "Gigabyte Z370 AORUS Ultra Gaming WiFi",
+    "os_build": "26B131",
+    "profile": "iMac20,2 through HAO Patcher generic profile"
+  },
+  "input": {
+    "metal_snapshot_xid": 201357,
+    "combined_metal_opencl_snapshot_xid": 203970,
+    "earlier_fallback_xid": 124043,
+    "builder": "tools/stage_rx6800xt_ringsync_trial.py --model rx6900xt",
+    "offline_reference": "navi21-rx6900xt-ringsync-offline-26b131.json",
+    "input_bundle": "11/11 signed MPSGraph files matched",
+    "output_bundle": "12/12 signed ring-sync files matched before apply",
+    "overlay_manifest_sha256": "69cdc3e48b8f34e8b249e5611e49d9bb71072d2abca65e49598653717486f4a2"
+  },
+  "apply": {
+    "dry_run": "3 to write, 0 already current; new ring-sync helper, X6000 Metal driver and CodeResources only",
+    "patch_id": "hao-20261223-181829",
+    "snapshot_uuid": "CA55D204-F5FB-414D-9AD5-436FDE2B681E",
+    "booted_xid": 208362,
+    "written": 3,
+    "helper_sha256": "418ed36a3bc4d6e41064d048d0d6256dc103842efbaa334eac341c78f8e702cf",
+    "driver_before_sha256": "9f791003efaeacac97f621f43d151f062f25493f659e225ac7f930d34695a64b",
+    "driver_after_sha256": "16b559cbd9e35ef1df44895828987ace842c691d7e9f9fc19ff0a39ea0529fdd",
+    "code_resources_before_sha256": "5f5bb684ec84e86c44ab58952a79ddd6fe356f974479674e62cddaf34b10b2f3",
+    "code_resources_after_sha256": "f7adde11301fec772cb763536e8f482d024678489b5e49c07ef72df2202e10b9",
+    "backup_warning": "No additional named pre-write snapshot could be created; previously booted XIDs 203970, 201357 and 124043 remained available according to the tester."
+  },
+  "postboot": {
+    "active_xid": 208362,
+    "metal_bundle": "check_ringsync_bundle.py --which output passed 12/12 and strict signature verification",
+    "opencl_overlay": "HAO live dry run reported 0 to write and 24 already current; separate direct post-ring-sync 24/24 hash check not reported",
+    "metal_readback": "1024-word MetalTest passed",
+    "mpsgraph": "MPS and MPSGraph matrix-multiply readback passed",
+    "opencl_readback": "1024-word OpenCLTest passed",
+    "geekbench_version": "7.1.0",
+    "metal_score": 135923,
+    "metal_workloads": "11/11 valid",
+    "opencl_score": 120762,
+    "opencl_workloads": "11/11 valid",
+    "boot_black_screen": "About the same length as before, not timed"
+  },
+  "visual_report": {
+    "reduce_transparency": "off for the comparison",
+    "same_triggers": true,
+    "tester_impression": "Flicker was not better and possibly slightly worse; individual triggers not yet rated",
+    "clips": "Handheld baseline on XID 203970 and post-ring-sync clips exist. A steady post-trial Control Center clip lacked a stripe seen in the baseline, but the open/close transition and camera position were not matched; no visual improvement is claimed.",
+    "hdr_status": "not checked"
+  },
+  "limits": [
+    "The physical boot and compute results apply to the exact RX 6900 XT 1002:73bf installation and 11-file MPSGraph input, not every Navi 21 card or the generic ten-file family overlay.",
+    "The WindowServer hao-ringsync hook installation log has not yet been supplied; installed helper bytes alone do not prove active hook registration.",
+    "The installed RenderBox files and helper profile were not reported. This record does not establish that the corrected scoped RenderBox was present before the ring-sync trial; its visual result cannot be compared directly with the Radeon VII scoped-RenderBox-plus-ring-sync sequence.",
+    "The visual A/B was not controlled enough to quantify a change, while the tester's direct impression was no improvement or slight worsening.",
+    "Single Geekbench runs before and after do not establish a performance trend. No long-uptime qualification of the new snapshot is reported.",
+    "HDR activation and a separate direct 24/24 OpenCL installed-hash check after ring-sync remain open."
+  ]
+}

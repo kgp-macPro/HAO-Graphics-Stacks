@@ -144,7 +144,9 @@ The tester subsequently reported a Geekbench 7.1.0 Metal rerun on this
 versus `138,665` on the earlier MPSGraph-only snapshot. This verifies
 completion after OpenCL, not a performance trend. Flicker was reported about
 the same across compute snapshots without a controlled same-trigger comparison;
-ring-sync was not applied. The PDF also records that OpenCore DeviceProperties
+ring-sync was not applied **in this compute snapshot**. Galisrule later
+[booted a separate exact-input ring-sync snapshot](../evidence/navi21-rx6900xt-ringsync-physical-26b131.json)
+without a reported flicker improvement. The PDF also records that OpenCore DeviceProperties
 had no GPU or audio-function ID override, while other spoof routes were not
 checked. The OpenCL result is a post-install compute test, not a fresh Z370
 image or scoped RenderBox test.

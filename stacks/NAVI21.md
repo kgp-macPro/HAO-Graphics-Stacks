@@ -52,7 +52,11 @@ Ring-sync remains separate; desktop flicker was reported about the same
 without a controlled same-trigger comparison. A matching
 [RX 6900 XT ring-sync overlay](../evidence/navi21-rx6900xt-ringsync-offline-26b131.json)
 has since passed two independent offline builds, a three-file disposable-root
-patch and 12/12 signature checks; it has not yet been boot-tested on his card.
+patch and 12/12 signature checks. Galisrule then [booted the exact overlay](../evidence/navi21-rx6900xt-ringsync-physical-26b131.json)
+in XID `208362`, verified installed 12/12 files and passed Metal/OpenCL
+readback and Geekbench 7.1.0 Metal/OpenCL. He reports no flicker improvement
+and possibly slightly worse flicker; a controlled A/B and runtime hook log
+remain open.
 The other Navi 21 IDs remain untested; dogansan's Dock, Control Center,
 Terminal and Finder rendering artifacts also remain.
 An [offline-built scoped ring-sync trial](../docs/AMD-RINGSYNC-TRIAL.md)

@@ -39,10 +39,16 @@ data out of reports.
 | --- | --- | --- | --- |
 | X299 Radeon VII | [X299 image recipe](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/BUILD.md) and its later physical snapshots | Exact signed X5000 MPSGraph base and corrected scoped RenderBox | [Radeon VII ring-sync](AMD-RINGSYNC-TRIAL.md); physical improvement reported, full flicker correction not claimed |
 | dogansan Z790 RX 6800 XT `73bf` | [Z790 image and EFI](../ports/z790-navi21/BUILD.md), then its reported post-boot chain | Exact physically tested **11-file** shared MPSGraph bundle and scoped `rx6800xt` RenderBox | [RX 6800 XT exact-input ring-sync](AMD-RINGSYNC-TRIAL.md) boot reported; HDR active and Geekbench 7 Metal `132,877`, flicker still present; visual improvement and 12/12 installed hashes not yet reported |
-| galisrule RX 6900 XT `73bf` | Already booted Z370 installation with the pinned ten-file X6000 input; [11-file MPSGraph snapshot](../evidence/navi21-rx6900xt-mpsgraph-physical-20261223.json) and [separate 24-file OpenCL snapshot](../evidence/navi21-rx6900xt-opencl-physical-20261223.json) physically reported | Metal and MPSGraph readback passed, Geekbench 7.1.0 Metal `138,665` on the Metal-only snapshot and `136,904` on the combined snapshot; OpenCL readback passed, Geekbench 7.1.0 OpenCL `121,447`. These are post-install compute results, not a fresh image/EFI qualification. | Use the combined-snapshot Metal rerun as baseline. The [exact 11-file-input RX 6900 XT ring-sync trial](AMD-RINGSYNC-TRIAL.md#build-on-an-intel-mac) passed offline checks but needs its own snapshot boot and flicker A/B. Do not replace the 11-file MPSGraph input with a ten-file family overlay. |
+| galisrule RX 6900 XT `73bf` | Already booted Z370 installation with the pinned ten-file X6000 input; [11-file MPSGraph snapshot](../evidence/navi21-rx6900xt-mpsgraph-physical-20261223.json), [24-file OpenCL snapshot](../evidence/navi21-rx6900xt-opencl-physical-20261223.json) and [exact-input ring-sync snapshot](../evidence/navi21-rx6900xt-ringsync-physical-26b131.json) physically reported | Metal and MPSGraph readback passed; Geekbench 7.1.0 Metal `138,665` on Metal-only XID `201357`, `136,904` on combined XID `203970` and `135,923` on ring-sync XID `208362`. OpenCL readback passed; Geekbench OpenCL `121,447` before and `120,762` after ring-sync. These are post-install results, not a fresh image/EFI qualification. | The ring-sync snapshot booted and passed compute but the tester reports no flicker improvement and possible slight worsening. Runtime hook log, HDR status and controlled visual A/B remain open. Do not replace the 11-file MPSGraph input with a ten-file family overlay. |
 | litemint09 HD 630 / HD 5500 | [Kaby](intel/KABY-COFFEE-COMET.md) / [Broadwell](intel/BROADWELL.md) | Target-specific GPU role, linked BootKC, EFI, accelerated desktop and scoped RenderBox | Four-file [family RenderBox ring-sync update](RINGSYNC-FAMILY-BUILD.md) only after exact input/signature checks; the reported HD 5500 generic software boot does not meet this gate |
 | mnfesq UHD 630 | [Kaby/Coffee/Comet](intel/KABY-COFFEE-COMET.md), selected by effective ID and CPU generation | Same target GPU-role, BootKC, acceleration and scoped RenderBox checks | Same four-file `kaby` ring-sync update if its exact input check passes |
 | Other built AMD/Intel families | [Family matrix](STACK-PARITY-26B131.md) | Matching source build, HAO role, target EFI/BootKC and physical acceleration | Card-specific scoped RenderBox and optional ring-sync only after the base works |
+
+For galisrule, the installed RenderBox profile and file hashes have not yet
+been reported. His ring-sync boot and compute result is valid at that scope,
+but it does not establish a corrected scoped RenderBox baseline. Inventory
+that framework before proposing another snapshot or comparing its flicker
+result directly with the Radeon VII sequence.
 
 ## A fresh HAO image
 
@@ -129,7 +135,9 @@ branch is a different base, even at effective `1002:73bf`.
 Only the Radeon VII ring-sync snapshot has a physical **improvement** report.
 The RX 6800 XT exact-input candidate has a separate [contributor-reported
 physical boot](../evidence/navi21-z790-ringsync-physical-26b131.json), but no
-reported flicker improvement. All ten generic AMD/Intel family ring-sync
+reported flicker improvement. The RX 6900 XT exact-input candidate also
+[booted](../evidence/navi21-rx6900xt-ringsync-physical-26b131.json), but its
+tester reports no flicker improvement and possible slight worsening. All ten generic AMD/Intel family ring-sync
 outputs remain unbooted on their target GPUs. The family build
 records demonstrate offline repeatability and expected HAO file scope,
 not a completed target BootKC, board EFI, acceleration or flicker fix.
