@@ -13,6 +13,13 @@
     "snapshot_xid": 972053,
     "snapshot_uuid": "469AB6D9-6AD9-4D10-AB55-1AF42C8D56B9"
   },
+  "monitor": {
+    "manufacturer": "LG",
+    "model": "34WK95U-W",
+    "model_confirmation": "Exact retail model provided by the owner",
+    "macos_display_name": "LG HDR 5K",
+    "connection": "DisplayPort"
+  },
   "change": {
     "scope": "EFI only",
     "path": "EFI/OC/config.plist",
