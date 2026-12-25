@@ -4,15 +4,18 @@
 described here, use the [current full-sync build and native snapshot guide](../docs/CHRISTMAS-METAL-SYNC.md)
 for the complete WindowServer queue, SDR/HDR ring, commit-time Managed sync
 and completed-wait candidate. All 13 outputs were independently rebuilt.
-Radeon VII has the verified installed-output result; dogansan now
-[reports a flicker-free SDR hardware test on Z790/RX 6800 XT](../docs/DECEMBER-24-RX6800XT-SDR.md)
-(XID `62987`, Metal `133,000`, Reduce Transparency off). HDR cursor
-artifacts remain open. All 12 supplied installed hashes and the manifest
-match the published output; native/signature/fallback checks and active
-WindowServer synchronization are supplied tester output. The other
-eleven outputs await their own hardware tests.
+Radeon VII has the verified installed-output result. Dogansan reports
+[flicker-free SDR on Z790/RX 6800 XT](../docs/DECEMBER-24-RX6800XT-SDR.md), with supplied 12/12 hashes
+matching the reference; HDR cursor artifacts remain open. Galisrule reports
+[flicker-free SDR on Z370/RX 6900 XT](../docs/RX6900XT-FULL-SYNC-RESULT.md), with Metal/OpenCL passed,
+HDR untested and desktop sluggishness still open. His native/signature and
+12/12 output checks are supplied tester output; the manifest/helper hashes
+match, while a complete new installed Metal hash list remains pending.
+The other ten outputs await their own full-sync hardware tests.
 
 **New independent SDR hardware report — December 24:** [dogansan reports a flicker-free SDR desktop on Z790/Gigabyte RX 6800 XT](../docs/DECEMBER-24-RX6800XT-SDR.md), Golden Gate `26B131`, XID **62987**, with **Reduce Transparency off** and Geekbench 7 Metal **133,000**. **HDR remains open:** dynamic black boxes move with the cursor. All **12/12 supplied installed hashes** and the overlay manifest now match our published reference, including the retained MPSGraph helper. Native snapshot/fallback verification, strict-signature output and the active WindowServer synchronization line have been supplied by the tester. The benchmark file, fresh OpenCL/RenderBox hash lists and longer-uptime checks remain separate evidence.
+
+**RX 6900 XT / Z370 full-sync result:** [galisrule reports flicker-free SDR](../docs/RX6900XT-FULL-SYNC-RESULT.md), Golden Gate `26B131`, XID **280278**, with **Reduce Transparency and Increase Contrast both off**. Geekbench 7.1.0 **Metal 138,539** and **OpenCL 119,209** each completed **11/11 valid workloads**; Metal render/compute, private-heap, MPSGraph and OpenCL readbacks passed. The tester reports **12/12 Metal files**, strict signatures and native/fallback verification, with the **24/24 OpenCL set and existing scoped RenderBox retained**. **HDR is untested; reported desktop sluggishness and startup display delay remain open.** The supplied manifest/helper hashes match our reference; the complete new installed Metal hash list and original benchmark files have not been supplied.
 
 **Earlier ring-only and first-desktop history:**
 
@@ -49,7 +52,10 @@ For the proposed RX 6800 XT / Z790 physical collaboration, see the
 **Current status: contributor-tested RX 6800 XT/Z790 full-sync SDR success
 on XID 62987. Supplied 12/12 installed hashes and manifest match, with
 native/fallback, strict-signature and active synchronization output. HDR
-cursor artifacts and long-uptime tests remain open.** The following compute/ring-only records are historical.
+cursor artifacts and long-uptime tests remain open. Galisrule's separate
+[RX 6900 XT full-sync SDR result](../docs/RX6900XT-FULL-SYNC-RESULT.md) passes
+Metal/OpenCL, with HDR untested and sluggishness open.** The following
+compute/ring-only records are historical.
 Dogansan's [later OpenCL and MPSGraph source PR](../opencl-mpsgraph/README.md)
 supplies sanitized code and manifests. The [shared Navi 21 compute work](../docs/NAVI21-COMPUTE-TRIAL.md)
 adds a PCI-guarded MPSGraph source for effective `73bf`, `73af`

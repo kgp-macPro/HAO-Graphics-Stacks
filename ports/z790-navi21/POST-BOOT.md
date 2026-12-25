@@ -4,13 +4,14 @@
 described here, use the [current full-sync build and native snapshot guide](../../docs/CHRISTMAS-METAL-SYNC.md)
 for the complete WindowServer queue, SDR/HDR ring, commit-time Managed sync
 and completed-wait candidate. All 13 outputs were independently rebuilt.
-Radeon VII has the verified installed-output result; dogansan now
-[reports a flicker-free SDR hardware test on Z790/RX 6800 XT](../../docs/DECEMBER-24-RX6800XT-SDR.md)
-(XID `62987`, Metal `133,000`, Reduce Transparency off). HDR cursor
-artifacts remain open. All 12 supplied installed hashes and the manifest
-match the published output; native/signature/fallback checks and active
-WindowServer synchronization are supplied tester output. The other
-eleven outputs await their own hardware tests.
+Radeon VII has the verified installed-output result. Dogansan reports
+[flicker-free SDR on Z790/RX 6800 XT](../../docs/DECEMBER-24-RX6800XT-SDR.md), with supplied 12/12 hashes
+matching the reference; HDR cursor artifacts remain open. Galisrule reports
+[flicker-free SDR on Z370/RX 6900 XT](../../docs/RX6900XT-FULL-SYNC-RESULT.md), with Metal/OpenCL passed,
+HDR untested and desktop sluggishness still open. His native/signature and
+12/12 output checks are supplied tester output; the manifest/helper hashes
+match, while a complete new installed Metal hash list remains pending.
+The other ten outputs await their own full-sync hardware tests.
 
 ## December 24: current full-sync SDR result
 

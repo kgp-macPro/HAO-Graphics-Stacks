@@ -1,5 +1,9 @@
 # Optional shared Navi 21 OpenCL and MPSGraph trial
 
+**RX 6900 XT / Z370 full-sync result:** [galisrule reports flicker-free SDR](RX6900XT-FULL-SYNC-RESULT.md), Golden Gate `26B131`, XID **280278**, with **Reduce Transparency and Increase Contrast both off**. Geekbench 7.1.0 **Metal 138,539** and **OpenCL 119,209** each completed **11/11 valid workloads**; Metal render/compute, private-heap, MPSGraph and OpenCL readbacks passed. The tester reports **12/12 Metal files**, strict signatures and native/fallback verification, with the **24/24 OpenCL set and existing scoped RenderBox retained**. **HDR is untested; reported desktop sluggishness and startup display delay remain open.** The supplied manifest/helper hashes match our reference; the complete new installed Metal hash list and original benchmark files have not been supplied.
+
+The compute-only and ring-only results below are earlier checkpoints. Use the linked full-sync report for the current RX 6900 XT visual result and open issues.
+
 **Status: complete source candidate; MPSGraph physically tested on one RX 6800 XT and one RX 6900 XT.** This candidate derives from
 [dogansan's RX 6800 XT PR #1](https://github.com/kgp-macPro/HAO-Graphics-Stacks/pull/1).
 The original RX 6800 XT physical patch is documented by its exact input,

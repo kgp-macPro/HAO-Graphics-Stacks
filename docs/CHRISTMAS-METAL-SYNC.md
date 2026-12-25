@@ -18,6 +18,8 @@ and a focused Apps comparison, not an exhaustive 60-fps flicker measurement.
 
 **New independent SDR hardware report — December 24:** [dogansan reports a flicker-free SDR desktop on Z790/Gigabyte RX 6800 XT](DECEMBER-24-RX6800XT-SDR.md), Golden Gate `26B131`, XID **62987**, with **Reduce Transparency off** and Geekbench 7 Metal **133,000**. **HDR remains open:** dynamic black boxes move with the cursor. All **12/12 supplied installed hashes** and the overlay manifest now match our published reference, including the retained MPSGraph helper. Native snapshot/fallback verification, strict-signature output and the active WindowServer synchronization line have been supplied by the tester. The benchmark file, fresh OpenCL/RenderBox hash lists and longer-uptime checks remain separate evidence.
 
+**RX 6900 XT / Z370 full-sync result:** [galisrule reports flicker-free SDR](RX6900XT-FULL-SYNC-RESULT.md), Golden Gate `26B131`, XID **280278**, with **Reduce Transparency and Increase Contrast both off**. Geekbench 7.1.0 **Metal 138,539** and **OpenCL 119,209** each completed **11/11 valid workloads**; Metal render/compute, private-heap, MPSGraph and OpenCL readbacks passed. The tester reports **12/12 Metal files**, strict signatures and native/fallback verification, with the **24/24 OpenCL set and existing scoped RenderBox retained**. **HDR is untested; reported desktop sluggishness and startup display delay remain open.** The supplied manifest/helper hashes match our reference; the complete new installed Metal hash list and original benchmark files have not been supplied.
+
 ## What changed and who developed it
 
 The breakthrough came with our HAO adaptation of
@@ -56,14 +58,18 @@ without an M1. Complete hashes, modes, symlinks, strict signatures and overlay
 scope matched. All ten family role-to-final build routes were also exercised
 and reproduced those same outputs. [Offline HAO scope checks](../evidence/christmas-metal-sync-offline-scope-26b131.json)
 account for every manifest path; they are not active-System or boot results.
-**Radeon VII and dogansan's RX 6800 XT/Z790 have separate full-sync
-hardware results.** Dogansan's follow-up supplies **12/12 installed hashes
+**Radeon VII, dogansan's RX 6800 XT/Z790 and galisrule's RX 6900 XT/Z370
+have separate full-sync hardware results.** Dogansan's follow-up supplies **12/12 installed hashes
 and the overlay manifest matching the published `rx6800xt-mpsgraph` output**.
 He also supplied native snapshot/fallback verification, strict-signature
 and active WindowServer synchronization output. HDR artifacts remain open;
 benchmark files, fresh OpenCL/RenderBox hash lists and sustained stability
 are separate evidence, not implied by this hash comparison.
-The other eleven outputs, including `navi21-shared` and `rx6900xt-mpsgraph`,
+Galisrule's [RX 6900 XT result](RX6900XT-FULL-SYNC-RESULT.md) adds SDR success,
+Metal/OpenCL readbacks and completed benchmarks; HDR is untested and reported
+sluggishness remains open. His 12/12/native/signature checks are supplied
+output; the manifest/helper hashes match, with a complete new installed
+Metal hash list pending. The other ten outputs, including `navi21-shared`,
 await their own full-sync hardware tests. Older compute/ring-only results
 do not qualify those new outputs. [All output locks](../evidence/christmas-metal-sync-offline-26b131.json).
 
@@ -81,7 +87,7 @@ do not qualify those new outputs. [All output locks](../evidence/christmas-metal
 | `navi23-73ff` | Navi 23 73ff | Metal bundle | 3 | Not yet tested |
 | `radeonvii` | Radeon VII (MPSGraph) | Metal bundle | 3 | Radeon VII XID 972053, 12/12 |
 | `rx6800xt-mpsgraph` | RX 6800 XT (dogansan MPSGraph) | Metal bundle | 3 | [Reported SDR flicker-free](DECEMBER-24-RX6800XT-SDR.md), XID 62987, Metal 133,000; supplied 12/12 hashes and manifest match, native/signature/activation checks supplied; HDR artifacts open |
-| `rx6900xt-mpsgraph` | RX 6900 XT (galisrule MPSGraph) | Metal bundle | 3 | Not yet tested |
+| `rx6900xt-mpsgraph` | RX 6900 XT (galisrule MPSGraph) | Metal bundle | 3 | [Reported SDR flicker-free](RX6900XT-FULL-SYNC-RESULT.md), XID 280278; Metal 138,539 / OpenCL 119,209, 11/11 each; 12/12/native/signature checks reported, manifest/helper hashes match; HDR untested, sluggishness open |
 
 ### Expected final overlay hashes
 

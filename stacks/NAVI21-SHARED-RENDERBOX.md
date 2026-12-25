@@ -4,20 +4,26 @@
 described here, use the [current full-sync build and native snapshot guide](../docs/CHRISTMAS-METAL-SYNC.md)
 for the complete WindowServer queue, SDR/HDR ring, commit-time Managed sync
 and completed-wait candidate. All 13 outputs were independently rebuilt.
-Radeon VII has the verified installed-output result; dogansan now
-[reports a flicker-free SDR hardware test on Z790/RX 6800 XT](../docs/DECEMBER-24-RX6800XT-SDR.md)
-(XID `62987`, Metal `133,000`, Reduce Transparency off). HDR cursor
-artifacts remain open. All 12 supplied installed hashes and the manifest
-match the published output; native/signature/fallback checks and active
-WindowServer synchronization are supplied tester output. The other
-eleven outputs await their own hardware tests.
+Radeon VII has the verified installed-output result. Dogansan reports
+[flicker-free SDR on Z790/RX 6800 XT](../docs/DECEMBER-24-RX6800XT-SDR.md), with supplied 12/12 hashes
+matching the reference; HDR cursor artifacts remain open. Galisrule reports
+[flicker-free SDR on Z370/RX 6900 XT](../docs/RX6900XT-FULL-SYNC-RESULT.md), with Metal/OpenCL passed,
+HDR untested and desktop sluggishness still open. His native/signature and
+12/12 output checks are supplied tester output; the manifest/helper hashes
+match, while a complete new installed Metal hash list remains pending.
+The other ten outputs await their own full-sync hardware tests.
 
-**Status: source candidate, not physically tested.** This is an additional
+**Status: retained shared/status source profile physically reported on RX 6900 XT;
+current four-file rebuild and other IDs not physically qualified.** This is an additional
 `26B131` RenderBox path for RX 6800, RX 6800 XT, RX 6900 XT and RX 6950 XT.
 The current `status` source stages the [corrected scoped host policy and
 three-file post-install route](../docs/SCOPED-RENDERBOX-TRIAL.md). The
 separate exact-name `rx6800xt` profile has a [physical Z790 boot report](../evidence/navi21-z790-scoped-renderbox-physical-20261221.json),
-but this shared PCI-gated source variant has not been physically tested.
+and galisrule now [reports the retained shared/status source profile on his
+RX 6900 XT](../docs/RX6900XT-FULL-SYNC-RESULT.md). He supplied its installed
+hashes; a newer four-file rebuild differed in three generated files and was not
+applied. No exact new-binary install result or physical `73af`/`73a5` result
+is claimed.
 It does not replace the [physically reported RX 6800 XT route](../ports/z790-navi21/RENDERBOX-TRIAL.md)
 or provide an EFI or installable Apple binary. The separate
 [Navi 21 driver route](NAVI21.md) already includes the `73bf` donor binding
@@ -42,7 +48,9 @@ RenderBox overlay. The complete shared MPSGraph bundle is now
 [physically reported on dogansan's RX 6800 XT](../evidence/navi21-shared-mpsgraph-physical-20261220.json):
 all 11 output hashes match the independent local build, Metal readback passed,
 and Geekbench 7 Metal completed all 11 workloads. This does not qualify
-RX 6800, RX 6900 XT or RX 6950 XT, and the reported UI artifacts remain.
+RX 6800 or RX 6950 XT. The later [RX 6900 XT full-sync report](../docs/RX6900XT-FULL-SYNC-RESULT.md)
+is separate: SDR flicker-free with passing Metal/OpenCL, HDR untested and
+reported sluggishness open.
 Dogansan's original helper has the narrower RX 6800 XT Metal-name guard.
 
 The [inspected `25G342` donor](../evidence/navi21-pci-personalities-25g342.json)

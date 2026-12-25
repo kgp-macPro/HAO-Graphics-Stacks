@@ -4,13 +4,14 @@
 described here, use the [current full-sync build and native snapshot guide](CHRISTMAS-METAL-SYNC.md)
 for the complete WindowServer queue, SDR/HDR ring, commit-time Managed sync
 and completed-wait candidate. All 13 outputs were independently rebuilt.
-Radeon VII has the verified installed-output result; dogansan now
-[reports a flicker-free SDR hardware test on Z790/RX 6800 XT](DECEMBER-24-RX6800XT-SDR.md)
-(XID `62987`, Metal `133,000`, Reduce Transparency off). HDR cursor
-artifacts remain open. All 12 supplied installed hashes and the manifest
-match the published output; native/signature/fallback checks and active
-WindowServer synchronization are supplied tester output. The other
-eleven outputs await their own hardware tests.
+Radeon VII has the verified installed-output result. Dogansan reports
+[flicker-free SDR on Z790/RX 6800 XT](DECEMBER-24-RX6800XT-SDR.md), with supplied 12/12 hashes
+matching the reference; HDR cursor artifacts remain open. Galisrule reports
+[flicker-free SDR on Z370/RX 6900 XT](RX6900XT-FULL-SYNC-RESULT.md), with Metal/OpenCL passed,
+HDR untested and desktop sluggishness still open. His native/signature and
+12/12 output checks are supplied tester output; the manifest/helper hashes
+match, while a complete new installed Metal hash list remains pending.
+The other ten outputs await their own full-sync hardware tests.
 
 The [current SDR/HDR report](DECEMBER-24-RX6800XT-SDR.md) identifies
 dogansan's exact MPSGraph branch through all 12 supplied installed hashes
@@ -18,6 +19,8 @@ and the matching manifest; native/signature and activation output are supplied. 
 Navi 21 carrier or another card/ID.
 
 The older ring-sync column below records the December 23 checkpoint; use the current 13-target table for the December 24 full-sync outputs and hashes.
+
+**RX 6900 XT / Z370 full-sync result:** [galisrule reports flicker-free SDR](RX6900XT-FULL-SYNC-RESULT.md), Golden Gate `26B131`, XID **280278**, with **Reduce Transparency and Increase Contrast both off**. Geekbench 7.1.0 **Metal 138,539** and **OpenCL 119,209** each completed **11/11 valid workloads**; Metal render/compute, private-heap, MPSGraph and OpenCL readbacks passed. The tester reports **12/12 Metal files**, strict signatures and native/fallback verification, with the **24/24 OpenCL set and existing scoped RenderBox retained**. **HDR is untested; reported desktop sluggishness and startup display delay remain open.** The supplied manifest/helper hashes match our reference; the complete new installed Metal hash list and original benchmark files have not been supplied.
 
 This matrix is the publication gate for the **built HAO GPU candidates**, not
 a claim that one Metal patch works on every GPU. All builds described here

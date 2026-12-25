@@ -39,7 +39,7 @@ each variant is still separate and must be tested on that card.
 | Variant | GPU guard | Physical status of this scoped source |
 | --- | --- | --- |
 | `rx6800xt` | Exact Metal name `AMD Radeon RX 6800 XT` | Contributor-reported boot on one Z790, XID `41850`; immediate UI checks passed, long uptime pending; known Glass flicker unchanged |
-| `shared-navi21` | Effective AMD PCI IDs `73bf`, `73af`, `73a5` | No test |
+| `shared-navi21` | Effective AMD PCI IDs `73bf`, `73af`, `73a5` | [RX 6900 XT retained corrected shared/status source profile reported](RX6900XT-FULL-SYNC-RESULT.md), installed hashes supplied; newly rebuilt four-file overlay not applied; other IDs untested |
 | `navi23-73ff` | Effective AMD PCI ID `73ff` | No test |
 | `polaris-67xx` | Effective AMD PCI IDs `67df`, `67ef`, `67ff`, `67e3` | No test |
 | `vega10-687f` | Effective AMD PCI ID `687f` | No test |

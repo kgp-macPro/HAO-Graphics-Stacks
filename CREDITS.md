@@ -25,6 +25,10 @@
   of 133,000. His follow-up supplies the matching 12/12 installed hashes,
   native/fallback and strict-signature checks, and WindowServer activation
   output. HDR cursor artifacts remain open.
+- **[galisrule](https://www.insanelymac.com/forum/profile/848298-galisrule/):** Physical RX 6900 XT / Z370 verification of the
+  shared MPSGraph and OpenCL fixes and the [later full-sync SDR result](docs/RX6900XT-FULL-SYNC-RESULT.md),
+  including readbacks, benchmark outcomes, retained scoped RenderBox and
+  the remaining responsiveness finding. HDR remains untested.
 - **[proshkin2019](https://github.com/proshkin2019):** Published the
   [dual-surface ring-sync source](https://github.com/nullmoth/liberator/issues/88#issuecomment-7957288840)
   used in local HAO trials. Derived source and helpers retain his Kit's

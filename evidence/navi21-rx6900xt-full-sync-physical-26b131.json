@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "status": "contributor-tested SDR flicker-free; Metal and OpenCL passed; HDR untested; responsiveness open",
+  "reporter": "galisrule",
+  "source": {
+    "kind": "tester verification output forwarded by the project maintainer",
+    "received_form": "transcribed checks, benchmark results and selected hashes; no direct access to tester hardware",
+    "public_report_url": null,
+    "original_benchmark_files_received": false,
+    "complete_new_installed_metal_hash_list_received": false
+  },
+  "system": {
+    "motherboard": "Gigabyte Z370 AORUS Ultra Gaming WiFi",
+    "cpu": "Intel Core i9-9900K",
+    "gpu": "AMD Radeon RX 6900 XT 16 GB",
+    "reported_effective_pci_id": "1002:73bf",
+    "original_pci_identity_independently_established": false,
+    "smbios": "iMac20,2",
+    "macos_version": "27.2.1",
+    "macos_build": "26B131",
+    "display_context": "tester reports 5K, Thunderbolt/DisplayPort, 30-bit; exact display model and refresh rate not confirmed"
+  },
+  "candidate_association": {
+    "target": "rx6900xt-mpsgraph",
+    "route": "upgrade from existing 12-file MPSGraph plus earlier ring-sync base",
+    "graphics_source_commit": "1e8835001164ce2ecf7d461c71d80b004f4b7e84",
+    "x299_source_commit": "f799e9cfc694cd81868ca4e1d6420b09eb5a6b45",
+    "hao_source_commit": "b3367205d7244fb4289a186cb487fea3f3a40235",
+    "reported_overlay_manifest_sha256": "43861becae32836452d813daa733144adba76d06889911f3c809f18063c1b2df",
+    "reported_helper_sha256": "fe1a21b51f18f6e4440aa1ca62f3597eb46fea4967e45522f0b6659c57786573",
+    "independent_offline_builds": "tester reports two matching builds",
+    "installed_output": "tester reports 12/12, modes, symlinks and strict signature PASS",
+    "maintainer_comparison": "supplied overlay-manifest and helper hashes match the published offline reference; no independent comparison of a complete newly supplied installed 12-file list",
+    "reference": "christmas-metal-sync-offline-26b131.json"
+  },
+  "native_snapshot": {
+    "candidate_xid": 280278,
+    "candidate_uuid": "A9938CC7-6020-4F86-A440-52D408C851EC",
+    "fixed_fallback_xid": 208362,
+    "fixed_fallback_uuid": "0A79923A-5F19-45EC-97C3-76B34B412B47",
+    "fixed_fallback_name": "com.apple.bless.CA55D204-F5FB-414D-9AD5-436FDE2B681E",
+    "reported_baseline_entries": 11729,
+    "reported_deploy_scope": "exactly three Metal-bundle writes, no attributes, no already-current paths",
+    "reported_backing_restored": true,
+    "post_boot_verify": "tester reports PASS for running candidate, inventory/signatures and stable fallback identity"
+  },
+  "reported_results": {
+    "sdr": {
+      "status": "flicker-free in tested desktop interfaces",
+      "reduce_transparency": false,
+      "increase_contrast": false,
+      "finder_dock_icons": "draw correctly",
+      "finder_folder_navigation": "no longer hangs opening folders"
+    },
+    "hdr": {
+      "status": "untested"
+    },
+    "responsiveness": {
+      "status": "open",
+      "observation": "tester reports desktop sluggishness and longer startup display blackout",
+      "cause": "not established"
+    },
+    "metal_device_name": "AMD Radeon HD GFX10 Family Unknown Prototype",
+    "readback": {
+      "metal_render": "PASS, 256 RGBA pixels",
+      "metal_compute": "PASS, 64 words",
+      "private_heap": "PASS, 64/64 words",
+      "mpsgraph": "PASS, 64/64 floats",
+      "additional_metal_compute": "PASS, 256 words, zero mismatches",
+      "opencl": "PASS, 256/256 words"
+    },
+    "opencl_preservation": "installed 24/24 PASS reported after full-sync update",
+    "mpsgraph_preservation": "existing helper retained; MPSGraph activation and readback reported"
+  },
+  "benchmarks": {
+    "version": "Geekbench 7.1.0",
+    "evidence_level": "tester-transcribed result fields; original .gb7 files not received",
+    "metal": {
+      "score": 138539,
+      "complete_benchmark": 1,
+      "valid_workloads": 11,
+      "result_uuid": "df6f23cfa9c24abbb3a7840d47d88e05",
+      "reported_checksum": "b7dce08a3933f7c7292b521aa1e823ae574b64c6",
+      "workload_scores": {
+        "Background Blur": 38037,
+        "Face Tracking": 81845,
+        "Super Resolution": 174556,
+        "Horizon Detection": 135706,
+        "Photo Filter": 183395,
+        "Video Filter": 128838,
+        "RAW": 253873,
+        "Feature Matching": 253270,
+        "Path Tracer": 141057,
+        "Particle Physics": 130469,
+        "Fluid Simulation": 174999
+      }
+    },
+    "opencl": {
+      "score": 119209,
+      "complete_benchmark": 1,
+      "valid_workloads": 11,
+      "device": "AMD Radeon Unknown Prototype Compute Engine",
+      "opencl_version": "1.2",
+      "result_uuid": "60c49bc2e6b443abb954f31f36c8e32d",
+      "reported_checksum": "928382ebb4568a1931817c711b9425dfa2a2f765",
+      "workload_scores": {
+        "Background Blur": 88875,
+        "Face Tracking": 107352,
+        "Super Resolution": 175165,
+        "Horizon Detection": 95913,
+        "Photo Filter": 128282,
+        "Video Filter": 102240,
+        "RAW": 142182,
+        "Feature Matching": 145939,
+        "Path Tracer": 134665,
+        "Particle Physics": 102573,
+        "Fluid Simulation": 114656
+      }
+    },
+    "checksums_independently_verified": false
+  },
+  "reported_renderbox": {
+    "profile": "shared-navi21 / status",
+    "installation": "tester reports retained corrected scoped profile installed since December 22",
+    "host_policy": "scoped UI hosts; extension-only bundle metadata checks inside an autorelease pool",
+    "effective_pci_allowlist": [
+      "73bf",
+      "73af",
+      "73a5"
+    ],
+    "installed_versions_a_sha256": {
+      "RenderBox": "93bab769c9c98acefe7ef6a923860771cd13e686e57f3065d6cedef5b557f573",
+      "rbfix.dylib": "843161fa31ecb063776bd94c7fd446f6d9b1267050b7f976e99378a2e6fc56a1",
+      "_CodeSignature/CodeResources": "816b0f474d6a98651898a14bbe73bfb8280e2a6e5dcf1e465677dffb2e7d16d3",
+      "Resources/default.metallib": "50f771b5b2564d36ab25e80b9642cf5e97fbe86e715befea1e37d8ec29252230",
+      "Resources/archive.metallib": "a80e810e9185a1226113d6f229ac960a243980fbaa20c2db728be0e495c020b3",
+      "Resources/Info.plist": "ed6b3f5ba921ca3465b1c8d2e7c4bc76f4b5238d89e82f840e781385580a0e41",
+      "Resources/version.plist": "432c57baf5cac5ef6c02b48995c0b632424a11c7c6182b3a88cc7131c9983ef1"
+    },
+    "new_stage_comparison": "newly staged four-file candidate passed its own manifest check; executable, rbfix and CodeResources differed from installed bytes, shader matched; tester reports source/guard hashes unchanged",
+    "new_stage_applied": false,
+    "scope": "physical report for retained shared/status source profile, not installation of the newly rebuilt four-file overlay"
+  },
+  "supplied_activation_output": "WindowServer[171:45a] (libHAORingSync.dylib) hao-v20-metal: installed on GFX10_MtlDevice; queue=1 ring=1 dmfix=1 wait=completed cap_us=25000; scoped RenderBox retained",
+  "pending_verification": [
+    "HDR testing on this RX 6900 XT configuration",
+    "Reproducible responsiveness and startup-display timing comparison",
+    "Complete newly installed 12-file Metal SHA-256 list and original source-record.json",
+    "Original .gb7 benchmark files",
+    "Repeated boots and sustained uptime"
+  ],
+  "scope_limits": [
+    "SDR visual success and passing compute do not establish normal desktop responsiveness",
+    "No HDR result is inferred from the separate RX 6800 XT report",
+    "This post-install result does not qualify a fresh Z370 image/EFI or the generic ten-file navi21-shared carrier",
+    "No physical 73af/73a5 or other GPU result is established",
+    "Signature, inventory and native fallback checks are supplied tester output, not rerun by the maintainer on the tester machine",
+    "Prior compute-only and ring-only snapshots retain their historical results"
+  ]
+}

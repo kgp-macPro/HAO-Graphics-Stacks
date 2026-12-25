@@ -43,14 +43,17 @@ The new snapshot has its own uptime; this does not inherit the earlier
 
 **New independent SDR hardware report — December 24:** [dogansan reports a flicker-free SDR desktop on Z790/Gigabyte RX 6800 XT](docs/DECEMBER-24-RX6800XT-SDR.md), Golden Gate `26B131`, XID **62987**, with **Reduce Transparency off** and Geekbench 7 Metal **133,000**. **HDR remains open:** dynamic black boxes move with the cursor. All **12/12 supplied installed hashes** and the overlay manifest now match our published reference, including the retained MPSGraph helper. Native snapshot/fallback verification, strict-signature output and the active WindowServer synchronization line have been supplied by the tester. The benchmark file, fresh OpenCL/RenderBox hash lists and longer-uptime checks remain separate evidence.
 
+**RX 6900 XT / Z370 full-sync result:** [galisrule reports flicker-free SDR](docs/RX6900XT-FULL-SYNC-RESULT.md), Golden Gate `26B131`, XID **280278**, with **Reduce Transparency and Increase Contrast both off**. Geekbench 7.1.0 **Metal 138,539** and **OpenCL 119,209** each completed **11/11 valid workloads**; Metal render/compute, private-heap, MPSGraph and OpenCL readbacks passed. The tester reports **12/12 Metal files**, strict signatures and native/fallback verification, with the **24/24 OpenCL set and existing scoped RenderBox retained**. **HDR is untested; reported desktop sluggishness and startup display delay remain open.** The supplied manifest/helper hashes match our reference; the complete new installed Metal hash list and original benchmark files have not been supplied.
+
 The complete successful HAO synchronization combination — shared WindowServer
 queue, SDR/HDR ring tracking, commit-time Managed notification and bounded
 completed waiting — is integrated in **13/13 independently rebuilt outputs**:
 the ten supported family candidates plus Radeon VII and the two exact
 RX 6800 XT/RX 6900 XT MPSGraph configurations. All ten family role-to-final
-build routes were exercised. **RX 6800 XT now has the separately reported
-SDR success above, with 12/12 supplied hashes matching the published output; the other eleven
-outputs need their own hardware tests.** Unsupported macOS GPU models are not added.
+build routes were exercised. **The separate RX 6800 XT and RX 6900 XT
+MPSGraph branches now have contributor-tested SDR results above; their
+verification depth and open issues differ. The other ten outputs need
+their own hardware tests.** Unsupported macOS GPU models are not added.
 
 **Start here:** [current full-sync build, exact inputs, hashes and native
 snapshot-update/rollback guide](docs/CHRISTMAS-METAL-SYNC.md)
@@ -236,11 +239,16 @@ OpenCL workloads at score `121,447`, compared with an earlier score of zero.
 Geekbench Metal was rerun on that combined snapshot with all 11 workloads
 valid and score `136,904`. A later [exact-input ring-sync snapshot](evidence/navi21-rx6900xt-ringsync-physical-26b131.json)
 booted with 12/12 installed files and passed Metal/OpenCL tests, but galisrule
-reports no flicker improvement and possibly slight worsening.
-The remaining UI artifacts are documented.
+reported no flicker improvement and possibly slight worsening on that older
+ring-only snapshot. The later [full-sync result](docs/RX6900XT-FULL-SYNC-RESULT.md)
+is SDR flicker-free, with Metal/OpenCL passed; HDR is untested and reported
+sluggishness remains open.
 This is not a complete bootable
 GPU installation or board EFI.
-The new [ring-sync trial](docs/AMD-RINGSYNC-TRIAL.md) builds on the exact
+The following paragraph describes the earlier ring-only checkpoint; the
+full-sync reports above supersede its SDR visual status.
+
+The earlier [ring-sync trial](docs/AMD-RINGSYNC-TRIAL.md) builds on the exact
 tested 11-file MPSGraph bundle for RX 6800 XT and RX 6900 XT, and separately
 on the current Radeon VII bundle. The [RX 6900 XT variant](evidence/navi21-rx6900xt-ringsync-offline-26b131.json)
 was built twice on X299 and passed 12/12 signature and disposable-root patch
@@ -258,7 +266,7 @@ remain unconfirmed in the public report.
 | RX 5700/5700 XT | [Apple Tahoe donor route](stacks/APPLE-DONOR.md) | Donor IDs inspected; these cards are **not HAO-tested**. |
 | Navi 23 RX 6600/6600 XT (`1002:73ff`) | [X6000 userspace and offline HAO role](stacks/NAVI23.md), [role procedure and hashes](docs/OFFLINE-EXTENSIONS-ROLES.md), guarded RenderBox source | **Offline candidate only:** the five-bundle userspace and HAO extensions role were independently rebuilt and matched in HAO hash scope. Stock accelerator, framebuffer and hardware-service personalities match `73ff`. No linked BootKC, image, EFI, physical display or RenderBox result. Other Navi 23 IDs are excluded. |
 | RX 6800 XT (`1002:73bf`) on ASUS Z790 Dark Hero | [Integrated Navi 21 candidate and exact Z790 build](ports/z790-navi21/BUILD.md), [post-boot results](ports/z790-navi21/POST-BOOT.md), [RenderBox stages](ports/z790-navi21/RENDERBOX-TRIAL.md), [scoped snapshot evidence](evidence/navi21-z790-scoped-renderbox-physical-20261221.json), [later qualification](evidence/navi21-z790-qualification-20261219.md), [OpenCL/MPSGraph source PR](opencl-mpsgraph/README.md) | **Contributor-reported physical graphics success:** earlier DisplayPort desktop, scoped RenderBox/widgets/live icons, iWork/System Settings and Metal/OpenCL/OpenGL/video probes are recorded in the linked reports. **Latest full-sync SDR test:** dogansan reports a flicker-free Dock, Finder, Control Center and Spotlight with Reduce Transparency off on XID `62987`, Geekbench 7 Metal **133,000**. **HDR cursor-following black boxes remain open.** [Current SDR/HDR report](docs/DECEMBER-24-RX6800XT-SDR.md); **12/12 supplied installed hashes and manifest match the published output**, with supplied native/fallback, strict-signature and WindowServer activation checks. Benchmark file, fresh OpenCL/RenderBox hashes and sustained stability remain separate. Long-uptime stability remains separate. The older `132,877` ring-only result is historical. |
-| Shared Navi 21 source candidate: RX 6800/6800 XT/6900 XT/6950 XT (effective `73bf`, `73af`, `73a5`) | [Navi 21 stack and offline HAO role](stacks/NAVI21.md), [role procedure and hashes](docs/OFFLINE-EXTENSIONS-ROLES.md), [shared RenderBox source](stacks/NAVI21-SHARED-RENDERBOX.md), [complete compute source](docs/NAVI21-COMPUTE-TRIAL.md) | **Offline HAO role:** twice built and matched in HAO hash scope; `73bf` already matches the donor and missing `73af`/`73a5` PCI personalities are added in the local role. OpenCL reproduced 24/24 and MPSGraph 11/11 separately. Dogansan physically tested the `73bf` RX 6800 XT compute output; galisrule reports the same [11-file MPSGraph output](evidence/navi21-rx6900xt-mpsgraph-physical-20261223.json) and a [separate 24-file OpenCL snapshot](evidence/navi21-rx6900xt-opencl-physical-20261223.json) on an RX 6900 XT, with completed Geekbench Metal and OpenCL runs. Metal completed again on the combined snapshot at `136,904`. An exact-input [ring-sync snapshot](evidence/navi21-rx6900xt-ringsync-physical-26b131.json) then booted and passed Metal/OpenCL tests, but no flicker improvement was reported. No fresh Z370 image/EFI or physical `73af`/`73a5` graphics result is claimed. |
+| Shared Navi 21 source candidate: RX 6800/6800 XT/6900 XT/6950 XT (effective `73bf`, `73af`, `73a5`) | [Navi 21 stack and offline HAO role](stacks/NAVI21.md), [role procedure and hashes](docs/OFFLINE-EXTENSIONS-ROLES.md), [shared RenderBox source](stacks/NAVI21-SHARED-RENDERBOX.md), [complete compute source](docs/NAVI21-COMPUTE-TRIAL.md) | **Offline HAO role:** twice built and matched in HAO hash scope; `73bf` already matches the donor and missing `73af`/`73a5` PCI personalities are added in the local role. OpenCL reproduced 24/24 and MPSGraph 11/11 separately. Dogansan physically tested the `73bf` RX 6800 XT compute output; galisrule reports the same [11-file MPSGraph output](evidence/navi21-rx6900xt-mpsgraph-physical-20261223.json) and a [separate 24-file OpenCL snapshot](evidence/navi21-rx6900xt-opencl-physical-20261223.json) on an RX 6900 XT, with completed Geekbench Metal and OpenCL runs. Metal completed again on the combined snapshot at `136,904`. An exact-input [ring-sync snapshot](evidence/navi21-rx6900xt-ringsync-physical-26b131.json) then booted and passed Metal/OpenCL tests, but no flicker improvement was reported at that checkpoint. The later [full-sync snapshot](docs/RX6900XT-FULL-SYNC-RESULT.md) is SDR flicker-free, with Metal **138,539**, OpenCL **119,209** and 11/11 valid workloads each; existing scoped RenderBox and compute fixes are retained. **HDR untested; desktop sluggishness open.** No fresh Z370 image/EFI or physical `73af`/`73a5` graphics result is claimed. |
 | RX 7000 series, including RX 7700 XT and RX 7800 XT (Navi 32) | [NullMoth RDNA 3 port and RX4Darwin source](stacks/RDNA3.md) | Experimental upstream source; **not HAO-tested**. Navi 32 still has an upstream Vulkan table gap. |
 | RX 9060/9070 families | [RX4Darwin releases and source](stacks/RDNA4.md) | Upstream has its own hardware results; **not HAO-tested**. |
 | Intel Ivy Bridge HD 4000 | [Source candidate, HAO role and test guide](docs/intel/IVY-BRIDGE.md) | **Offline GPU, HAO role and separate RenderBox reproduced.** Lythka separately reports physical HD 4000 acceleration on MBP9,2; this exact package has no target EFI, BootKC or hardware test. |
@@ -363,6 +371,10 @@ changes the licensing of NullMoth, RX4Darwin or Apple software.
   His [December 24 full-sync SDR hardware report](docs/DECEMBER-24-RX6800XT-SDR.md)
   records flicker-free SDR, matching supplied 12/12 hashes, signature/native
   checks and active synchronization output; HDR artifacts remain open.
+- **[galisrule](https://www.insanelymac.com/forum/profile/848298-galisrule/):** Physical RX 6900 XT / Z370 verification of the
+  shared MPSGraph and OpenCL fixes and the [later full-sync SDR result](docs/RX6900XT-FULL-SYNC-RESULT.md),
+  including readbacks, benchmark outcomes, retained scoped RenderBox and
+  the remaining responsiveness finding. HDR remains untested.
 - **[proshkin2019](https://github.com/proshkin2019):** Published the
   [Liberator Community Kit ring-sync source](https://github.com/nullmoth/liberator/issues/88#issuecomment-7957288840),
   including independent tracking of `CoreDisplay Scanout` and
