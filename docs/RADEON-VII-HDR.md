@@ -1,5 +1,9 @@
 # Radeon VII / X299: artifact-free HDR switching with original RadeonBoost
 
+<a href="../screenshots/images/december-25-native-hdr/hdr-enabled-lg-5k.png"><img src="../screenshots/images/december-25-native-hdr/hdr-enabled-lg-5k.png" alt="Physical X299 Radeon VII: LG HDR 5K Displays settings at 60 Hz with High Dynamic Range switched on" width="420"></a>
+
+*Physical X299/Radeon VII: LG HDR 5K, 60 Hz, High Dynamic Range enabled. Original RadeonBoost and the disabled LG override were verified separately; artifact-free HDR/SDR switching is the owner's observed result.*
+
 **December 25 HDR follow-up:** on the physical X299/Radeon VII, the owner now reports **artifact-free HDR/SDR switching with original RadeonBoost enabled**. Disabling only `LGUltraWide.kext` in the EFI restores the monitor's 384-byte HDR-capable EDID, replacing the old 256-byte no-HDR override. System XID **972053**, scoped RenderBox and full-sync remain unchanged; no new System snapshot was created. [Evidence, build and existing-EFI instructions](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/DECEMBER-25-NATIVE-HDR.md). This is specific to the tested LG HDR 5K; dogansan's RX 6800 XT HDR artifacts remain open and galisrule's RX 6900 XT HDR remains untested.
 
 The physical system is Golden Gate 27.2.1 (`26B131`), Radeon VII `1002:66af`
@@ -13,7 +17,7 @@ is monitor-specific and is not embedded in a GPU role or System overlay.
 | Effective EDID | Old 256-byte injected EDID without HDR metadata replaced by 384-byte native-path EDID with PQ/HDR Static Metadata; all checksums pass |
 | RadeonBoost | Original bundle retained; firmware request, workload policy and version label confirmed live |
 | System | Same XID 972053, unchanged scoped RenderBox and full-sync; no new snapshot |
-| Exact active HDR state at API capture | Not independently established; capability and owner-observed switching are distinct evidence |
+| HDR state evidence | Earlier API capture was not conclusive for active HDR; the later owner screenshot visibly confirms High Dynamic Range switched on at 60 Hz |
 | Performance and sustained stability after correction | New benchmarks and longer tests remain pending |
 
 The API readback's 30-bit color and potential EDR headroom are not by themselves

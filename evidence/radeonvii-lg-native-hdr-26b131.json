@@ -88,7 +88,23 @@
     "No new Metal/OpenCL benchmark or long-uptime qualification is claimed for this EFI correction",
     "The result applies to this LG monitor, X299/Radeon VII and 26B131; no independent Tahoe retest is claimed",
     "The historical moment when HDR first disappeared is not reconstructed by this comparison",
-    "RX 6800 XT HDR remains open; RX 6900 XT HDR remains untested; other GPU families are not qualified"
+    "RX 6800 XT HDR remains open; RX 6900 XT HDR remains untested; other GPU families are not qualified",
+    "A later owner screenshot explicitly shows the High Dynamic Range switch on; it supplements rather than changes the earlier API-capture record"
   ],
-  "public_record": "https://github.com/kgp-macPro/HAO-X299/blob/main/docs/DECEMBER-25-NATIVE-HDR.md"
+  "public_record": "https://github.com/kgp-macPro/HAO-X299/blob/main/docs/DECEMBER-25-NATIVE-HDR.md",
+  "ui_screenshot": {
+    "path": "screenshots/images/december-25-native-hdr/hdr-enabled-lg-5k.png",
+    "sha256": "352267e12925c9e5477fa0bea7e3a87120912409591f34577b69c72c46ee8c22",
+    "bytes": 250288,
+    "width": 1014,
+    "height": 1380,
+    "source": "original owner-provided screenshot, unmodified",
+    "source_capture_name": "Screenshot 2026-12-25 at 15.54.51.png",
+    "visually_confirmed": {
+      "display_name": "LG HDR 5K",
+      "refresh_rate": "60 Hertz",
+      "high_dynamic_range_toggle_on": true
+    },
+    "scope": "Explicit later Displays UI state. The image alone does not establish RadeonBoost or EFI settings, continuous switching, benchmark performance or long-uptime stability."
+  }
 }
