@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "date": "2026-12-25",
+  "status": "owner-tested artifact-free HDR/SDR switching; native HDR capability independently confirmed",
+  "reporter": "KGP / physical X299 owner",
+  "system": {
+    "board": "ASUS WS X299 Sage/10G",
+    "cpu": "Intel Core i9-7980XE",
+    "gpu": "AMD Radeon VII",
+    "pci_id": "1002:66af",
+    "macos_version": "27.2.1",
+    "macos_build": "26B131",
+    "snapshot_xid": 972053,
+    "snapshot_uuid": "469AB6D9-6AD9-4D10-AB55-1AF42C8D56B9"
+  },
+  "change": {
+    "scope": "EFI only",
+    "path": "EFI/OC/config.plist",
+    "field": "Kernel/Add[BundlePath=LGUltraWide.kext]/Enabled",
+    "before": true,
+    "after": false,
+    "radeonboost": "enabled; original unchanged bundle",
+    "new_system_snapshot_created": false,
+    "scoped_renderbox_changed": false,
+    "full_sync_changed": false,
+    "kernel_boot_or_security_settings_changed": false,
+    "verification": "full EFI inventory comparison: exactly config.plist changed; matching OpenCore 1.0.5 validation passed"
+  },
+  "retained_inputs": {
+    "radeonboost_info_plist_sha256": "25fc823bf874116af11f203977c24cb70679709a4d027f645671029fc6fcb45e",
+    "disabled_lg_injector_info_plist_sha256": "1a23170dda2521761c401211d3cd83507c81e531edf127fc8de71d04d0653e68"
+  },
+  "runtime_radeonboost": {
+    "Force_Load_FalconSMUFW": true,
+    "PP_WorkLoadPolicyMask": 1,
+    "ATY,EFIVersionB": "RadeonBoost",
+    "CFG_USE_AGDC": true
+  },
+  "edid_comparison": {
+    "before": {
+      "bytes": 256,
+      "sha256": "c215888769ee5895bb2caffa6516ab324374cb240ae52e95d5230a5a90349f9f",
+      "matches_lg_injector_override": true,
+      "preferred_detailed_timing": [
+        3440,
+        1440
+      ],
+      "hdr_static_metadata_present": false
+    },
+    "after": {
+      "bytes": 384,
+      "sha256": "e213202af4f48f25f1538ad29fddb7bef58f8208b9d3ffd12f0624613aa208f3",
+      "all_three_block_checksums_valid": true,
+      "display_name": "LG HDR 5K",
+      "vendor_id": "1e6d",
+      "product_id": "7720",
+      "connection": "DisplayPort",
+      "hdr_static_metadata_payload": "060501736621",
+      "pq_eotf_advertised": true
+    }
+  },
+  "owner_observations": {
+    "hdr_option": "restored and switchable under System Settings > Displays",
+    "hdr_sdr_switching": "no flicker or other visible artifacts reported",
+    "comparison": "none of the separate RX 6800 XT cursor-following HDR artifacts reported on this Radeon VII"
+  },
+  "independent_readback": {
+    "new_boot_session_confirmed": true,
+    "system_snapshot_unchanged": true,
+    "original_radeonboost_properties_confirmed": true,
+    "scaled_ui_mode": "3360 x 1417 at 60 Hz",
+    "render_framebuffer": "6720 x 2834",
+    "render_framebuffer_is_native_panel_resolution_claim": false,
+    "pixel_depth": "30-bit",
+    "edr_potential": 3.018328905105591,
+    "edr_current_at_capture": 1.0,
+    "hdr_output_active_at_exact_capture_independently_established": false
+  },
+  "earlier_isolation_trial": {
+    "change": "removed only Radeon VII PP_WorkLoadPolicyMask override",
+    "runtime_removal_confirmed": true,
+    "owner_hdr_result": "no improvement",
+    "original_property_restored_before_lg_comparison": true
+  },
+  "evidence_boundaries": [
+    "HDR capability is independently read; switching and visual artifact absence are owner observations",
+    "30-bit color and potential EDR alone are not proof that HDR output was enabled at the exact capture instant",
+    "No new Metal/OpenCL benchmark or long-uptime qualification is claimed for this EFI correction",
+    "The result applies to this LG monitor, X299/Radeon VII and 26B131; no independent Tahoe retest is claimed",
+    "The historical moment when HDR first disappeared is not reconstructed by this comparison",
+    "RX 6800 XT HDR remains open; RX 6900 XT HDR remains untested; other GPU families are not qualified"
+  ],
+  "public_record": "https://github.com/kgp-macPro/HAO-X299/blob/main/docs/DECEMBER-25-NATIVE-HDR.md"
+}

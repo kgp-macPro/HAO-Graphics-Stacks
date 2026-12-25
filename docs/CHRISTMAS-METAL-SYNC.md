@@ -1,5 +1,7 @@
 # Christmas breakthrough: transparent Glass on Radeon VII and full-sync family candidates
 
+**December 25 HDR follow-up:** on the physical X299/Radeon VII, the owner now reports **artifact-free HDR/SDR switching with original RadeonBoost enabled**. Disabling only `LGUltraWide.kext` in the EFI restores the monitor's 384-byte HDR-capable EDID, replacing the old 256-byte no-HDR override. System XID **972053**, scoped RenderBox and full-sync remain unchanged; no new System snapshot was created. [Evidence, build and existing-EFI instructions](RADEON-VII-HDR.md). This is specific to the tested LG HDR 5K; dogansan's RX 6800 XT HDR artifacts remain open and galisrule's RX 6900 XT HDR remains untested.
+
 **December 24, 2026:** the physical X299/Radeon VII owner reports Spotlight,
 Apps, AppleMonitorCenter and Magic EFI Plus flicker-free on Golden Gate
 `26B131`, with **Reduce Transparency and Increase Contrast both off**. Those
@@ -85,7 +87,7 @@ do not qualify those new outputs. [All output locks](../evidence/christmas-metal
 | `vega10-687f` | Vega 10 687f | Metal bundle | 3 | Not yet tested |
 | `navi21-shared` | Shared Navi 21 role | Metal bundle | 3 | Not yet tested |
 | `navi23-73ff` | Navi 23 73ff | Metal bundle | 3 | Not yet tested |
-| `radeonvii` | Radeon VII (MPSGraph) | Metal bundle | 3 | Radeon VII XID 972053, 12/12 |
+| `radeonvii` | Radeon VII (MPSGraph) | Metal bundle | 3 | Radeon VII XID 972053, 12/12; [owner reports artifact-free HDR/SDR switching](RADEON-VII-HDR.md) after separate EFI EDID correction, original RadeonBoost retained |
 | `rx6800xt-mpsgraph` | RX 6800 XT (dogansan MPSGraph) | Metal bundle | 3 | [Reported SDR flicker-free](DECEMBER-24-RX6800XT-SDR.md), XID 62987, Metal 133,000; supplied 12/12 hashes and manifest match, native/signature/activation checks supplied; HDR artifacts open |
 | `rx6900xt-mpsgraph` | RX 6900 XT (galisrule MPSGraph) | Metal bundle | 3 | [Reported SDR flicker-free](RX6900XT-FULL-SYNC-RESULT.md), XID 280278; Metal 138,539 / OpenCL 119,209, 11/11 each; 12/12/native/signature checks reported, manifest/helper hashes match; HDR untested, sluggishness open |
 
