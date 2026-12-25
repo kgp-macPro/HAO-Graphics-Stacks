@@ -7,14 +7,16 @@ and completed-wait candidate. All 13 outputs were independently rebuilt.
 Radeon VII has the verified installed-output result; dogansan now
 [reports a flicker-free SDR hardware test on Z790/RX 6800 XT](../../docs/DECEMBER-24-RX6800XT-SDR.md)
 (XID `62987`, Metal `133,000`, Reduce Transparency off). HDR cursor
-artifacts remain open; the RX 6800 XT verification artifacts are
-pending. The other eleven outputs await their own hardware tests.
+artifacts remain open. All 12 supplied installed hashes and the manifest
+match the published output; native/signature/fallback checks and active
+WindowServer synchronization are supplied tester output. The other
+eleven outputs await their own hardware tests.
 
 ## December 24: current full-sync SDR result
 
-**New independent SDR hardware report — December 24:** [dogansan reports a flicker-free SDR desktop on Z790/Gigabyte RX 6800 XT](../../docs/DECEMBER-24-RX6800XT-SDR.md), Golden Gate `26B131`, XID **62987**, with **Reduce Transparency off** and Geekbench 7 Metal **133,000**. **HDR remains open:** dynamic black boxes move with the cursor. This is a contributor-reported physical test; installed hashes, strict signature, activation log and benchmark artifacts are still pending.
+**New independent SDR hardware report — December 24:** [dogansan reports a flicker-free SDR desktop on Z790/Gigabyte RX 6800 XT](../../docs/DECEMBER-24-RX6800XT-SDR.md), Golden Gate `26B131`, XID **62987**, with **Reduce Transparency off** and Geekbench 7 Metal **133,000**. **HDR remains open:** dynamic black boxes move with the cursor. All **12/12 supplied installed hashes** and the overlay manifest now match our published reference, including the retained MPSGraph helper. Native snapshot/fallback verification, strict-signature output and the active WindowServer synchronization line have been supplied by the tester. The benchmark file, fresh OpenCL/RenderBox hash lists and longer-uptime checks remain separate evidence.
 
-[Preliminary machine-readable report](../../evidence/navi21-z790-christmas-metal-sync-reported-26b131.json).
+[Machine-readable hardware and verification report](../../evidence/navi21-z790-christmas-metal-sync-reported-26b131.json).
 
 ## Earlier ring-only and scoped RenderBox results
 
@@ -42,7 +44,8 @@ Finder/Dock flicker during some operations which persists until reboot. The
 adds an initial successful check of widgets, live Calendar/Clock icons, iWork
 and System Settings. Long-uptime testing remains open. Flicker persisted
 at that checkpoint; the December 24 report above records a later SDR success,
-with HDR artifacts and installed-output verification still open.
+with HDR artifacts and sustained-stability checks still open. The follow-up
+now supplies matching 12/12 hashes, native/signature and activation output.
 Dogansan later supplied [sanitized OpenCL and MPSGraph sources and manifests](../../opencl-mpsgraph/README.md).
 The newer [shared Navi 21 MPSGraph source output](../../docs/NAVI21-COMPUTE-TRIAL.md)
 is now physically reported on XID `31866`: its full 11-file manifest matches

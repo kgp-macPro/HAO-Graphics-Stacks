@@ -7,12 +7,14 @@ and completed-wait candidate. All 13 outputs were independently rebuilt.
 Radeon VII has the verified installed-output result; dogansan now
 [reports a flicker-free SDR hardware test on Z790/RX 6800 XT](DECEMBER-24-RX6800XT-SDR.md)
 (XID `62987`, Metal `133,000`, Reduce Transparency off). HDR cursor
-artifacts remain open; the RX 6800 XT verification artifacts are
-pending. The other eleven outputs await their own hardware tests.
+artifacts remain open. All 12 supplied installed hashes and the manifest
+match the published output; native/signature/fallback checks and active
+WindowServer synchronization are supplied tester output. The other
+eleven outputs await their own hardware tests.
 
-The [current SDR/HDR report](DECEMBER-24-RX6800XT-SDR.md) associates the
-new hardware observation with dogansan's exact MPSGraph branch, pending
-installed-output verification. It does not qualify the generic shared
+The [current SDR/HDR report](DECEMBER-24-RX6800XT-SDR.md) identifies
+dogansan's exact MPSGraph branch through all 12 supplied installed hashes
+and the matching manifest; native/signature and activation output are supplied. It does not qualify the generic shared
 Navi 21 carrier or another card/ID.
 
 The older ring-sync column below records the December 23 checkpoint; use the current 13-target table for the December 24 full-sync outputs and hashes.

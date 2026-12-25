@@ -1,0 +1,40 @@
+Dogansan RX 6800 XT full-sync hardware verification
+Source: tester-supplied text forwarded by the project maintainer.
+The maintainer compared the supplied values with the published reference;
+this is not a direct audit performed on the tester's computer.
+
+Hardware: ASUS ROG Maximus Z790 Dark Hero; Intel Core i5-14600K;
+Gigabyte Radeon RX 6800 XT, 1002:73bf, revision c1;
+Samsung Odyssey G85SB, 3440 x 1440 via DisplayPort.
+OS: Golden Gate 27.2.1 / 26B131.
+Route: rx6800xt-mpsgraph, Route B from existing 12-file MPSGraph + ring-sync base.
+Active snapshot: XID 62987; actual UUID 401F5252-A7DC-480F-A506-65EBC8913569.
+Snapshot name was supplied only as a truncated prefix and is not reconstructed.
+Fixed fallback: XID 53441; actual UUID 5C7FCCB1-106F-4B37-89E9-65342D18CA5E.
+Overlay manifest SHA-256:
+d8e2364bdcc38ee52b67722cf768a5242be6cc1f22d3e547faee6c0ca532f6a5
+
+Supplied verification output:
+PASS: running candidate XID 62987, recorded inventory/signatures and stable fallback identity verified
+PASS: rx6800xt-mpsgraph output 12/12 files; modes, symlinks and strict signature
+
+WindowServer[179:45d] (libHAORingSync.dylib) hao-v20-metal: installed on GFX10_MtlDevice; queue=1 ring=1 dmfix=1 wait=completed cap_us=25000; scoped RenderBox retained
+
+/System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle: valid on disk
+/System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle: satisfies its Designated Requirement
+
+Supplied installed hashes, relative to AMDRadeonX6000MTLDriver.bundle:
+0c4ae8c0dc59301c632272893546db15ac67ffed54bade9676c6f53e8b946f97  Contents/Resources/GFX10Statistics-counters.plist
+2983f5a22a8ce269e14c2e1ec08ae4ca6ad8ba1afbf10dc82d9aad42a549abdb  Contents/_CodeSignature/CodeResources
+2dd3e1e3827dc32b1cebae2ef19750f5019320fe632b9641dcad8566044926b1  Contents/PkgInfo
+30022d3b99692976453279d2eb0e05728f18e39f1bbd3ee5c4715305bea15197  Contents/Info.plist
+3f9aaa7f7d23b7b5dd4b3805872a3db0bd2c5bdd0538a85864ab54e4aa187d5c  Contents/Frameworks/libHAOMPSGraphHeap.dylib
+6877d2476f9a21c7d2d6dd4a1f1d2945a3ac3a3468c7122cee0dd25dfd43e76c  Contents/Resources/TensileKernels_GFX10.plist
+8e602073a66bf8c17a8db34e3e7a6bf44c29b5e02ba0055c401c382183d04e81  Contents/Resources/MPSPlugin_GFX10.dict
+a4c0f3809c1fc4d16def015db8fe9c610da74ef04d5deb22c1a811040e439971  Contents/Resources/GFX10Statistics-derived.js
+afebfd767c8c8db9ae03aac0639ea341b86bd2ac9fb949b927760646e90e7a9a  Contents/Resources/GFX10Statistics-analysis.js
+f48d830893b0b66655ec1363ffda9ba0d5957497eeedcdb60145b9aaa0f69c40  Contents/version.plist
+f579dad559bed35da067d9890e79a65a3d9a9712da641e593947d94e45350641  Contents/MacOS/AMDRadeonX6000MTLDriver
+fe1a21b51f18f6e4440aa1ca62f3597eb46fea4967e45522f0b6659c57786573  Contents/Frameworks/libHAORingSync.dylib
+
+Visual result remains separately scoped: SDR reported flicker-free; HDR cursor-following black boxes remain open. No benchmark .gb7 file or fresh OpenCL/RenderBox hash list was included in this follow-up.

@@ -7,8 +7,10 @@ and completed-wait candidate. All 13 outputs were independently rebuilt.
 Radeon VII has the verified installed-output result; dogansan now
 [reports a flicker-free SDR hardware test on Z790/RX 6800 XT](DECEMBER-24-RX6800XT-SDR.md)
 (XID `62987`, Metal `133,000`, Reduce Transparency off). HDR cursor
-artifacts remain open; the RX 6800 XT verification artifacts are
-pending. The other eleven outputs await their own hardware tests.
+artifacts remain open. All 12 supplied installed hashes and the manifest
+match the published output; native/signature/fallback checks and active
+WindowServer synchronization are supplied tester output. The other
+eleven outputs await their own hardware tests.
 The older ring-only builds below are retained as offline input/history; do not install an intermediate when following the current full-sync route.
 
 **Status:** the Radeon VII candidate has a physical X299 result with a strong,

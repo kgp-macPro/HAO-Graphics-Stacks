@@ -1,12 +1,14 @@
 {
   "schema": 1,
   "date": "2026-12-24",
-  "status": "contributor-reported physical SDR success; verification artifacts pending",
+  "status": "contributor-tested SDR success; supplied installed hashes match 12/12 and manifest; native/signature verification and activation output received; HDR artifacts open",
   "reporter": "dogansan",
   "source": {
-    "kind": "preliminary tester report forwarded by the project maintainer",
+    "kind": "tester hardware verification text forwarded by the project maintainer",
     "public_report_url": null,
-    "verification_artifacts_received": false
+    "verification_artifacts_received": true,
+    "received_form": "pasted verification output and per-file SHA-256 values, not direct access to tester hardware",
+    "verification_transcript": "navi21-z790-christmas-metal-sync-verification-26b131.txt"
   },
   "system": {
     "motherboard_family": "Z790",
@@ -14,14 +16,23 @@
     "macos_version": "27.2.1",
     "macos_build": "26B131",
     "reported_snapshot_xid": 62987,
-    "reported_snapshot_uuid": null
+    "reported_snapshot_uuid": "401F5252-A7DC-480F-A506-65EBC8913569",
+    "motherboard": "ASUS ROG Maximus Z790 Dark Hero",
+    "cpu": "Intel Core i5-14600K",
+    "reported_pci_id": "1002:73bf",
+    "revision": "c1",
+    "display": "Samsung Odyssey G85SB, 3440 x 1440 via DisplayPort",
+    "reported_snapshot_name_truncated": "com.apple.bless.4A231E5F-4BEE-4003-97B8-298...",
+    "reported_snapshot_name_complete": null
   },
   "candidate_association": {
     "published_target": "rx6800xt-mpsgraph",
     "reported_trial": "December 24 HAO full Metal synchronization adaptation",
-    "installed_output_match_verified": false,
+    "installed_output_match_verified": true,
     "published_reference_manifest_sha256": "d8e2364bdcc38ee52b67722cf768a5242be6cc1f22d3e547faee6c0ca532f6a5",
-    "note": "The published hash is an offline reference, not a received installed hash from XID 62987."
+    "note": "Maintainer compared the complete tester-supplied path/hash set and manifest hash with the published offline reference; no direct access to installed bytes or signature verification on the tester machine is claimed.",
+    "route": "Route B from existing 12-file MPSGraph + ring-sync base",
+    "reported_overlay_manifest_sha256": "d8e2364bdcc38ee52b67722cf768a5242be6cc1f22d3e547faee6c0ca532f6a5"
   },
   "reported_results": {
     "sdr": {
@@ -44,10 +55,8 @@
     "metal_mpsgraph_performance": "retained according to tester; standalone new readback logs not yet supplied"
   },
   "pending_verification": [
-    "Source commit and source-record.json",
-    "Complete installed 12/12 hashes, modes and symlinks; strict code signature",
-    "Snapshot UUID and WindowServer activation log",
-    "Retained scoped RenderBox, MPSGraph and separate OpenCL identities",
+    "Original source-record.json and exact source commit used by tester",
+    "Fresh per-file scoped RenderBox and 24-file OpenCL hashes for this snapshot",
     "Saved benchmark file and individual workload outcomes",
     "Fresh Metal/MPSGraph/OpenCL readback results on this snapshot",
     "Separate SDR/HDR display settings, recordings and repeatable trigger checks",
@@ -55,9 +64,50 @@
   ],
   "scope_limits": [
     "SDR success does not resolve the reported HDR artifacts",
-    "No independent installed-output verification has been completed for XID 62987",
+    "Signature, mode, symlink, native fallback and activation checks are supplied tester output; the maintainer independently compared the reported file and manifest hash values",
+    "The supplied activation banner alone is not a new per-file RenderBox audit; no fresh OpenCL 24/24 list was included",
     "The result does not qualify the generic shared Navi 21 carrier, RX 6900 XT, another PCI ID or an Intel output",
-    "The earlier ring-only Metal score of 132877 belongs to a separate snapshot"
+    "The earlier ring-only Metal score of 132877 belongs to a separate snapshot",
+    "The current 133000 benchmark score remains from the preliminary report on the same snapshot; no new .gb7 result was included",
+    "The snapshot name is truncated; no complete com.apple.bless name is reconstructed"
   ],
-  "earlier_ring_only_record": "navi21-z790-ringsync-physical-26b131.json"
+  "earlier_ring_only_record": "navi21-z790-ringsync-physical-26b131.json",
+  "reported_fallback": {
+    "snapshot_xid": 53441,
+    "snapshot_uuid": "5C7FCCB1-106F-4B37-89E9-65342D18CA5E",
+    "identity_check": "tester supplied PASS for the recorded stable fallback identity"
+  },
+  "reported_installed_sha256": {
+    "Contents/Frameworks/libHAOMPSGraphHeap.dylib": "3f9aaa7f7d23b7b5dd4b3805872a3db0bd2c5bdd0538a85864ab54e4aa187d5c",
+    "Contents/Frameworks/libHAORingSync.dylib": "fe1a21b51f18f6e4440aa1ca62f3597eb46fea4967e45522f0b6659c57786573",
+    "Contents/Info.plist": "30022d3b99692976453279d2eb0e05728f18e39f1bbd3ee5c4715305bea15197",
+    "Contents/MacOS/AMDRadeonX6000MTLDriver": "f579dad559bed35da067d9890e79a65a3d9a9712da641e593947d94e45350641",
+    "Contents/PkgInfo": "2dd3e1e3827dc32b1cebae2ef19750f5019320fe632b9641dcad8566044926b1",
+    "Contents/Resources/GFX10Statistics-analysis.js": "afebfd767c8c8db9ae03aac0639ea341b86bd2ac9fb949b927760646e90e7a9a",
+    "Contents/Resources/GFX10Statistics-counters.plist": "0c4ae8c0dc59301c632272893546db15ac67ffed54bade9676c6f53e8b946f97",
+    "Contents/Resources/GFX10Statistics-derived.js": "a4c0f3809c1fc4d16def015db8fe9c610da74ef04d5deb22c1a811040e439971",
+    "Contents/Resources/MPSPlugin_GFX10.dict": "8e602073a66bf8c17a8db34e3e7a6bf44c29b5e02ba0055c401c382183d04e81",
+    "Contents/Resources/TensileKernels_GFX10.plist": "6877d2476f9a21c7d2d6dd4a1f1d2945a3ac3a3468c7122cee0dd25dfd43e76c",
+    "Contents/_CodeSignature/CodeResources": "2983f5a22a8ce269e14c2e1ec08ae4ca6ad8ba1afbf10dc82d9aad42a549abdb",
+    "Contents/version.plist": "f48d830893b0b66655ec1363ffda9ba0d5957497eeedcdb60145b9aaa0f69c40"
+  },
+  "maintainer_reference_comparison": {
+    "reference": "christmas-metal-sync-offline-26b131.json",
+    "target": "rx6800xt-mpsgraph",
+    "reported_path_set_matches": true,
+    "reported_file_hashes_matched": 12,
+    "reported_file_hashes_different": [],
+    "reported_overlay_manifest_matches": true,
+    "retained_mpsgraph_helper_matches_input_and_output": true,
+    "scope": "comparison of tester-supplied SHA-256 values, not a direct filesystem/signature audit on the tester host"
+  },
+  "supplied_verification_output": {
+    "native_snapshot": "PASS: running candidate XID 62987, recorded inventory/signatures and stable fallback identity verified",
+    "complete_bundle_check": "PASS: rx6800xt-mpsgraph output 12/12 files; modes, symlinks and strict signature",
+    "codesign": [
+      "/System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle: valid on disk",
+      "/System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle: satisfies its Designated Requirement"
+    ],
+    "windowserver_activation": "WindowServer[179:45d] (libHAORingSync.dylib) hao-v20-metal: installed on GFX10_MtlDevice; queue=1 ring=1 dmfix=1 wait=completed cap_us=25000; scoped RenderBox retained"
+  }
 }

@@ -7,8 +7,10 @@ and completed-wait candidate. All 13 outputs were independently rebuilt.
 Radeon VII has the verified installed-output result; dogansan now
 [reports a flicker-free SDR hardware test on Z790/RX 6800 XT](DECEMBER-24-RX6800XT-SDR.md)
 (XID `62987`, Metal `133,000`, Reduce Transparency off). HDR cursor
-artifacts remain open; the RX 6800 XT verification artifacts are
-pending. The other eleven outputs await their own hardware tests.
+artifacts remain open. All 12 supplied installed hashes and the manifest
+match the published output; native/signature/fallback checks and active
+WindowServer synchronization are supplied tester output. The other
+eleven outputs await their own hardware tests.
 
 Start here when deciding whether to build a new HAO image or add a later
 graphics trial to an already booted one. This page connects the complete
@@ -164,4 +166,7 @@ For the later **December 24 full-sync** implementation, use the
 [current target table](CHRISTMAS-METAL-SYNC.md#targets-and-carriers).
 Dogansan now [reports flicker-free SDR on RX 6800 XT/Z790](DECEMBER-24-RX6800XT-SDR.md)
 with Reduce Transparency off, XID `62987` and Metal `133,000`. HDR cursor
-artifacts remain open and installed-output verification artifacts are pending.
+artifacts remain open. His supplied 12/12 installed hashes and manifest now
+match the published output, with native/fallback, strict-signature and active
+WindowServer synchronization output supplied. Fresh OpenCL/RenderBox lists,
+benchmark files and sustained stability remain separate evidence.
