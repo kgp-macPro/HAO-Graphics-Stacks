@@ -25,6 +25,13 @@ For a different GPU or an existing installation, start with the
 [fresh-build and snapshot route map](../../docs/FRESH-BUILD-AND-SNAPSHOT-ROUTES.md)
 before using this Z790-specific sequence.
 
+For an Intel GPU adaptation, use the separate [Intel build reproducibility
+and recovery guide](../../docs/INTEL-BUILD-REPRODUCIBILITY.md): explicit Xcode
+selection, stock staging permissions, per-file Kaby/scoped RenderBox checks
+and offline resume are separate from this board's image/EFI procedure.
+That route leaves reference hashes unchanged and does not qualify another
+board's BootKC or physical boot.
+
 **First-setup preflight for a newly built image:** verify that the EFI
 actually used has no `prev-lang:kbd` in OpenCore `NVRAM/Add` and has it once
 in `NVRAM/Delete` under Apple GUID

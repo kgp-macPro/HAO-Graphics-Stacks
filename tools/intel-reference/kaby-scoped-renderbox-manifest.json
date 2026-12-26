@@ -1,0 +1,39 @@
+{
+  "files": {
+    "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox": {
+      "flags": [
+        "restricted"
+      ],
+      "mode": "0755",
+      "owner": "root:wheel",
+      "sha256": "9817defded3f1734eb29d3ec3bc83cb026a847c5e73e63bedaf9fb80c40f8383"
+    },
+    "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources/default.metallib": {
+      "flags": [
+        "restricted"
+      ],
+      "mode": "0644",
+      "owner": "root:wheel",
+      "sha256": "ebd2ecbe8ef7fb1e1610fcce3228df06f110df8c647658c2077406302666a403"
+    },
+    "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources": {
+      "flags": [
+        "restricted"
+      ],
+      "mode": "0644",
+      "owner": "root:wheel",
+      "sha256": "6b6033ee5da3e6d1c58347e211783b8789fefe1890586022ba200a5ca57e438a"
+    },
+    "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib": {
+      "flags": [
+        "restricted"
+      ],
+      "mode": "0755",
+      "owner": "root:wheel",
+      "sha256": "968058de08a82238864b189cc6a56bb5f8f2849c3776e623c625b4b853d0c9d8"
+    }
+  },
+  "format": 1,
+  "pack": "kaby-renderbox-26b131-family-candidate",
+  "phase": "live-capable"
+}

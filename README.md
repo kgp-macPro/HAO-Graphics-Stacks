@@ -204,6 +204,12 @@ and checksum check; hardware claims require a separate human review.
 
 ## Graphics cards and test status
 
+Intel builders: the [Xcode selection, staging-permission and hash-recovery
+guide](docs/INTEL-BUILD-REPRODUCIBILITY.md) provides read-only comparisons,
+guarded corrections into new copies and a Kaby role/full-sync resume route.
+Existing reference hashes are unchanged; the reported ZBook scoped RenderBox
+mismatch is still open, with no new Intel hardware qualification.
+
 The [candidate parity and installation matrix](docs/STACK-PARITY-26B131.md)
 separates the common offline GPU/RenderBox baseline from the two physical
 branches and the new, driver-specific ring-sync trial. It also distinguishes

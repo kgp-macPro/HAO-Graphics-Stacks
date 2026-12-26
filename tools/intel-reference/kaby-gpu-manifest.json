@@ -1,0 +1,1113 @@
+{
+  "entries": {
+    "System": {
+      "kind": "directory",
+      "mode": "0755"
+    },
+    "System/Library": {
+      "kind": "directory",
+      "mode": "0755"
+    },
+    "System/Library/Extensions": {
+      "kind": "directory",
+      "mode": "0755"
+    },
+    "System/Library/Extensions/AppleIntelCFLGraphicsFramebuffer.kext": {
+      "kind": "directory",
+      "mode": "0755"
+    },
+    "System/Library/Extensions/AppleIntelCFLGraphicsFramebuffer.kext/Contents": {
+      "kind": "directory",
+      "mode": "0755"
+    },
+    "System/Library/Extensions/AppleIntelCFLGraphicsFramebuffer.kext/Contents/Info.plist": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "7228805744c631dc36c0ea94d706b61e30b1b573e46ecbf9f2ec87c7ce4f6840"
+    },
+    "System/Library/Extensions/AppleIntelCFLGraphicsFramebuffer.kext/Contents/MacOS": {
+      "kind": "directory",
+      "mode": "0755"
+    },
+    "System/Library/Extensions/AppleIntelCFLGraphicsFramebuffer.kext/Contents/MacOS/AppleIntelCFLGraphicsFramebuffer": {
+      "kind": "file",
+      "mode": "0755",
+      "sha256": "d483bc8a4b0af88e7293a937f859b16dca903847e1b265ca8010b343330b4663"
+    },
+    "System/Library/Extensions/AppleIntelCFLGraphicsFramebuffer.kext/Contents/_CodeSignature": {
+      "kind": "directory",
+      "mode": "0755"
+    },
+    "System/Library/Extensions/AppleIntelCFLGraphicsFramebuffer.kext/Contents/_CodeSignature/CodeResources": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "97590cef49184c3b05b582e607a13c2471075eee03e3147f96e2330000555ebf"
+    },
+    "System/Library/Extensions/AppleIntelCFLGraphicsFramebuffer.kext/Contents/version.plist": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "46b65db22327bc5cf1d30c938ee17d80432f22b4067c3ae27087b80431d9eb5c"
+    },
+    "System/Library/Extensions/AppleIntelCFLGraphicsVAME.bundle": {
+      "kind": "directory",
+      "mode": "0755"
+    },
+    "System/Library/Extensions/AppleIntelCFLGraphicsVAME.bundle/Contents": {
+      "kind": "directory",
+      "mode": "0755"
+    },
+    "System/Library/Extensions/AppleIntelCFLGraphicsVAME.bundle/Contents/Info.plist": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "6e593db77d80be02ed299ae22423aa309a6375afdb7638e3423f9609103c04b0"
+    },
+    "System/Library/Extensions/AppleIntelCFLGraphicsVAME.bundle/Contents/MacOS": {
+      "kind": "directory",
+      "mode": "0755"
+    },
+    "System/Library/Extensions/AppleIntelCFLGraphicsVAME.bundle/Contents/MacOS/AppleIntelCFLGraphicsVAME": {
+      "kind": "file",
+      "mode": "0755",
+      "sha256": "31780659befb7c1804251cab8dcae0cdd196414c09dbb72501b361399e5dcde3"
+    },
+    "System/Library/Extensions/AppleIntelCFLGraphicsVAME.bundle/Contents/_CodeSignature": {
+      "kind": "directory",
+      "mode": "0755"
+    },
+    "System/Library/Extensions/AppleIntelCFLGraphicsVAME.bundle/Contents/_CodeSignature/CodeResources": {
+      "kind": "file",
+      "mode": "0644",
+      "sha256": "97590cef49184c3b05b582e607a13c2471075eee03e3147f96e2330000555ebf"
+    },
+    "System/Library/Extensions/AppleIntelCFLGraphicsVAME.bundle/Contents/version.plist": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "46b65db22327bc5cf1d30c938ee17d80432f22b4067c3ae27087b80431d9eb5c"
+    },
+    "System/Library/Extensions/AppleIntelGraphicsShared.bundle": {
+      "kind": "directory",
+      "mode": "0755"
+    },
+    "System/Library/Extensions/AppleIntelGraphicsShared.bundle/Contents": {
+      "kind": "directory",
+      "mode": "0755"
+    },
+    "System/Library/Extensions/AppleIntelGraphicsShared.bundle/Contents/MacOS": {
+      "kind": "directory",
+      "mode": "0755"
+    },
+    "System/Library/Extensions/AppleIntelGraphicsShared.bundle/Contents/MacOS/libISAProfilerDyn.dylib": {
+      "kind": "file",
+      "mode": "0755",
+      "sha256": "435082b14959a55e66b05027649c6bc80a375c00446bc8b546f3f96547333f65"
+    },
+    "System/Library/Extensions/AppleIntelGraphicsShared.bundle/Contents/MacOS/libMTLIGCCompilerPlugin.dylib": {
+      "kind": "file",
+      "mode": "0755",
+      "sha256": "840846d655802ead9674ee6b4943711ed7214d29a5a283f25203346bbd74fe0a"
+    },
+    "System/Library/Extensions/AppleIntelGraphicsShared.bundle/Contents/MacOS/libigc.dylib": {
+      "kind": "file",
+      "mode": "0755",
+      "sha256": "79c6bbea93a2232b4edcba95fd3e2cffdf13b40bd893fdbc2d0722cbab967cfb"
+    },
+    "System/Library/Extensions/AppleIntelGraphicsShared.bundle/Contents/Resources": {
+      "kind": "directory",
+      "mode": "0755"
+    },
+    "System/Library/Extensions/AppleIntelGraphicsShared.bundle/Contents/Resources/runtime.igc64.split": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "76e4f47d89e0a533a4c53b9c9857101421db1b7e95e05c69185d78fb51e0fff7"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphics.kext": {
+      "kind": "directory",
+      "mode": "0755"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphics.kext/Contents": {
+      "kind": "directory",
+      "mode": "0755"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphics.kext/Contents/Info.plist": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "4f4e4412eb260e79fd77ba4c700b5809be58a0f557d21735f60c37ab4a1a6cf9"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphics.kext/Contents/MacOS": {
+      "kind": "directory",
+      "mode": "0755"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphics.kext/Contents/MacOS/AppleIntelKBLGraphics": {
+      "kind": "file",
+      "mode": "0755",
+      "sha256": "ab380c9f9291f493caae4106d41e785e51f541b5d72a3f9f5c750f247457c780"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphics.kext/Contents/PkgInfo": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "be66ef8b18ecdc2f77913c81cfff695709dd0b441b57ca616c56a7dac31fe3ae"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphics.kext/Contents/_CodeSignature": {
+      "kind": "directory",
+      "mode": "0755"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphics.kext/Contents/_CodeSignature/CodeResources": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "97590cef49184c3b05b582e607a13c2471075eee03e3147f96e2330000555ebf"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphics.kext/Contents/version.plist": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "46b65db22327bc5cf1d30c938ee17d80432f22b4067c3ae27087b80431d9eb5c"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsFramebuffer.kext": {
+      "kind": "directory",
+      "mode": "0755"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsFramebuffer.kext/Contents": {
+      "kind": "directory",
+      "mode": "0755"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsFramebuffer.kext/Contents/Info.plist": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "d7b768383a62918cccc28a69244017b17ad2522fe80dc730fdc2184fc2b34da5"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsFramebuffer.kext/Contents/MacOS": {
+      "kind": "directory",
+      "mode": "0755"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsFramebuffer.kext/Contents/MacOS/AppleIntelKBLGraphicsFramebuffer": {
+      "kind": "file",
+      "mode": "0755",
+      "sha256": "6fbba02f3ef032eb684b371dae7ca4c19d1719223018e75e12194c1cd45a31f0"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsFramebuffer.kext/Contents/_CodeSignature": {
+      "kind": "directory",
+      "mode": "0755"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsFramebuffer.kext/Contents/_CodeSignature/CodeResources": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "97590cef49184c3b05b582e607a13c2471075eee03e3147f96e2330000555ebf"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsFramebuffer.kext/Contents/version.plist": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "46b65db22327bc5cf1d30c938ee17d80432f22b4067c3ae27087b80431d9eb5c"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsGLDriver.bundle": {
+      "kind": "directory",
+      "mode": "0755"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsGLDriver.bundle/Contents": {
+      "kind": "directory",
+      "mode": "0755"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsGLDriver.bundle/Contents/Info.plist": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "e5879a1c2fa804cd9e62b516ef9eb0b8ae4955cea62f2ff05ebf639ce5357bed"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsGLDriver.bundle/Contents/MacOS": {
+      "kind": "directory",
+      "mode": "0755"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsGLDriver.bundle/Contents/MacOS/AppleIntelKBLGraphicsGLDriver": {
+      "kind": "file",
+      "mode": "0755",
+      "sha256": "8f20540bd47faeecd8277363d4313b2b89cb84b7f55dec96e74463dcb2b76658"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsGLDriver.bundle/Contents/MacOS/libigdmd.dylib": {
+      "kind": "file",
+      "mode": "0755",
+      "sha256": "ed097ed11bf1d7247c8f65ef787414b7e9fed87a466598bda0d7fb6c32e9fd1a"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsGLDriver.bundle/Contents/PkgInfo": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "2dd3e1e3827dc32b1cebae2ef19750f5019320fe632b9641dcad8566044926b1"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsGLDriver.bundle/Contents/_CodeSignature": {
+      "kind": "directory",
+      "mode": "0755"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsGLDriver.bundle/Contents/_CodeSignature/CodeResources": {
+      "kind": "file",
+      "mode": "0644",
+      "sha256": "4d45b4cefa1c5fa11f841d88abaf50744404500fa3b20931125979a385702f42"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsGLDriver.bundle/Contents/version.plist": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "46b65db22327bc5cf1d30c938ee17d80432f22b4067c3ae27087b80431d9eb5c"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle": {
+      "kind": "directory",
+      "mode": "0755"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents": {
+      "kind": "directory",
+      "mode": "0755"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Info.plist": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "5de93f166bcee408b6cbe032d11e042d88abf4a15fe3e1fe854197886f3e99c0"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/MacOS": {
+      "kind": "directory",
+      "mode": "0755"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/MacOS/AppleIntelKBLGraphicsMTLDriver": {
+      "kind": "file",
+      "mode": "0755",
+      "sha256": "367acf5f6c0849ceebc85f908acddd88493e09be59ab2b57d7f923d62cc4bb93"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/MacOS/libigdmd.dylib": {
+      "kind": "file",
+      "mode": "0755",
+      "sha256": "e65f93c332954d08db60bdd1ca071639cce028c0fd88fbe2d74035dd8bb38c9b"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/PkgInfo": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "2dd3e1e3827dc32b1cebae2ef19750f5019320fe632b9641dcad8566044926b1"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources": {
+      "kind": "directory",
+      "mode": "0755"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/MetalStatistics-analysis.js": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "497e5ae061a13d1687f656234589860eac9539e059cc2fa4e60e96d51c721456"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/MetalStatistics-counters.plist": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "37288130dcd0074f0c4225374df5c4a6b84f15cf8606f60fd4bdf07826f56532"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/MetalStatistics-derived.js": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "992cb673866a02847bf5fe5950f09fa8568313080924ab3a7a93100304c187dc"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1": {
+      "kind": "directory",
+      "mode": "0755"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/ComputeBasic-analysis.js": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "dc37496e298322b88be5ef16e5dffaba0480258becf67fb2e72496da5fdd336a"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/ComputeBasic-counters.plist": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "2fd4543fee2b05b1470f3287075b87f50ded624cb85f55ed0fb14374df489d2f"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/ComputeBasic-derived.js": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "3eba63962923da5b6648e38211abfa34e21c547fd96c0e3ac354888fb31aed76"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/ComputeExtended-analysis.js": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "dc37496e298322b88be5ef16e5dffaba0480258becf67fb2e72496da5fdd336a"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/ComputeExtended-counters.plist": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "df098d3f0c77b98c517a3f7ffa81319c61867a9e64a87a566a54c188543d02e6"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/ComputeExtended-derived.js": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "465dc5fd7ac00e36d40ebf5b5bed0eef585ca77e254e76510fbd759c5dfcd4e2"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/ComputeExtra-analysis.js": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "dc37496e298322b88be5ef16e5dffaba0480258becf67fb2e72496da5fdd336a"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/ComputeExtra-counters.plist": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "9d120061b0be1fbc84f18b0309178855b63ac02e63f393eb57e7800203a95569"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/ComputeExtra-derived.js": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "b685ca9f218749823fe4f3c4f2b48e4ea08e9d04b82532eaaedda95da9cfe259"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/ComputeL3Cache-analysis.js": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "dc37496e298322b88be5ef16e5dffaba0480258becf67fb2e72496da5fdd336a"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/ComputeL3Cache-counters.plist": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "dddc46f911e4ddc6ba4cbc09336f01ad02de75d88a865eaf83a3668aa08d8469"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/ComputeL3Cache-derived.js": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "960ae6159eacf6a5f73060d7c309b6f1d33b742754e4417c7dee19425c227752"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/HDCAndSF-analysis.js": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "dc37496e298322b88be5ef16e5dffaba0480258becf67fb2e72496da5fdd336a"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/HDCAndSF-counters.plist": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "181e9e90bc530f4c0bdd8e9cff354e80fd0bc8faf6df178ae1feb900c7b57eb2"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/HDCAndSF-derived.js": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "a2774b9ea6dd88af2cc3375e998d551a724ab462958f4d479dd3c0af32ae8b24"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/L3_1-analysis.js": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "dc37496e298322b88be5ef16e5dffaba0480258becf67fb2e72496da5fdd336a"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/L3_1-counters.plist": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "0fafe318592b85499d00d3191a6231edd5c8567a2847192fabd3433b3d254ba3"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/L3_1-derived.js": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "8aa49d63da57a3cd3e035cf24dba00718719dfb6603e70643d5fe4ac0e56e390"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/L3_2-analysis.js": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "dc37496e298322b88be5ef16e5dffaba0480258becf67fb2e72496da5fdd336a"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/L3_2-counters.plist": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "521cf3d47b7af17b92a72547ecf2830eaae643a3563276c5c841946798ecfb33"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/L3_2-derived.js": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "7e5973c8505c9f317adff3391f4d026ceda2d2079a59ff181c013585114f19a7"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/L3_3-analysis.js": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "dc37496e298322b88be5ef16e5dffaba0480258becf67fb2e72496da5fdd336a"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/L3_3-counters.plist": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "c7deb47291339f1fe7758c26bd328b6d56c4956adcd7716b1bebc427fb9c06d3"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/L3_3-derived.js": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "7655eaa2f7d02e01bf85af8c447741291dfe1e1427e203b07ee80f08bd758a30"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/MemoryReads-analysis.js": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "dc37496e298322b88be5ef16e5dffaba0480258becf67fb2e72496da5fdd336a"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/MemoryReads-counters.plist": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "a9c73cad5ac4913114d6ebf288c1766bfe420e1d0668e972b92e5013cbe2de06"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/MemoryReads-derived.js": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "6d03c4834109509819449a008d8f530f6b455bf8be1a17b37d27bf6a18df72d9"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/MemoryWrites-analysis.js": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "dc37496e298322b88be5ef16e5dffaba0480258becf67fb2e72496da5fdd336a"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/MemoryWrites-counters.plist": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "48336e4422cba27d721404ec63badb24ea8f7d3ef54b64ba897c43371fbeb729"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/MemoryWrites-derived.js": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "27e80cf5aba2c807c9a8cadf893715a3a36d12bdb74c50daa5b767aeef0bce94"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/RasterizerAndPixelBackend-analysis.js": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "dc37496e298322b88be5ef16e5dffaba0480258becf67fb2e72496da5fdd336a"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/RasterizerAndPixelBackend-counters.plist": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "b689c1d849d9c3b388ba1bc4da7b06fcaef5467e719273fb094848f401d55494"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/RasterizerAndPixelBackend-derived.js": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "d24714bffa3287ff716203b1836a9d977bdc0504d3ae2212b16b4e26a78b1151"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/RenderBasic-analysis.js": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "dc37496e298322b88be5ef16e5dffaba0480258becf67fb2e72496da5fdd336a"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/RenderBasic-counters.plist": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "d672f77f7fe3ed03fd479c196f4c2dfe4a163d6ca1263d217120b6300b43f4ce"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/RenderBasic-derived.js": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "e74e2cc047ffb054ee4b734c0b7a9d433fb8c061a9e1591d95d61cc668ad4ce9"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/RenderDX1x-analysis.js": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "dc37496e298322b88be5ef16e5dffaba0480258becf67fb2e72496da5fdd336a"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/RenderPipeProfile-analysis.js": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "dc37496e298322b88be5ef16e5dffaba0480258becf67fb2e72496da5fdd336a"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/RenderPipeProfile-counters.plist": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "a6e66d08ab3509e3dedc17f79917cc418c2e79ff3c16e763f6c0dc3e5dcbf2c7"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/RenderPipeProfile-derived.js": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "bc0aedbe577908f291e99bb32d808595b7576ba9ad1e3bd5385536cff0490330"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/Sampler-analysis.js": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "dc37496e298322b88be5ef16e5dffaba0480258becf67fb2e72496da5fdd336a"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/Sampler-counters.plist": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "4952850b44afda92318e7a4f07b40206388bbef7ddf45ec20bb57ea3e407e6ee"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/Sampler-derived.js": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "56283690d1f5b91bce1ffc8f3c5405b41c1cf5dd02afad47ef8b1bb2400bc215"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/TDL_1-analysis.js": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "dc37496e298322b88be5ef16e5dffaba0480258becf67fb2e72496da5fdd336a"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/TDL_1-counters.plist": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "2fb9e7b6e0b2ff84a489112abcabba2956574d4a470bd8eebdce30f8421a2685"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/TDL_1-derived.js": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "41d8152c8bdc4036fab45b9e3f58f8267674993265558a8a8a60473d57cbd125"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/TDL_2-analysis.js": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "dc37496e298322b88be5ef16e5dffaba0480258becf67fb2e72496da5fdd336a"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/TDL_2-counters.plist": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "98de8e1bf2920effba8e5d2ac5c013f8468df5206fabc0b5971038ac145960e2"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/autocorr1/TDL_2-derived.js": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "2e4965160410af7d0968550b83ce6381fba72f29cf341415b05697cd2b04d010"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/Resources/runtime.gpuencode.split": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "d750be5cc78ef1ea6f9a403a7c8080a46b1b1364036c14206b1d33d72390cff1"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/_CodeSignature": {
+      "kind": "directory",
+      "mode": "0755"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/_CodeSignature/CodeResources": {
+      "kind": "file",
+      "mode": "0644",
+      "sha256": "fbfd83ed7feb57554e2e0baeb14c0b35dc0e26ea89e34a860202fa0580f35e8b"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsMTLDriver.bundle/Contents/version.plist": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "46b65db22327bc5cf1d30c938ee17d80432f22b4067c3ae27087b80431d9eb5c"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsVADriver.bundle": {
+      "kind": "directory",
+      "mode": "0755"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsVADriver.bundle/Contents": {
+      "kind": "directory",
+      "mode": "0755"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsVADriver.bundle/Contents/Info.plist": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "7f3b7972ad2a229993bd5cb1682ff7138acde3fd525aadc909cba9fb839fbf5e"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsVADriver.bundle/Contents/MacOS": {
+      "kind": "directory",
+      "mode": "0755"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsVADriver.bundle/Contents/MacOS/AppleIntelKBLGraphicsVADriver": {
+      "kind": "file",
+      "mode": "0755",
+      "sha256": "e719342c0a3d84a7c16201ff8eb2e800c5ce0034b8ad47ca5e67a9817f8187b4"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsVADriver.bundle/Contents/_CodeSignature": {
+      "kind": "directory",
+      "mode": "0755"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsVADriver.bundle/Contents/_CodeSignature/CodeResources": {
+      "kind": "file",
+      "mode": "0644",
+      "sha256": "97590cef49184c3b05b582e607a13c2471075eee03e3147f96e2330000555ebf"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsVADriver.bundle/Contents/version.plist": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "46b65db22327bc5cf1d30c938ee17d80432f22b4067c3ae27087b80431d9eb5c"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsVAME.bundle": {
+      "kind": "directory",
+      "mode": "0755"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsVAME.bundle/Contents": {
+      "kind": "directory",
+      "mode": "0755"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsVAME.bundle/Contents/Info.plist": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "944594d889152fc01beb61ed13aab8e4184027d1de00004c7b8940c75a9acebb"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsVAME.bundle/Contents/MacOS": {
+      "kind": "directory",
+      "mode": "0755"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsVAME.bundle/Contents/MacOS/AppleIntelKBLGraphicsVAME": {
+      "kind": "file",
+      "mode": "0755",
+      "sha256": "5f7fba3d9de9d7ab7c8d413b0db9b690da57c577cbcd17976dd7424fd57751e1"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsVAME.bundle/Contents/_CodeSignature": {
+      "kind": "directory",
+      "mode": "0755"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsVAME.bundle/Contents/_CodeSignature/CodeResources": {
+      "kind": "file",
+      "mode": "0644",
+      "sha256": "97590cef49184c3b05b582e607a13c2471075eee03e3147f96e2330000555ebf"
+    },
+    "System/Library/Extensions/AppleIntelKBLGraphicsVAME.bundle/Contents/version.plist": {
+      "kind": "file",
+      "mode": "0600",
+      "sha256": "46b65db22327bc5cf1d30c938ee17d80432f22b4067c3ae27087b80431d9eb5c"
+    },
+    "System/Library/PrivateFrameworks": {
+      "kind": "directory",
+      "mode": "0755"
+    },
+    "System/Library/PrivateFrameworks/RenderBox.framework": {
+      "kind": "directory",
+      "mode": "0755"
+    },
+    "System/Library/PrivateFrameworks/RenderBox.framework/RenderBox": {
+      "kind": "symlink",
+      "mode": "0755",
+      "target": "Versions/Current/RenderBox"
+    },
+    "System/Library/PrivateFrameworks/RenderBox.framework/Resources": {
+      "kind": "symlink",
+      "mode": "0755",
+      "target": "Versions/Current/Resources"
+    },
+    "System/Library/PrivateFrameworks/RenderBox.framework/Versions": {
+      "kind": "directory",
+      "mode": "0755"
+    },
+    "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A": {
+      "kind": "directory",
+      "mode": "0755"
+    },
+    "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox": {
+      "kind": "file",
+      "mode": "0755",
+      "sha256": "9817defded3f1734eb29d3ec3bc83cb026a847c5e73e63bedaf9fb80c40f8383"
+    },
+    "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources": {
+      "kind": "directory",
+      "mode": "0755"
+    },
+    "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources/Info.plist": {
+      "kind": "file",
+      "mode": "0644",
+      "sha256": "ed6b3f5ba921ca3465b1c8d2e7c4bc76f4b5238d89e82f840e781385580a0e41"
+    },
+    "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources/archive.metallib": {
+      "kind": "file",
+      "mode": "0755",
+      "sha256": "a80e810e9185a1226113d6f229ac960a243980fbaa20c2db728be0e495c020b3"
+    },
+    "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources/default.metallib": {
+      "kind": "file",
+      "mode": "0644",
+      "sha256": "ebd2ecbe8ef7fb1e1610fcce3228df06f110df8c647658c2077406302666a403"
+    },
+    "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources/version.plist": {
+      "kind": "file",
+      "mode": "0644",
+      "sha256": "432c57baf5cac5ef6c02b48995c0b632424a11c7c6182b3a88cc7131c9983ef1"
+    },
+    "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature": {
+      "kind": "directory",
+      "mode": "0755"
+    },
+    "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources": {
+      "kind": "file",
+      "mode": "0644",
+      "sha256": "6b6033ee5da3e6d1c58347e211783b8789fefe1890586022ba200a5ca57e438a"
+    },
+    "System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib": {
+      "kind": "file",
+      "mode": "0755",
+      "sha256": "968058de08a82238864b189cc6a56bb5f8f2849c3776e623c625b4b853d0c9d8"
+    },
+    "System/Library/PrivateFrameworks/RenderBox.framework/Versions/Current": {
+      "kind": "symlink",
+      "mode": "0755",
+      "target": "A"
+    }
+  },
+  "family": "kaby",
+  "format": 1,
+  "hao_row_sha256": "a1ca7eacc3b2fbc5e0ea29478d374c28b7980bf7b45fe5ba4e297c609e3a2cf4",
+  "hardware_test": "pending",
+  "image_integration": "requires board-specific BootKC, EFI and HAO baseline",
+  "kernel_kexts": {
+    "AppleIntelCFLGraphicsFramebuffer.kext": {
+      "binary_sha256": "d483bc8a4b0af88e7293a937f859b16dca903847e1b265ca8010b343330b4663",
+      "bundle_id": "com.apple.driver.AppleIntelCFLGraphicsFramebuffer",
+      "dependencies": {
+        "com.apple.AppleGraphicsDeviceControl": "1.0",
+        "com.apple.iokit.IOACPIFamily": "1.2",
+        "com.apple.iokit.IOAcceleratorFamily2": "2.0.0",
+        "com.apple.iokit.IOGraphicsFamily": "1.3",
+        "com.apple.iokit.IOPCIFamily": "1.1",
+        "com.apple.iokit.IOReportFamily": "1.0",
+        "com.apple.kpi.bsd": "10.0.0",
+        "com.apple.kpi.iokit": "10.0.0",
+        "com.apple.kpi.libkern": "10.0.0",
+        "com.apple.kpi.mach": "10.0.0",
+        "com.apple.kpi.private": "10.0.0",
+        "com.apple.kpi.unsupported": "10.0.0"
+      },
+      "personalities": {
+        "AppleIntelFramebufferController": {
+          "CFBundleIdentifier": "com.apple.driver.AppleIntelCFLGraphicsFramebuffer",
+          "Debug": {
+            "LogEnable": true,
+            "LogHeader": {
+              "File": false,
+              "Function": true,
+              "Line": false,
+              "LogLevel": true,
+              "Module": true,
+              "StackLevel": false,
+              "Stamp": false,
+              "Tag": true,
+              "ThreadId": false
+            },
+            "LogLevel": {
+              "AUX": 7,
+              "DEFAULT": 31,
+              "DIAGNOSTICS": 31,
+              "DIAGS": 31,
+              "DISPLAY": 31,
+              "HDCP": 7,
+              "LINK_TRAINING": 31,
+              "METRICS": 31,
+              "PANEL": 7,
+              "PLANE": 7,
+              "POWER": 31,
+              "SCALER": 7,
+              "SYSCTL": 7,
+              "TRANSACTION": 7
+            },
+            "LogListener": {
+              "Printf": {}
+            }
+          },
+          "FBCControl": {
+            "Compression": 1
+          },
+          "FBMemControl": 11,
+          "FeatureControl": {
+            "ASRDisable": 0,
+            "CachedEDIDDisable": 0,
+            "CoarsePowerGatingSelect": 4,
+            "DPDownSpreadDisable": 0,
+            "DPM": 1,
+            "DisableApertureAccess": 0,
+            "DisableHigherWMLevels": 0,
+            "DisableInternalPanel": 0,
+            "DynamicRingTables": 0,
+            "EDPDownSpreadDisable": 0,
+            "EdramSWModeInED": 1,
+            "Enable8K": 1,
+            "EnableDeepDisplay": 1,
+            "EnablePlaneRotation": 1,
+            "EnableTconScaler": 1,
+            "FastDisplayDetectDisable": 0,
+            "ForceAccelBacked": 0,
+            "GFMPPFM": 2,
+            "GPUInterruptHandling": 1,
+            "Gamma": 1,
+            "GammaAdjustDisable": 0,
+            "GammaTestMode": 0,
+            "IPCEnable": 1,
+            "IgnorePanelTimings": 0,
+            "MaximumSelfRefreshLevel": 3,
+            "NV12Enable": 1,
+            "OptimizeForTTNFAftersec": 30,
+            "PPPM": 1,
+            "PowerStates": 1,
+            "RCxEIModeEnable": 1,
+            "RenderStandby": 1,
+            "ResourceSetSupport": 1,
+            "RotationSupportForMultiLink": 1,
+            "SetRC6Voltage": 0,
+            "SpreadON": 1,
+            "SupportDynamicCDClk": 1,
+            "SupportPSRwithExternalDisplay": 1,
+            "TTNFBuffDistribution": 1,
+            "UseProgrammedCoefficients": 0,
+            "VBLWatchdogFeatureEnable": 1,
+            "YTiling": 1,
+            "transcapenable": 1
+          },
+          "IOClass": "AppleIntelFramebufferController",
+          "IOMatchCategory": "IOFramebuffer",
+          "IOPCIClassMatch": "0x03000000&0xff000000",
+          "IOPCIPrimaryMatch": "0x3E9B8086 0x3EA58086 0x3EA68086 0x3E928086 0x3E918086 0x3E988086 0x9BC88086 0x9BC58086 0x9BC48086",
+          "IOProbeScore": 80005,
+          "IOProviderClass": "IOPCIDevice",
+          "IOSourceVersion": "0.0.0.0.0",
+          "PMTControl": {
+            "DisplayEngineCounting": 0
+          }
+        }
+      },
+      "version": "24.0.5"
+    },
+    "AppleIntelKBLGraphics.kext": {
+      "binary_sha256": "ab380c9f9291f493caae4106d41e785e51f541b5d72a3f9f5c750f247457c780",
+      "bundle_id": "com.apple.driver.AppleIntelKBLGraphics",
+      "dependencies": {
+        "com.apple.iokit.IOAcceleratorFamily2": "2.0.0",
+        "com.apple.iokit.IOGraphicsFamily": "1.0.0b1",
+        "com.apple.iokit.IOPCIFamily": "1.0.0b1",
+        "com.apple.iokit.IOSurface": "87.0",
+        "com.apple.kpi.bsd": "8.0.0",
+        "com.apple.kpi.iokit": "8.0.0",
+        "com.apple.kpi.libkern": "8.0.0",
+        "com.apple.kpi.mach": "8.0.0",
+        "com.apple.kpi.private": "10.0.0",
+        "com.apple.kpi.unsupported": "8.0.0"
+      },
+      "personalities": {
+        "Gen7": {
+          "CFBundleIdentifier": "com.apple.driver.AppleIntelKBLGraphics",
+          "Development": {
+            "AddressMode": 64,
+            "AddressSpaceEnableMask": 3,
+            "AllowIOSurfaceRenderCompression": 1,
+            "AllowRenderCompression": 1,
+            "CsbProcModeSelect": 0,
+            "DisablePageFaultHandling": 0,
+            "DisableTailCoalescing": 0,
+            "DisplaySurfaceInEDRAM": 2,
+            "EUThrottle": 0,
+            "EnableBlitLib": 1,
+            "EnableL3Atomics": 1,
+            "EnablePlaneRotation": 0,
+            "EnablePreemption": 1,
+            "ForceDisableEDRAM": 0,
+            "GraphicsSchedulerSelect": 0,
+            "HwCtxCacheUpdate": 1,
+            "MetalCoalesce": 1,
+            "MultiForceWakeSelect": 1,
+            "NewUtilizationAlgorithmEnable": 1,
+            "PPGTT": 1,
+            "PageTableMode": 64,
+            "PanicOnGPUHang": 0,
+            "PixelBackendThrottle": 0,
+            "PreemptionDelayIntervalUS": 400,
+            "PreemptionTimerIntervalUS": 2000,
+            "RingSizeKB": 32,
+            "SamplerDataFetchThrottle": 0,
+            "SamplerPipeThrottle": 0,
+            "SchedPmNotifyEnable": 1,
+            "SchedSecure": 1,
+            "SchedThrottleCapMS": 100,
+            "SchedulerFallbackOnFirmwareFail": 0,
+            "SemaphoreWaitPoll": 1,
+            "SeparateAddressSpace": 1,
+            "SignalStampRange": 1,
+            "SignalStampsPrimary": 0,
+            "SingleChannelIndex": 0,
+            "SurfaceSizeBasedBlitDestinationBypassLLC": 2,
+            "SurfaceSizeBasedColorBufferLLCBypass": 2,
+            "TelemetryDisable": 0,
+            "WaitForComplete": 0
+          },
+          "GPURawCounterBundleName": "AppleIntelKBLGraphicsMTLDriver",
+          "GPURawCounterPluginClassName": "IGGPURawCounterSourceGroup",
+          "IOAccelDisplayPipeCapabilities": {
+            "DisplayPipeSupported": true,
+            "TransactionsSupported": true
+          },
+          "IOCFPlugInTypes": {
+            "ACCF0000-0000-0000-0000-000a2789904e": "IOAccelerator2D.plugin"
+          },
+          "IOClass": "IntelAccelerator",
+          "IODVDBundleName": "AppleIntelKBLGraphicsVADriver",
+          "IOGLBundleName": "AppleIntelKBLGraphicsGLDriver",
+          "IOGVABGRAEnc": "Gen95",
+          "IOGVACodec": "Gen95",
+          "IOGVAH264EncodeCapabilities": {
+            "VTQualityRating": 50,
+            "VTRating": 400
+          },
+          "IOGVAHEVCDecode": "2",
+          "IOGVAHEVCDecodeCapabilities": {
+            "VTPerProfileDetails": {
+              "1": {
+                "VTMaxDecodeLevel": 186
+              },
+              "2": {
+                "VTMaxDecodeLevel": 186
+              },
+              "3": {
+                "VTMaxDecodeLevel": 186
+              }
+            },
+            "VTSupportedProfileArray": [
+              1,
+              2,
+              3
+            ]
+          },
+          "IOGVAHEVCEncode": "2",
+          "IOGVAHEVCEncodeCapabilities": {
+            "VTPerProfileDetails": {
+              "1": {
+                "VTMaxEncodeLevel": 156
+              },
+              "2": {
+                "VTMaxEncodeLevel": 156
+              }
+            },
+            "VTQualityRating": 80,
+            "VTRating": 100,
+            "VTSupportedProfileArray": [
+              1,
+              2
+            ]
+          },
+          "IOGVAScaler": "Gen95",
+          "IOGVAXDecode": "2",
+          "IOMatchCategory": "IOAccelerator",
+          "IOPCIClassMatch": "0x03000000&0xff000000",
+          "IOPCIPrimaryMatch": "0x59128086 0x59168086 0x591B8086 0x591C8086 0x591E8086 0x59268086 0x59278086 0x59238086 0x87C08086 0x3E9B8086 0x3EA58086 0x3EA68086 0x3E918086 0x3E928086 0x3E988086 0x9B418086 0x9BCA8086 0x9BCC8086 0x9BC88086 0x9BC58086 0x9BC48086",
+          "IOProbeScore": 1000,
+          "IOProviderClass": "IOPCIDevice",
+          "IOSourceVersion": "0.0.0.0.0",
+          "IOVARendererID": 17301536,
+          "MetalPluginName": "AppleIntelKBLGraphicsMTLDriver"
+        }
+      },
+      "version": "24.0.5"
+    },
+    "AppleIntelKBLGraphicsFramebuffer.kext": {
+      "binary_sha256": "6fbba02f3ef032eb684b371dae7ca4c19d1719223018e75e12194c1cd45a31f0",
+      "bundle_id": "com.apple.driver.AppleIntelKBLGraphicsFramebuffer",
+      "dependencies": {
+        "com.apple.AppleGraphicsDeviceControl": "1.0",
+        "com.apple.iokit.IOACPIFamily": "1.2",
+        "com.apple.iokit.IOAcceleratorFamily2": "2.0.0",
+        "com.apple.iokit.IOGraphicsFamily": "1.3",
+        "com.apple.iokit.IOPCIFamily": "1.1",
+        "com.apple.iokit.IOReportFamily": "1.0",
+        "com.apple.kpi.bsd": "10.0.0",
+        "com.apple.kpi.iokit": "10.0.0",
+        "com.apple.kpi.libkern": "10.0.0",
+        "com.apple.kpi.mach": "10.0.0",
+        "com.apple.kpi.private": "10.0.0",
+        "com.apple.kpi.unsupported": "10.0.0"
+      },
+      "personalities": {
+        "AppleIntelFramebufferController": {
+          "CFBundleIdentifier": "com.apple.driver.AppleIntelKBLGraphicsFramebuffer",
+          "Debug": {
+            "LogEnable": true,
+            "LogHeader": {
+              "File": false,
+              "Function": true,
+              "Line": false,
+              "LogLevel": true,
+              "Module": true,
+              "StackLevel": false,
+              "Stamp": false,
+              "Tag": true,
+              "ThreadId": false
+            },
+            "LogLevel": {
+              "AUX": 7,
+              "DEFAULT": 31,
+              "DIAGNOSTICS": 31,
+              "DIAGS": 31,
+              "DISPLAY": 31,
+              "HDCP": 7,
+              "LINK_TRAINING": 31,
+              "METRICS": 31,
+              "PANEL": 7,
+              "PLANE": 7,
+              "POWER": 31,
+              "SCALER": 7,
+              "SYSCTL": 7,
+              "TRANSACTION": 7
+            },
+            "LogListener": {
+              "Printf": {}
+            }
+          },
+          "FBCControl": {
+            "Compression": 1
+          },
+          "FBMemControl": 11,
+          "FeatureControl": {
+            "ASRDisable": 0,
+            "CachedEDIDDisable": 0,
+            "CoarsePowerGatingSelect": 4,
+            "DPDownSpreadDisable": 0,
+            "DPM": 1,
+            "DisableApertureAccess": 0,
+            "DisableHigherWMLevels": 0,
+            "DisableInternalPanel": 0,
+            "DynamicRingTables": 0,
+            "EDPDownSpreadDisable": 0,
+            "EdramSWModeInED": 1,
+            "Enable8K": 1,
+            "EnableDeepDisplay": 1,
+            "EnablePlaneRotation": 1,
+            "EnableTconScaler": 1,
+            "FastDisplayDetectDisable": 0,
+            "ForceAccelBacked": 0,
+            "GFMPPFM": 2,
+            "GPUInterruptHandling": 1,
+            "Gamma": 1,
+            "GammaAdjustDisable": 0,
+            "GammaTestMode": 0,
+            "IPCEnable": 1,
+            "IgnorePanelTimings": 0,
+            "MaximumSelfRefreshLevel": 3,
+            "NV12Enable": 1,
+            "OptimizeForTTNFAftersec": 30,
+            "PPPM": 1,
+            "PowerStates": 1,
+            "RCxEIModeEnable": 1,
+            "RenderStandby": 1,
+            "ResourceSetSupport": 1,
+            "RotationSupportForMultiLink": 1,
+            "SetRC6Voltage": 0,
+            "SpreadON": 1,
+            "SupportDynamicCDClk": 1,
+            "SupportPSRwithExternalDisplay": 1,
+            "TTNFBuffDistribution": 1,
+            "UseProgrammedCoefficients": 0,
+            "VBLWatchdogFeatureEnable": 1,
+            "YTiling": 1,
+            "transcapenable": 1
+          },
+          "IOClass": "AppleIntelFramebufferController",
+          "IOMatchCategory": "IOFramebuffer",
+          "IOPCIClassMatch": "0x03000000&0xff000000",
+          "IOPCIPrimaryMatch": "0x59128086 0x59168086 0x591B8086 0x591C8086 0x591E8086 0x59268086 0x59278086 0x59238086 0x87C08086",
+          "IOProbeScore": 80005,
+          "IOProviderClass": "IOPCIDevice",
+          "IOSourceVersion": "0.0.0.0.0",
+          "PMTControl": {
+            "DisplayEngineCounting": 0
+          }
+        }
+      },
+      "version": "24.0.5"
+    }
+  },
+  "kind": "offline-gpu-source-candidate",
+  "payload_sha256": "4aa518a3f626cd2dedbf85a25b319cd5ed8fcf11bcda4443f51639fa10d44b06",
+  "relative_load_path_errors": [],
+  "renderbox_manifest_sha256": "9d550ab09ef5ca8c5435dd0a8a7b7331a90277f521d87b664e1621e31aa489da",
+  "renderbox_pci_ids": [
+    "8086:5912",
+    "8086:5916",
+    "8086:591b",
+    "8086:591c",
+    "8086:591e",
+    "8086:5923",
+    "8086:5926",
+    "8086:5927",
+    "8086:87c0",
+    "8086:3e91",
+    "8086:3e92",
+    "8086:3e98",
+    "8086:3e9b",
+    "8086:3ea5",
+    "8086:3ea6",
+    "8086:9bc4",
+    "8086:9bc5",
+    "8086:9bc8"
+  ],
+  "renderbox_shader_entries": 109,
+  "renderbox_shader_sha256": "ebd2ecbe8ef7fb1e1610fcce3228df06f110df8c647658c2077406302666a403",
+  "rpath_dependencies": [],
+  "signatures": {
+    "complete_code_objects": 9,
+    "framework_merge_roots": [
+      "System/Library/Extensions/AppleIntelGraphicsShared.bundle"
+    ],
+    "mach_o_files": 16
+  },
+  "target_build": "26B131"
+}

@@ -41,11 +41,19 @@ accelerator/framebuffer pair. For the X6000 roles it also adds the three kernel 
 from the pinned KDK, records their hashes, checks the selected PCI
 personalities and signs and verifies the assembled local kexts. `build.json`
 contains the final HAO role hash and is excluded from that hash, matching the
-pinned HAO procedure. The stock role stores some regular files as mode `600`
+pinned HAO procedure. The pinned stock role stores all **3,699 regular payload files** as mode `600`
 although its manifest declares their eventual modes as `644` or `755`; the
 builder preserves the stock staging bytes/modes and the manifest's installation
 metadata. Changed files carry their actual source modes. The verifier checks
 the staged modes and declared modes separately.
+
+If the stock hash differs after a fresh extraction, use the
+[read-only comparison and guarded correction into a new copy](INTEL-BUILD-REPRODUCIBILITY.md#check-or-correct-a-stock-role).
+It requires the pinned manifest and exact contents before changing only
+payload staging modes. Never blanket-chmod a final GPU candidate. For a
+Kaby candidate-reference failure, the [per-file GPU/RenderBox comparison and
+resume route](INTEL-BUILD-REPRODUCIBILITY.md#diagnose-the-kaby-gpu-and-scoped-renderbox-candidate)
+retains the existing locks and stops on content differences.
 
 ## Rebuild and compare
 

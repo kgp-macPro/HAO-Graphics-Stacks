@@ -29,7 +29,7 @@ same release boundary for all six Intel families and the AMD roles.
 | Haswell HD 5000 / Azul | [Haswell](../docs/intel/HASWELL.md) | GPU/RenderBox reproduced; Intel BootKC and hardware test open |
 | Broadwell HD / Iris | [Broadwell](../docs/intel/BROADWELL.md) | GPU/RenderBox reproduced; Intel BootKC and hardware acceleration test open |
 | Skylake HD / Iris | [Skylake](../docs/intel/SKYLAKE.md) | GPU/RenderBox reproduced; Intel BootKC and hardware test open |
-| Kaby / Coffee / Comet HD / UHD / Iris Plus | [Kaby/Coffee/Comet](../docs/intel/KABY-COFFEE-COMET.md) | GPU/RenderBox reproduced; Intel BootKC and exact-package hardware test open |
+| Kaby / Coffee / Comet HD / UHD / Iris Plus | [Kaby/Coffee/Comet](../docs/intel/KABY-COFFEE-COMET.md), [hash recovery and resume](../docs/INTEL-BUILD-REPRODUCIBILITY.md) | GPU/RenderBox reproduced; Intel BootKC and exact-package hardware test open; reported ZBook RenderBox mismatch unresolved |
 | Ice Lake Iris Plus G4/G7 | [Ice Lake](../docs/intel/ICE-LAKE.md) | GPU/RenderBox reproduced for the five paired G4/G7 IDs; target EFI, BootKC and hardware test open. G1 excluded. |
 
 UHD 770 (`4680`, `a780`) and Z890 Core Ultra 200S / 200S Plus (with a

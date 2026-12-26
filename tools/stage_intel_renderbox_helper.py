@@ -17,6 +17,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from stage_navi21_renderbox import X299_FILES, PROFILE, PROFILE_SHA256, replace, sha
+from intel_build_environment import build_environment
 
 
 TARGETS = {
@@ -35,7 +36,7 @@ TARGETS = {
 GUARD_FILES = ("IntelPCIDeviceGuard.h", "IntelPCIDeviceGuard.m")
 
 
-def build(x299: Path, output: Path, variant: str, sdk: Path) -> dict:
+def build(x299: Path, output: Path, variant: str, sdk: Path, clang: Path | None = None) -> dict:
     if output.exists() or output.is_symlink():
         raise ValueError(f"output already exists: {output}")
     source = x299 / "tools/renderbox"
@@ -46,6 +47,10 @@ def build(x299: Path, output: Path, variant: str, sdk: Path) -> dict:
         raise ValueError("X299 scoped RenderBox profile differs")
     if not sdk.is_dir():
         raise ValueError("macOS SDK is missing")
+    if clang is None:
+        clang = Path(subprocess.check_output(
+            ["/usr/bin/xcrun", "--find", "clang"], text=True).strip())
+    environment, toolchain = build_environment(clang, sdk)
     output.mkdir(parents=True)
     staged = output / "source"
     staged.mkdir()
@@ -122,14 +127,13 @@ def build(x299: Path, output: Path, variant: str, sdk: Path) -> dict:
             "        raise ValueError('External helper is not accepted for Intel candidates')\n"
             "    if args.output.exists() or args.output.is_symlink():", 1)
     helper = output / "rbfix.dylib"
-    environment = dict(os.environ, SDKROOT=str(sdk))
     compiled = subprocess.run(
         ["xcrun", "clang", "-arch", "x86_64", "-mmacosx-version-min=26.0",
          "-O2", "-fobjc-arc", "-dynamiclib", "-install_name", "@loader_path/rbfix.dylib",
          "-I", str(staged), "-framework", "Foundation", "-framework", "Metal",
          "-framework", "CoreFoundation", "-framework", "IOKit", str(profile),
          str(staged / "DestinationRead.m"), str(staged / GUARD_FILES[1]),
-         "-o", str(helper)], capture_output=True, text=True, env=environment,
+         "-o", str(helper)], capture_output=True, text=True, env=environment, umask=0o022,
     )
     if compiled.returncode:
         raise ValueError(f"Intel RenderBox helper compilation failed: {compiled.stderr[-2000:]}")
@@ -147,6 +151,7 @@ def build(x299: Path, output: Path, variant: str, sdk: Path) -> dict:
         "x299_source_sha256": X299_FILES,
         "x299_profile_sha256": PROFILE_SHA256,
         "qualification": "Run exact-device framebuffer readback before adapting RenderBox on physical Intel GPU",
+        "toolchain": toolchain,
     }
     if len(device_ids) > 1:
         record["pci_ids"] = ["8086:" + value for value in device_ids]
@@ -159,11 +164,13 @@ def main() -> int:
     parser.add_argument("--x299", type=Path, required=True)
     parser.add_argument("--variant", choices=tuple(TARGETS), required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--clang", type=Path,
+                        help="explicit Xcode 26.5 clang; the reference version is always checked")
     parser.add_argument("--sdk", type=Path, default=Path(
         "/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk"))
     args = parser.parse_args()
     try:
-        print(json.dumps(build(args.x299, args.output, args.variant, args.sdk), indent=2))
+        print(json.dumps(build(args.x299, args.output, args.variant, args.sdk, args.clang), indent=2))
     except (OSError, ValueError, subprocess.CalledProcessError) as error:
         print(f"FAIL: {error}", file=sys.stderr)
         return 1

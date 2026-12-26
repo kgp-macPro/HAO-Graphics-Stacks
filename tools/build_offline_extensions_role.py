@@ -95,7 +95,8 @@ def verify_stock(stock: Path, lock) -> tuple[dict, dict]:
         if observed["kind"] != "file" and records[key]["mode"] != observed["mode"]:
             raise ValueError(f"stock role directory/link mode differs: {key}")
     if lock.row_sha256(str(stock), without=("build.json",)) != STOCK_ROLE_HASH:
-        raise ValueError("pinned stock HAO role hash differs")
+        raise ValueError("pinned stock HAO role hash differs; use the read-only stock comparison in "
+                         "docs/INTEL-BUILD-REPRODUCIBILITY.md before changing staging modes")
     return manifest, records
 
 
@@ -106,7 +107,8 @@ def verify_intel_input(candidate: Path, family: str, reference: Path) -> tuple[P
         raise ValueError("Intel candidate family/build differs")
     for field in ("payload_sha256", "hao_row_sha256", "renderbox_manifest_sha256"):
         if manifest.get(field) != expected[field]:
-            raise ValueError(f"Intel candidate reference lock differs: {field}")
+            raise ValueError(f"Intel candidate reference lock differs: {field}; "
+                             "keep the lock unchanged and follow docs/INTEL-BUILD-REPRODUCIBILITY.md")
     source = candidate / "payload/gpu" / EXT
     observed = inventory(source, str(EXT))
     recorded = {key: value for key, value in manifest["entries"].items()

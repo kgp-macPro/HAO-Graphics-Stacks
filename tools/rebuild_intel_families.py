@@ -9,24 +9,27 @@ import argparse, json, os, plistlib, subprocess, sys
 from pathlib import Path
 from intel_hd4000_oclp_base import sha, PSP_SHA256
 from build_hd4000_driver_core import HAO_COMMIT
+from intel_build_environment import build_environment
 TOOLS=Path(__file__).resolve().parent
 
 
 def build(config,output,libraries=None):
  cfg={k:Path(v).expanduser().resolve() for k,v in json.loads(config.read_text()).items()}
- required=('hao','x299','psp','psp_root','sdk','system','stock_role','kdk','donor_cache')
- if any(n not in cfg for n in required):raise ValueError('missing configuration input')
+ required=('hao','x299','psp','psp_root','clang','sdk','system','stock_role','kdk','donor_cache')
+ missing=[n for n in required if n not in cfg]
+ if missing:raise ValueError('missing configuration input: '+', '.join(missing))
  if output.exists():raise ValueError('output must be new')
  if sha(cfg['psp'])!=PSP_SHA256:raise ValueError('PSP hash differs')
  if subprocess.check_output(['git','-C',str(cfg['hao']),'rev-parse','HEAD'],text=True).strip()!=HAO_COMMIT:raise ValueError('HAO source commit differs')
  version=plistlib.loads((cfg['system']/'System/Library/CoreServices/SystemVersion.plist').read_bytes())
  if version['ProductBuildVersion']!='26B131':raise ValueError('Golden Gate donor build differs')
+ env,toolchain=build_environment(cfg['clang'],cfg['sdk'])
  output.mkdir(parents=True);work=output/'components';work.mkdir();logs=output/'logs';logs.mkdir()
- env=dict(os.environ,SDKROOT=str(cfg['sdk']),HELLOBLUR_SDK=str(cfg['sdk']))
+ (output/'toolchain.json').write_text(json.dumps(toolchain,indent=2,sort_keys=True)+'\n')
  def run(label,*args):
   print(label,flush=True)
   with (logs/(label+'.log')).open('w') as stream:
-   r=subprocess.run(list(map(str,args)),stdout=stream,stderr=subprocess.STDOUT,env=env)
+   r=subprocess.run(list(map(str,args)),stdout=stream,stderr=subprocess.STDOUT,env=env,umask=0o022)
   if r.returncode:raise ValueError(f'{label} failed; see {logs/(label+".log")}')
  def tool(label,name,*args):run(label,sys.executable,TOOLS/name,*args)
  hao=cfg['hao'];system=cfg['system'];sdk=cfg['sdk']
@@ -59,7 +62,7 @@ def build(config,output,libraries=None):
       '--checker',hao/'tools/cache-dylib/check.py','--out',work/'ice-userspace')
  for family in ('ivybridge','haswell','broadwell','skylake','kaby','ice'):
   helper=work/(family+'-renderbox-helper');native=work/(family+'-renderbox-native')
-  tool(family+'-renderbox-helper','stage_intel_renderbox_helper.py','--x299',cfg['x299'],'--variant',family+'-family','--sdk',sdk,'--output',helper)
+  tool(family+'-renderbox-helper','stage_intel_renderbox_helper.py','--x299',cfg['x299'],'--variant',family+'-family','--clang',cfg['clang'],'--sdk',sdk,'--output',helper)
   run(family+'-renderbox-native',sys.executable,helper/'source/prepare.py',hao,cfg.get('native_cache',Path('/System/Volumes/Preboot/Cryptexes/OS/System/Library/dyld')),system/'System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources',native)
   args=['--family',family,'--hao',hao,'--system',system,'--libraries',libraries,'--renderbox',native,'--out',output/'candidates'/family]
   if family=='kaby':args+=['--base',work/'kaby-userspace','--kdk',cfg['kdk'],'--stock-role',cfg['stock_role']]

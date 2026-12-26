@@ -1,0 +1,112 @@
+{
+  "build_host": "Intel X299 / x86_64; no M1 used",
+  "checks": {
+    "all_six_scoped_helper_rebuilds": {
+      "broadwell": {
+        "compiled_strict_signature": "PASS",
+        "helper_sha256": "d15693b163872845f3679da25b663cd6b8fe0b5ff0c800f823dac9f3ccf9b843",
+        "reference_helper_sha256": "d15693b163872845f3679da25b663cd6b8fe0b5ff0c800f823dac9f3ccf9b843",
+        "reference_match": true
+      },
+      "haswell": {
+        "compiled_strict_signature": "PASS",
+        "helper_sha256": "f8091f6a5d3256f1eefb4fbf7a6654ecb8439990a7a025dcc6ade4d6d70095d6",
+        "reference_helper_sha256": "f8091f6a5d3256f1eefb4fbf7a6654ecb8439990a7a025dcc6ade4d6d70095d6",
+        "reference_match": true
+      },
+      "ice": {
+        "compiled_strict_signature": "PASS",
+        "helper_sha256": "87c2a5a42b5f3e97da069ba32ea977957af542579154bbdcc29cc2c4360e674b",
+        "reference_helper_sha256": "87c2a5a42b5f3e97da069ba32ea977957af542579154bbdcc29cc2c4360e674b",
+        "reference_match": true
+      },
+      "ivybridge": {
+        "compiled_strict_signature": "PASS",
+        "helper_sha256": "fe147e475f64884516fd1bdd8804912e98fc9e3d4d6a6d39f2af026841987a04",
+        "reference_helper_sha256": "fe147e475f64884516fd1bdd8804912e98fc9e3d4d6a6d39f2af026841987a04",
+        "reference_match": true
+      },
+      "kaby": {
+        "compiled_strict_signature": "PASS",
+        "helper_sha256": "968058de08a82238864b189cc6a56bb5f8f2849c3776e623c625b4b853d0c9d8",
+        "reference_helper_sha256": "968058de08a82238864b189cc6a56bb5f8f2849c3776e623c625b4b853d0c9d8",
+        "reference_match": true
+      },
+      "skylake": {
+        "compiled_strict_signature": "PASS",
+        "helper_sha256": "1f1026e1227eaff8ff932354764a062cf4355ef36594e5a652d6dbe88a8f71f5",
+        "reference_helper_sha256": "1f1026e1227eaff8ff932354764a062cf4355ef36594e5a652d6dbe88a8f71f5",
+        "reference_match": true
+      }
+    },
+    "kaby_fresh_gpu_role_and_final_full_sync_stages_01_09": "PASS",
+    "kaby_gpu_reference_manifest_byte_match": true,
+    "kaby_mode_control": {
+      "complete_code_objects_strict_signature_checks": 9,
+      "exact_hao_payload_row": "a1ca7eacc3b2fbc5e0ea29478d374c28b7980bf7b45fe5ba4e297c609e3a2cf4",
+      "mach_o_strict_signature_checks": 16,
+      "mode_changes": 76,
+      "result": "PASS",
+      "source_unchanged_during_reconciliation": true
+    },
+    "kaby_resume_from_corrected_stock_and_gpu_stages_06_09": "PASS",
+    "missing_explicit_clang": "PASS: six-family controller refuses old incomplete config before creating output",
+    "renderbox_content_change_control": "PASS: refused before output copy",
+    "stock_content_change_control": "PASS: refused before output copy",
+    "stock_mode_control": {
+      "exact_hao_hash": "7fa5a0773fc460dafa50a4720cd2670c19a9691e883b3d84427f186db99df786",
+      "mode_changes": 3699,
+      "result": "PASS",
+      "source_unchanged_during_reconciliation": true
+    },
+    "unexpected_stock_hao_scope_entry": "PASS: top-level .DS_Store refused before output copy; verified stock still accepted"
+  },
+  "donor_build": "25G342",
+  "format": 1,
+  "hao_patcher_commit": "b3367205d7244fb4289a186cb487fea3f3a40235",
+  "limits": {
+    "bootkc_link": "not run",
+    "new_full_gpu_role_and_sync_build": "Kaby/Coffee/Comet only; the six helper rebuilds do not imply six full GPU rebuilds",
+    "physical_intel_gpu_test": "not run",
+    "reported_zbook_renderbox_mismatch": "unresolved; original generated manifests and per-file comparison pending",
+    "six_family_controller_entire_pipeline_rerun": false,
+    "target_board_efi": "not checked"
+  },
+  "public_tools_sha256": {
+    "tools/build_kaby_full_sync.py": "06a699baf23acfd1a20d6003989bf248b48e7173220b620596a50350235555e1",
+    "tools/build_offline_extensions_role.py": "d7e2a666aa34d14ba42d94acf48994054c4482ce3096539e512d1f30ffe7b6d8",
+    "tools/intel_build_environment.py": "daeef32f80755c3910d8100a9153a4acb97c816368484b77786b9fad2d58868e",
+    "tools/rebuild_intel_families.py": "ec182834d4e91f8cf6e6f8e0f20db30dd9ce8438e87751e29e64c7865058164b",
+    "tools/reconcile_kaby_staging.py": "a9af17fd8f1c6316a2bd9e9f5eaa23ac2601f229d529bf2f505d3af74516e646",
+    "tools/reconcile_stock_extensions.py": "30aa72a699922ed9f45e1cf2586917d531d4895d86bec933bf2fead700b28bb8",
+    "tools/stage_intel_renderbox_helper.py": "4eaa34f2b8bf06d30a963d9105d8b35c7940a25142b00def6ee520b4007d15b5"
+  },
+  "scope": "offline build and controlled staging checks only; no System, EFI, BootKC or snapshot changed",
+  "source_basis": "954e1871cb20ce7e32c0e39cd56d307765329c52 plus the public source digests below",
+  "target_build": "26B131",
+  "toolchain": {
+    "clang_sha256": "bd27e506760168f19f1c82d80a6c9cdafd5fa7226f08c77b347c9d3e7cdb1028",
+    "clang_version": "Apple clang version 21.0.0 (clang-2100.1.1.101)\nTarget: x86_64-apple-darwin27.2.0\nThread model: posix\nInstalledDir: /Volumes/Tahoe/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\n",
+    "global_xcode_selection_changed": false,
+    "host_architecture": "x86_64",
+    "host_build": "26B131",
+    "sdk_settings_sha256": "f8d005f09381389167f9e0aeaa169bc9e7dff162ef22ca2fd8e98df7ff1acafe",
+    "sdk_version": "26.5",
+    "subprocess_umask": "0022"
+  },
+  "unchanged_expected_outputs": {
+    "base_renderbox_manifest_sha256": "9d550ab09ef5ca8c5435dd0a8a7b7331a90277f521d87b664e1621e31aa489da",
+    "full_sync_first_install_manifest_sha256": "1349957ed1164d747e28392571a87eb0ab419d40b2f9c5217305d201e3aebca9",
+    "full_sync_post_install_manifest_sha256": "b8c8e0f44f0f57eae50dab2088c03ee27b851a39ec965e77f8ffe7a2b4245eb6",
+    "gpu_hao_row_sha256": "a1ca7eacc3b2fbc5e0ea29478d374c28b7980bf7b45fe5ba4e297c609e3a2cf4",
+    "gpu_payload_inventory_sha256": "4aa518a3f626cd2dedbf85a25b319cd5ed8fcf11bcda4443f51639fa10d44b06",
+    "hao_extensions_role_sha256": "0f41bd68ebbf32ac89a40d60f7a4bfc5df7f23141d2ef5c1c3a7a35922251653"
+  },
+  "unchanged_reference_files_sha256": {
+    "evidence/family-ringsync-offline-26b131.json": "4ddbbd440c39edee61f70b886f0e8a6600036ffaf1b414c022421ba4f1d6e7ca",
+    "evidence/offline-extensions-roles-26b131.json": "4e0ed347858dc3a64c1de956ef65e8bc0cbafbb63c5ae82ec731c0d19dc9e9af",
+    "tools/intel_build_reference.json": "b41164188136488e74365f245e06278b83fa6446a7de1aa2c14375882b766315",
+    "tools/intel_reproduced_rows.json": "7dde58691c8bb8e5bebb5b6080af1f237d970126b1076c33343a3304db8ec669",
+    "tools/stage_metal_sync_upgrade.py": "7019318aee657b226973256903c1c1a7dc6215789aa7a1b4886ef27b7e0dac1a"
+  }
+}
