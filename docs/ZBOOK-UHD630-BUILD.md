@@ -10,8 +10,9 @@ RTX 3000. The Quadro is not part of this Intel graphics package.
 **Retain the complete working ZBook EFI unchanged**, including its current
 SMBIOS, device properties, platform ID and existing Quadro handling. The
 reported current SMBIOS is `iMac20,2`; the earlier installation used
-`MacBookPro16,4`. A target-model mismatch is reviewed on the assembly side;
-this guide never instructs changing the working EFI to make a check pass.
+`MacBookPro16,4`. Preparation records this historical model difference and
+retains both the original target and working EFI. It is not a reason to
+change the EFI or block preparation of the GPU-only derivative.
 
 **Current status:** the 18-path signature-reservation variant was reproduced
 exactly and recovered locally to the original GPU/scoped RenderBox hashes.
@@ -43,9 +44,10 @@ COMPLETED="$REVIEW/completed"
 HAO_SOURCE="/absolute/path/to/hao-patcher-at-b3367205"
 ```
 
-Use the public tools from a checkout containing `tools/zbook/`. The earlier
-signature-fix revision `1dfff12` predates these two public helpers. If needed,
-obtain a new checkout without modifying the old one:
+Use a current helper checkout for assembly. Revision `9c8c9fc` remains valid
+for GPU recovery/completion, but predates the registration/reuse and EFI-check
+changes below. **Do not repeat the successful GPU build.** Obtain a separate
+current tool checkout and retain the existing completed output:
 
 ```sh
 TOOLS_REVIEW="$(mktemp -d "$HOME/hao-zbook-tools.XXXXXX")"
@@ -54,11 +56,12 @@ git clone https://github.com/kgp-macPro/HAO-Graphics-Stacks.git \
 GFX="$TOOLS_REVIEW/HAO-Graphics-Stacks"
 git -C "$GFX" rev-parse HEAD
 ZBOOK_TOOLS="$GFX/tools/zbook"
+test -f "$ZBOOK_TOOLS/register_assembly.py"
+test -f "$ZBOOK_TOOLS/check_efi_unchanged.py"
 ```
 
-Both HAO repositories contain identical copies of
-[`prepare_assembly.py`](../tools/zbook/prepare_assembly.py) and
-[`check_installed_gpu.py`](../tools/zbook/check_installed_gpu.py).
+Both HAO repositories contain identical copies of the preparation,
+registration and read-only checks in [`tools/zbook/`](../tools/zbook/README.md).
 `ZBOOK_TOOLS` may instead identify `tools/zbook` in the HAO-X299 checkout.
 No additional private ZIP is required.
 
@@ -81,7 +84,10 @@ There is no intermediate ring-only boot in this sequence.
 
 Supply the original ZBook assembly and its existing target and patch set in
 the pinned HAO checkout. The EFI reference can be a retained copy; it must
-contain `OC/config.plist`. Use `ocvalidate` matching that working OpenCore.
+contain `OC/config.plist`, or supply the enclosing ESP root containing
+`EFI/OC/config.plist`. Use `ocvalidate` matching that working OpenCore. Use
+the current public helpers for this stage; the completed GPU build does not
+need repeating when the helper checkout is updated.
 
 ```sh
 BASE_ASSEMBLY="/absolute/path/to/original-ZBook-assembly.json"
@@ -98,93 +104,81 @@ ASSEMBLY_REVIEW="$REVIEW/zbook-assembly-review"
   --out "$ASSEMBLY_REVIEW"
 ```
 
-The output must be new and separate from all inputs. This helper checks the
-HAO pin, OS/donor builds, board-reference target, matching EFI/target model,
-existing patch set, exact role hash and validator result. Generic/QEMU,
-X299 and Z790 target names are refused. It compares all EFI file hashes,
-modes and links before/after the review. It writes only the new review
-directory; it does not edit the source checkout or EFI.
+The output must be separate from all inputs. An identical existing
+preparation is reused; a different existing result is preserved and needs a
+new output path. This helper checks the
+HAO pin, OS/donor builds, existing target/set files, exact role hash and
+validator result. It records inherited target labels, an older target model
+and the original EFI-generator type as **review notes**, without rejecting
+preparation solely for those metadata differences. It does not generate a
+target, alter the model or claim another board's recipe is portable.
 
-It emits a new assembly JSON, `zbook_uhd630_extensions` lock row and
-`review.json`. Only `inputs.extensions` and the isolated image-repository
-path differ from the original assembly. All other assembly fields, the
-target and patch set are retained. The whole-EFI inventory digests in
-`review.json` must agree. If the original target still names MacBookPro16,4,
-keep the working iMac20,2 EFI and send the target for review.
+Only `inputs.extensions` and the isolated image-repository path change in
+the derivative. The original assembly, target, patch set and complete working
+EFI remain unchanged. The output includes the derived JSON, locked role row,
+`review.json` and a private hash-only `efi-inventory.json`. Keep the review
+notes for the actual image/KC compatibility review; they are not an approval
+requirement for preparing or registering the files.
 
-## 3. Register the verified role and prepared assembly
+## 3. Register or reuse the verified role and prepared assembly
 
-Run only after the preparer passes. This adds a new artifact, row and assembly
-in the HAO build checkout. It refuses to overwrite an existing registration.
-An existing registration must be inspected and checked before reuse.
+The registration helper checks **all existing destinations before writing**.
+An identical role, semantically identical row or assembly is reused without
+rewriting it. Different content is preserved and reported as a conflict.
+This supports repeating the step or continuing after a partially completed
+registration, without deleting a previous artifact.
 
 ```sh
-"$PY" -I -B - \
-  "$HAO_SOURCE" "$COMPLETED/roles/kaby" "$ASSEMBLY_REVIEW" <<'PY'
-import json
-from pathlib import Path
-import re
-import shutil
-import subprocess
-import sys
-
-hao = Path(sys.argv[1]).resolve()
-role = Path(sys.argv[2]).resolve()
-review = Path(sys.argv[3]).resolve()
-record = json.loads((review / "review.json").read_text())
-name = record["new_assembly"]
-if not re.fullmatch(r"[A-Za-z0-9_-]+-uhd630-26B131\.json", name):
-    raise SystemExit("STOP: unexpected prepared assembly name")
-
-artifact = hao / "store/artifacts/zbook-uhd630-extensions"
-row = hao / "pipeline/inputs/golden/26B131/zbook_uhd630_extensions"
-assembly = hao / "pipeline/assemblies" / name
-for destination in (artifact, row, assembly):
-    if destination.exists() or destination.is_symlink():
-        raise SystemExit("STOP: existing registration preserved: " + str(destination))
-
-artifact.parent.mkdir(parents=True, exist_ok=True)
-row.parent.mkdir(parents=True, exist_ok=True)
-assembly.parent.mkdir(parents=True, exist_ok=True)
-subprocess.run(["/usr/bin/ditto", str(role), str(artifact)], check=True)
-shutil.copyfile(review / "zbook_uhd630_extensions", row)
-shutil.copyfile(review / name, assembly)
-print("Registered role:", artifact)
-print("Prepared assembly:", assembly)
-PY
-
-"$PY" -I -B "$HAO_SOURCE/pipeline/lock.py" path \
-  "$HAO_SOURCE/pipeline/inputs/golden/26B131" \
-  zbook_uhd630_extensions
+"$PY" -I -B "$ZBOOK_TOOLS/register_assembly.py" \
+  --hao "$HAO_SOURCE" \
+  --gpu-role "$COMPLETED/roles/kaby" \
+  --review "$ASSEMBLY_REVIEW"
 ```
 
-The final command must resolve the artifact successfully with the original
-`0f41bd68…` role hash. The row's `# hash: without build.json` declaration is
-part of its HAO hash scope. Keep the staged role modes intact; its manifest
-declares the eventual installed modes. Do not blanket-chmod the role.
+The command performs the actual HAO row check. Require its final `PASS` and
+retain the printed assembly path. Optional `--dry-run` inspects registration
+without writing; it is not an additional mandatory step.
 
 The new assembly selects `inputs.extensions = zbook_uhd630_extensions`.
 This is the **image assembly JSON**, distinct from the offline component
 builder's input JSON. The new GPU input must be selected before the final
 KDK merge and collection link, so its kernel members can enter the image.
+The original `0f41bd68…` role hash is unchanged, and the row's
+`# hash: without build.json` declaration remains part of its HAO hash scope.
+Keep the staged role modes intact; its manifest declares installed modes.
+
+Check the actual working EFI before and after the image build and transfer:
+
+```sh
+"$PY" -I -B "$ZBOOK_TOOLS/check_efi_unchanged.py" \
+  --review "$ASSEMBLY_REVIEW" --efi "$EFI_REFERENCE"
+```
+
+Use the mounted **working EFI**, rather than a backup copy, for the later
+transfer check. The checker only reads and reports differences in contents,
+modes and symlink targets; it never restores or edits an EFI.
 
 ## 4. Board-specific image assembly and transfer
 
-Before issuing the actual image/KC build command, provide privately:
+The private original image-build/transfer commands have not been supplied,
+so an exact replacement command cannot be inferred. **Preparation and role
+registration above can proceed without waiting for that information.** To
+review the actual image entry point, retain/provide the original assembly,
+its target/set, the derived `review.json` and the previously used image-build
+and transfer commands. No complete private EFI or Apple binaries are needed.
 
-- The original assembly JSON, generated assembly and `review.json`.
-- Its `pipeline/targets/<target>.json` and `pipeline/sets/<patch_set>.txt`.
-- The exact image-build and destination-transfer commands previously used.
-
-These files are still missing for the real ZBook. The preparer's controlled
-local checks are not a review of those private files. A complete EFI archive
-or Apple binaries are not needed for this recipe review.
-
-Use the actual ZBook recipe and a dedicated test installation. The
+Select the printed derived assembly using that existing ZBook workflow and
+a dedicated test installation. The
 [Z790 build](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/ports/z790-navi21/BUILD.md)
-is a workflow reference; its board-bound builder, ADATA writer and measured
-collection bindings are not a ZBook command template. No disk identifier or
-transfer command is invented here.
+is a workflow reference; its board-bound builder and ADATA writer are not
+ZBook commands.
+
+**The running EFI remains external to this graphics change.** An upstream
+image recipe may generate an EFI copy, replace OpenCore binaries or bind
+its new BootKC; none of those generated EFI files should replace Mike's
+working EFI. A whole-disk image transfer that overwrites its ESP would
+violate this route. Review a System/APFS-only transfer that preserves the
+working ESP, then run `check_efi_unchanged.py` against that ESP again.
 
 After the final KDK merge, inspect the installed Intel kernel programs,
 bundle IDs, dependencies and the `0x9BC48086` KBL/CFL PCI bindings. Link and
@@ -286,6 +280,16 @@ The [native guide](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/d
 explains inheritance. Do not activate a second queue engine if an older
 separate WindowServer hook exists; first review its existing configuration.
 
+For a repeat check of the **same recorded transaction**, omit the initial
+setup arguments and retain the same state:
+
+```sh
+sudo "$PY" -I -B "$SNAPSHOT" --check --state "$STATE"
+```
+
+Do not delete the state or repeat the initial setup block to recheck it.
+Another overlay/fallback combination is a new transaction with a new state.
+
 The plan must account for exactly these five paths under
 `System/Library/PrivateFrameworks/RenderBox.framework/` as writes, attribute
 updates or already current:
@@ -344,10 +348,18 @@ while its SDK is available, retain the output and run on the target Intel GPU:
 
 ```sh
 BUILD_PY=python3.14
-SDK="/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.5.sdk"
-"$BUILD_PY" -I -B "$GFX/tools/stage_intel_renderbox_probes.py" \
+TOOLCHAIN="$COMPLETED/toolchain.json"
+SDK="$("$BUILD_PY" -I -B -c \
+  'import json,sys; print(json.load(open(sys.argv[1]))["sdk"])' "$TOOLCHAIN")"
+PROBE_DEVELOPER="$("$BUILD_PY" -I -B -c \
+  'import json,sys; print(json.load(open(sys.argv[1]))["developer_dir"])' "$TOOLCHAIN")"
+DEVELOPER_DIR="$PROBE_DEVELOPER" \
+  "$BUILD_PY" -I -B "$GFX/tools/stage_intel_renderbox_probes.py" \
   --sdk "$SDK" --output "$REVIEW/intel-probes-1"
 ```
+
+This reuses the successful build's SDK/Xcode selection for that process only.
+Build the probes once and reuse their binaries for repeat measurements.
 
 On the ZBook, the compute probe with no argument lists device names and
 prints usage; that listing invocation intentionally exits with a usage code.
@@ -398,7 +410,8 @@ EFI identities or private diagnostics are published by these helpers.
 [Public helper validation](../evidence/zbook-public-handoff-validation.json)
 distinguishes controlled offline fixtures from Mike's pending real recipe,
 Tahoe-host rerun, BootKC/image work and physical ZBook test. Both repositories
-carry identical helper and guide copies. The native snapshot helper and
+carry identical helper and guide copies. The [continuation audit](../evidence/zbook-assembly-continuation-audit.json)
+records metadata-note handling, registration reuse and read-only EFI checks. The native snapshot helper and
 existing GPU/RenderBox/reference-lock files remain unchanged.
 
 Credits: [mnfesq](https://www.insanelymac.com/forum/profile/270804-mnfesq/)

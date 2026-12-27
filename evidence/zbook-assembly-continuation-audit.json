@@ -1,0 +1,221 @@
+{
+  "changes": [
+    "preserve original recipe and EFI; metadata discrepancies are review notes",
+    "accept EFI directory or enclosing ESP reference",
+    "reuse identical preparation without rewriting it",
+    "idempotent role/row/assembly registration; all conflicts checked before writes",
+    "read-only whole-EFI comparison after preparation/build/transfer",
+    "expose ocvalidate stderr rather than an opaque exception",
+    "repeat existing native state checks without reinitializing state",
+    "reuse recorded SDK/Xcode for optional probe builds"
+  ],
+  "checks": [
+    {
+      "exit_code": 0,
+      "passed": true,
+      "test": "clone-owned-fixture"
+    },
+    {
+      "exit_code": 0,
+      "passed": true,
+      "test": "pin-fixture"
+    },
+    {
+      "exit_code": 0,
+      "passed": true,
+      "test": "model-difference-and-no-generator-accepted"
+    },
+    {
+      "exit_code": 0,
+      "passed": true,
+      "test": "registration-create"
+    },
+    {
+      "exit_code": 0,
+      "passed": true,
+      "test": "registration-reuse"
+    },
+    {
+      "exit_code": 0,
+      "passed": true,
+      "test": "registration-dry-run"
+    },
+    {
+      "exit_code": 0,
+      "passed": true,
+      "test": "equivalent-format-reused"
+    },
+    {
+      "exit_code": 1,
+      "passed": true,
+      "test": "conflicting-assembly-preserved"
+    },
+    {
+      "exit_code": 1,
+      "passed": true,
+      "test": "conflicting-row-preserved"
+    },
+    {
+      "exit_code": 0,
+      "passed": true,
+      "test": "actual-hao-lock-path"
+    },
+    {
+      "exit_code": 0,
+      "passed": true,
+      "test": "working-efi-unchanged"
+    },
+    {
+      "exit_code": 1,
+      "passed": true,
+      "test": "changed-efi-detected"
+    },
+    {
+      "exit_code": 1,
+      "passed": true,
+      "test": "changed-efi-prevents-registration"
+    },
+    {
+      "exit_code": 0,
+      "passed": true,
+      "test": "working-efi-still-unchanged"
+    },
+    {
+      "exit_code": 0,
+      "passed": true,
+      "test": "inherited-target-name-accepted"
+    },
+    {
+      "exit_code": 1,
+      "passed": true,
+      "test": "wrong-donor-refused"
+    },
+    {
+      "exit_code": 1,
+      "passed": true,
+      "test": "overlap-refused"
+    },
+    {
+      "exit_code": 1,
+      "passed": true,
+      "test": "wrong-role-refused"
+    },
+    {
+      "exit_code": 1,
+      "passed": true,
+      "test": "validator-error-visible"
+    },
+    {
+      "exit_code": 0,
+      "passed": true,
+      "test": "installed-gpu-reference-still-passes"
+    },
+    {
+      "exit_code": 0,
+      "passed": true,
+      "test": "prepare_assembly.py-help"
+    },
+    {
+      "exit_code": 0,
+      "passed": true,
+      "test": "register_assembly.py-help"
+    },
+    {
+      "exit_code": 0,
+      "passed": true,
+      "test": "check_efi_unchanged.py-help"
+    },
+    {
+      "exit_code": 0,
+      "passed": true,
+      "test": "check_installed_gpu.py-help"
+    },
+    {
+      "exit_code": 0,
+      "passed": true,
+      "test": "preparation-identical-reuse"
+    },
+    {
+      "exit_code": 1,
+      "passed": true,
+      "test": "preparation-conflict-preserved"
+    },
+    {
+      "exit_code": 0,
+      "passed": true,
+      "test": "partial-registration-resumed"
+    },
+    {
+      "exit_code": 1,
+      "passed": true,
+      "test": "different-existing-role-preserved"
+    },
+    {
+      "exit_code": 0,
+      "passed": true,
+      "test": "null-generator-metadata-accepted"
+    }
+  ],
+  "controlled_fixture": {
+    "actual_mike_recipe_or_efi": false,
+    "actual_pinned_hao_row_lock": "PASS",
+    "full_efi_bytes_modes_links_unchanged": true,
+    "inherited_generic_label_accepted_as_note": true,
+    "missing_generator_accepted_as_note": true,
+    "null_generator_accepted_as_note": true,
+    "only_derived_assembly_fields_changed": [
+      "inputs.extensions",
+      "repo"
+    ],
+    "original_assembly_target_patch_set_unchanged": true,
+    "original_target_model": "MacBookPro16,4",
+    "real_hao_role_hash": "0f41bd68ebbf32ac89a40d60f7a4bfc5df7f23141d2ef5c1c3a7a35922251653",
+    "validator": "real ocvalidate against controlled public-derived config",
+    "working_efi_model": "iMac20,2"
+  },
+  "documented_probe_build": {
+    "execution_on_intel_gpu": "not performed",
+    "local_python_substitution": "3.12 bundled interpreter; tester host uses 3.14",
+    "result": "PASS; both probes compiled using guide block and recorded toolchain"
+  },
+  "donor_build": "25G342",
+  "format": 1,
+  "hao_source_pin": "b3367205d7244fb4289a186cb487fea3f3a40235",
+  "limits": {
+    "actual_image_build_or_kernel_collection_link": "not performed",
+    "actual_zbook_recipe": "not supplied",
+    "apple_binaries_or_private_efi_distributed": false,
+    "disk_transfer": "not performed; requires ESP-preserving route",
+    "existing_efi_vs_new_bootkc_compatibility": "must be verified using actual final image and original EFI",
+    "physical_gpu_renderbox_full_sync_test": "pending"
+  },
+  "mirrored_files_sha256": {
+    "docs/ZBOOK-UHD630-BUILD.md": "edada3df23ac339400ad09afa4e7fb2735165cf1231a28a9e998f0833eedd24b",
+    "tools/zbook/README.md": "1e4c39f03f4f1e4c64641dbfb8ddc938f6be89b516c16ceffd6810d5bff7e58b",
+    "tools/zbook/check_efi_unchanged.py": "6aede376924445ab51cf79076998c2544d00efc7a6bd2ca707ab3fb5f7d8a21b",
+    "tools/zbook/check_installed_gpu.py": "60296de84e7ac79c1f8bcf9a7e1a58c95ef5d941a7ea23b99cfca653c1e8b590",
+    "tools/zbook/prepare_assembly.py": "749253e371ca89818e0003fdaf5163649af5cc3ada168c9dd932753f10df4db6",
+    "tools/zbook/register_assembly.py": "252911382e9a78ebc90d1adcca95cbe4aa481d1dab8ba205e6fffe22cb480d25"
+  },
+  "native_snapshot_tests": {
+    "live_operation": false,
+    "result": "PASS; existing mock transaction tests; source unchanged",
+    "tests": 14
+  },
+  "scope": "controlled offline ZBook continuation audit; no live EFI, image, disk, snapshot or boot operation",
+  "source_basis": {
+    "graphics": "9c8c9fc2a9736073aa4bde7c76a9ebbf50e3474f",
+    "x299": "3683d622c655268148cad4db4bbbc15b2fe41af7"
+  },
+  "target_build": "26B131",
+  "unchanged_reference_files_sha256": {
+    "evidence/christmas-metal-sync-offline-26b131.json": "8524d04d9e99d90dbc4d6549fa2aa3b6f1d9ae179ebdb8eef34be56916a4a60f",
+    "evidence/family-ringsync-offline-26b131.json": "4ddbbd440c39edee61f70b886f0e8a6600036ffaf1b414c022421ba4f1d6e7ca",
+    "evidence/offline-extensions-roles-26b131.json": "4e0ed347858dc3a64c1de956ef65e8bc0cbafbb63c5ae82ec731c0d19dc9e9af",
+    "tools/intel-reference/kaby-gpu-manifest.json": "d061919117924d36e78b88a8238c95923e4f4d512df99e760eb592f3812161eb",
+    "tools/intel-reference/kaby-scoped-renderbox-manifest.json": "9d550ab09ef5ca8c5435dd0a8a7b7331a90277f521d87b664e1621e31aa489da",
+    "tools/intel_build_reference.json": "b41164188136488e74365f245e06278b83fa6446a7de1aa2c14375882b766315",
+    "tools/intel_reproduced_rows.json": "7dde58691c8bb8e5bebb5b6080af1f237d970126b1076c33343a3304db8ec669",
+    "tools/metal_sync_inputs.json": "689c558942c186ffcc24b0b7fbdfb5c3f6a6f30d1bb70166f3a00127a64fbee5"
+  }
+}

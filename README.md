@@ -86,6 +86,14 @@ GPU recovery, role merge and final Full-Sync. A
 reuses the preserved inputs. Actual Tahoe-host confirmation and physical
 ZBook testing remain pending.
 
+**ZBook continuation audit:** original target labels and historical SMBIOS
+differences are recorded without blocking GPU-only preparation. Identical
+preparations/registrations are reused, conflicting files are preserved, and
+a read-only checker verifies the working EFI. The
+[updated continuation](docs/ZBOOK-UHD630-BUILD.md#2-prepare-a-derivative-of-the-original-zbook-assembly)
+keeps the existing EFI and original recipe; actual image/KC compatibility
+and physical testing remain open.
+
 ### December 26: app camera and audio permissions
 
 **December 26 app-permission result:** Logi Tune, OBS and Loopback/ARK now work on the physical X299 after [six scoped TCC grants](docs/APP-DEVICE-PERMISSIONS.md), with AMFI, graphics files and the System snapshot retained. [Source, Intel build/apply/verify/revoke guide](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/DECEMBER-26-DEVICE-PERMISSIONS.md). This does not change any GPU candidate’s hardware-test status.
