@@ -4,8 +4,10 @@ This procedure prepares **offline files only** on an Intel host. It does not
 change the running System, EFI, BootKC, security settings or snapshot selection.
 The existing GPU, role and RenderBox reference hashes remain unchanged.
 The reported ZBook/UHD 630 signing variant has now been **exactly reproduced
-and recovered locally**, including the scoped RenderBox. The tester's recovery
-run on his Tahoe host and the physical ZBook GPU/full-sync test are **pending**.
+and recovered locally**, including the scoped RenderBox. The tester's first
+Tahoe `25G5511c` recovery attempt passed the input checks but stopped at the
+post-sign 151-entry comparison. The remaining Tahoe-host signing difference
+and physical ZBook GPU/full-sync test are **open**.
 These are separate checks; this is not a ZBook boot result.
 
 After the GPU/role/final Full-Sync hashes pass, use the
@@ -153,11 +155,15 @@ These are **diagnostic input identities**, not new accepted build references.
 The shader resource already matches. Do not edit or truncate signature bytes.
 
 Update this checkout normally, preserving any local changes, then use the
-same `PY`, `CANDIDATE`, `HAO_SOURCE` and new `REVIEW` directory defined above:
+same `PY`, `CANDIDATE`, `HAO_SOURCE` and new `REVIEW` directory defined above.
+Set `INPUTS` to the existing Kaby input JSON used for your original build;
+its `clang` and `sdk` fields select the same checked Xcode 26.5 toolchain:
 
 ```sh
+INPUTS=/path/to/your/existing/kaby-inputs.json
 "$PY" -I -B tools/reconcile_kaby_signatures.py \
-  --candidate "$CANDIDATE" --report "$REVIEW/signature-preflight.json"
+  --candidate "$CANDIDATE" --inputs "$INPUTS" \
+  --report "$REVIEW/signature-preflight.json"
 ```
 
 Continue only if this reports `PASS: known signature-reservation variant`.
@@ -167,10 +173,15 @@ offline copy; no sudo is needed:
 
 ```sh
 "$PY" -I -B tools/reconcile_kaby_signatures.py \
-  --candidate "$CANDIDATE" --hao "$HAO_SOURCE" \
+  --candidate "$CANDIDATE" --inputs "$INPUTS" --hao "$HAO_SOURCE" \
   --out "$REVIEW/signature-corrected/kaby" \
   --report "$REVIEW/signature-recovery.json"
+```
 
+Run the next comparison only after recovery reports `PASS` and creates the
+corrected candidate:
+
+```sh
 "$PY" -I -B tools/reconcile_kaby_staging.py \
   --candidate "$REVIEW/signature-corrected/kaby" \
   --report "$REVIEW/corrected-comparison.json"
@@ -185,10 +196,26 @@ the public references with the tester's hashes. An unexpected input or final
 mismatch stops the operation. The original candidate and installed system
 remain unchanged.
 
+**Signing-tool selection and a failed recovery:** `--inputs` selects
+`DEVELOPER_DIR`, `SDKROOT` and the selected Xcode's `codesign_allocate` only
+inside the recovery process. The global Xcode selection remains unchanged.
+`/usr/bin/codesign` is supplied by the running OS; its hash, the selected
+allocator's path/hash and the effective SDK are recorded. The recovery
+does not assume that a matching Xcode version makes two OS signers identical.
+
+If the exact known input is accepted but signing or a subsequent reference
+check fails, the tool now writes `signature-recovery.json` **before removing
+the temporary copy**. It records the failed stage, resulting inventory,
+every differing path/field, file sizes and standard `codesign --display`
+details for differing Mach-O files. No rejected candidate is promoted to the
+output path. Send this JSON and the console log; use a new `REVIEW` directory
+for a retry. The original candidate, stock role, EFI and all reference hashes
+stay unchanged. The earlier one-line STOP log alone cannot identify which
+post-sign files differ.
+
 To finish the offline role/full-sync stages with your existing input JSON:
 
 ```sh
-INPUTS=/path/to/your/existing/kaby-inputs.json
 "$PY" -I -B tools/build_kaby_full_sync.py \
   --inputs "$INPUTS" --candidate "$REVIEW/signature-corrected/kaby" \
   --out "$REVIEW/signature-resumed-build"
@@ -198,8 +225,8 @@ This route does not re-extract the donor. Keep the previously verified stock
 role, original `26B131` resources/cache, `25G342` donor/KDK and Xcode inputs.
 All six reference hashes in the table below remain unchanged. The
 [signing follow-up evidence](../evidence/intel-signing-reservation-26b131.json)
-separates the exact local reproduction/recovery from the tester's pending
-Tahoe-host rerun and physical ZBook test.
+separates the exact local reproduction/recovery from the still-open
+Tahoe-host recovery and physical ZBook test.
 
 ## Build or resume the Kaby role and final full-sync
 

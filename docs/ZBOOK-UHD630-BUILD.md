@@ -15,9 +15,11 @@ this guide never instructs changing the working EFI to make a check pass.
 
 **Current status:** the 18-path signature-reservation variant was reproduced
 exactly and recovered locally to the original GPU/scoped RenderBox hashes.
-Fresh and resumed Kaby role/final Full-Sync builds passed. The tester's own
-Tahoe-host recovery rerun, actual ZBook assembly/target/patch-set review,
-image/KC integration and physical test of this package remain pending.
+Fresh and resumed Kaby role/final Full-Sync builds passed. The tester's
+Tahoe-host input checks passed, but recovery stopped at the post-sign
+151-entry comparison. The [toolchain-pinned recovery and failure report](INTEL-BUILD-REPRODUCIBILITY.md#recover-the-reproduced-signature-reservation-variant)
+are now available; that host result is still open. Actual ZBook assembly/
+target/patch-set review, image/KC integration and physical testing remain pending.
 The original ZBook recipe files and image/transfer commands have not been
 supplied. No image-build, disk-writer or EFI-deployment command is inferred
 from the X299 or Z790 recipe.

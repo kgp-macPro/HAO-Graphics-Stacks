@@ -77,9 +77,11 @@ remain pending; no transferable image or EFI is claimed.
 The Kaby/UHD 630 report's 18 content differences, including scoped RenderBox,
 were reproduced exactly by a host-dependent 18,000-byte signing reservation.
 The [fixed signing and guarded recovery route](docs/INTEL-BUILD-REPRODUCIBILITY.md#recover-the-reproduced-signature-reservation-variant)
-recovers a separate offline copy to the **unchanged** published GPU/RenderBox
-hashes. The tester's own Tahoe-host recovery run and physical ZBook test are
-still pending; this is not a new Intel hardware result.
+was verified locally against the **unchanged** published GPU/RenderBox hashes.
+**December 27 follow-up:** the tester's Tahoe-host input checks pass, but
+the post-sign comparison remains open. Recovery now selects the allocator/
+Xcode from the original input JSON and saves the detailed failure inventory.
+Physical ZBook testing is still pending.
 
 ### December 26: app camera and audio permissions
 

@@ -156,6 +156,26 @@
     "renderbox_manifest_sha256": "2d7ffd11a0868112cb3591835841c994e878cabc30df461b5576e97b4d3bf4f0",
     "stage_07_original_reference_lock": "correctly rejected the non-reference inventory"
   },
+  "december_27_tahoe_follow_up": {
+    "cause_of_remaining_difference": "not established; native host codesign differs; original recovery did not explicitly pin codesign_allocate like the builder",
+    "known_variant_preflight": "PASS exact known GPU and RenderBox input identities",
+    "original_reference_files_changed": false,
+    "post_sign_recovery": "STOP before accepting any corrected candidate; remaining path differences not supplied by original tool",
+    "reported_codesign_sha256": "6be71cbd66d01f2e81201a8b3de03ad9a397a4d422b9c9d5576da2e0de10342b",
+    "reported_host_build": "25G5511c",
+    "reported_xcode": "26.5 /17F42",
+    "stock_role_differences": 0,
+    "tool_update": {
+      "controlled_signing_difference": "18differences rejected and recorded; source unchanged; no output candidate; environment restored",
+      "failure_report": "stage, actual post-sign inventory, differing paths/fields, sizes and standard codesign display; no rejected output promoted",
+      "global_xcode_selection_changed": false,
+      "inputs_option": "same KabyJSON clang/sdk select process-local Xcode and allocator",
+      "local_exact_recovery": "151/151entries;16MachO;9completecodeobjects;all original reference hashes pass",
+      "path": "tools/reconcile_kaby_signatures.py",
+      "physical_zbook_result": false,
+      "sha256": "17cd87e2f4d3a489a3d8fcff3519e6328a9fbb24513898db557fb6a8dbb82531"
+    }
+  },
   "format": 1,
   "limits": {
     "apple_binaries_distributed": false,
@@ -163,7 +183,7 @@
     "full_six_family_pipeline_rerun": false,
     "physical_zbook_uhd630_test": "pending",
     "target_efi_changed": false,
-    "tester_recovery_on_25G5511c": "pending"
+    "tester_recovery_on_25G5511c": "input checks PASS; post-sign151reference comparison failed; toolchain-pinned retry and detailed failure report still required"
   },
   "local_host": {
     "architecture": "x86_64",

@@ -10,6 +10,7 @@ from contextlib import redirect_stdout
 import importlib.util
 import io
 import json
+import os
 from pathlib import Path
 import platform
 import plistlib
@@ -21,6 +22,7 @@ import tempfile
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import assemble_intel_family as assemble
 import reconcile_kaby_staging as comparison
+from intel_build_environment import build_environment
 
 KNOWN_GPU = 'b513fd0c01aae178e873edd0ea31a7ad6989741f8b09f49d87418af130cd6f25'
 KNOWN_RENDERBOX = '2d7ffd11a0868112cb3591835841c994e878cabc30df461b5576e97b4d3bf4f0'
@@ -31,7 +33,65 @@ def write_json(path, value):
     path.write_text(json.dumps(value, indent=2, sort_keys=True) + '\n')
 
 
+def probe(command):
+    """Record tool selection without changing it or requiring developer privileges."""
+    try:
+        result = subprocess.run(command, capture_output=True, text=True, timeout=10)
+        return {'returncode': result.returncode, 'stdout': result.stdout.strip(),
+                'stderr': result.stderr.strip()}
+    except (OSError, subprocess.TimeoutExpired) as error:
+        return {'error': str(error)}
+
+
+def signing_environment():
+    result = {'environment': {key: os.environ.get(key) for key in
+              ('DEVELOPER_DIR', 'SDKROOT', 'CODESIGN_ALLOCATE')},
+              'xcrun_allocate': probe(['/usr/bin/xcrun', '--find', 'codesign_allocate']),
+              'xcrun_sdk': probe(['/usr/bin/xcrun', '--sdk', 'macosx', '--show-sdk-version'])}
+    selected = os.environ.get('CODESIGN_ALLOCATE') or result['xcrun_allocate'].get('stdout')
+    if selected and Path(selected).is_file():
+        result['selected_allocate_sha256'] = comparison.sha(Path(selected))
+    return result
+
+
+def describe_differences(payload, differences):
+    result = []
+    for row in differences:
+        path = payload / row['path']
+        if not path.is_file() or path.is_symlink():
+            continue
+        item = {'path': row['path'], 'bytes': path.stat().st_size}
+        with path.open('rb') as stream:
+            macho = stream.read(4) in assemble.MAGICS
+        if macho:
+            item['codesign_display'] = probe(
+                ['/usr/bin/codesign', '--display', '--verbose=4', str(path)])
+        result.append(item)
+    return result
+
+
 def run(args):
+    inputs = getattr(args, 'inputs', None)
+    if inputs is None:
+        return recover(args, None)
+    config = json.loads(inputs.read_text())
+    environment, toolchain = build_environment(config['clang'], config['sdk'])
+    # Select only this process's toolchain; never call xcode-select --switch.
+    keys = ('DEVELOPER_DIR', 'SDKROOT', 'HELLOBLUR_SDK', 'CODESIGN_ALLOCATE')
+    previous = {key: os.environ.get(key) for key in keys}
+    try:
+        for key in keys:
+            os.environ[key] = environment[key]
+        return recover(args, toolchain)
+    finally:
+        for key, value in previous.items():
+            if value is None:
+                os.environ.pop(key, None)
+            else:
+                os.environ[key] = value
+
+
+def recover(args, toolchain):
     require = comparison.require
     require(platform.machine() == 'x86_64', 'Intel build host required')
     source = args.candidate.resolve()
@@ -67,6 +127,8 @@ def run(args):
     expected = json.loads((comparison.ROOT / 'intel-reference/kaby-gpu-manifest.json').read_text())
     expected_rb = json.loads((comparison.ROOT / 'intel-reference/kaby-scoped-renderbox-manifest.json').read_text())
     source_manifest = json.loads((source / 'manifest.json').read_text())
+    original_entries = source_manifest['entries']
+    original_manifest_sha = comparison.sha(source / 'manifest.json')
     source_rb = json.loads((source / 'renderbox-overlay/manifest.json').read_text())
     for relative, item in source_rb['files'].items():
         path = source / 'renderbox-overlay/files' / relative
@@ -86,6 +148,8 @@ def run(args):
         'expected_renderbox_manifest_sha256': comparison.REFERENCE_RB_SHA,
         'codesign_sha256': comparison.sha(Path('/usr/bin/codesign')),
         'host_build': subprocess.check_output(['/usr/bin/sw_vers', '-buildVersion'], text=True).strip(),
+        'signing_environment': signing_environment(),
+        'explicit_toolchain': toolchain,
     }
     if out is None:
         record['result'] = 'PASS: known signature-reservation variant; read-only, no recovery performed'
@@ -94,6 +158,35 @@ def run(args):
         print(record['result'])
         return
 
+    payload = None
+
+    def failure(message):
+        record.update(result='STOP: ' + message, recovery_completed=False,
+                      output_candidate=str(out), output_created=out.exists())
+        if payload is not None and payload.is_dir():
+            actual = comparison.inventory(payload)
+            different = comparison.differences(expected['entries'], actual)
+            record.update(post_sign_entries=actual,
+                          post_sign_gpu_payload_sha256=comparison.digest(actual),
+                          gpu_differences=different,
+                          differing_path_count=len(different),
+                          differing_file_details=describe_differences(payload, different))
+        record['input_modified'] = (
+            comparison.inventory(source / 'payload/gpu') != original_entries
+            or comparison.sha(source / 'manifest.json') != original_manifest_sha
+            or comparison.sha(source / 'renderbox-overlay/manifest.json') != KNOWN_RENDERBOX)
+        report_path.parent.mkdir(parents=True, exist_ok=True)
+        write_json(report_path, record)
+        raise ValueError(message + '; diagnostic report: ' + str(report_path))
+
+    def checked(ok, message):
+        if not ok:
+            failure(message)
+
+    # Keep every original acceptance check. A rejected recovery now leaves
+    # metadata/hashes in its external report before the temporary copy is removed.
+    require = checked
+    record['stage'] = 'hao-source-check'
     require(args.hao is not None, '--hao is required to verify the corrected HAO row')
     hao = args.hao.resolve()
     pin = subprocess.check_output(['git', '-C', str(hao), 'rev-parse', 'HEAD'], text=True).strip()
@@ -104,18 +197,26 @@ def run(args):
     out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='.hao-kaby-signatures-', dir=out.parent) as temporary:
         staged = Path(temporary) / 'kaby'
-        subprocess.run(['/usr/bin/ditto', '--rsrc', '--extattr', '--acl', str(source), str(staged)],
-                       check=True, capture_output=True)
+        record['stage'] = 'copy-and-sign'
         payload = staged / 'payload/gpu'
         # Standard ad-hoc re-signing, never signature-byte editing or truncation.
         # sign_payload pins --signature-size 0 and checks every code object.
-        signing = assemble.sign_payload(payload)
+        try:
+            subprocess.run(['/usr/bin/ditto', '--rsrc', '--extattr', '--acl', str(source), str(staged)],
+                           check=True, capture_output=True)
+            signing = assemble.sign_payload(payload)
+        except (OSError, ValueError, subprocess.CalledProcessError) as error:
+            failure(str(error))
+        record['stage'] = 'post-sign-inventory'
+        record['verified_signatures'] = signing
         actual = comparison.inventory(payload)
         require(actual == expected['entries'], 're-signed payload does not match all 151 reference entries')
         require(signing == expected['signatures'], 'signature inventory differs')
+        record['stage'] = 'hao-row'
         row_hash = lock.row_sha256(str(payload))
         require(row_hash == expected['hao_row_sha256'], 're-signed HAO row differs')
         overlay = staged / 'renderbox-overlay'
+        record['stage'] = 'renderbox-metadata'
         rb = source_rb
         for relative, item in rb['files'].items():
             shutil.copyfile(payload / relative, overlay / 'files' / relative)
@@ -142,12 +243,14 @@ def run(args):
         (staged / 'gpu_payload.row').write_text(
             '# Intel family GPU build variant; board-specific image integration required.\n'
             + row_hash + ' ' + str(out / 'payload/gpu') + '\n')
+        record['stage'] = 'input-integrity'
         require(comparison.inventory(source / 'payload/gpu') == json.loads((source / 'manifest.json').read_text())['entries'],
                 'original candidate changed during recovery')
         require(comparison.sha(source / 'renderbox-overlay/manifest.json') == KNOWN_RENDERBOX,
                 'original RenderBox manifest changed during recovery')
         staged.rename(out)
     record.update(
+        stage='complete', recovery_completed=True, output_created=True,
         output_candidate=str(out), corrected_gpu_payload_sha256=manifest['payload_sha256'],
         corrected_hao_row_sha256=row_hash,
         corrected_renderbox_manifest_sha256=comparison.REFERENCE_RB_SHA,
@@ -168,6 +271,8 @@ if __name__ == '__main__':
     parser.add_argument('--report', type=Path, required=True)
     parser.add_argument('--out', type=Path, help='optional separate offline copy named kaby')
     parser.add_argument('--hao', type=Path)
+    parser.add_argument('--inputs', type=Path,
+                        help='existing Kaby input JSON; pins clang/SDK/codesign_allocate for this process')
     try:
         run(parser.parse_args())
     except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as error:
