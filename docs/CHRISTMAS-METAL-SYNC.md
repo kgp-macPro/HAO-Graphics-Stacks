@@ -1,5 +1,12 @@
 # Christmas breakthrough: transparent Glass on Radeon VII and full-sync family candidates
 
+**December 27 Navi 23 user report:** [bliss95 reports an accelerated B360 /
+i5-8400 / RX 6600 XT desktop](DECEMBER-27-NAVI23-B360-USER-REPORT.md), with
+scoped RenderBox, `amd_onequeue` synchronization and a `73ff`-guarded
+MPSGraph helper. This is a user report with a screenshot; exact correspondence
+to the published generic `navi23-73ff` overlay has not been established.
+The reference hashes and historical build counts below are unchanged.
+
 **December 27 Iris Xe extension:** the separate [Tiger Lake 8086:9a49 guide](IRIS-XE-9A49-BUILD.md)
 now supplies its kernel port, complete Xe stack, scoped RenderBox and final
 Full-Sync carrier. This new offline candidate is outside the 13 historical
@@ -92,7 +99,7 @@ do not qualify those new outputs. [All output locks](../evidence/christmas-metal
 | `polaris-67xx` | Polaris selected 67xx | scoped RenderBox | 4 (first install 5) | Not yet tested |
 | `vega10-687f` | Vega 10 687f | Metal bundle | 3 | Not yet tested |
 | `navi21-shared` | Shared Navi 21 role | Metal bundle | 3 | Not yet tested |
-| `navi23-73ff` | Navi 23 73ff | Metal bundle | 3 | Not yet tested |
+| `navi23-73ff` | Navi 23 73ff | Metal bundle | 3 | Exact published output not yet hardware-matched; [bliss95 reports a separate B360/RX 6600 XT synchronization + MPSGraph configuration](DECEMBER-27-NAVI23-B360-USER-REPORT.md) |
 | `radeonvii` | Radeon VII (MPSGraph) | Metal bundle | 3 | Radeon VII XID 972053, 12/12; [owner reports artifact-free HDR/SDR switching](RADEON-VII-HDR.md) after separate EFI EDID correction, original RadeonBoost retained |
 | `rx6800xt-mpsgraph` | RX 6800 XT (dogansan MPSGraph) | Metal bundle | 3 | [Reported SDR flicker-free](DECEMBER-24-RX6800XT-SDR.md), XID 62987, Metal 133,000; supplied 12/12 hashes and manifest match, native/signature/activation checks supplied; HDR artifacts open |
 | `rx6900xt-mpsgraph` | RX 6900 XT (galisrule MPSGraph) | Metal bundle | 3 | [Reported SDR flicker-free](RX6900XT-FULL-SYNC-RESULT.md), XID 280278; Metal 138,539 / OpenCL 119,209, 11/11 each; 12/12/native/signature checks reported, manifest/helper hashes match; HDR untested, sluggishness open |

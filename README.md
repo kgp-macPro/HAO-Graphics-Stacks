@@ -33,6 +33,30 @@ members to an already booted System snapshot.
 
 ## Breaking News
 
+### December 27: bliss95 reports an accelerated Navi 23 desktop on B360
+
+**Thank you, [bliss95](https://www.insanelymac.com/forum/profile/1215226-bliss95/)!**
+He reports building the image and applying the patch stack with our GitHub
+tools on **ASUS TUF B360 Pro Gaming / Intel Core i5-8400 / 32 GB DDR4 /
+Radeon RX 6600 XT 8 GB (`1002:73ff`)**, Golden Gate **27.2.1 / `26B131`**.
+His user report records Metal 3 acceleration and shader compilation, scoped
+RenderBox with working desktop/menu icons, active synchronization and
+MPSGraph helpers, video encode/decode, OpenGL/OpenCL, and X299 TCP/filesystem
+stability fixes. This is the project's **first contributor-reported
+accelerated Navi 23 desktop**, supported by his report and screenshot.
+
+His `amd_onequeue` / PCI-guarded MPSGraph combination is a reported local
+configuration; complete installed hashes and correspondence to our exact
+generic Full-Sync output are not established. HDR and sustained-uptime
+qualification remain open. The separate Ryzen/RX 6600 first-setup issue is
+unchanged. [Report, configuration and evidence limits](docs/DECEMBER-27-NAVI23-B360-USER-REPORT.md)
+· [Original forum post](https://www.insanelymac.com/forum/topic/363448-macos-27-golden-gate-on-intel-x299-with-lythka%E2%80%99s-hao-radeon-vii/page/8/#findComment-2858385).
+
+<a href="screenshots/images/december-27-bliss95-navi23/b360-rx6600xt-desktop.jpg"><img src="screenshots/images/december-27-bliss95-navi23/b360-rx6600xt-desktop.jpg" alt="bliss95's user-reported ASUS B360, i5-8400 and RX 6600 XT Golden Gate 26B131 desktop" width="760"></a>
+
+*Original user-provided screenshot; a hardware report, not a maintainer
+rerun of the listed tests. [Screenshot checksum](screenshots/images/december-27-bliss95-navi23/SHA256SUMS).*
+
 ### December 27: four additional Tiger Lake and UHD 770 offline candidates
 
 Four additional **experimental Xe-LP GG2 targets** have been built twice for
@@ -206,7 +230,9 @@ has a separate early physical result. Dogansan has now
 also [reported a physical boot of the corrected scoped `rx6800xt` profile](evidence/navi21-z790-scoped-renderbox-physical-20261221.json)
 on his Z790/RX 6800 XT, with widgets, live Dock icons, iWork and System
 Settings working in the immediate post-boot check. The separate shared Navi
-21, Navi 23, Polaris and Vega 10 variants remain physically untested. The
+21, Polaris and Vega 10 source variants retain their own test boundaries.
+[bliss95 now reports scoped RenderBox on Navi 23/B360](docs/DECEMBER-27-NAVI23-B360-USER-REPORT.md);
+exact installed-reference correspondence is not established. The
 RX 6800 XT long-uptime test remains separate. Flicker persisted at that
 scoped-only checkpoint; the [December 24 full-sync report](docs/DECEMBER-24-RX6800XT-SDR.md)
 now records flicker-free SDR with matching supplied 12/12 hashes and active
@@ -363,7 +389,7 @@ remain unconfirmed in the public report.
 | RX Vega 56/64 (`1002:687f`, Vega 10) | [X5000 userspace and HAO role](stacks/VEGA10.md), [offline role procedure](docs/AMD-LEGACY-HAO-ROLE.md), guarded RenderBox source | **Offline candidate:** five-bundle userspace and HAO extensions role built and checked locally. A board-specific image, physical display, GPU acceleration and RenderBox remain untested. Radeon VII is a separate Vega 20 result. |
 | Radeon VII | [Source and tested helper binaries](drivers/radeon-vii-26b131/README.md) and [full X299 build path](stacks/RADEON-VII.md) | **Physically tested** on our X299; local Apple Vega 20 driver inputs required.  **[December 25 HDR follow-up](docs/RADEON-VII-HDR.md):** owner reports artifact-free HDR/SDR switching with original RadeonBoost after disabling the old LG EDID override; same System snapshot. |
 | RX 5700/5700 XT | [Apple Tahoe donor route](stacks/APPLE-DONOR.md) | Donor IDs inspected; these cards are **not HAO-tested**. |
-| Navi 23 RX 6600/6600 XT (`1002:73ff`) | [X6000 userspace and offline HAO role](stacks/NAVI23.md), [role procedure and hashes](docs/OFFLINE-EXTENSIONS-ROLES.md), guarded RenderBox source | **Offline candidate only:** the five-bundle userspace and HAO extensions role were independently rebuilt and matched in HAO hash scope. Stock accelerator, framebuffer and hardware-service personalities match `73ff`. No linked BootKC, image, EFI, physical display or RenderBox result. Other Navi 23 IDs are excluded. |
+| Navi 23 RX 6600/6600 XT (`1002:73ff`) | [X6000 userspace and offline HAO role](stacks/NAVI23.md), [role procedure and hashes](docs/OFFLINE-EXTENSIONS-ROLES.md), guarded RenderBox source | **[User-reported accelerated RX 6600 XT desktop](docs/DECEMBER-27-NAVI23-B360-USER-REPORT.md):** bliss95, ASUS B360 / i5-8400 / `26B131`, with scoped RenderBox, synchronization/MPSGraph activation, shader compilation, video and OpenGL/OpenCL results reported. Screenshot supplied; complete installed hashes and exact generic Full-Sync correspondence remain unverified. HDR/extended stability not qualified. Offline role references are unchanged; other Navi 23 IDs remain excluded. |
 | RX 6800 XT (`1002:73bf`) on ASUS Z790 Dark Hero | [Integrated Navi 21 candidate and exact Z790 build](ports/z790-navi21/BUILD.md), [post-boot results](ports/z790-navi21/POST-BOOT.md), [RenderBox stages](ports/z790-navi21/RENDERBOX-TRIAL.md), [scoped snapshot evidence](evidence/navi21-z790-scoped-renderbox-physical-20261221.json), [later qualification](evidence/navi21-z790-qualification-20261219.md), [OpenCL/MPSGraph source PR](opencl-mpsgraph/README.md) | **Contributor-reported physical graphics success:** earlier DisplayPort desktop, scoped RenderBox/widgets/live icons, iWork/System Settings and Metal/OpenCL/OpenGL/video probes are recorded in the linked reports. **Latest full-sync SDR test:** dogansan reports a flicker-free Dock, Finder, Control Center and Spotlight with Reduce Transparency off on XID `62987`, Geekbench 7 Metal **133,000**. **HDR cursor-following black boxes remain open.** [Current SDR/HDR report](docs/DECEMBER-24-RX6800XT-SDR.md); **12/12 supplied installed hashes and manifest match the published output**, with supplied native/fallback, strict-signature and WindowServer activation checks. Benchmark file, fresh OpenCL/RenderBox hashes and sustained stability remain separate. Long-uptime stability remains separate. The older `132,877` ring-only result is historical. |
 | Shared Navi 21 source candidate: RX 6800/6800 XT/6900 XT/6950 XT (effective `73bf`, `73af`, `73a5`) | [Navi 21 stack and offline HAO role](stacks/NAVI21.md), [role procedure and hashes](docs/OFFLINE-EXTENSIONS-ROLES.md), [shared RenderBox source](stacks/NAVI21-SHARED-RENDERBOX.md), [complete compute source](docs/NAVI21-COMPUTE-TRIAL.md) | **Offline HAO role:** twice built and matched in HAO hash scope; `73bf` already matches the donor and missing `73af`/`73a5` PCI personalities are added in the local role. OpenCL reproduced 24/24 and MPSGraph 11/11 separately. Dogansan physically tested the `73bf` RX 6800 XT compute output; galisrule reports the same [11-file MPSGraph output](evidence/navi21-rx6900xt-mpsgraph-physical-20261223.json) and a [separate 24-file OpenCL snapshot](evidence/navi21-rx6900xt-opencl-physical-20261223.json) on an RX 6900 XT, with completed Geekbench Metal and OpenCL runs. Metal completed again on the combined snapshot at `136,904`. An exact-input [ring-sync snapshot](evidence/navi21-rx6900xt-ringsync-physical-26b131.json) then booted and passed Metal/OpenCL tests, but no flicker improvement was reported at that checkpoint. The later [full-sync snapshot](docs/RX6900XT-FULL-SYNC-RESULT.md) is SDR flicker-free, with Metal **138,539**, OpenCL **119,209** and 11/11 valid workloads each; existing scoped RenderBox and compute fixes are retained. **HDR untested; desktop sluggishness open.** No fresh Z370 image/EFI or physical `73af`/`73a5` graphics result is claimed. |
 | RX 7000 series, including RX 7700 XT and RX 7800 XT (Navi 32) | [NullMoth RDNA 3 port and RX4Darwin source](stacks/RDNA3.md) | Experimental upstream source; **not HAO-tested**. Navi 32 still has an upstream Vulkan table gap. |
@@ -452,6 +478,11 @@ driver code, firmware and Apple files retain their own terms; see
 changes the licensing of NullMoth, RX4Darwin or Apple software.
 
 ## Credits
+
+- **[bliss95](https://www.insanelymac.com/forum/profile/1215226-bliss95/):**
+  the first [user-reported accelerated Navi 23 desktop](docs/DECEMBER-27-NAVI23-B360-USER-REPORT.md)
+  on ASUS B360 / i5-8400 / RX 6600 XT / `26B131`, with a detailed working
+  configuration, validation summary and screenshot. Thank you for sharing it.
 
 - **[b00t0x and WhateverXe contributors](https://github.com/b00t0x/WhateverXe):**
   WhateverXe 0.9.0, AppleIntelTGLCompat and [WhateverXe Graphics 0.4.6](https://github.com/b00t0x/WhateverXe-Graphics/releases/tag/v0.4.6)

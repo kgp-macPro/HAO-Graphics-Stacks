@@ -1,5 +1,12 @@
 # GPU candidate parity and installation boundaries on `26B131`
 
+**December 27 Navi 23 user report:** [bliss95 reports an accelerated RX 6600 XT
+desktop on ASUS B360 / i5-8400](DECEMBER-27-NAVI23-B360-USER-REPORT.md), with
+scoped RenderBox, active synchronization/MPSGraph helpers and reported
+media/OpenGL/OpenCL results. Screenshot supplied; complete installed hashes
+and exact generic Full-Sync correspondence are not established. The
+historical offline hashes/counts below are unchanged.
+
 **December 27 Iris Xe addition:** the separate [Tiger Lake 9a49 candidate](IRIS-XE-9A49-BUILD.md)
 now has kernel, GPU/Data, scoped RenderBox and final Full-Sync outputs, with
 independent builds and an exact-UUID offline link. Hardware remains untested.
@@ -55,7 +62,7 @@ later, driver-specific experiment and has a different result on each card.
 | Polaris RX 560/570/580, `1002:67df/67ef/67ff/67e3` | [five-bundle role guide](AMD-LEGACY-HAO-ROLE.md) | guarded source built twice | RenderBox carrier built twice; 5 / 4 files | unbooted |
 | Vega 10 RX Vega 56/64, `1002:687f` | [five-bundle role guide](AMD-LEGACY-HAO-ROLE.md) | source and guard staged | Metal-bundle carrier built twice; 3 files | unbooted |
 | Shared Navi 21 RX 6800/6800 XT/6900 XT/6950 XT, `1002:73bf/73af/73a5` | [role](OFFLINE-EXTENSIONS-ROLES.md), [PCI audit](AMD-KERNEL-PCI-BINDING.md) | source and guard staged | ten-file shared carrier built twice; separate [RX 6900 XT 11-file-input carrier](../evidence/navi21-rx6900xt-ringsync-offline-26b131.json) built twice with 12/12 signature checks | RX 6800 XT and [RX 6900 XT](../evidence/navi21-rx6900xt-ringsync-physical-26b131.json) have separate exact-input ring-sync boot reports; RX 6900 XT passed compute tests but reported no flicker improvement; generic carrier unbooted |
-| Navi 23 RX 6600/6600 XT, `1002:73ff` | [role](OFFLINE-EXTENSIONS-ROLES.md) | source and guard staged | Metal-bundle carrier built twice; 3 files | unbooted |
+| Navi 23 RX 6600/6600 XT, `1002:73ff` | [role](OFFLINE-EXTENSIONS-ROLES.md) | source and guard staged; activation user-reported | Metal-bundle carrier built twice; 3 files | [bliss95's B360/i5-8400/RX 6600 XT accelerated desktop report](DECEMBER-27-NAVI23-B360-USER-REPORT.md), `26B131`; exact generic carrier/source matching remains unverified |
 
 **Earlier ring-only checkpoint:** the following paragraph retains the
 December 23 results; use the full-sync status above for December 24.

@@ -4,8 +4,11 @@
 ([X299 trial](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/DECEMBER-20-SCOPED-RENDERBOX.md))
 and the exact RX 6800 XT/Z790 `rx6800xt` profile
 ([Z790 scoped snapshot](../evidence/navi21-z790-scoped-renderbox-physical-20261221.json)).
-The shared Navi 21, Navi 23, Polaris and Vega 10 variants are source and
-offline build candidates without physical RenderBox results. The older
+The [RX 6900 XT report](RX6900XT-FULL-SYNC-RESULT.md) identifies a retained
+corrected shared/status source profile. [bliss95 now reports scoped RenderBox
+on Navi 23/B360](DECEMBER-27-NAVI23-B360-USER-REPORT.md), with working icons;
+its complete installed hashes/source correspondence remain unverified.
+Polaris and Vega 10 remain offline candidates. The older
 broader RX 6800 XT result remains a separate historical stage in the
 [Z790 report](../ports/z790-navi21/RENDERBOX-TRIAL.md).
 
@@ -40,7 +43,7 @@ each variant is still separate and must be tested on that card.
 | --- | --- | --- |
 | `rx6800xt` | Exact Metal name `AMD Radeon RX 6800 XT` | Contributor-reported boot on one Z790, XID `41850`; immediate UI checks passed, long uptime pending; known Glass flicker unchanged |
 | `shared-navi21` | Effective AMD PCI IDs `73bf`, `73af`, `73a5` | [RX 6900 XT retained corrected shared/status source profile reported](RX6900XT-FULL-SYNC-RESULT.md), installed hashes supplied; newly rebuilt four-file overlay not applied; other IDs untested |
-| `navi23-73ff` | Effective AMD PCI ID `73ff` | No test |
+| `navi23-73ff` | Effective AMD PCI ID `73ff` | [B360 / RX 6600 XT scoped activation and icons user-reported by bliss95](DECEMBER-27-NAVI23-B360-USER-REPORT.md); exact helper/source correspondence not established |
 | `polaris-67xx` | Effective AMD PCI IDs `67df`, `67ef`, `67ff`, `67e3` | No test |
 | `vega10-687f` | Effective AMD PCI ID `687f` | No test |
 

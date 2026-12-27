@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "report_date": "2026-12-27",
+  "status": "contributor-reported accelerated desktop; not independently hardware-verified",
+  "reporter": "bliss95",
+  "reporter_url": "https://www.insanelymac.com/forum/profile/1215226-bliss95/",
+  "source_url": "https://www.insanelymac.com/forum/topic/363448-macos-27-golden-gate-on-intel-x299-with-lythka%E2%80%99s-hao-radeon-vii/page/8/#findComment-2858385",
+  "hardware": {
+    "board": "ASUS TUF B360 Pro Gaming",
+    "cpu": "Intel Core i5-8400",
+    "memory_gb": 32,
+    "gpu": "AMD Radeon RX 6600 XT 8 GB",
+    "family": "Navi 23",
+    "reported_pci_id": "1002:73ff",
+    "gpu_revision": null,
+    "original_vs_effective_pci_id_verified": false,
+    "display_connector": null
+  },
+  "system": {
+    "version": "27.2.1",
+    "build": "26B131",
+    "smbios": "iMacPro1,1",
+    "opencore_version": "1.0.8",
+    "assembly_role_reported": "navi23-73ff",
+    "source_commits": null,
+    "snapshot_uuid": null,
+    "snapshot_xid": null,
+    "fallback_identity": null,
+    "reported_cpu_settings": {
+      "cpuid_spoof": "Coffee Lake via Kaby Lake Cpuid1Data/Cpuid1Mask",
+      "DummyPowerManagement": true
+    },
+    "reported_boot_components": ["HaoExec.kext", "IntelCommpage.kext", "CryptexFixup"],
+    "reported_boot_arguments": ["-crypt_force_avx", "agdpmod=pikera"]
+  },
+  "reported_results": {
+    "accelerator": "AMDRadeonX6000_AMDNavi23GraphicsAccelerator",
+    "accelerator_properties": {"DPM": 1, "AccelCaps": 15, "GPUDCCDisplayable": true},
+    "metal_version": "Metal 3",
+    "metal_shader_compile": "mtlprobe shaderCompile: OK; no MTLCompilerService XPC crashes reported",
+    "compiler_dylib": "26B131 libGPUCompilerImplLazy.dylib",
+    "compiler_sha256_prefix_only": "f6f396f1",
+    "renderbox": "scoped rbfix.dylib active in Dock; installed=1",
+    "icons": ["Desktop", "Finder", "Dock", "Menu Bar", "Control Center"],
+    "interface_units": {"SkyLight_bytes": 22599, "Foundation_bytes": 118525},
+    "iconservicesagent_donor_build": "25G342",
+    "sync_helper": "amd_onequeue.dylib",
+    "sync_flags": "plain=1 count=1 desc=1 ws=1 dmfix=1 fprot=1",
+    "ReduceTransparency": 0,
+    "sleep_wake": "stable, user-reported",
+    "mpsgraph": "libHAOMPSGraphHeap.dylib with 73ff PCI guard; private-VRAM adaptation active",
+    "metal_linking_description": "tester describes dual weak-link injection and one re-sign; raw load commands not supplied",
+    "video": "AMDVCN2; live hardware H.264 and HEVC encode/decode reported status 0",
+    "opengl_contexts": ["Default", "Accelerated", "RGB8", "RGB10"],
+    "opencl": "3425AMD; compiler=1",
+    "tcp_prr": "X299 guard net.inet.tcp.prr=0 reportedly stopped divide-error panics",
+    "filesystems": "FAT32/exFAT kext route reportedly avoided fskitd/LaunchServices hangs"
+  },
+  "evidence": {
+    "kind": "user-supplied forum report and desktop screenshot",
+    "screenshot": "screenshots/images/december-27-bliss95-navi23/b360-rx6600xt-desktop.jpg",
+    "screenshot_sha256": "175e171192bf8e043cc09d05a89a2db0ef06d6e851179364c1da1b1fd902fdcf",
+    "screenshot_unmodified": true,
+    "maintainer_hardware_rerun": false,
+    "complete_installed_hashes_supplied": false,
+    "published_generic_full_sync_reference_match": "not established",
+    "mpsgraph_readback_supplied": false,
+    "benchmark_files_supplied": false,
+    "hdr_result": "not reported",
+    "sustained_uptime_qualification": "not established"
+  },
+  "boundaries": [
+    "Qualifies the reported B360/i5-8400/RX6600XT/26B131 configuration at user-report depth only.",
+    "Does not independently qualify every offline Navi23 role, RenderBox build or Full-Sync reference output.",
+    "Does not resolve the separate Ryzen/RX6600 Setup Assistant issue.",
+    "No driver, reference hash, EFI, runtime, installation route or build script changed for this publication."
+  ]
+}

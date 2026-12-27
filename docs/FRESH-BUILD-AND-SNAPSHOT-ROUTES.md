@@ -1,5 +1,12 @@
 # Golden Gate 26B131 graphics: fresh build or existing installation
 
+**Navi 23 user report:** [bliss95 reports an accelerated ASUS B360 /
+i5-8400 / RX 6600 XT desktop on `26B131`](DECEMBER-27-NAVI23-B360-USER-REPORT.md)
+built with the GitHub tools, with scoped RenderBox and synchronization/
+MPSGraph activation. Exact installed-reference correspondence remains open.
+This report does not change the installation sequence or resolve the
+separate Ryzen/RX 6600 first-setup failure.
+
 **Tiger Lake Iris Xe 8086:9a49:** use the [dedicated complete build/assembly/trial guide](IRIS-XE-9A49-BUILD.md).
 The candidate includes the kernel port, 81-file Xe userspace, scoped RenderBox
 and Full-Sync. It is offline built/linked; the Surface's actual image/EFI

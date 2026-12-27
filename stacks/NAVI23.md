@@ -1,5 +1,14 @@
 # Navi 23 `1002:73ff` on HAO Golden Gate `26B131`
 
+**December 27 user report:** [bliss95 reports an accelerated RX 6600 XT
+desktop on ASUS B360 / Core i5-8400 / `26B131`](../docs/DECEMBER-27-NAVI23-B360-USER-REPORT.md),
+with scoped RenderBox, active synchronization/MPSGraph helpers, shader
+compilation and media/OpenGL/OpenCL results. Thank you for the detailed
+baseline and screenshot. This is a contributor report, not a maintainer
+hardware rerun; complete installed hashes and correspondence to the exact
+generic Full-Sync output remain unverified. HDR and extended stability are
+not qualified. The separate Ryzen/RX 6600 Setup Assistant issue remains open.
+
 **December 24 full synchronization update:** after the GPU/RenderBox base
 described here, use the [current full-sync build and native snapshot guide](../docs/CHRISTMAS-METAL-SYNC.md)
 for the complete WindowServer queue, SDR/HDR ring, commit-time Managed sync
@@ -16,11 +25,13 @@ The other ten outputs await their own full-sync hardware tests.
 **New offline ring-sync trial:** the `1002:73ff` role and a separate
 three-file Metal-bundle carrier were twice built with matching hashes and
 strict signatures. See the [build and snapshot guide](../docs/RINGSYNC-FAMILY-BUILD.md)
-and [evidence](../evidence/family-ringsync-offline-26b131.json). No physical
-Navi 23 ring-sync result is claimed.
+and [evidence](../evidence/family-ringsync-offline-26b131.json). The new
+bliss95 report describes an `amd_onequeue` / MPSGraph combination; it does
+not establish a hardware match to this exact historical carrier.
 
 **Status: offline donor, five-bundle source and HAO extensions role reproduced;
-no physical HAO result.** This
+accelerated RX 6600 XT/B360 desktop now user-reported, exact installed-reference
+correspondence not established.** This
 first candidate is for an *effective* PCI ID `1002:73ff`, commonly found on
 RX 6600/6600 XT cards. It does not cover `73ef`, other Navi 23 IDs or every
 retail card sold under those names. Record the card's original ID, revision
@@ -113,14 +124,16 @@ The two local X299 roles matched per file, mode and symlink in the
 [hash-only report](../evidence/offline-extensions-roles-26b131.json). The
 role contains five X6000 userspace bundles and three KDK-derived kernel
 kexts with their stock `73ff` personalities; it covers **only effective
-`1002:73ff`**. The scoped RenderBox candidate is a separate overlay. No
-BootKC, EFI, image or physical Navi 23 boot was produced.
+`1002:73ff`**. The scoped RenderBox candidate is a separate overlay. This
+offline build did not itself produce a BootKC, EFI or image; the later
+bliss95 hardware report is recorded separately above.
 
 ## RenderBox source candidate
 
 The current `status` source uses the [corrected scoped host policy](../docs/SCOPED-RENDERBOX-TRIAL.md)
-and a separate `73ff` GPU guard. Its three-file post-install route is an
-offline candidate; no Navi 23 physical result is claimed.
+and a separate `73ff` GPU guard. Its exact three-file post-install output
+remains an offline reference. bliss95 reports scoped `rbfix.dylib` activation
+and working icons on Navi 23; exact output/source matching is not established.
 
 The separate `navi23-73ff` staging variant reuses the X299 destination-copy
 *source* with a fail-closed PCI guard. It follows the Metal device's
@@ -152,6 +165,10 @@ is a test template, not proof it will draw correctly on Navi 23. Keep
 APFS test snapshot, and retain a bootable fallback. Do not copy the RX 6800 XT
 RenderBox binary or hashes.
 
-**Open checks:** physical connector output and GPU attach; Metal shader,
-render/compute readback; OpenGL/OpenCL/VideoToolbox; RenderBox icons and
-status UI; sleep/wake, hotplug and long-uptime stability.
+**Current test depth:** the B360 report supplies a visible desktop and reports
+GPU attach, Metal shader compilation, RenderBox/icons, OpenGL/OpenCL, video
+encode/decode and sleep/wake. Exact installed inventories/source versions,
+render/compute and MPSGraph readback records, HDR, connector/hotplug detail
+and sustained stability remain unqualified. Other boards, the separate Ryzen
+first-setup failure and exact reference-package hardware matching retain
+their own open checks. This report does not change the installation sequence.

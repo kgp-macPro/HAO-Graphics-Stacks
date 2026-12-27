@@ -1,5 +1,12 @@
 # Credits and provenance
 
+- **[bliss95](https://www.insanelymac.com/forum/profile/1215226-bliss95/):**
+  [user-reported physical Navi 23 success](docs/DECEMBER-27-NAVI23-B360-USER-REPORT.md)
+  on ASUS TUF B360 Pro Gaming / Core i5-8400 / RX 6600 XT / Golden Gate
+  `26B131`, with the working baseline, validation summary and screenshot.
+  Exact installed-reference correspondence and broader hardware qualification
+  remain separate. Thank you for contributing this first Navi 23 desktop report.
+
 - **KGP / HAO-X299:** Radeon VII adaptation, the two HAO helper binaries,
   physical X299 testing and the build-specific documentation in this repo.
   Development, source review and documentation were carried out with **Codex**.

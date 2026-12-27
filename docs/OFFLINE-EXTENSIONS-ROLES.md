@@ -140,6 +140,8 @@ exact bindings survive the merge. The same driver program may reject an ASIC
 even when a personality matches. Dogansan's physical Z790 RX 6800 XT evidence
 belongs only to his effective `1002:73bf` configuration; there is no physical
 result here for `73af` or `73a5`; he has **not** boot-tested this exact new
-offline role. The Navi 23 role uses only the stock
-`1002:73ff` matches and has no physical HAO result. No other Navi 23 ID is
-covered.
+offline role. The Navi 23 role uses only the stock `1002:73ff` matches.
+[bliss95 now reports an accelerated RX 6600 XT desktop on B360](DECEMBER-27-NAVI23-B360-USER-REPORT.md)
+using the `navi23-73ff` role, scoped RenderBox and synchronization/MPSGraph
+helpers. Complete installed hashes and exact role/overlay correspondence
+have not been established. No other Navi 23 ID is covered.
