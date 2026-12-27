@@ -2,7 +2,7 @@
 """Recover the exactly reproduced Kaby 18000-byte signature-reservation variant.
 
 Read-only unless --out is supplied. Recovery re-signs a separate offline copy
-with an explicit ad-hoc CMS reservation of zero, then requires every original
+with an explicit ad-hoc CMS reservation of 8 bytes, then requires every original
 published payload/manifest/HAO hash. No installed System, EFI or image is used.
 """
 import argparse
@@ -200,7 +200,8 @@ def recover(args, toolchain):
         record['stage'] = 'copy-and-sign'
         payload = staged / 'payload/gpu'
         # Standard ad-hoc re-signing, never signature-byte editing or truncation.
-        # sign_payload pins --signature-size 0 and checks every code object.
+        # A nonzero reservation is explicit even on older codesign CLIs,
+        # where zero can select the host default. Keep the published bytes.
         try:
             subprocess.run(['/usr/bin/ditto', '--rsrc', '--extattr', '--acl', str(source), str(staged)],
                            check=True, capture_output=True)
@@ -256,7 +257,7 @@ def recover(args, toolchain):
         corrected_renderbox_manifest_sha256=comparison.REFERENCE_RB_SHA,
         verified_entries=len(actual), verified_mach_o=signing['mach_o_files'],
         verified_code_objects=signing['complete_code_objects'],
-        signature_size_argument='0',
+        signature_size_argument='8',
         result='PASS: exact published GPU and scoped RenderBox recovered in a separate offline copy')
     report_path.parent.mkdir(parents=True, exist_ok=True)
     write_json(report_path, record)

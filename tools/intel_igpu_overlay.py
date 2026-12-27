@@ -47,7 +47,7 @@ def command(*args: object) -> str:
 
 def sign(path: Path) -> None:
     command("/usr/bin/codesign", "--force", "--sign", "-", "--timestamp=none",
-            "--signature-size", "0", path)
+            "--signature-size", "8", path)
 
 
 def macho(path: Path) -> bool:

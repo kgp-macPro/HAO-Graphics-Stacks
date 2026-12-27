@@ -1,0 +1,209 @@
+{
+  "correction": {
+    "affected_stages": [
+      "Intel userspace signing",
+      "generated scoped RenderBox signing",
+      "complete GPU signing/recovery",
+      "Intel shared-bundle role merge",
+      "intermediate RenderBox carrier",
+      "final Full-Sync"
+    ],
+    "global_xcode_selection_changed": false,
+    "mechanism": "explicit nonzero CMS allocation estimate; zero/omitted allocation can retain a host default",
+    "reference_hashes_changed": false,
+    "signature_size_argument": "8",
+    "standard_codesign_strict_verification_retained": true
+  },
+  "current_source_sha256": {
+    "tools/assemble_intel_family.py": "c4d941e2f7e7860bfe2866dd3e5457f6d3d021538f406e2a2a4996e3c52eefd0",
+    "tools/build_offline_extensions_role.py": "96c9b858ca01ff14c0738ee13abbebed1833e2bd2ddb1970102f447995aee27c",
+    "tools/finish_kaby_recovery.py": "74c42d7421ed63d0272dbe98ee1e51d0bf8b05325c10b232dbc7291787481e36",
+    "tools/intel_build_environment.py": "1ba3dfe38bec6e84712758ffe4f3dbbc487e780ac82843555e0e876f8f66526c",
+    "tools/intel_igpu_overlay.py": "8c760f1c02aa2cbf6bf31df4fd0cd80bd6f6186929761bf2315885c3b80e03aa",
+    "tools/reconcile_kaby_signatures.py": "18ef7ca30441cc6d12148fbe17850004a909ab4d1bc815122cfcdc298f040cbd",
+    "tools/stage_intel_renderbox_helper.py": "10e499bcf9b5f27258fdc2aef5e58bcdc665113c2025860cbf4bc5cbe7984be3",
+    "tools/stage_metal_sync_upgrade.py": "9efb920cacd9660231fa7922d4a73bc4c457541f91ea49794838357830cbaa90",
+    "tools/stage_renderbox_ringsync_trial.py": "bd8b2cd99984e0d942897336947c2d2f1a85bc67d71a01f870426914e3001210"
+  },
+  "format": 1,
+  "limits": {
+    "actual_tester_host_25G5511c_with_explicit_8": "pending",
+    "apple_binaries_distributed": false,
+    "image_kc_efi_integration": "not performed",
+    "other_six_family_full_builds": "not rerun",
+    "physical_zbook_test": "pending"
+  },
+  "local_checks": {
+    "all_78_audited_signing_calls_explicit_8": true,
+    "controlled_older_default": "in all nested Python subprocesses, zero/omitted CMS estimates become 18000; explicit nonzero 8 remains unchanged",
+    "fresh_01_through_09": "PASS",
+    "host_build": "26B131",
+    "known_variant_recovered": {
+      "complete_code_objects": 9,
+      "entries": 151,
+      "gpu_inventory_sha256": "4aa518a3f626cd2dedbf85a25b319cd5ed8fcf11bcda4443f51639fa10d44b06",
+      "mach_o": 16,
+      "renderbox_manifest_sha256": "9d550ab09ef5ca8c5435dd0a8a7b7331a90277f521d87b664e1621e31aa489da"
+    },
+    "negative_checks": {
+      "changed_input_failed_stage": "02-signature-recovery",
+      "changed_shader_rejected": true,
+      "existing_output_preserved": true,
+      "no_completed_output_on_rejection": true,
+      "original_source_preserved": true
+    },
+    "one_command_completion": "PASS",
+    "radeonvii_regression": {
+      "helper_sha256": "654d55a97dd8fa2e4d4eebd46ccd53f520edef8da70aa571fcee9e42b8371297",
+      "matches_published_reference": true,
+      "overlay_manifest_sha256": {
+        "overlay": "60434dee9f4194d881eba9d7ae5fea4c43747b17b904a100e834cecd18f48517"
+      },
+      "strict_signature": "PASS"
+    },
+    "recovered_resume_06_through_09": "PASS",
+    "six_family_gpu_signing_regression": {
+      "broadwell": {
+        "entries": 609,
+        "evidence": "preceding completed signing/inventory assertions; all five printed PASS",
+        "reference_inventory_unchanged": true,
+        "strict_signatures": {
+          "complete_code_objects": 15,
+          "framework_merge_roots": [
+            "System/Library/Extensions/AppleIntelGraphicsShared.bundle",
+            "System/Library/Frameworks/CoreMediaIO.framework",
+            "System/Library/Frameworks/OpenCL.framework"
+          ],
+          "mach_o_files": 37
+        }
+      },
+      "haswell": {
+        "entries": 1677,
+        "evidence": "preceding completed signing/inventory assertions; all five printed PASS",
+        "reference_inventory_unchanged": true,
+        "strict_signatures": {
+          "complete_code_objects": 17,
+          "framework_merge_roots": [
+            "System/Library/Extensions/AppleIntelGraphicsShared.bundle",
+            "System/Library/Frameworks/CoreMediaIO.framework",
+            "System/Library/Frameworks/MetalFX.framework",
+            "System/Library/Frameworks/MetalPerformanceShaders.framework",
+            "System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSBenchmarkLoop.framework",
+            "System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSCore.framework",
+            "System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSFunctions.framework",
+            "System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSHost.framework",
+            "System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSImage.framework",
+            "System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSMatrix.framework",
+            "System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSNDArray.framework",
+            "System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSNeuralNetwork.framework",
+            "System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSRayIntersector.framework",
+            "System/Library/Frameworks/OpenCL.framework",
+            "System/Library/Frameworks/SceneKit.framework",
+            "System/Library/PrivateFrameworks/CoreRE.framework",
+            "System/Library/PrivateFrameworks/GPUCompiler.framework",
+            "System/Library/PrivateFrameworks/MTLCompiler.framework",
+            "System/Library/PrivateFrameworks/SetupAssistantSupportUI.framework",
+            "System/Library/PrivateFrameworks/Tungsten.framework",
+            "System/Library/PrivateFrameworks/VFX.framework",
+            "System/Library/PrivateFrameworks/VectorKit.framework",
+            "System/iOSSupport/System/Library/Frameworks/SceneKit.framework"
+          ],
+          "mach_o_files": 72
+        }
+      },
+      "ice": {
+        "entries": 138,
+        "reference_inventory_unchanged": true,
+        "strict_signatures": {
+          "complete_code_objects": 7,
+          "framework_merge_roots": [
+            "System/Library/Extensions/AppleIntelGraphicsShared.bundle"
+          ],
+          "mach_o_files": 14
+        }
+      },
+      "ivybridge": {
+        "entries": 1322,
+        "evidence": "preceding completed signing/inventory assertions; all five printed PASS",
+        "reference_inventory_unchanged": true,
+        "strict_signatures": {
+          "complete_code_objects": 11,
+          "framework_merge_roots": [
+            "System/Library/Extensions/AppleIntelGraphicsShared.bundle",
+            "System/Library/Frameworks/MetalFX.framework",
+            "System/Library/Frameworks/MetalPerformanceShaders.framework",
+            "System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSBenchmarkLoop.framework",
+            "System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSCore.framework",
+            "System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSFunctions.framework",
+            "System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSHost.framework",
+            "System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSImage.framework",
+            "System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSMatrix.framework",
+            "System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSNDArray.framework",
+            "System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSNeuralNetwork.framework",
+            "System/Library/Frameworks/MetalPerformanceShaders.framework/Versions/A/Frameworks/MPSRayIntersector.framework",
+            "System/Library/Frameworks/OpenCL.framework",
+            "System/Library/Frameworks/SceneKit.framework",
+            "System/Library/PrivateFrameworks/CoreRE.framework",
+            "System/Library/PrivateFrameworks/GPUCompiler.framework",
+            "System/Library/PrivateFrameworks/MTLCompiler.framework",
+            "System/Library/PrivateFrameworks/SetupAssistantSupportUI.framework",
+            "System/Library/PrivateFrameworks/Tungsten.framework",
+            "System/Library/PrivateFrameworks/VFX.framework",
+            "System/Library/PrivateFrameworks/VectorKit.framework",
+            "System/iOSSupport/System/Library/Frameworks/SceneKit.framework"
+          ],
+          "mach_o_files": 66
+        }
+      },
+      "kaby": {
+        "entries": 151,
+        "evidence": "preceding completed signing/inventory assertions; all five printed PASS",
+        "reference_inventory_unchanged": true,
+        "strict_signatures": {
+          "complete_code_objects": 9,
+          "framework_merge_roots": [
+            "System/Library/Extensions/AppleIntelGraphicsShared.bundle"
+          ],
+          "mach_o_files": 16
+        }
+      },
+      "skylake": {
+        "entries": 193,
+        "evidence": "preceding completed signing/inventory assertions; all five printed PASS",
+        "reference_inventory_unchanged": true,
+        "strict_signatures": {
+          "complete_code_objects": 7,
+          "framework_merge_roots": [
+            "System/Library/Extensions/AppleIntelGraphicsShared.bundle",
+            "System/Library/Frameworks/OpenCL.framework"
+          ],
+          "mach_o_files": 20
+        }
+      }
+    }
+  },
+  "reported_tahoe_retry": {
+    "codesign_sha256": "6be71cbd66d01f2e81201a8b3de03ad9a397a4d422b9c9d5576da2e0de10342b",
+    "compiler_sdk_allocator_match_reference": true,
+    "difference_fields": [
+      "sha256"
+    ],
+    "differences": 18,
+    "host_build": "25G5511c",
+    "input_inventory_sha256": "b513fd0c01aae178e873edd0ea31a7ad6989741f8b09f49d87418af130cd6f25",
+    "input_modified": false,
+    "post_sign_inventory_sha256": "b513fd0c01aae178e873edd0ea31a7ad6989741f8b09f49d87418af130cd6f25",
+    "signature_size_argument": "0",
+    "source_revision": "7851ead",
+    "verified_complete_code_objects": 9,
+    "verified_mach_o": 16
+  },
+  "scope": "offline code-signing reproducibility and completion; no installed System, EFI, snapshot, security or boot changes",
+  "source_basis_commit": "7851ead8feb83123b7e8cdf946b6cfe82334d619",
+  "target_build": "26B131",
+  "unchanged_outputs": {
+    "first_install_manifest_sha256": "1349957ed1164d747e28392571a87eb0ab419d40b2f9c5217305d201e3aebca9",
+    "hao_extensions_role_sha256": "0f41bd68ebbf32ac89a40d60f7a4bfc5df7f23141d2ef5c1c3a7a35922251653",
+    "post_install_manifest_sha256": "b8c8e0f44f0f57eae50dab2088c03ee27b851a39ec965e77f8ffe7a2b4245eb6"
+  }
+}

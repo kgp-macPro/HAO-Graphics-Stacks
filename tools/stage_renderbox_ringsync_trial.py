@@ -126,7 +126,7 @@ def build(args: argparse.Namespace) -> dict:
         rbfix.chmod(0o755)
         for path in (helper, rbfix, framework):
             family_tool.common.run("/usr/bin/codesign", "--force", "--sign", "-", "--timestamp=none",
-                                   "--signature-size", "0", path)
+                                   "--signature-size", "8", path)
         family_tool.common.run("/usr/bin/codesign", "--verify", "--deep", "--strict", framework)
         if DEPENDENCY not in family_tool.common.run("/usr/bin/otool", "-L", rbfix):
             raise ValueError("RenderBox helper lost ring-sync dependency")

@@ -156,6 +156,12 @@
     "renderbox_manifest_sha256": "2d7ffd11a0868112cb3591835841c994e878cabc30df461b5576e97b4d3bf4f0",
     "stage_07_original_reference_lock": "correctly rejected the non-reference inventory"
   },
+  "december_27_explicit_nonzero_fix": {
+    "evidence": "intel-signing-explicit-8-26b131.json",
+    "published_payload_references_changed": false,
+    "signature_size_argument": "8",
+    "status": "local recovered/resumed/fresh/completion PASS; actual Tahoe-host confirmation pending"
+  },
   "december_27_tahoe_follow_up": {
     "cause_of_remaining_difference": "not established; native host codesign differs; original recovery did not explicitly pin codesign_allocate like the builder",
     "known_variant_preflight": "PASS exact known GPU and RenderBox input identities",

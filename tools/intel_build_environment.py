@@ -51,7 +51,7 @@ def build_environment(clang, sdk):
         'sdk_settings_sha256': sha(settings_path), 'subprocess_umask': '0022',
         'codesign': '/usr/bin/codesign', 'codesign_sha256': sha('/usr/bin/codesign'),
         'codesign_allocate': str(allocate), 'codesign_allocate_sha256': sha(allocate),
-        'adhoc_signature_size_argument': '0',
+        'adhoc_signature_size_argument': '8',
         'global_xcode_selection_changed': False,
     }
     return environment, record

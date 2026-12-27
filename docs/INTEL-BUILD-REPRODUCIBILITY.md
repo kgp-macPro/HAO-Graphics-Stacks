@@ -4,11 +4,18 @@ This procedure prepares **offline files only** on an Intel host. It does not
 change the running System, EFI, BootKC, security settings or snapshot selection.
 The existing GPU, role and RenderBox reference hashes remain unchanged.
 The reported ZBook/UHD 630 signing variant has now been **exactly reproduced
-and recovered locally**, including the scoped RenderBox. The tester's first
-Tahoe `25G5511c` recovery attempt passed the input checks but stopped at the
-post-sign 151-entry comparison. The remaining Tahoe-host signing difference
-and physical ZBook GPU/full-sync test are **open**.
+and recovered locally**, including the scoped RenderBox. The tester's
+`25G5511c` retry with `7851ead` selected the exact compiler, SDK and allocator
+but retained all 18 original signing differences. The fix is an explicit
+nonzero **8-byte CMS allocation estimate**, also used by the role merge and
+Full-Sync stages. Recovery and continuation reproduce the original hashes
+locally under a controlled older signing default. The actual tester-host
+rerun and physical ZBook GPU/full-sync test remain **open**.
 These are separate checks; this is not a ZBook boot result.
+
+The [explicit-allocation evidence](../evidence/intel-signing-explicit-8-26b131.json)
+records the unchanged tester output, exact local recovery, resumed and fresh
+builds, single-command completion, negative checks and Radeon VII regression.
 
 After the GPU/role/final Full-Sync hashes pass, use the
 [public ZBook continuation](ZBOOK-UHD630-BUILD.md). Both HAO repositories
@@ -29,10 +36,13 @@ compiler/SDK paths, hashes and host build. They do **not** run
 stage use this selected Xcode. Build subprocesses use umask `0022`.
 The selected Xcode's `codesign_allocate` is passed to build subprocesses;
 its hash and the host `/usr/bin/codesign` hash are recorded. The Intel signing
-stages and final synchronization signing explicitly use `--signature-size 0`
-with `--sign -`, retaining ad-hoc signing and strict verification. This fixes
-an otherwise host-dependent unused CMS reservation; it does not omit the
-CodeDirectory, requirements or their verification.
+stages, the Intel shared-bundle role merge and final synchronization signing
+explicitly use `--signature-size 8` with `--sign -`. Unlike zero, this is a
+nonzero allocation estimate rather than relying on a host default. The
+eight-byte estimate is not the size of the complete signature: CodeDirectory,
+requirements, resource seals and strict verification remain in place. The
+previous `--signature-size 0` instructions were insufficient on the tester's
+Tahoe host and are superseded by this correction.
 
 The all-family controller additionally needs PSP/OCLP and the Metal tool
 environment in the [family input guide](INTEL-FAMILY-BUILD.md). The Kaby-only
@@ -51,6 +61,38 @@ excluding `build.json` is:
 The final GPU candidate has mixed modes. Never apply `chmod -R 600` to it
 or to an installed System. A correct signature alone does not establish an
 exact reference match. Nor does an internally consistent manifest.
+
+## Finish the preserved Kaby build in one command
+
+For Mike's already verified stock role and exactly known original candidate,
+use the [completion helper](../tools/finish_kaby_recovery.py) from a current
+checkout. It creates a new input-JSON copy with the current `gfx` path, checks
+the stock role, recovers the original candidate, checks all 151 reference
+entries and runs the existing role/final Full-Sync builder through stage 09.
+It does not re-extract the donor. No private attachment is needed.
+
+```sh
+PY=python3.14
+GFX=/absolute/path/to/current/HAO-Graphics-Stacks
+INPUTS=/absolute/path/to/your/existing/kaby-inputs.json
+CANDIDATE=/absolute/path/to/preserved-build/candidates/kaby
+OUT="$HOME/zbook-kaby-completed-8byte"
+
+"$PY" -I -B "$GFX/tools/finish_kaby_recovery.py" \
+  --inputs "$INPUTS" --candidate "$CANDIDATE" --out "$OUT"
+```
+
+`OUT` must be new. The helper does not change the original JSON/candidate,
+global Xcode selection, EFI, installed System or boot state. After `PASS`,
+the finished role is `$OUT/completed/roles/kaby` and the final five-file
+overlay is `$OUT/completed/full-sync/first-install-overlay`. The original
+reference hashes below still apply. Use `$OUT` as `REVIEW` and
+`$OUT/completed` as `COMPLETED` in the [ZBook continuation](ZBOOK-UHD630-BUILD.md).
+
+If an unexpected error occurs, keep `finish-result.json`, the top-level
+comparison/recovery JSON files, `logs/` and `completed/logs/` where present.
+These are diagnostics; do not send the whole directory containing Apple
+payloads. For another attempt use a new `OUT` directory.
 
 ## Check or correct a stock role
 
@@ -188,7 +230,7 @@ corrected candidate:
 ```
 
 Recovery copies with native `ditto`, uses standard ad-hoc signing with
-`--signature-size 0`, and requires **151/151 exact entries, all 16 Mach-O
+`--signature-size 8`, and requires **151/151 exact entries, all 16 Mach-O
 signatures, nine complete code objects, the original HAO row and both original
 manifest byte hashes** before publishing the new local output directory.
 It regenerates derived metadata from the checked files; it never replaces
@@ -211,7 +253,11 @@ details for differing Mach-O files. No rejected candidate is promoted to the
 output path. Send this JSON and the console log; use a new `REVIEW` directory
 for a retry. The original candidate, stock role, EFI and all reference hashes
 stay unchanged. The earlier one-line STOP log alone cannot identify which
-post-sign files differ.
+post-sign files differ. The later `7851ead` report did identify them: signing
+left the exact original 18-path variant unchanged, despite matching compiler,
+SDK and allocator hashes. That rules out a different Xcode selection in that
+attempt. The 8-byte fix addresses allocation in recovery, fresh builds, the
+Intel role merge, the intermediate RenderBox carrier and final Full-Sync.
 
 To finish the offline role/full-sync stages with your existing input JSON:
 

@@ -113,7 +113,7 @@ def sign_payload(payload):
    if magic in MAGICS:
     p.chmod(0o755)
     command('/usr/bin/codesign','--force','--sign','-','--timestamp=none',
-            '--signature-size','0',
+            '--signature-size','8',
             '--preserve-metadata=identifier,entitlements,flags,runtime',p)
     binaries.append(p)
  code=[];partial=[]
@@ -128,7 +128,7 @@ def sign_payload(payload):
   else:partial.append(str(p.relative_to(payload)))
  for p in sorted(code,key=lambda p:(-len(p.parts),str(p))):
   command('/usr/bin/codesign','--force','--sign','-','--timestamp=none',
-          '--signature-size','0',
+          '--signature-size','8',
           '--preserve-metadata=identifier,entitlements,flags,runtime',p)
  for p in code:command('/usr/bin/codesign','--verify','--deep','--strict',p)
  for p in binaries:command('/usr/bin/codesign','--verify','--strict',p)

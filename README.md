@@ -78,10 +78,13 @@ The Kaby/UHD 630 report's 18 content differences, including scoped RenderBox,
 were reproduced exactly by a host-dependent 18,000-byte signing reservation.
 The [fixed signing and guarded recovery route](docs/INTEL-BUILD-REPRODUCIBILITY.md#recover-the-reproduced-signature-reservation-variant)
 was verified locally against the **unchanged** published GPU/RenderBox hashes.
-**December 27 follow-up:** the tester's Tahoe-host input checks pass, but
-the post-sign comparison remains open. Recovery now selects the allocator/
-Xcode from the original input JSON and saves the detailed failure inventory.
-Physical ZBook testing is still pending.
+**December 27 correction:** the tester selected the exact compiler, SDK and
+allocator, but zero still retained the original signature allocation. The
+explicit **8-byte CMS estimate** preserves our original references through
+GPU recovery, role merge and final Full-Sync. A
+[single completion command](docs/INTEL-BUILD-REPRODUCIBILITY.md#finish-the-preserved-kaby-build-in-one-command)
+reuses the preserved inputs. Actual Tahoe-host confirmation and physical
+ZBook testing remain pending.
 
 ### December 26: app camera and audio permissions
 

@@ -161,7 +161,7 @@ def merge_input(source: Path, output_extensions: Path, family: str) -> list[str]
             shutil.copytree(item, target, symlinks=True, dirs_exist_ok=True)
             if (target / "Contents/Info.plist").is_file():
                 subprocess.run(["/usr/bin/codesign", "--force", "--deep", "--sign", "-",
-                                "--timestamp=none", str(target)], check=True,
+                                "--timestamp=none", "--signature-size", "8", str(target)], check=True,
                                capture_output=True)
         else:
             if target.is_dir() and not target.is_symlink():

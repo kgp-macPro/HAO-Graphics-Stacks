@@ -16,9 +16,11 @@ this guide never instructs changing the working EFI to make a check pass.
 **Current status:** the 18-path signature-reservation variant was reproduced
 exactly and recovered locally to the original GPU/scoped RenderBox hashes.
 Fresh and resumed Kaby role/final Full-Sync builds passed. The tester's
-Tahoe-host input checks passed, but recovery stopped at the post-sign
-151-entry comparison. The [toolchain-pinned recovery and failure report](INTEL-BUILD-REPRODUCIBILITY.md#recover-the-reproduced-signature-reservation-variant)
-are now available; that host result is still open. Actual ZBook assembly/
+`7851ead` retry selected the exact compiler/SDK/allocator but retained the
+original 18 signing differences. The explicit **8-byte allocation fix** and
+[one-command recovery/completion](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/INTEL-BUILD-REPRODUCIBILITY.md#finish-the-preserved-kaby-build-in-one-command)
+now cover recovery through final Full-Sync; the actual Tahoe-host rerun is
+still open. Actual ZBook assembly/
 target/patch-set review, image/KC integration and physical testing remain pending.
 The original ZBook recipe files and image/transfer commands have not been
 supplied. No image-build, disk-writer or EFI-deployment command is inferred
@@ -26,9 +28,9 @@ from the X299 or Z790 recipe.
 
 ## 1. Complete or recover the offline graphics build
 
-Follow the [Intel build recovery guide](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/INTEL-BUILD-REPRODUCIBILITY.md).
-Its signature-recovery route creates a separate corrected candidate and
-resumes stages 06–09 without extracting the donor again. Keep its original
+Follow the [Intel build recovery guide](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/INTEL-BUILD-REPRODUCIBILITY.md#finish-the-preserved-kaby-build-in-one-command).
+Its completion helper creates a separate corrected candidate and resumes
+stages 06–09 without extracting the donor again. Keep its original
 inputs, reports, generated overlays and transaction records locally.
 
 The following paths refer to that successful build. Replace the examples

@@ -170,12 +170,12 @@ def build(args) -> dict:
         "-framework", "CoreFoundation", source, "-o", helper)
     helper.chmod(0o755)
     run("/usr/bin/codesign", "--force", "--sign", "-", "--timestamp=none",
-        "--signature-size", "0", helper)
+        "--signature-size", "8", helper)
     if not rb:
         run("/usr/bin/codesign", "--force", "--sign", "-", "--timestamp=none",
-            "--signature-size", "0", executable)
+            "--signature-size", "8", executable)
     run("/usr/bin/codesign", "--force", "--sign", "-", "--timestamp=none",
-        "--signature-size", "0", container)
+        "--signature-size", "8", container)
     run("/usr/bin/codesign", "--verify", "--deep", "--strict", container)
     run("/usr/bin/lipo", helper, "-verify_arch", "x86_64")
     require(engine.text_hash(executable) == engine.text_hash(args.input / executable_rel),
