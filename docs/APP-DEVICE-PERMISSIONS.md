@@ -11,7 +11,13 @@ builder](https://github.com/kgp-macPro/HAO-X299/tree/main/tools/tcc), a
 [sanitized physical record](https://github.com/kgp-macPro/HAO-X299/blob/main/evidence/device-permissions-x299-26b131.json),
 and [six original screenshots](https://github.com/kgp-macPro/HAO-X299#december-26-2026--camera-and-audio-permissions-restored).
 
-## Diagnosis and exact scope
+**December 27 live-call follow-up:** the owner completed a telephone call and
+a FaceTime video call on the same physical X299 / Golden Gate `26B131`, with
+clear video and audio through Loopback and **no audible audio distortion**.
+The [maintained X299 call record](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/DECEMBER-26-DEVICE-PERMISSIONS.md#december-27-follow-up-telephone-and-facetime-calls-with-loopback)
+extends the earlier permission and routing checks to actual calls.
+
+## Historical permission failure — resolved in the tested workflows
 
 The MX Brio worked in QuickTime before this change. Logi Tune stayed black,
 and OBS could not obtain camera/microphone permission. TCC explicitly

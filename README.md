@@ -122,6 +122,11 @@ and physical testing remain open.
 
 **December 26 app-permission result:** Logi Tune, OBS and Loopback/ARK now work on the physical X299 after [six scoped TCC grants](docs/APP-DEVICE-PERMISSIONS.md), with AMFI, graphics files and the System snapshot retained. [Source, Intel build/apply/verify/revoke guide](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/DECEMBER-26-DEVICE-PERMISSIONS.md). This does not change any GPU candidate’s hardware-test status.
 
+**December 27 live-call follow-up:** the owner completed a telephone call and
+a FaceTime video call with clear video and audio through **Loopback**, with
+**no audible audio distortion** on the physical X299 / `26B131`.
+[Result alongside the Loopback permission repair](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/DECEMBER-26-DEVICE-PERMISSIONS.md#december-27-follow-up-telephone-and-facetime-calls-with-loopback).
+
 ### December 25: native LG HDR restored
 
 **December 25 HDR follow-up:** on the physical X299/Radeon VII, the owner now reports **artifact-free HDR/SDR switching with original RadeonBoost enabled**. Disabling only `LGUltraWide.kext` in the EFI restores the monitor's 384-byte HDR-capable EDID, replacing the old 256-byte no-HDR override. System XID **972053**, scoped RenderBox and full-sync remain unchanged; no new System snapshot was created. [Evidence, build and existing-EFI instructions](docs/RADEON-VII-HDR.md). This is specific to the tested LG 34WK95U-W (macOS display name: LG HDR 5K); dogansan's RX 6800 XT HDR artifacts remain open and galisrule's RX 6900 XT HDR remains untested.
