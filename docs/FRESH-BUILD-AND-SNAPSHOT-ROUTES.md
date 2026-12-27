@@ -6,6 +6,13 @@ and Full-Sync. It is offline built/linked; the Surface's actual image/EFI
 binding and hardware result remain open. Do not select Kaby/Ice or the older
 ring-only family builder for this port.
 
+**Additional Tiger Lake and UHD 770:** physical/effective `8086:9a40`,
+`9a59`, `4680` and `a780` use the separate [GG2 source/build guide](XE-LP-FAMILY-BUILD.md).
+It includes exact GPU roles, scoped RenderBox and final Full-Sync. All four
+are offline built twice and exact-UUID linked; physical hardware tests remain
+open. Kernel extensions and Data GPUBundles use the offline assembly route;
+only the later RenderBox overlay uses native System `--deploy`/`--rollback`.
+
 
 **Intel build recovery:** [explicit Xcode/SDK selection, stock staging-mode
 checks and Kaby GPU/scoped RenderBox comparison/resume](INTEL-BUILD-REPRODUCIBILITY.md)

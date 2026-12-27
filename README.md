@@ -33,6 +33,21 @@ members to an already booted System snapshot.
 
 ## Breaking News
 
+### December 27: four additional Tiger Lake and UHD 770 offline candidates
+
+Four additional **experimental Xe-LP GG2 targets** have been built twice for
+Golden Gate 27.2.1 / 26B131: physical/effective `8086:9a40`, `9a59`,
+`4680` and `a780`. The [complete source/build and qualification guide](docs/XE-LP-FAMILY-BUILD.md)
+keeps exact per-target GPU personalities, scoped RenderBox and independent
+Full-Sync guards. The [offline validation record](evidence/xe-lp-family-26b131.json)
+records matching builds, 235 passing CPU checks and the completed independent
+source/artifact review. **All four private kernel collection links and exact
+three-member Xe UUID checks pass; every physical GPU result remains pending**.
+The original 9a49 package and all existing AMD/Intel
+references are unchanged. Each target still needs its own board/image
+integration, accelerated boot, display and workload tests.
+
+
 ### December 27: experimental Iris Xe 8086:9a49 kernel and graphics port
 
 A separate **Tiger Lake Iris Xe / `8086:9a49`** candidate now combines a
@@ -346,8 +361,12 @@ remain unconfirmed in the public report.
 | Intel Skylake HD 515/520/530, Iris 540/550/Pro 580 | [Source candidate, HAO role and test guide](docs/intel/SKYLAKE.md) | **Offline GPU, HAO role and separate RenderBox reproduced;** target EFI, BootKC and hardware test open. HD 510 excluded. |
 | Intel Kaby/Coffee/Comet HD 615/620/630, Iris Plus 640/645/650/655, UHD 617/620/630 | [Source candidate, HAO role and test guide](docs/intel/KABY-COFFEE-COMET.md) | **Offline GPU, HAO role and separate RenderBox reproduced;** exact-package Metal readback remains open. HD 610/UHD 610 excluded. |
 | Intel Ice Lake Iris Plus G4/G7 (`8a5a`, `8a5c`, `8a51`, `8a52`, `8a53`) | [Source candidate, HAO role and test guide](docs/intel/ICE-LAKE.md) | **Offline GPU, HAO role and separate RenderBox reproduced;** target EFI, BootKC and hardware test open. G1 excluded. |
-| Intel Tiger Lake Iris Xe (`8086:9a49` only) | [Experimental source port and complete build guide](docs/IRIS-XE-9A49-BUILD.md) | **Offline built and exact-UUID linked**, with Xe GPUBundles, scoped RenderBox and Full-Sync. Owner Surface EFI/full-image binding and all physical GPU/display tests remain open. Other Xe IDs and later OS builds are excluded. |
-| Intel UHD 770 (`4680`, `a780`), Core Ultra 200S / 200S Plus (`7d67` documented) | [Local research registry](docs/intel/XE-FRONTIER.md) | **No HAO driver package or physical qualification yet.** External source routes require separate integration. |
+| Intel Tiger Lake Iris Xe (`8086:9a49` only in GG1) | [Original source port and complete build guide](docs/IRIS-XE-9A49-BUILD.md) | **Offline built and exact-UUID linked**, with Xe GPUBundles, scoped RenderBox and Full-Sync. Owner Surface EFI/full-image binding and all physical GPU/display tests remain open. The original GG1 package is unchanged; four additional IDs use the separate GG2 guide. |
+| Intel Tiger Lake Xe-LP (`8086:9a40`) | [GG2 family build and qualification guide](docs/XE-LP-FAMILY-BUILD.md) | **Offline built twice and exact-UUID linked**, with 81-file userspace, scoped RenderBox and Full-Sync. All physical GPU/display/workload tests pending. |
+| Intel Tiger Lake Xe-LP (`8086:9a59`) | [GG2 family build and qualification guide](docs/XE-LP-FAMILY-BUILD.md) | **Offline built twice and exact-UUID linked**, with 81-file userspace, scoped RenderBox and Full-Sync. All physical GPU/display/workload tests pending. |
+| Alder Lake-S UHD 770 (`8086:4680`) on a compatible Z690/Z790 CPU/board | [GG2 family build and qualification guide](docs/XE-LP-FAMILY-BUILD.md) | **Offline built twice and exact-UUID linked**, using the upstream ADLS small-GT path, scoped RenderBox and Full-Sync. All physical tests pending; owner-board EFI required. |
+| Raptor Lake-S UHD 770 (`8086:a780`) on a compatible Z690/Z790 CPU/board | [GG2 family build and qualification guide](docs/XE-LP-FAMILY-BUILD.md) | **Offline built twice and exact-UUID linked**, using the upstream ADLS small-GT path, scoped RenderBox and Full-Sync. All physical tests pending; owner-board EFI required. |
+| Core Ultra 200S / 200S Plus (`7d67` documented) | [Local research registry](docs/intel/XE-FRONTIER.md) | **No HAO driver package or physical qualification.** Separate architecture/integration work is required. |
 
 The table is an index, not an interchangeable driver or EFI list. The next
 section points to the appropriate build or test path for each group.
@@ -423,7 +442,8 @@ changes the licensing of NullMoth, RX4Darwin or Apple software.
 
 - **[b00t0x and WhateverXe contributors](https://github.com/b00t0x/WhateverXe):**
   WhateverXe 0.9.0, AppleIntelTGLCompat and [WhateverXe Graphics 0.4.6](https://github.com/b00t0x/WhateverXe-Graphics/releases/tag/v0.4.6)
-  are the foundation of the separate [experimental Iris Xe 9a49 HAO port](docs/IRIS-XE-9A49-BUILD.md).
+  are the foundation of the separate [experimental Iris Xe 9a49 HAO port](docs/IRIS-XE-9A49-BUILD.md)
+  and [four additional Tiger Lake/UHD 770 GG2 candidates](docs/XE-LP-FAMILY-BUILD.md).
   Their inherited notices remain intact; KGP/Codex implemented the HAO port,
   scoped integration and offline verification. Physical Xe qualification is open.
 

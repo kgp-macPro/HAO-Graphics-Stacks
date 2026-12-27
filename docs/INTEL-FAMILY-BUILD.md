@@ -5,6 +5,12 @@ now exists, including scoped RenderBox and final Full-Sync. Its offline builds
 and exact-UUID KC link pass; physical Xe tests remain open. This page's six
 Apple/OCLP donor profiles and their reference hashes remain unchanged.
 
+**Additional Xe-LP candidates:** the separate [GG2 build/assembly and native
+snapshot guide](XE-LP-FAMILY-BUILD.md) covers Tiger Lake `8086:9a40` / `9a59`
+and UHD 770 `8086:4680` / `a780`, with scoped RenderBox and final Full-Sync.
+All four have matching offline builds and exact-UUID collection links;
+physical GPU/board tests remain pending.
+
 
 **Build reproducibility:** use the [explicit Xcode selection, stock-role
 permission checks and Kaby recovery/resume guide](INTEL-BUILD-REPRODUCIBILITY.md)
@@ -77,9 +83,9 @@ These are **build profiles**, not claims of successful Golden Gate operation
 on every listed device. The [machine-readable family map](../tools/intel_gpu_families.json)
 records the boundaries. HD 510, HD 610, UHD 610 and other unsupported GT1
 variants have no supported profile or RenderBox activation entry. Ice Lake
-G1/GT1 (`8a5b`, `8a5d`, `8a70`, `8a71`) is likewise excluded. UHD 770 and
-Core Ultra 200S / 200S Plus are [separate research targets](intel/XE-FRONTIER.md), not
-additional built packages.
+G1/GT1 (`8a5b`, `8a5d`, `8a70`, `8a71`) is likewise excluded. UHD 770
+`4680`/`a780` use the separate [offline-verified GG2 source route](XE-LP-FAMILY-BUILD.md).
+Core Ultra 200S / 200S Plus remains a [research target](intel/XE-FRONTIER.md).
 
 PCI IDs, connector maps, `AAPL,ig-platform-id`, memory reservation, laptop
 panels, sleep and any existing device-ID mapping remain target specific.

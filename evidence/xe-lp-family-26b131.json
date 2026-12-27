@@ -1,0 +1,1127 @@
+{
+  "coordinator_decision": "publish source candidates as offline verified; owner-board/image integration, all physical hardware tests and later OS qualification remain open",
+  "cpu_suites": [
+    {
+      "failed": 0,
+      "fully_executed": false,
+      "native_inputs": "includes actual native Golden Gate and Tahoe pmap/protection-call replay; not GPU hardware execution",
+      "optional_omissions": {
+        "adlp_video_route_native": [
+          "accelerator"
+        ],
+        "adls_clock_native_native": [
+          "donor"
+        ],
+        "adls_ddi_power_native": [
+          "donor"
+        ],
+        "adls_donor_native": [
+          "donor"
+        ],
+        "adls_panel_pwm_native": [
+          "donor"
+        ],
+        "bigsur_pmap_native": [
+          "BigSur"
+        ],
+        "display13_agdc_native": [
+          "donor"
+        ],
+        "display13_alt_boot_native": [
+          "donor"
+        ],
+        "display13_aux_native": [
+          "donor"
+        ],
+        "display13_boot_handoff_native": [
+          "donor"
+        ],
+        "display13_boot_resource_native": [
+          "donor",
+          "accelerator"
+        ],
+        "display13_combo_clock_native": [
+          "donor"
+        ],
+        "display13_ddc_native": [
+          "donor"
+        ],
+        "display13_panel_runtime_native": [
+          "donor"
+        ],
+        "display13_port_wait_native": [
+          "donor"
+        ],
+        "display13_retirement_native": [
+          "donor"
+        ],
+        "display13_scanout_native": [
+          "donor",
+          "accelerator",
+          "wex_release"
+        ],
+        "display13_shutdown_native": [
+          "donor"
+        ],
+        "display13_sst_native": [
+          "donor"
+        ],
+        "display13_tc_native_native": [
+          "donor"
+        ],
+        "display13_tc_preparation_native": [
+          "donor"
+        ],
+        "display13_training_lease_native": [
+          "donor"
+        ],
+        "dp_channel_equalization_native": [
+          "donor",
+          "wex_release"
+        ],
+        "dp_training_interval_native": [
+          "donor"
+        ],
+        "dsi_aperture_adapter_native": [
+          "donor"
+        ],
+        "dsi_apple_adapter_native": [
+          "donor"
+        ],
+        "dsi_apple_timing_native": [
+          "donor"
+        ],
+        "dsi_backing_adapter_native": [
+          "accelerator"
+        ],
+        "dsi_backing_native": [
+          "accelerator"
+        ],
+        "dsi_boot_probe_native": [
+          "donor"
+        ],
+        "dsi_native_cache_native": [
+          "donor"
+        ],
+        "dsi_native_mode_native": [
+          "donor"
+        ],
+        "dsi_path_disposal_native": [
+          "donor"
+        ],
+        "dsi_port_adapter_native": [
+          "donor"
+        ],
+        "dsi_surface_native": [
+          "donor"
+        ],
+        "dsi_update_dispatch_native": [
+          "donor"
+        ],
+        "framebuffer_common_native": [
+          "donor"
+        ],
+        "framebuffer_donor_runtime_native": [
+          "donor"
+        ],
+        "framebuffer_training_registration_native": [
+          "donor"
+        ],
+        "host_power_native": [
+          "host"
+        ],
+        "monterey_pmap_native": [
+          "Monterey"
+        ],
+        "sequoia_pmap_native": [
+          "Sequoia"
+        ],
+        "small_gt_urb_native": [
+          "accelerator"
+        ],
+        "sonoma_pmap_native": [
+          "Sonoma"
+        ],
+        "tgl_agdc_port_status_native": [
+          "donor"
+        ],
+        "tgl_aux_native_native": [
+          "donor"
+        ],
+        "tgl_blit_copy_native": [
+          "accelerator"
+        ],
+        "tgl_boot_depth_native": [
+          "donor"
+        ],
+        "tgl_boot_power_native": [
+          "donor"
+        ],
+        "tgl_ccs_alignment_native": [
+          "accelerator",
+          "ccs_records"
+        ],
+        "tgl_ccs_native": [
+          "accelerator"
+        ],
+        "tgl_combo_aux_firmware_native": [
+          "donor",
+          "wex_release"
+        ],
+        "tgl_completion_cache_native": [
+          "accelerator"
+        ],
+        "tgl_cps_color_pipe_native": [
+          "accelerator"
+        ],
+        "tgl_disable_native_native": [
+          "donor"
+        ],
+        "tgl_display_retention_native": [
+          "donor"
+        ],
+        "tgl_dkl_signal_native": [
+          "donor",
+          "linux_tables"
+        ],
+        "tgl_edp_training_rate_native": [
+          "donor"
+        ],
+        "tgl_ff_dop_native": [
+          "accelerator"
+        ],
+        "tgl_ff_mode_native": [
+          "accelerator"
+        ],
+        "tgl_gt2_urb_native": [
+          "accelerator"
+        ],
+        "tgl_hdmi_wiring_native": [
+          "donor"
+        ],
+        "tgl_heap_depth_native": [
+          "accelerator"
+        ],
+        "tgl_iosurface_compression_native": [
+          "accelerator"
+        ],
+        "tgl_mode_native_native": [
+          "donor"
+        ],
+        "tgl_object_preemption_native": [
+          "accelerator"
+        ],
+        "tgl_object_selector_native": [
+          "accelerator"
+        ],
+        "tgl_outer_flush_native": [
+          "accelerator"
+        ],
+        "tgl_panel_depth_route_native": [
+          "donor"
+        ],
+        "tgl_panel_timing_native": [
+          "donor"
+        ],
+        "tgl_pcode_edram_native": [
+          "pcode_donor"
+        ],
+        "tgl_power_fuses_native": [
+          "donor"
+        ],
+        "tgl_push_wait_native": [
+          "accelerator"
+        ],
+        "tgl_recovery_native": [
+          "accelerator",
+          "ioaccel"
+        ],
+        "tgl_render_flush_native": [
+          "accelerator"
+        ],
+        "tgl_reset_poll_native": [
+          "accelerator"
+        ],
+        "tgl_retained_depth_native": [
+          "donor"
+        ],
+        "tgl_rpcs_native": [
+          "accelerator"
+        ],
+        "tgl_semaphore_tlb_native": [
+          "accelerator"
+        ],
+        "tgl_tc_mode_native": [
+          "donor"
+        ],
+        "tgl_tc_native_native": [
+          "donor"
+        ],
+        "tgl_tlb_preparser_native": [
+          "accelerator"
+        ],
+        "tgl_vdenc_native": [
+          "accelerator"
+        ],
+        "ventura_pmap_native": [
+          "Ventura"
+        ],
+        "xelp_forcewake_irq_native": [
+          "accelerator"
+        ],
+        "xelp_video_irq_native": [
+          "accelerator"
+        ]
+      },
+      "passed": 235,
+      "required_omissions": 0,
+      "results_sha256": "3b7ce62e12e4a906372666e0de503f2d879598849197b1c83442c984bc0e1fa8",
+      "scope": "reviewed source"
+    },
+    {
+      "failed": 0,
+      "fully_executed": false,
+      "native_inputs": "includes actual native Golden Gate and Tahoe pmap/protection-call replay; not GPU hardware execution",
+      "optional_omissions": {
+        "adlp_video_route_native": [
+          "accelerator"
+        ],
+        "adls_clock_native_native": [
+          "donor"
+        ],
+        "adls_ddi_power_native": [
+          "donor"
+        ],
+        "adls_donor_native": [
+          "donor"
+        ],
+        "adls_panel_pwm_native": [
+          "donor"
+        ],
+        "bigsur_pmap_native": [
+          "BigSur"
+        ],
+        "display13_agdc_native": [
+          "donor"
+        ],
+        "display13_alt_boot_native": [
+          "donor"
+        ],
+        "display13_aux_native": [
+          "donor"
+        ],
+        "display13_boot_handoff_native": [
+          "donor"
+        ],
+        "display13_boot_resource_native": [
+          "donor",
+          "accelerator"
+        ],
+        "display13_combo_clock_native": [
+          "donor"
+        ],
+        "display13_ddc_native": [
+          "donor"
+        ],
+        "display13_panel_runtime_native": [
+          "donor"
+        ],
+        "display13_port_wait_native": [
+          "donor"
+        ],
+        "display13_retirement_native": [
+          "donor"
+        ],
+        "display13_scanout_native": [
+          "donor",
+          "accelerator",
+          "wex_release"
+        ],
+        "display13_shutdown_native": [
+          "donor"
+        ],
+        "display13_sst_native": [
+          "donor"
+        ],
+        "display13_tc_native_native": [
+          "donor"
+        ],
+        "display13_tc_preparation_native": [
+          "donor"
+        ],
+        "display13_training_lease_native": [
+          "donor"
+        ],
+        "dp_channel_equalization_native": [
+          "donor",
+          "wex_release"
+        ],
+        "dp_training_interval_native": [
+          "donor"
+        ],
+        "dsi_aperture_adapter_native": [
+          "donor"
+        ],
+        "dsi_apple_adapter_native": [
+          "donor"
+        ],
+        "dsi_apple_timing_native": [
+          "donor"
+        ],
+        "dsi_backing_adapter_native": [
+          "accelerator"
+        ],
+        "dsi_backing_native": [
+          "accelerator"
+        ],
+        "dsi_boot_probe_native": [
+          "donor"
+        ],
+        "dsi_native_cache_native": [
+          "donor"
+        ],
+        "dsi_native_mode_native": [
+          "donor"
+        ],
+        "dsi_path_disposal_native": [
+          "donor"
+        ],
+        "dsi_port_adapter_native": [
+          "donor"
+        ],
+        "dsi_surface_native": [
+          "donor"
+        ],
+        "dsi_update_dispatch_native": [
+          "donor"
+        ],
+        "framebuffer_common_native": [
+          "donor"
+        ],
+        "framebuffer_donor_runtime_native": [
+          "donor"
+        ],
+        "framebuffer_training_registration_native": [
+          "donor"
+        ],
+        "host_power_native": [
+          "host"
+        ],
+        "monterey_pmap_native": [
+          "Monterey"
+        ],
+        "sequoia_pmap_native": [
+          "Sequoia"
+        ],
+        "small_gt_urb_native": [
+          "accelerator"
+        ],
+        "sonoma_pmap_native": [
+          "Sonoma"
+        ],
+        "tgl_agdc_port_status_native": [
+          "donor"
+        ],
+        "tgl_aux_native_native": [
+          "donor"
+        ],
+        "tgl_blit_copy_native": [
+          "accelerator"
+        ],
+        "tgl_boot_depth_native": [
+          "donor"
+        ],
+        "tgl_boot_power_native": [
+          "donor"
+        ],
+        "tgl_ccs_alignment_native": [
+          "accelerator",
+          "ccs_records"
+        ],
+        "tgl_ccs_native": [
+          "accelerator"
+        ],
+        "tgl_combo_aux_firmware_native": [
+          "donor",
+          "wex_release"
+        ],
+        "tgl_completion_cache_native": [
+          "accelerator"
+        ],
+        "tgl_cps_color_pipe_native": [
+          "accelerator"
+        ],
+        "tgl_disable_native_native": [
+          "donor"
+        ],
+        "tgl_display_retention_native": [
+          "donor"
+        ],
+        "tgl_dkl_signal_native": [
+          "donor",
+          "linux_tables"
+        ],
+        "tgl_edp_training_rate_native": [
+          "donor"
+        ],
+        "tgl_ff_dop_native": [
+          "accelerator"
+        ],
+        "tgl_ff_mode_native": [
+          "accelerator"
+        ],
+        "tgl_gt2_urb_native": [
+          "accelerator"
+        ],
+        "tgl_hdmi_wiring_native": [
+          "donor"
+        ],
+        "tgl_heap_depth_native": [
+          "accelerator"
+        ],
+        "tgl_iosurface_compression_native": [
+          "accelerator"
+        ],
+        "tgl_mode_native_native": [
+          "donor"
+        ],
+        "tgl_object_preemption_native": [
+          "accelerator"
+        ],
+        "tgl_object_selector_native": [
+          "accelerator"
+        ],
+        "tgl_outer_flush_native": [
+          "accelerator"
+        ],
+        "tgl_panel_depth_route_native": [
+          "donor"
+        ],
+        "tgl_panel_timing_native": [
+          "donor"
+        ],
+        "tgl_pcode_edram_native": [
+          "pcode_donor"
+        ],
+        "tgl_power_fuses_native": [
+          "donor"
+        ],
+        "tgl_push_wait_native": [
+          "accelerator"
+        ],
+        "tgl_recovery_native": [
+          "accelerator",
+          "ioaccel"
+        ],
+        "tgl_render_flush_native": [
+          "accelerator"
+        ],
+        "tgl_reset_poll_native": [
+          "accelerator"
+        ],
+        "tgl_retained_depth_native": [
+          "donor"
+        ],
+        "tgl_rpcs_native": [
+          "accelerator"
+        ],
+        "tgl_semaphore_tlb_native": [
+          "accelerator"
+        ],
+        "tgl_tc_mode_native": [
+          "donor"
+        ],
+        "tgl_tc_native_native": [
+          "donor"
+        ],
+        "tgl_tlb_preparser_native": [
+          "accelerator"
+        ],
+        "tgl_vdenc_native": [
+          "accelerator"
+        ],
+        "ventura_pmap_native": [
+          "Ventura"
+        ],
+        "xelp_forcewake_irq_native": [
+          "accelerator"
+        ],
+        "xelp_video_irq_native": [
+          "accelerator"
+        ]
+      },
+      "passed": 235,
+      "required_omissions": 0,
+      "results_sha256": "a4a103e492f985b036fe58d5b8a4ed433e603ac72c6d31c18e983eb86809117c",
+      "scope": "actual clone built from complete emitted patch"
+    }
+  ],
+  "date": "2026-12-27",
+  "emitted_patch_source_equality": {
+    "different": [],
+    "matched_files": 513
+  },
+  "independent_review": {
+    "actual_callback_selection_owner_token_compat_start_cases": 3086,
+    "actual_selector_cases": 1048631,
+    "additional_controls": [
+      "stale owner reset",
+      "non-OSData override",
+      "old reported OS with native Golden Gate or future banners"
+    ],
+    "closed_findings": {
+      "R1": "GG selected-route owner token and mandatory Compat start refusal close unsafe original native donor probing after owner rejection",
+      "R2": "three assembly local-name collisions corrected; actual four-target HAO fixtures pass",
+      "R3": "author-found omitted added tests included in final patch; 513-file emitted clone equality and full suite pass"
+    },
+    "complete_compat_tu_cases": 125,
+    "disposition": "No remaining material findings in revision2 reviewed private offline scope",
+    "early_firmware_and_host_cases": 131142,
+    "report_sha256": "59666fbe4a86c042325417ca089ad151c169d5e7fd4c2086fdf631a4018f9657",
+    "reused_evidence": "selector, firmware, unchanged userspace/UI audit reused only after matching the unchanged bytes/contracts",
+    "scope": "production source paths with explicit modeled IOKit/MMIO/allocation/scheduling boundaries; native dependency-start refusal inspected read-only"
+  },
+  "installation": false,
+  "kernel_link_input_contract": {
+    "corrected_source_artifact_review_sha256": "321a26912c4d41e0c992ab52fd9d28ae3cf6f08519b69cc84f07012838705c24",
+    "dependency_graph_nodes": 22,
+    "independent_negative_dependency_cases": 11,
+    "intel_kdk_overlay_inventory_sha256": "9cf35e8037638db5dc34cf499ede6982c18e1ad9959b1378334b8833ba815b95",
+    "kdk_archive_sha256": "219f27c7e039b6ab3426496e0d5852d55a31d00b3d3984d855cba04377c5dba0",
+    "kdk_build": "25G342",
+    "kdk_preparer_sha256": "3b721fe62179da80235663aa90cea543514b6d4018579ffe98a604da563b1dba",
+    "kdk_preparer_tests": {
+      "failed": 0,
+      "passed": 7
+    },
+    "preparation": "manifest runtime modes followed by the pinned HAO Intel KDK merge; three Xe bundle inventories unchanged",
+    "preparation_helper_sha256": "2ece21e73d0627d4daa502ced8f8b9f8ad83c3ec895e9748447d12f994b06894"
+  },
+  "live_system_data_efi_security_snapshot_or_boot_changes": false,
+  "not_established": [
+    "final assembled-image collections and owner-board EFI integration",
+    "physical/effective target PCI and loaded driver identities",
+    "accelerated Golden Gate boot and real firmware/display initialization",
+    "Metal/OpenCL/MPSGraph/VA hardware workloads",
+    "flicker-free UI, HDR and sleep/wake",
+    "all 86 omitted optional original-driver/executable-memory test modes",
+    "compatibility with 27.3, 27.3.1 or later kernels"
+  ],
+  "optional_original_input_limit": "released donor inputs fail optional exact original-donor pin; c004fc1a... original donor not found; no pin was relaxed and executable-memory fixture limitations remain recorded",
+  "preserved": [
+    "published 9a49 GG1 bytes and references",
+    "all published AMD and six-family Intel reference hashes",
+    "owner EFI fixture inventory"
+  ],
+  "production_userspace_replays_per_build": {
+    "compiler_route_comparisons": 24010,
+    "native_companion_predicate_comparisons": 6912,
+    "scope": "bounded CPU execution of production predicates/adapters with pinned original inputs, not GPU rendering"
+  },
+  "publication": true,
+  "publication_scope": "source tools, build/assembly/native snapshot instructions and reference hashes; no Apple/Kit payload or generated GPU/EFI binary",
+  "root_collection_proofs": {
+    "installation": false,
+    "native_darwin": "27.2.0",
+    "publication": false,
+    "root_execution": "performed by owner in Terminal on isolated file-tree copies",
+    "root_probe_revision": 3,
+    "scope": "private BootKC links only; not final assembled-image or loaded-kernel verification",
+    "target_build": "26B131",
+    "targets": [
+      {
+        "candidate": "XeLP-9a40-26B131-GG2",
+        "candidate_json_sha256": "065d7eaf6ba711152bfd8919c5d4c3d44e3fa26135f15a18f72bd35f2e963d81",
+        "collection_bytes": 26542080,
+        "collection_member_count": 16,
+        "collection_sha256": "58bcc5c79118717d112acc86ed43b97a385a5de6c4aca1b4d2c685d7f8273f19",
+        "exact_xe_member_uuid": {
+          "com.apple.driver.AppleIntelTGLGraphics": "ba3aa1c0fe6b33b39d8573f848394e3d",
+          "com.apple.driver.AppleIntelTGLGraphicsFramebuffer": "b6078743f7953202a55eea690fa40949",
+          "org.b00t0x.AppleIntelTGLCompat": "f762e65420f75c288f0fb05e97371f40"
+        },
+        "family": "tigerlake-9a40",
+        "kext_exclude_list_warning": true,
+        "log_sha256": "f96af7378855deb8c0a0bf1be21518c6576bff82cbd9c2c343b5987544aa8998",
+        "physical_hardware_result": false,
+        "report_sha256": "af1b803862fbe6055578686c1a0177781dcf6d49e69060f50f986951493ab152",
+        "status": "PASS: actual private BootKC and three exact embedded Xe UUIDs independently re-read"
+      },
+      {
+        "candidate": "XeLP-9a59-26B131-GG2",
+        "candidate_json_sha256": "a0345e19c75793bc9cb7a51ac04e28a3ef878af7d30ff48176dc6bbd38415eee",
+        "collection_bytes": 26542080,
+        "collection_member_count": 16,
+        "collection_sha256": "0ccd170dcb3cead27b524a70acfeed0893cd0c33a44e793ddaed86366d95f19a",
+        "exact_xe_member_uuid": {
+          "com.apple.driver.AppleIntelTGLGraphics": "ba3aa1c0fe6b33b39d8573f848394e3d",
+          "com.apple.driver.AppleIntelTGLGraphicsFramebuffer": "b6078743f7953202a55eea690fa40949",
+          "org.b00t0x.AppleIntelTGLCompat": "f762e65420f75c288f0fb05e97371f40"
+        },
+        "family": "tigerlake-9a59",
+        "kext_exclude_list_warning": true,
+        "log_sha256": "b2ada6a304f7e8bbc5b7e4d7d34eb21aebfef49b852a84480b0ff358609b261f",
+        "physical_hardware_result": false,
+        "report_sha256": "c69dcaa1f37f0130868be38a4cba4b9f0ea8b6ffce38d6cdf580aa9a27194efa",
+        "status": "PASS: actual private BootKC and three exact embedded Xe UUIDs independently re-read"
+      },
+      {
+        "candidate": "XeLP-4680-26B131-GG2",
+        "candidate_json_sha256": "a13609cda3203d7153d4f8f5f70cf64f82806cf58ff928debe1852becbcdd808",
+        "collection_bytes": 26542080,
+        "collection_member_count": 16,
+        "collection_sha256": "3ae815eac75ac8e25122551ff86807f7be08075c26a1674b3f706253782044ec",
+        "exact_xe_member_uuid": {
+          "com.apple.driver.AppleIntelTGLGraphics": "ba3aa1c0fe6b33b39d8573f848394e3d",
+          "com.apple.driver.AppleIntelTGLGraphicsFramebuffer": "b6078743f7953202a55eea690fa40949",
+          "org.b00t0x.AppleIntelTGLCompat": "f762e65420f75c288f0fb05e97371f40"
+        },
+        "family": "alderlake-4680",
+        "kext_exclude_list_warning": true,
+        "log_sha256": "bfe93cb8eb2b406ae5434bbb3955875a60a1881df296ab34b70c3e507588b211",
+        "physical_hardware_result": false,
+        "report_sha256": "5b1dcfccc668a1411d4ba167ba51a5c06b0c7cf8040adcc23843438332f43a8c",
+        "status": "PASS: actual private BootKC and three exact embedded Xe UUIDs independently re-read"
+      },
+      {
+        "candidate": "XeLP-a780-26B131-GG2",
+        "candidate_json_sha256": "c0b8cc20a8148aeb3df83c63e55a2e51f8f7be34270222bad3247bad3d0bb631",
+        "collection_bytes": 26542080,
+        "collection_member_count": 16,
+        "collection_sha256": "b12e6855940147826fbf62eb72e908250dd2632c8266d02418792ba5402c89e7",
+        "exact_xe_member_uuid": {
+          "com.apple.driver.AppleIntelTGLGraphics": "ba3aa1c0fe6b33b39d8573f848394e3d",
+          "com.apple.driver.AppleIntelTGLGraphicsFramebuffer": "b6078743f7953202a55eea690fa40949",
+          "org.b00t0x.AppleIntelTGLCompat": "f762e65420f75c288f0fb05e97371f40"
+        },
+        "family": "raptorlake-a780",
+        "kext_exclude_list_warning": true,
+        "log_sha256": "bdfeb19cf9d7bbd8f740677fdfbb216cf6cd8d554d6209fbfa09ff334b595117",
+        "physical_hardware_result": false,
+        "report_sha256": "0b01977ff7507a3cd301ba53f7f12bcde00d52bd56f6d34117f13810b41dcf7d",
+        "status": "PASS: actual private BootKC and three exact embedded Xe UUIDs independently re-read"
+      }
+    ],
+    "verification": "actual saved collections parsed read-only; exact candidate identities and reports matched"
+  },
+  "schema": 1,
+  "source_pins": {
+    "family_patch_sha256": "2b7762891b2b35844f78bee4c8b5384f0bffc5626003c430d639328e4642163a",
+    "graphics_draft_base": "e56ca2f80a15995a82bccd79af74493fec829d62",
+    "hao": "b3367205d7244fb4289a186cb487fea3f3a40235",
+    "lilu_debug_1_7_2_archive_sha256": "e95df95d82e8b151047abf359ecd9c853755c59293e19dfcc3907da8fbd8cf89",
+    "lilu_hde_source": "e4748cc081bf060302c7d3c44a643ce1d11b7e1d",
+    "mac_kernel_sdk": "3f750085caa17ec3a7880f11c11bf4f48cd6a164",
+    "native_kernel_sha256": "3c9317518535791503970fbec322b9bba70e91f3a233536205ccd77b047ffc83",
+    "whateverxe": "6a928354b034fa6f43eafba795d0293a6d8ea37c",
+    "whateverxe_graphics": "85767abfcebaa200b4fee22a1a198d08c9bdb1b0",
+    "whateverxe_graphics_0_4_6_pkg_sha256": "70d5045937c3d34dabf6c5b7faf001bec904f6c64b6c1d4d0d350bea62200933",
+    "x299_cross_reference_base": "59ad6bbfdcfaa5cd76da4226636922dc5b458c86"
+  },
+  "status": "offline-verified experimental GG2 source candidates; no hardware qualification",
+  "target": {
+    "build": "26B131",
+    "macos": "27.2.1",
+    "native_darwin": "27.2.0"
+  },
+  "targets": [
+    {
+      "backend": "TGLGT2",
+      "candidate": "XeLP-9a40-26B131-GG2",
+      "candidate_json_sha256_each_independent_build": "065d7eaf6ba711152bfd8919c5d4c3d44e3fa26135f15a18f72bd35f2e963d81",
+      "data_userspace_macho_images": 13,
+      "data_userspace_regular_files": 81,
+      "display_backend": "TGL",
+      "efi_whateverxe_sha256": "f14e298e3819907a174b29a755505300c0569f22e8b8f3021bf7ceb7e60913d5",
+      "family": "tigerlake-9a40",
+      "generated_ui_guard_replay": {
+        "family": "tigerlake-9a40",
+        "passed": [
+          "scoped",
+          "sync"
+        ],
+        "scope": "generated real guards; mocked IOKit hierarchy and real CFData; no GPU/driver loaded"
+      },
+      "hao_schema_registration_role_lock_plan_recipe_fixture": {
+        "actual_board_or_image_result": false,
+        "checks": 13,
+        "existing_output_refusal": true,
+        "original_owned_efi_fixture_unchanged": true,
+        "passed": true
+      },
+      "hardware_qualification": "NOT executed",
+      "independent_build_comparison": {
+        "comparison": "complete file SHA256, file mode and symlink target; both strict signature checks passed",
+        "entries": 3854,
+        "family": "tigerlake-9a40",
+        "hardware_result": false,
+        "scopes": [
+          "kernel/efi-kexts",
+          "kernel/extensions-role",
+          "renderbox",
+          "userspace/Library"
+        ],
+        "status": "PASS"
+      },
+      "kernel_role_manifest_sha256": "ccbae858e3185e108964cb28056e776ed90c43846eb469d1bd91e9702541ebc9",
+      "kernel_role_sha256": "8b6f576b6ccdfb2adf8683771591e46653e3d1ee788a64e0ef843e8c80230303",
+      "overlays": {
+        "full-sync-first": {
+          "files": 5,
+          "manifest_sha256": "117bc42202026bab6e159efb329825dd187e84a6e4c2d49ac869d342ca00a62a"
+        },
+        "full-sync-update": {
+          "files": 4,
+          "manifest_sha256": "b8514ab43c7638276782e411f6485681d4e75be4905c051e31cba1adeb302f1a"
+        },
+        "scoped": {
+          "files": 4,
+          "manifest_sha256": "44123e062258579b5c23ebcaceba5e96afbcb738257011f326f17a9445d9a253"
+        }
+      },
+      "physical_and_effective_pci_id": "8086:9a40",
+      "root_collection_proof": {
+        "collection_bytes": 26542080,
+        "collection_member_count": 16,
+        "collection_sha256": "58bcc5c79118717d112acc86ed43b97a385a5de6c4aca1b4d2c685d7f8273f19",
+        "exact_xe_member_uuid": {
+          "com.apple.driver.AppleIntelTGLGraphics": "ba3aa1c0fe6b33b39d8573f848394e3d",
+          "com.apple.driver.AppleIntelTGLGraphicsFramebuffer": "b6078743f7953202a55eea690fa40949",
+          "org.b00t0x.AppleIntelTGLCompat": "f762e65420f75c288f0fb05e97371f40"
+        },
+        "log_sha256": "f96af7378855deb8c0a0bf1be21518c6576bff82cbd9c2c343b5987544aa8998",
+        "report_sha256": "af1b803862fbe6055578686c1a0177781dcf6d49e69060f50f986951493ab152",
+        "scope": "private offline link; physical GPU and final owner-board image still pending",
+        "status": "PASS"
+      },
+      "strict_signatures": "PASS in both builds and independent artifact audit",
+      "system_kernel_members": {
+        "com.apple.driver.AppleIntelTGLGraphics": {
+          "code_resources_sha256": "157ca89bd444b4134ba9115a83d92a7826ba279252528378ed38e288b6b203cf",
+          "executable_sha256": "4078ee85a5c5b3ff69e2576df9ed86861fed8d91099e22e81a341e1be67c090b",
+          "executable_uuid": "ba3aa1c0fe6b33b39d8573f848394e3d",
+          "info_plist_sha256": "e87aa89b14ef6c00d7f8f70b16de1316d9cef6756d8bec803b24571dca89871d"
+        },
+        "com.apple.driver.AppleIntelTGLGraphicsFramebuffer": {
+          "code_resources_sha256": "38bb3cb80661202ebd5c2f93c5d9f7f31d452ec6b127a72e8f80ad64e694d1b7",
+          "executable_sha256": "9b3e595309a15946f551d8c92d704478d156c4d632b8114a70410d5ab7c57e8c",
+          "executable_uuid": "b6078743f7953202a55eea690fa40949",
+          "info_plist_sha256": "8cbbdf6cf9ac355afbf0d35c2f5b87bddb9c80490a6e317eb7534c6ee48dd16a"
+        },
+        "org.b00t0x.AppleIntelTGLCompat": {
+          "code_resources_sha256": "6686de10a28a2fe11b36cbb86dcbacc827cfc4ea116b4dabf1845e5aee629e9b",
+          "executable_sha256": "b9fab14e919cc9f6e2c1e76959857145eec43f69bb41e4cda0775039551f2ebe",
+          "executable_uuid": "f762e65420f75c288f0fb05e97371f40",
+          "info_plist_sha256": "d9dd0bfbe2cec2a3e574c61e254dbcb724e95435aa96c9afca3b72856cf1f193"
+        }
+      }
+    },
+    {
+      "backend": "TGLGT2",
+      "candidate": "XeLP-9a59-26B131-GG2",
+      "candidate_json_sha256_each_independent_build": "a0345e19c75793bc9cb7a51ac04e28a3ef878af7d30ff48176dc6bbd38415eee",
+      "data_userspace_macho_images": 13,
+      "data_userspace_regular_files": 81,
+      "display_backend": "TGL",
+      "efi_whateverxe_sha256": "2f61a6a98f885a52c517c1e8423ce604d7b520dbfa6053adec73550d883d32de",
+      "family": "tigerlake-9a59",
+      "generated_ui_guard_replay": {
+        "family": "tigerlake-9a59",
+        "passed": [
+          "scoped",
+          "sync"
+        ],
+        "scope": "generated real guards; mocked IOKit hierarchy and real CFData; no GPU/driver loaded"
+      },
+      "hao_schema_registration_role_lock_plan_recipe_fixture": {
+        "actual_board_or_image_result": false,
+        "checks": 13,
+        "existing_output_refusal": true,
+        "original_owned_efi_fixture_unchanged": true,
+        "passed": true
+      },
+      "hardware_qualification": "NOT executed",
+      "independent_build_comparison": {
+        "comparison": "complete file SHA256, file mode and symlink target; both strict signature checks passed",
+        "entries": 3854,
+        "family": "tigerlake-9a59",
+        "hardware_result": false,
+        "scopes": [
+          "kernel/efi-kexts",
+          "kernel/extensions-role",
+          "renderbox",
+          "userspace/Library"
+        ],
+        "status": "PASS"
+      },
+      "kernel_role_manifest_sha256": "15d02adcbcefea977030210968703417444950f08589d2e1fe80ca96918c8178",
+      "kernel_role_sha256": "4b402c6be163f4fac8fa77057114e2f8f40e33dc0f4fbc9a7b9c05d6b3fc7893",
+      "overlays": {
+        "full-sync-first": {
+          "files": 5,
+          "manifest_sha256": "64a73374c06a4cd6f2b1e867062c84123b1c0409366cbaf5d24852e21e3d21bd"
+        },
+        "full-sync-update": {
+          "files": 4,
+          "manifest_sha256": "061787d76c9fbff47127eb5bcd3b91b3b274b16b25bb251a65afc179639eb056"
+        },
+        "scoped": {
+          "files": 4,
+          "manifest_sha256": "018cb5b5c76fad30df40232d7293755b12889436e04b8af1d7391c9538fd283b"
+        }
+      },
+      "physical_and_effective_pci_id": "8086:9a59",
+      "root_collection_proof": {
+        "collection_bytes": 26542080,
+        "collection_member_count": 16,
+        "collection_sha256": "0ccd170dcb3cead27b524a70acfeed0893cd0c33a44e793ddaed86366d95f19a",
+        "exact_xe_member_uuid": {
+          "com.apple.driver.AppleIntelTGLGraphics": "ba3aa1c0fe6b33b39d8573f848394e3d",
+          "com.apple.driver.AppleIntelTGLGraphicsFramebuffer": "b6078743f7953202a55eea690fa40949",
+          "org.b00t0x.AppleIntelTGLCompat": "f762e65420f75c288f0fb05e97371f40"
+        },
+        "log_sha256": "b2ada6a304f7e8bbc5b7e4d7d34eb21aebfef49b852a84480b0ff358609b261f",
+        "report_sha256": "c69dcaa1f37f0130868be38a4cba4b9f0ea8b6ffce38d6cdf580aa9a27194efa",
+        "scope": "private offline link; physical GPU and final owner-board image still pending",
+        "status": "PASS"
+      },
+      "strict_signatures": "PASS in both builds and independent artifact audit",
+      "system_kernel_members": {
+        "com.apple.driver.AppleIntelTGLGraphics": {
+          "code_resources_sha256": "157ca89bd444b4134ba9115a83d92a7826ba279252528378ed38e288b6b203cf",
+          "executable_sha256": "86a68457e465161c20e5f99584f81328b91fcf611c56e1d94c5d6d077af371af",
+          "executable_uuid": "ba3aa1c0fe6b33b39d8573f848394e3d",
+          "info_plist_sha256": "87a5ce6497e6ee0fff47b73f9fa5ee8243610f6f24f444045a5fa91f9572d6b9"
+        },
+        "com.apple.driver.AppleIntelTGLGraphicsFramebuffer": {
+          "code_resources_sha256": "38bb3cb80661202ebd5c2f93c5d9f7f31d452ec6b127a72e8f80ad64e694d1b7",
+          "executable_sha256": "cb49ccd56d598bafd9a7ab7cb061c467a66063a414e4c4bb5ff7a903dde139c2",
+          "executable_uuid": "b6078743f7953202a55eea690fa40949",
+          "info_plist_sha256": "7c261a2ccb577fea7aeb49b021449e169c82d69a71e2cc2122ba089b04797da9"
+        },
+        "org.b00t0x.AppleIntelTGLCompat": {
+          "code_resources_sha256": "6686de10a28a2fe11b36cbb86dcbacc827cfc4ea116b4dabf1845e5aee629e9b",
+          "executable_sha256": "5a3cb7899785e331a268b307d26add6db2b958944dc2013db253ca4645189a5e",
+          "executable_uuid": "f762e65420f75c288f0fb05e97371f40",
+          "info_plist_sha256": "4e2929a96574fd7c8a76d9f2df39f7ea9736fe14c7298e77dd5e8ae0828a03bd"
+        }
+      }
+    },
+    {
+      "backend": "ADLSSmall",
+      "candidate": "XeLP-4680-26B131-GG2",
+      "candidate_json_sha256_each_independent_build": "a13609cda3203d7153d4f8f5f70cf64f82806cf58ff928debe1852becbcdd808",
+      "data_userspace_macho_images": 13,
+      "data_userspace_regular_files": 81,
+      "display_backend": "ADLS",
+      "efi_whateverxe_sha256": "8fe69bdd19cea59da509f919a9424a744745a9117339059cc9d198293b1160a0",
+      "family": "alderlake-4680",
+      "generated_ui_guard_replay": {
+        "family": "alderlake-4680",
+        "passed": [
+          "scoped",
+          "sync"
+        ],
+        "scope": "generated real guards; mocked IOKit hierarchy and real CFData; no GPU/driver loaded"
+      },
+      "hao_schema_registration_role_lock_plan_recipe_fixture": {
+        "actual_board_or_image_result": false,
+        "checks": 13,
+        "existing_output_refusal": true,
+        "original_owned_efi_fixture_unchanged": true,
+        "passed": true
+      },
+      "hardware_qualification": "NOT executed",
+      "independent_build_comparison": {
+        "comparison": "complete file SHA256, file mode and symlink target; both strict signature checks passed",
+        "entries": 3854,
+        "family": "alderlake-4680",
+        "hardware_result": false,
+        "scopes": [
+          "kernel/efi-kexts",
+          "kernel/extensions-role",
+          "renderbox",
+          "userspace/Library"
+        ],
+        "status": "PASS"
+      },
+      "kernel_role_manifest_sha256": "4985f818adaaa7dfe61b9b2596a9c199a6761205ac3cceb9af51a5cd6eb9acf4",
+      "kernel_role_sha256": "6c3ac1c801a7e73f5aacbd6226f6cc9ab44e33202a6b3afd77fa0c608e5a8b08",
+      "overlays": {
+        "full-sync-first": {
+          "files": 5,
+          "manifest_sha256": "7e92a4572f0e4cef89f3dda89b65c7f25b3e7855623fcefbfc9242be70d13588"
+        },
+        "full-sync-update": {
+          "files": 4,
+          "manifest_sha256": "cc4a5748d842d2d3c1846ffcc716019788179cbd645ce00af3d73c3c547be3d7"
+        },
+        "scoped": {
+          "files": 4,
+          "manifest_sha256": "23487ece65b37313494cb3bd0e1b423c597fdac4796da888e22d5d8b351aad42"
+        }
+      },
+      "physical_and_effective_pci_id": "8086:4680",
+      "root_collection_proof": {
+        "collection_bytes": 26542080,
+        "collection_member_count": 16,
+        "collection_sha256": "3ae815eac75ac8e25122551ff86807f7be08075c26a1674b3f706253782044ec",
+        "exact_xe_member_uuid": {
+          "com.apple.driver.AppleIntelTGLGraphics": "ba3aa1c0fe6b33b39d8573f848394e3d",
+          "com.apple.driver.AppleIntelTGLGraphicsFramebuffer": "b6078743f7953202a55eea690fa40949",
+          "org.b00t0x.AppleIntelTGLCompat": "f762e65420f75c288f0fb05e97371f40"
+        },
+        "log_sha256": "bfe93cb8eb2b406ae5434bbb3955875a60a1881df296ab34b70c3e507588b211",
+        "report_sha256": "5b1dcfccc668a1411d4ba167ba51a5c06b0c7cf8040adcc23843438332f43a8c",
+        "scope": "private offline link; physical GPU and final owner-board image still pending",
+        "status": "PASS"
+      },
+      "strict_signatures": "PASS in both builds and independent artifact audit",
+      "system_kernel_members": {
+        "com.apple.driver.AppleIntelTGLGraphics": {
+          "code_resources_sha256": "157ca89bd444b4134ba9115a83d92a7826ba279252528378ed38e288b6b203cf",
+          "executable_sha256": "9fd1128225f4f24bbe0b6e14a9a7486def6523ded2fcfd11057f048eb375dc98",
+          "executable_uuid": "ba3aa1c0fe6b33b39d8573f848394e3d",
+          "info_plist_sha256": "065cb958b56181e9582956560b11862b05a9fd88c396d53690df45ae5b149d9b"
+        },
+        "com.apple.driver.AppleIntelTGLGraphicsFramebuffer": {
+          "code_resources_sha256": "38bb3cb80661202ebd5c2f93c5d9f7f31d452ec6b127a72e8f80ad64e694d1b7",
+          "executable_sha256": "a2b573b781978e023e041ce300e967590c02e5f5f23fd824eace7219fe53660a",
+          "executable_uuid": "b6078743f7953202a55eea690fa40949",
+          "info_plist_sha256": "ed12bc1bb5d503d50d4770abc2830bf5d80905ef7b4b80914ea3961b29cc6752"
+        },
+        "org.b00t0x.AppleIntelTGLCompat": {
+          "code_resources_sha256": "6686de10a28a2fe11b36cbb86dcbacc827cfc4ea116b4dabf1845e5aee629e9b",
+          "executable_sha256": "e970d3cc012fd9d081b5b831f81fec541cfc2af4eb9c7f718405edeb20560a5e",
+          "executable_uuid": "f762e65420f75c288f0fb05e97371f40",
+          "info_plist_sha256": "907cd3bebedf12622a970016b2612ecfa0e594d779f2cd14f71689e4d134a35b"
+        }
+      }
+    },
+    {
+      "backend": "ADLSSmall",
+      "candidate": "XeLP-a780-26B131-GG2",
+      "candidate_json_sha256_each_independent_build": "c0b8cc20a8148aeb3df83c63e55a2e51f8f7be34270222bad3247bad3d0bb631",
+      "data_userspace_macho_images": 13,
+      "data_userspace_regular_files": 81,
+      "display_backend": "ADLS",
+      "efi_whateverxe_sha256": "2d7a06c88836bc161d269843efa37afe937e0e012e21d408aedd608522e2d0c2",
+      "family": "raptorlake-a780",
+      "generated_ui_guard_replay": {
+        "family": "raptorlake-a780",
+        "passed": [
+          "scoped",
+          "sync"
+        ],
+        "scope": "generated real guards; mocked IOKit hierarchy and real CFData; no GPU/driver loaded"
+      },
+      "hao_schema_registration_role_lock_plan_recipe_fixture": {
+        "actual_board_or_image_result": false,
+        "checks": 13,
+        "existing_output_refusal": true,
+        "original_owned_efi_fixture_unchanged": true,
+        "passed": true
+      },
+      "hardware_qualification": "NOT executed",
+      "independent_build_comparison": {
+        "comparison": "complete file SHA256, file mode and symlink target; both strict signature checks passed",
+        "entries": 3854,
+        "family": "raptorlake-a780",
+        "hardware_result": false,
+        "scopes": [
+          "kernel/efi-kexts",
+          "kernel/extensions-role",
+          "renderbox",
+          "userspace/Library"
+        ],
+        "status": "PASS"
+      },
+      "kernel_role_manifest_sha256": "2aaf2ad6aaff6fed37601f71fb40de49ac702ca42ecafe3a40a7ccde4de32fd3",
+      "kernel_role_sha256": "53727154c9a33fd3447eea4f4b2b7e871cd905e0797a210fa3b108314fa2a089",
+      "overlays": {
+        "full-sync-first": {
+          "files": 5,
+          "manifest_sha256": "a2803ca476f305fa6e316d4f68a9d586f9c4a1e8cd7860df24fb2aaef2c6663f"
+        },
+        "full-sync-update": {
+          "files": 4,
+          "manifest_sha256": "c12ee419bc1202af0bee736e5341f766eb6b501b8e7a206373ee0f5a3e0ee1d6"
+        },
+        "scoped": {
+          "files": 4,
+          "manifest_sha256": "2aed3e1c2cdbca4dcd4f5683591b9c4ad6fb6791b51021ad2ec979c79cd934fa"
+        }
+      },
+      "physical_and_effective_pci_id": "8086:a780",
+      "root_collection_proof": {
+        "collection_bytes": 26542080,
+        "collection_member_count": 16,
+        "collection_sha256": "b12e6855940147826fbf62eb72e908250dd2632c8266d02418792ba5402c89e7",
+        "exact_xe_member_uuid": {
+          "com.apple.driver.AppleIntelTGLGraphics": "ba3aa1c0fe6b33b39d8573f848394e3d",
+          "com.apple.driver.AppleIntelTGLGraphicsFramebuffer": "b6078743f7953202a55eea690fa40949",
+          "org.b00t0x.AppleIntelTGLCompat": "f762e65420f75c288f0fb05e97371f40"
+        },
+        "log_sha256": "bdfeb19cf9d7bbd8f740677fdfbb216cf6cd8d554d6209fbfa09ff334b595117",
+        "report_sha256": "0b01977ff7507a3cd301ba53f7f12bcde00d52bd56f6d34117f13810b41dcf7d",
+        "scope": "private offline link; physical GPU and final owner-board image still pending",
+        "status": "PASS"
+      },
+      "strict_signatures": "PASS in both builds and independent artifact audit",
+      "system_kernel_members": {
+        "com.apple.driver.AppleIntelTGLGraphics": {
+          "code_resources_sha256": "157ca89bd444b4134ba9115a83d92a7826ba279252528378ed38e288b6b203cf",
+          "executable_sha256": "941ed7316b71b877fa4945d78fce573f5fefc4c0fec774939900f01cd3208ce9",
+          "executable_uuid": "ba3aa1c0fe6b33b39d8573f848394e3d",
+          "info_plist_sha256": "70981899c43b9586c2f9e866c6906499553dd987ceeac4fff55e60d16ec6a592"
+        },
+        "com.apple.driver.AppleIntelTGLGraphicsFramebuffer": {
+          "code_resources_sha256": "38bb3cb80661202ebd5c2f93c5d9f7f31d452ec6b127a72e8f80ad64e694d1b7",
+          "executable_sha256": "44ebb94d75faaf619fb3f2b8d2c95f580af3253d9e122e465b37ba896f608115",
+          "executable_uuid": "b6078743f7953202a55eea690fa40949",
+          "info_plist_sha256": "2ae5cb0c2930cd5378618e59b995b158bd5f52db3c01559693bcca16443dc444"
+        },
+        "org.b00t0x.AppleIntelTGLCompat": {
+          "code_resources_sha256": "6686de10a28a2fe11b36cbb86dcbacc827cfc4ea116b4dabf1845e5aee629e9b",
+          "executable_sha256": "3e25adb98c06cdd13992df18127f2d91a0d0bde7653f7919a3451f593d3cf4cd",
+          "executable_uuid": "f762e65420f75c288f0fb05e97371f40",
+          "info_plist_sha256": "a14df4d9ee580db318143b64a49e4d7bbbc392c962079be1ecc1d4794f097586"
+        }
+      }
+    }
+  ],
+  "tool_source_hash_scope": "build-time source catalog of the eight preserved reference candidates; the collection-only preparation correction below does not change compiled payloads",
+  "tool_sources_sha256": {
+    "build.py": "5eacd019a9806f3777308b1a40affc93f14969be7507ed8ced02172667dd819c",
+    "build_renderbox.py": "e4d6f3aa27f456a872ce09fb76b624c166066300c987e8aed0eba63e0a379b57",
+    "check.py": "c5002ac0217ef5988003e450e72fb78b7377cc84ba06e709293305e59479a062",
+    "check_collections.py": "937553d9e4409965115fafe8ecf492802aa2471938f6336d1339942769dbc3d1",
+    "check_installed_gpu.py": "c6b294cd94a910a5e6d82d85d0080f87a9c83feda01b69fd3f39aa6039177ddb",
+    "compare.py": "076568bbb6be8f14d02782fe6049cd4ece60f544f8c35a06e80ab9e178f2017f",
+    "hao-board-reference.patch": "dde317f39f7352d0f021fe418e4a4acef66ce8e82353b66b8baf10b8864d71ca",
+    "install_data.py": "d3de097d3744891e29b8c5766b5aca1a822f7e0a50924ba96b8166f631600c3b",
+    "macho_read.py": "9cd3087a0024c00c5cf9c24e77d5adccf3e7df9bfc95236f262bb4d5625d1605",
+    "metal_readback.m": "7d1d071b7b163af3f2af2756598a38022f9caf732de6ca6e3234e56f0ffd2f8a",
+    "native_metal_api_probe.m": "4ed720d4e55b03f93f69bf1d009ebe5444dcbfeee66038f3d0c5fd4f07414a67",
+    "package_kernel_role.py": "8c3470583feecacc99fe4eb64cb47777253c1b6f38319d97ae7e6e5e7851d14f",
+    "prepare_assembly.py": "6995f5e0a8d0bbbd5a305deb496a673dc4598e2b2ef723fddd1cc9d480791da6",
+    "prepare_link_probe.py": "3dc274f096861425bbd29c5ccb84f4e17fc32b5f5108aafb4265c53cd143a8fb",
+    "register_assembly.py": "d083a8f6efba6867bf1504c79ebba0b97110baf892bf34865dfd41572d5a48ca",
+    "stage_userspace.py": "550028f5db3be2943d8513e0dbd65eaf35d7b5350b23179ebd1a6d8b6735fcc2",
+    "targets.py": "9787fbce0ce70622fabe351edab32c3b0534f8adc06337a7fabfffb5c0863d1e",
+    "test_compiler_route.py": "75556cb919cfd0c4f629448e941a8bd32cb4d8d0adc65586d5622c2a40139f35",
+    "test_renderbox_guards.py": "a37956c252c7a093f1f5b309d1f6dae8be81e3ab54c30259f5bcb825fcd9fc7e",
+    "test_userspace_guards.py": "efff6bcfd451b2aa1fc7620697fe3cb497b11a8bc43cef41ad848a6ffc42f29c",
+    "whateverxe-0.9.0-goldengate-family.patch": "2b7762891b2b35844f78bee4c8b5384f0bffc5626003c430d639328e4642163a",
+    "xe_compiler_route.c": "f461173d23e2e24c6e1460a95f5cea808fe0132657b5eb0bfb80d71b5bf63d0c"
+  },
+  "toolchain": {
+    "adhoc_signature_size_argument": "0",
+    "clang": "21.0.0 (clang-2100.1.1.101)",
+    "global_xcode_selection_changed": false,
+    "process_local_developer_selection": true,
+    "sdk": "26.5",
+    "subprocess_umask": "0022",
+    "xcode": "26.5"
+  }
+}

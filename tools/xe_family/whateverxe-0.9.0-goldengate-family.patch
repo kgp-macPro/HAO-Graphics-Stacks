@@ -1,0 +1,1150 @@
+diff --git a/AppleIntelTGLCompat/AppleIntelTGLCompat.cpp b/AppleIntelTGLCompat/AppleIntelTGLCompat.cpp
+index 0a3d41d..9d4daee 100644
+--- a/AppleIntelTGLCompat/AppleIntelTGLCompat.cpp
++++ b/AppleIntelTGLCompat/AppleIntelTGLCompat.cpp
+@@ -31,6 +31,10 @@ static bool hardwareAllowed(void *controller) {
+     auto service = static_cast<IOService *>(controller);
+     auto pci = OSDynamicCast(IOPCIDevice, service->getProvider());
+     const auto profile=XELP::deviceProfile(pci);
++    // The provider independently enforces the HAO Golden Gate owner scope.
++    // Opt-in was checked at plugin activation; do not add an EFI-only Lilu
++    // dependency or read plugin boot arguments from this kernel provider.
++    if(!XELP::goldenGateDevice(XELP::kernelOS(version),profile.identity,profile.effectiveIdentity,true))return false;
+     const auto adapter=XELP::displayAdapter(profile.family);
+     if(!profile.admitted() || (adapter!=XELP::DisplayAdapter::TGL && adapter!=XELP::DisplayAdapter::ADLS))return false;
+     if(adapter==XELP::DisplayAdapter::TGL)
+@@ -60,7 +64,10 @@ extern "C" bool xelpConfigureDisplay(void *controller,const XELP::ProbeConfig *c
+     auto service=static_cast<IOService *>(controller);
+     if(service->getMetaClass()->getClassSize()<0x1C20)return false;
+     auto pci=OSDynamicCast(IOPCIDevice,service->getProvider());
+-    if(!pci || !XELP::same(config->profile,XELP::deviceProfile(pci)))return false;
++    if(!pci)return false;
++    const auto profile=XELP::deviceProfile(pci);
++    if(!XELP::same(config->profile,profile) ||
++       !XELP::goldenGateDevice(XELP::kernelOS(version),profile.identity,profile.effectiveIdentity,true))return false;
+     auto access=static_cast<OSObject *>(manager(controller));
+     auto platform=field<uint8_t *>(controller,0xD40);
+     auto map=OSDynamicCast(IOMemoryMap,field<OSObject *>(controller,0xC70));
+@@ -243,6 +250,10 @@ extern "C" kern_return_t tglStart(kmod_info_t *, void *) {
+         return KERN_FAILURE;
+     }
+     if (XELP::kernelOS(version)==XELP::OS::Unknown)return KERN_FAILURE;
++    if (XELP::kernelOS(version)==XELP::OS::GoldenGate && !WEXGraphicsActivation::goldenGateOwnerReady()) {
++        IOLog("AppleIntelTGLCompat: Golden Gate owner/driver route unqualified; refusing donor dependency\n");
++        return KERN_FAILURE;
++    }
+ 
+     // Backend selection is per physical owner/validated binding, not a global
+     // boot policy. Register/DSB and port operations enforce their own guards.
+diff --git a/WhateverXe/kern_graphics_activation.hpp b/WhateverXe/kern_graphics_activation.hpp
+index d0cceef..056808d 100644
+--- a/WhateverXe/kern_graphics_activation.hpp
++++ b/WhateverXe/kern_graphics_activation.hpp
+@@ -2,6 +2,7 @@
+ #pragma once
+ #include <IOKit/IORegistryEntry.h>
+ #include <libkern/c++/OSData.h>
++#include "kern_xelp_os.hpp"
+ 
+ // Runtime contract: EFI plugins are absent from the pristine Boot/System KCs
+ // used to build Graphics' AuxKC. Do not add a static WEX import/dependency.
+@@ -20,4 +21,27 @@ inline bool ready() {
+     uint32_t abi=0;memcpy(&abi,data->getBytesNoCopy(),sizeof(abi));
+     return abi==ABI;
+ }
++// ABI1 records accepted plugin activation. Golden Gate additionally requires
++// an admitted physical owner AND an actual selected donor-guard route before
++// the hard-dependency provider can start. Do not equate host.active with a
++// selected route: -wex-tgl-off deliberately leaves the native path unprepared.
++static constexpr char GoldenOwnerProperty[]="HAOXeGoldenGateOwner";
++inline void resetGoldenGateOwner() {
++    uint32_t owner[3] {};
++    IORegistryEntry::getRegistryRoot()->setProperty(GoldenOwnerProperty,owner,sizeof(owner));
++}
++inline void publishGoldenGateOwner(XELP::OS os,uint32_t physical,uint32_t effective,
++                                   bool optIn,bool selectedDonorRoute) {
++    if(os!=XELP::OS::GoldenGate || !selectedDonorRoute ||
++       !XELP::goldenGateDevice(os,physical,effective,optIn))return;
++    uint32_t owner[3] {1,physical,effective};
++    IORegistryEntry::getRegistryRoot()->setProperty(GoldenOwnerProperty,owner,sizeof(owner));
++}
++inline bool goldenGateOwnerReady() {
++    if(!ready())return false;
++    auto data=OSDynamicCast(OSData,IORegistryEntry::getRegistryRoot()->getProperty(GoldenOwnerProperty));
++    if(!data || data->getLength()!=3*sizeof(uint32_t) || !data->getBytesNoCopy())return false;
++    uint32_t owner[3] {};memcpy(owner,data->getBytesNoCopy(),sizeof(owner));
++    return owner[0]==1 && XELP::goldenGateDevice(XELP::OS::GoldenGate,owner[1],owner[2],true);
++}
+ }
+diff --git a/WhateverXe/kern_host.cpp b/WhateverXe/kern_host.cpp
+index 4db9913..e92c885 100644
+--- a/WhateverXe/kern_host.cpp
++++ b/WhateverXe/kern_host.cpp
+@@ -4,6 +4,8 @@
+ #include <mach/kmod.h>
+ #include "kern_host_power_contract.hpp"
+ #include "kern_xelp_native_placement.hpp"
++#include "kern_xelp_os.hpp"
++#include "kern_graphics_activation.hpp"
+ #include <Headers/kern_disasm.hpp>
+ #include "kern_xelp_device.hpp"
+ #include "kern_xe_data_access.hpp"
+@@ -11,6 +13,7 @@
+ #include <Headers/kern_api.hpp>
+ #include <Headers/kern_iokit.hpp>
+ #include <IOKit/pci/IOPCIDevice.h>
++extern "C" const char version[];
+ static size_t hostInstructionSize(const uint8_t *bytes,size_t length) {
+  uint8_t code[32] {};memcpy(code,bytes,length<sizeof(code)?length:sizeof(code));
+  Disassembler::hde_t ins {};
+@@ -52,7 +55,11 @@ void XeHost::init() {
+ void XeHost::captureFirmware() {
+  auto info=DeviceInfo::create();if(!info)return;
+  auto gpu=OSDynamicCast(IOPCIDevice,info->videoBuiltin);
+- if(gpu && WIOKit::awaitPublishing(gpu))xe.captureFirmware(gpu,XELP::deviceProfile(gpu));
++ if(gpu && WIOKit::awaitPublishing(gpu)) {
++  const auto profile=XELP::deviceProfile(gpu);
++  if(XELP::goldenGateDevice(XELP::kernelOS(version),profile.identity,
++     profile.effectiveIdentity,checkKernelArgument("-wex-haogg")))xe.captureFirmware(gpu,profile);
++ }
+  DeviceInfo::deleter(info);
+ }
+ void XeHost::processKernel(KernelPatcher &patcher) {
+@@ -64,7 +71,14 @@ void XeHost::processKernel(KernelPatcher &patcher) {
+  const auto profile=published ? XELP::deviceProfile(gpu) : XELP::Profile {};
+  // The host must dispatch framebuffer patches and accelerator rejection
+  // hooks even when the selected profile deliberately has no Render backend.
+- active=profile.displayAdmitted();
++ const bool goldenAllowed=XELP::goldenGateDevice(XELP::kernelOS(version),
++  profile.identity,profile.effectiveIdentity,checkKernelArgument("-wex-haogg"));
++ active=profile.displayAdmitted() && goldenAllowed;
++ // Do not reach the passive ADL fallback or write model/firmware properties
++ // for a Golden Gate device outside this candidate's physical scope.
++ if(!goldenAllowed) {
++  resetFramebuffer=FB_NONE;graphics.switchOff();DeviceInfo::deleter(info);return;
++ }
+ 
+  const auto display=XELP::displayAdapter(profile.family);
+  systemWakeRecovery=active && (display==XELP::DisplayAdapter::ADLP || display==XELP::DisplayAdapter::ADLN);
+@@ -97,6 +111,12 @@ void XeHost::processKernel(KernelPatcher &patcher) {
+   }
+   gpu->setProperty("WhateverXePhysicalGGC",gpu->configRead16(0x50),32);
+   xe.processKernel(patcher,info);
++  // The provider callback calls processKernel before its native start. Only
++  // publish after real profile/opt-out selection: a rejected or tgl-off owner
++  // must fail the Compat dependency rather than reach an unpatched donor probe.
++  WEXGraphicsActivation::publishGoldenGateOwner(XELP::kernelOS(version),
++      profile.identity,profile.effectiveIdentity,checkKernelArgument("-wex-haogg"),
++      xe.requiresIntelProvider());
+   if(resetFramebuffer==FB_COPY || resetFramebuffer==FB_ZEROFILL) {
+    auto v=reinterpret_cast<vc_info *>(patcher.solveSymbol(KernelPatcher::KernelID,"_vinfo"));
+    if(v){consoleVinfo=*v;gotConsoleVinfo=true;}else patcher.clearError();
+diff --git a/WhateverXe/kern_start.cpp b/WhateverXe/kern_start.cpp
+index cad9c76..8f44126 100644
+--- a/WhateverXe/kern_start.cpp
++++ b/WhateverXe/kern_start.cpp
+@@ -10,6 +10,9 @@
+ 
+ #include "kern_host.hpp"
+ #include "kern_graphics_activation.hpp"
++#include "kern_xelp_os.hpp"
++
++extern "C" const char version[];
+ 
+ static XeHost host;
+ 
+@@ -36,8 +39,12 @@ PluginConfiguration ADDPR(config) {
+ 	bootargBeta,
+ 	arrsize(bootargBeta),
+ 	KernelVersion::BigSur,
+-	KernelVersion::Tahoe,
++	static_cast<KernelVersion>(27),
+ 	[]() {
++		const auto os=XELP::kernelOS(version);
++		if (getKernelVersion()>KernelVersion::Tahoe &&
++		    (os!=XELP::OS::GoldenGate || !checkKernelArgument("-wex-haogg"))) return;
++		if(os==XELP::OS::GoldenGate)WEXGraphicsActivation::resetGoldenGateOwner();
+ 		host.init();
+ 		WEXGraphicsActivation::publish();
+ 	}
+diff --git a/WhateverXe/kern_xe.cpp b/WhateverXe/kern_xe.cpp
+index 89122ec..4deb6bd 100644
+--- a/WhateverXe/kern_xe.cpp
++++ b/WhateverXe/kern_xe.cpp
+@@ -2256,6 +2256,67 @@ static void tglPrepareTahoeMMIOUC(KernelPatcher &patcher,IOPCIDevice *pci) {
+  auto evidence=OSSerializer::forTarget(nullptr,tglMMIOEvidenceSerialize);
+  if(evidence) {root->setProperty("TGLMMIOMappingEvidence",evidence);evidence->release();}
+ }
++
++// The pmap frame/bridge operands match 26B131; its native protection caller
++// has a separate, byte-checked Golden Gate ABI. Existing Tahoe is unchanged.
++static void tglPrepareGoldenGateMMIOUC(KernelPatcher &patcher,IOPCIDevice *pci) {
++ tglMMIOUCReady=false;
++ auto bar=pci->getDeviceMemoryWithRegister(0x10);
++ auto fn=patcher.solveSymbol(KernelPatcher::KernelID,"_pmap_enter_options");
++ auto protect=patcher.solveSymbol(KernelPatcher::KernelID,"_IOProtectCacheMode");
++ auto kernelMap=patcher.solveSymbol(KernelPatcher::KernelID,"_kernel_map");
++ const uint8_t frame[] {0x55,0x48,0x89,0xE5}; // RBP frame; total stack allocation is not bridge ABI
++ const uint8_t flags[] {0x44,0x89,0x6D,0xB0};
++ const uint8_t args[] {0x89,0x55,0x9C,0x89,0xD7,0x49,0x8B,0x76,0x40};
++ const uint8_t nonEPT[] {0x48,0x89,0x75,0xC0};
++ const uint8_t protection[] {0x89,0x4D,0xB4};
++ const uint8_t create[] {0x8B,0x75,0xB4,0x89,0xF1,0x83,0xE1,0x01,0x48,0x09,0xD1,0x40,0xF6,0xC6,0x02};
++ const uint8_t update[] {0x8B,0x55,0xB4,0x89,0xD0,0x83,0xE0,0x01,0x48,0x09,0xC8,0xF6,0xC2,0x02};
++ TGLNativePmapCode native(patcher,fn);
++ size_t frameAt=0;const bool frameReady=native.find(frame,frameAt,false);
++ size_t flagsAt=0;const bool flagsReady=native.find(flags,flagsAt,false);
++ size_t argsAt=0;const bool argsReady=native.find(args,argsAt,false);
++ size_t protectionAt=0;const bool protectionReady=native.find(protection,protectionAt,false);
++ size_t nonEPTAt=0;const bool nonEPTReady=native.find(nonEPT,nonEPTAt,false);
++ size_t createAt=0;const bool createReady=native.find(create,createAt);
++ size_t updateAt=0;const bool updateReady=native.find(update,updateAt);
++ const bool protectCallReady=tglNativeProtectCall(protect,fn,XELPNative::ProtectABI::GoldenGate);
++ uint32_t lo,hi;asm volatile("rdmsr" : "=a"(lo),"=d"(hi) : "c"(0x277));
++ const uint64_t pat=static_cast<uint64_t>(hi)<<32|lo;
++ bool ok=tglVM.enabled && tglPrepareMMIOBAR(bar) &&
++  pat==0x1040600070406ULL && fn && protect && kernelMap &&
++  frameReady &&
++  flagsReady &&
++  argsReady &&
++  protectionReady &&
++  nonEPTReady &&
++  createReady &&
++  updateReady &&
++  protectCallReady &&
++  tglVMRead(kernelMap,tglKernelMap) && (tglKernelMap>>47)==0x1FFFF;
++ uint64_t guard[20] {1,tglVM.enabled,tglVM.pciBAR,bar ? bar->getLength() : 0,pat,bool(fn),bool(protect),bool(kernelMap)};
++ const bool checks[] {frameReady,flagsReady,argsReady,protectionReady,nonEPTReady,createReady,updateReady,protectCallReady};
++ for(unsigned i=0;i<arrsize(checks);++i)guard[8+i]=checks[i];
++ guard[17]=kernelMap && tglVMRead(kernelMap,tglKernelMap);guard[18]=tglKernelMap;guard[19]=ok;
++ IORegistryEntry::getRegistryRoot()->setProperty("TGLGoldenGateMMIOGuard",guard,sizeof(guard));
++ if(ok) {
++  tglProtectCacheMode=reinterpret_cast<decltype(tglProtectCacheMode)>(protect);
++  tglPmapNewResume=fn+createAt+sizeof(create);tglPmapUpdateResume=fn+updateAt+sizeof(update);
++  const uintptr_t targets[] {reinterpret_cast<uintptr_t>(tglTahoePmapNewBridge),reinterpret_cast<uintptr_t>(tglTahoePmapUpdateBridge)};
++  const uintptr_t sites[] {fn+createAt,fn+updateAt};
++  const size_t lengths[] {sizeof(create),sizeof(update)};
++  for(unsigned i=0;i<2 && ok;++i) {
++   uint8_t jump[16] {0xFF,0x25,0,0,0,0};jump[14]=jump[15]=0x90;
++   memcpy(jump+6,&targets[i],sizeof(targets[i]));
++   patcher.clearError();patcher.routeBlock(sites[i],jump,lengths[i]);
++   ok=patcher.getError()==KernelPatcher::Error::NoError && !memcmp(reinterpret_cast<void *>(sites[i]),jump,lengths[i]);
++  }
++ }
++ tglMMIOUCRouted=ok;patcher.clearError();
++ auto root=IORegistryEntry::getRegistryRoot();root->setProperty("TGLMMIOStrongUCRouted",ok);
++ auto evidence=OSSerializer::forTarget(nullptr,tglMMIOEvidenceSerialize);
++ if(evidence) {root->setProperty("TGLMMIOMappingEvidence",evidence);evidence->release();}
++}
+ static void tglPrepareSequoiaMMIOUC(KernelPatcher &patcher,IOPCIDevice *pci) {
+  tglMMIOUCReady=false;
+  auto bar=pci->getDeviceMemoryWithRegister(0x10);
+@@ -2372,6 +2433,9 @@ static void tglPrepareSonomaMMIOUC(KernelPatcher &patcher,IOPCIDevice *pci) {
+  if(evidence) {root->setProperty("TGLMMIOMappingEvidence",evidence);evidence->release();}
+ }
+ static void tglPrepareMMIOUC(KernelPatcher &patcher,IOPCIDevice *pci) {
++ if(XELP::kernelOS(version)==XELP::OS::GoldenGate) {
++  tglPrepareGoldenGateMMIOUC(patcher,pci);return;
++ }
+  if((XELP::kernelOS(version)==XELP::OS::Tahoe)) {
+   tglPrepareTahoeMMIOUC(patcher,pci);return;
+  }
+@@ -4003,21 +4067,24 @@ void XE::init() {
+ 
+ void XE::selectProfile(const XELP::Profile &profile) {
+     xeProfile=profile;
+-    tglGT2Detected=profile.admitted() && !profile.overridden() && XELP::tigerLakeGT2Device(profile.identity);
+-    display12SmallGTDetected=profile.admitted() && XELP::display12SmallGT(profile.gt);
+-    adlsDisplaySelected=profile.admitted() && XELP::displayAdapter(profile.family)==XELP::DisplayAdapter::ADLS;
++    const bool goldenAllowed=XELP::goldenGateDevice(XELP::kernelOS(version),profile.identity,
++        profile.effectiveIdentity,checkKernelArgument("-wex-haogg"));
++    const bool admitted=profile.admitted() && goldenAllowed;
++    tglGT2Detected=admitted && !profile.overridden() && XELP::tigerLakeGT2Device(profile.identity);
++    display12SmallGTDetected=admitted && XELP::display12SmallGT(profile.gt);
++    adlsDisplaySelected=admitted && XELP::displayAdapter(profile.family)==XELP::DisplayAdapter::ADLS;
+     adlnNativeRCSProfileRequested=false;
+-    adlnRequested=profile.admitted() && profile.family==XELP::Family::AlderLakeN &&
++    adlnRequested=admitted && profile.family==XELP::Family::AlderLakeN &&
+         profile.display==XELP::Display::XeLPD && profile.gt==XELP::GT::ADLNSmall;
+-    modDVMTCalcFix.available=profile.displayAdmitted();
++    modDVMTCalcFix.available=profile.displayAdmitted() && goldenAllowed;
+     const bool nativeOS=XELP::kernelOS(version)!=XELP::OS::Unknown && XELP::kernelOS(version)!=XELP::OS::Donor;
+-    adlpDisplaySelected=profile.mobileDisplay13() && nativeOS;
++    adlpDisplaySelected=profile.mobileDisplay13() && nativeOS && goldenAllowed;
+     // Preserve the accepted Display13/TC handoff when enabling Render.
+     // noaccel still selects the exact FB-only rejection path.
+     adlpRenderRequested=adlpDisplaySelected && !checkKernelArgument("-wex-noaccel");
+     adlnRequested=adlnRequested || adlpRenderRequested;
+     adlnDetected=adlnRequested;
+-    display13FramebufferRequested=profile.displayAdmitted() && profile.display==XELP::Display::XeLPD &&
++    display13FramebufferRequested=profile.displayAdmitted() && goldenAllowed && profile.display==XELP::Display::XeLPD &&
+         (XELP::displayAdapter(profile.family)==XELP::DisplayAdapter::ADLN || adlpDisplaySelected) && nativeOS;
+     display13TraceEnabled=display13FramebufferRequested && checkKernelArgument("-wex-display13-trace");
+     display13Offline=display13FramebufferRequested && checkKernelArgument("-wex-display13-offline");
+@@ -4035,7 +4102,7 @@ void XE::selectProfile(const XELP::Profile &profile) {
+         }
+         return;
+     }
+-    tglRequested=profile.admitted() && (XELP::displayAdapter(profile.family)==XELP::DisplayAdapter::TGL ||
++    tglRequested=admitted && (XELP::displayAdapter(profile.family)==XELP::DisplayAdapter::TGL ||
+         (adlsDisplaySelected && XELP::hostOS(XELP::kernelOS(version)))) &&
+         !checkKernelArgument("-wex-tgl-off");
+     tglInactivePorts=tglPG1Poll=tglClockOrderRequested=tglTrainingLeaseRequested=tglRequested;
+@@ -13206,7 +13273,8 @@ bool XE::finishTGLAccelerator(KernelPatcher &patcher, size_t index, mach_vm_addr
+                     (XELP::kernelOS(version)==XELP::OS::Ventura) ||
+                     (XELP::kernelOS(version)==XELP::OS::Sonoma) ||
+                     (XELP::kernelOS(version)==XELP::OS::Sequoia) ||
+-                    (XELP::kernelOS(version)==XELP::OS::Tahoe);
++                    (XELP::kernelOS(version)==XELP::OS::Tahoe) ||
++                    (XELP::kernelOS(version)==XELP::OS::GoldenGate);
+                 uint64_t resolved=0;
+                 blitInitOK=TGLAuxCall::resolveSubmit(tglBlitPoolSubmit,auxThunk,tglVMRead,resolved);
+                 if(blitInitOK)tglBlitPoolSubmit=resolved;
+diff --git a/WhateverXe/kern_xe_data_access.cpp b/WhateverXe/kern_xe_data_access.cpp
+index d6db1e9..435b7fe 100644
+--- a/WhateverXe/kern_xe_data_access.cpp
++++ b/WhateverXe/kern_xe_data_access.cpp
+@@ -26,7 +26,8 @@ volatile SInt32 readGrants, mapGrants;
+ 
+ bool knownOS() {
+     const auto v = getKernelVersion();
+-    return v >= KernelVersion::BigSur && v <= KernelVersion::Tahoe;
++    return (v >= KernelVersion::BigSur && v <= KernelVersion::Tahoe) ||
++        (static_cast<int>(v)==27 && getKernelMinorVersion()==2 && checkKernelArgument("-wex-haogg"));
+ }
+ bool allowed(void *vnode, bool executable) {
+     if (!ready || !vnode) return false;
+diff --git a/WhateverXe/kern_xelp_native_placement.hpp b/WhateverXe/kern_xelp_native_placement.hpp
+index 32752ef..c2b9553 100644
+--- a/WhateverXe/kern_xelp_native_placement.hpp
++++ b/WhateverXe/kern_xelp_native_placement.hpp
+@@ -144,11 +144,12 @@ inline bool rootAccessor(const uint8_t *bytes,size_t length) {
+ // Scan a bounded native function on decoded instruction boundaries. Require
+ // exactly one call to pmap, its complete register/stack argument setup, stack
+ // cleanup, and the function's terminating RET. Embedded bytes are not calls.
+-enum class ProtectABI { Legacy, Extended, Tahoe };
++enum class ProtectABI { Legacy, Extended, Tahoe, GoldenGate };
+ template<class Decode> bool protectCall(const uint8_t *bytes,size_t length,uintptr_t base,
+  uintptr_t pmap,ProtectABI abi,Decode decode) {
+  if(!bytes || !base || !pmap || length>UINTPTR_MAX-base)return false;
+  const bool legacy=abi==ProtectABI::Legacy, extra=abi==ProtectABI::Extended;
++ const bool golden=abi==ProtectABI::GoldenGate;
+  unsigned found=0;
+  for(size_t pos=0;pos<length;) {
+   const size_t size=decode(bytes+pos,length-pos);
+@@ -157,7 +158,10 @@ template<class Decode> bool protectCall(const uint8_t *bytes,size_t length,uintp
+   Cursor c {bytes,length,pos};
+   bool args=(extra || c.take("\x48\x83\xec\x08",4)) &&
+    c.take(legacy?"\x48\x89\xdf":"\x4c\x89\xff",3) && c.take(legacy?"\x4c\x89\xe6":"\x4c\x89\xee",3) && c.take("\x89\xc2",2) &&
+-   c.take(legacy?"\x8b\x4d\xd0":"\x8b\x4d\xd4",3) && c.take(legacy?"\x44\x8b\x4d\xd4":"\x44\x8b\x4d\xd0",4) &&
++   // 26B131 carries the protection value in a 64-bit local at rbp-0x38;
++   // its flags moved to rbp-0x2c. Qualify the actual call, never its OS name.
++   c.take(golden?"\x48\x8b\x4d\xc8":legacy?"\x8b\x4d\xd0":"\x8b\x4d\xd4",golden?4:3) &&
++   c.take((legacy || golden)?"\x44\x8b\x4d\xd4":"\x44\x8b\x4d\xd0",4) &&
+    (!extra || c.take("\x6a\0",2)) && c.take("\x48\x8d\x45\xb8",4) &&
+    c.take("\x50",1) && c.take("\x6a\x20",2) && c.take("\x6a\x01",2) && c.take("\xe8",1);
+   if(args && c.skip(4) && XELPCall::relativeTarget(bytes+c.pos-4,base+c.pos)==pmap &&
+diff --git a/WhateverXe/kern_xelp_os.hpp b/WhateverXe/kern_xelp_os.hpp
+index 9ee4ca5..b495407 100644
+--- a/WhateverXe/kern_xelp_os.hpp
++++ b/WhateverXe/kern_xelp_os.hpp
+@@ -3,9 +3,23 @@
+ #ifndef KERN_XELP_OS_HPP
+ #define KERN_XELP_OS_HPP
+ namespace XELP {
+-enum class OS { Unknown, Donor, BigSur, Monterey, Ventura, Sonoma, Sequoia, Tahoe };
++enum class OS { Unknown, Donor, BigSur, Monterey, Ventura, Sonoma, Sequoia, Tahoe, GoldenGate };
+ inline bool hostOS(OS os) {
+-    return os>=OS::BigSur && os<=OS::Tahoe;
++    return os>=OS::BigSur && os<=OS::GoldenGate;
++}
++// HAO GG2: exact native-kernel contract plus explicitly scoped physical XeD
++// backends. Resource counts and board wiring stay with the native family path.
++// Spoofing never selects a different physical backend on Golden Gate.
++inline bool goldenGateDevice(OS os, unsigned physical, unsigned effective, bool optIn) {
++    if (os!=OS::GoldenGate) return true;
++    if (!optIn || physical!=effective) return false;
++    switch (physical) {
++        case 0x9a498086: // retained GG1 Tiger Lake control
++        case 0x9a408086: case 0x9a598086: // Tiger Lake GT2
++        case 0x46808086: case 0xa7808086: // ADL-S / RPL-S small GT, XeD
++            return true;
++        default: return false;
++    }
+ }
+ inline OS kernelOS(const char *version) {
+     // The original DP1 execution environment is a separate exact identity.
+@@ -42,6 +56,9 @@ inline OS kernelOS(const char *version) {
+     if (numbers[0]>=20 && numbers[0]<=24 && numbers[1]==6)
+         return static_cast<OS>(unsigned(OS::BigSur)+numbers[0]-20);
+     if (numbers[0]==25 && numbers[1]>=6) return OS::Tahoe;
++    // Only the kernel family inspected for the 26B131 HAO build is admitted.
++    // Future Darwin 27 minors/patches need their own ABI qualification.
++    if (numbers[0]==27 && numbers[1]==2 && numbers[2]==0) return OS::GoldenGate;
+     return OS::Unknown;
+ }
+ }
+diff --git a/tests/README.md b/tests/README.md
+index 199ceb9..f1ca0b2 100644
+--- a/tests/README.md
++++ b/tests/README.md
+@@ -6,6 +6,23 @@ firmware behavior or arbitrary kernel scheduling.
+ The same contracts apply to WhateverXe, AppleIntelTGLCompat and their connection;
+ separate source/bundle locations do not create a weaker quality boundary.
+ 
++`goldengate_pmap` is the HAO 26B131 candidate's native caller contract. The
++unmodified Tahoe bridge register/flags replay is shared because the original
++27.2.0 pmap frame has the same guarded operands. Golden Gate's native
++IOProtectCacheMode call separately requires its 64-bit protection local and
++relocated flags local, with the resolved pmap callee and cleanup retained.
++`--kernel GoldenGate=PATH --hde-source PATH` replays the actual source locator
++with the supplied kernel. OS/device tests admit 27.2.0 and unspoofed physical
++8086:9a49/9a40/9a59/4680/a780 only with explicit HAO opt-in, while old family contracts remain.
++`hao_golden_gate_compat` executes the complete Compat translation unit and
++actual accepted plugin activation with modeled kernel/IOKit/memory objects.
++It checks exported register/DSB and valid binding/retain effects for physical
++and effective IDs on Golden Gate, with older Tahoe Display12/binding controls.
++Only the explicit unspoofed GG2 XeD owners pass the Golden Gate provider gates. This is a CPU
++consumer replay, not an observed hardware register write or loaded-kext test.
++
++Passing these checks does not prove a Golden Gate boot or GPU/display work.
++
+ Run `python3 tests/xe_data_access.py <expanded-graphics-pkg>` against a
+ standard Graphics package expanded with `pkgutil --expand-full`. This follows
+ the mandatory local dependencies of each OS's actual VA driver and exercises
+@@ -846,3 +863,35 @@ boundary. The existing Display13 PWM branch also makes no AUX calls and preserve
+ the modeled sink. `profile_admission` and `framebuffer_common[_native]` separately
+ protect Display12 backend selection and installation dispatch; their combination
+ is not a full kernel startup replay.
++
++## HAO GG2 unpublished family trial
++
++The changed admission expectations add only physical/effective 9a40, 9a59,
++4680 and a780, retaining 9a49 and every older-OS control. The independent
++expectations use literal IDs from the pinned upstream device-selection
++contract, not the production admission function. Profile selection, early
++firmware/host dispatch, DVMT and complete Compat register/DSB and retained
++binding exports must agree. Non-target devices and cross-ID/vendor spoofs
++remain rejected. Per-target kext personalities and RenderBox guards narrow
++the packaged role further. Native framebuffer/accelerator replays retain
++separate TGL GT2 and ADLS small-GT branches; physical links, GPU scheduling,
++HDR and sleep/wake remain untested. No production Tahoe-only recovery or
++cache experiments are widened to Golden Gate.
++
++### Golden Gate owner lifecycle (GG2 review correction)
++
++`hao_golden_gate_lifecycle` connects actual accepted-plugin activation, the
++complete production profile selector and provider-route predicate, the real
++owner-token publisher/consumer and complete Compat start. ABI1 still means
++accepted plugin activation. GG additionally requires the independently
++validated physical/effective owner plus a selected donor-guard route,
++published after `XE::processKernel`. The token is cleared at accepted GG
++plugin init. A cross-ID spoof, unavailable owner or `-wex-tgl-off` must not
++start the hard-dependency Compat provider; `-wex-noaccel` retains the
++framebuffer guard while rejecting acceleration through the normal route.
++Known older OS starts are unchanged. Modeled IOKit/Lilu scheduling and
++OSKext's required dependency ordering are explicit boundaries, not a loaded
++Golden Gate result. The original released native SKU probe can enter its
++panic branch for these physical IDs when left unpatched; host no-effects
++alone is insufficient. Preserve the negative original-byte counterexample
++and startup-order regression alongside the selector/admission tests.
+diff --git a/tests/boot_arguments.py b/tests/boot_arguments.py
+index 6ef56fd..6d97a58 100644
+--- a/tests/boot_arguments.py
++++ b/tests/boot_arguments.py
+@@ -85,7 +85,7 @@ struct kmod_info_t {};
+ static constexpr int KERN_FAILURE=5, KERN_SUCCESS=0;
+ // Activation is an established prerequisite here; compat_exports executes the
+ // real publisher/consumer and rejects missing or incompatible activation.
+-namespace WEXGraphicsActivation {bool ready(){return true;}}
++namespace WEXGraphicsActivation {bool ready(){return true;} bool goldenGateOwnerReady(){return true;}}
+ // ACTUAL_SOURCE
+ // PREREQUISITES
+ static XE boot(std::initializer_list<const char *> names, uint32_t pci=0x46D28086,uint32_t effective=0) {
+diff --git a/tests/compat_kernel_fixture.hpp b/tests/compat_kernel_fixture.hpp
+index 8a1bb7e..97cac14 100644
+--- a/tests/compat_kernel_fixture.hpp
++++ b/tests/compat_kernel_fixture.hpp
+@@ -16,13 +16,14 @@ struct OSObject {
+     void retain(){++retains;}
+     void release(){++releases;}
+ };
+-struct OSData:OSObject {uint32_t value{};size_t size=4;
++struct OSData:OSObject {uint32_t value{},tail[2]{};size_t size=4;
+     void *getBytesNoCopy(){return &value;} size_t getLength(){return size;}};
+ struct IORegistryEntry {
+-    OSData token;OSObject *activation=nullptr;bool bound=false;unsigned publications=0;
++    OSData token,ownerToken;OSObject *activation=nullptr,*owner=nullptr;bool bound=false;unsigned publications=0;
+     static IORegistryEntry *getRegistryRoot(){static IORegistryEntry root;return &root;}
+-    OSObject *getProperty(const char *name){assert(!strcmp(name,"WhateverXeGraphicsABI"));return activation;}
++    OSObject *getProperty(const char *name){if(!strcmp(name,"WhateverXeGraphicsABI"))return activation;assert(!strcmp(name,"HAOXeGoldenGateOwner"));return owner;}
+     void setProperty(const char *name,void *bytes,unsigned size) {
++        if(!strcmp(name,"HAOXeGoldenGateOwner")){assert(size==12);memcpy(&ownerToken.value,bytes,12);ownerToken.size=size;owner=&ownerToken;return;}
+         assert(!strcmp(name,"WhateverXeGraphicsABI") && size==4);
+         memcpy(&token.value,bytes,4);token.size=size;activation=&token;
+     }
+diff --git a/tests/compat_test_support.py b/tests/compat_test_support.py
+index c83a854..44e7c71 100644
+--- a/tests/compat_test_support.py
++++ b/tests/compat_test_support.py
+@@ -10,7 +10,7 @@ import re
+ ROOT = Path(__file__).resolve().parents[1]
+ 
+ 
+-def compile_fixture(directory, fixture):
++def compile_fixture(directory, fixture, kernel_major=25, opt_in=False, variable_arguments=False):
+     directory = Path(directory)
+     for name in ['IOKit/IOBufferMemoryDescriptor.h', 'IOKit/IOLib.h',
+                  'IOKit/pci/IOPCIDevice.h', 'libkern/c++/OSData.h',
+@@ -23,8 +23,20 @@ def compile_fixture(directory, fixture):
+     # Lilu's shouldLoad policy and OSKext linking remain external boundaries.
+     start = (ROOT/'WhateverXe/kern_start.cpp').read_text()
+     activation = re.search(r'\[\]\(\) \{.*?\n\t\}', start, re.S)[0]
++    argument_code='bool checkKernelArgument(const char*){return '+('true' if opt_in else 'false')+';}\n'
++    if variable_arguments:
++        argument_code=('bool fixtureOptIn=false,fixtureNoAccel=false,fixtureTglOff=false;\n'
++                       'bool checkKernelArgument(const char *arg){return '
++                       '(!strcmp(arg,"-wex-haogg")&&fixtureOptIn)||'
++                       '(!strcmp(arg,"-wex-noaccel")&&fixtureNoAccel)||'
++                       '(!strcmp(arg,"-wex-tgl-off")&&fixtureTglOff); }\n')
+     cpp.write_text('#include "compat_kernel_fixture.hpp"\n'
+                    '#include "kern_graphics_activation.hpp"\n'
++                   '#include "kern_xelp_os.hpp"\n'
++                   'extern "C" const char version[];\n'
++                   'namespace KernelVersion {enum {Tahoe=25};}\n'
++                   f'int getKernelVersion(){{return {kernel_major};}}\n'
++                   +argument_code+
+                    'static unsigned hostStarts=0;\n'
+                    'struct {void init(){++hostStarts;}} host;\n'
+                    'void activateFixturePlugin(){('+activation+')();}\n'+fixture)
+diff --git a/tests/fixtures/boot_argument_names.json b/tests/fixtures/boot_argument_names.json
+index 7209f72..da13cf4 100644
+--- a/tests/fixtures/boot_argument_names.json
++++ b/tests/fixtures/boot_argument_names.json
+@@ -150,5 +150,6 @@
+   "-wex-display13-offline": [],
+   "-wex-dsi-hdmi-test": [],
+   "-wex-dsi-power-test": [],
+-  "-wex-no-edp": []
++  "-wex-no-edp": [],
++  "-wex-haogg": []
+ }
+diff --git a/tests/goldengate_pmap.py b/tests/goldengate_pmap.py
+new file mode 100644
+index 0000000..93587a5
+--- /dev/null
++++ b/tests/goldengate_pmap.py
+@@ -0,0 +1,22 @@
++#!/usr/bin/env python3
++"""Golden Gate uses the checked Tahoe pmap frame but a distinct native caller.
++
++Run the unchanged bridge register/flags harness, then replay GoldenGate's actual
++production locator against the caller's original kernel when supplied.
++"""
++import argparse
++from pathlib import Path
++import subprocess
++import sys
++from pmap_kernel_contract import check
++
++root=Path(__file__).resolve().parents[1]
++cli=argparse.ArgumentParser()
++cli.add_argument('--kernel',type=Path)
++cli.add_argument('--hde-source',type=Path)
++args=cli.parse_args()
++subprocess.run([sys.executable,str(root/'tests/tahoe_pmap.py')],check=True)
++if args.kernel:
++    check(args.kernel,(root/'WhateverXe/kern_xe.cpp').read_text(),'GoldenGate',args.hde_source)
++else:
++    print('Original Golden Gate kernel replay not requested; hardware coherency remains untested')
+diff --git a/tests/hao_golden_gate_compat.py b/tests/hao_golden_gate_compat.py
+new file mode 100644
+index 0000000..e1d8f2a
+--- /dev/null
++++ b/tests/hao_golden_gate_compat.py
+@@ -0,0 +1,41 @@
++#!/usr/bin/env python3
++"""Execute real Compat owner gates: explicit GG2 XeD owners, older Display12 retained."""
++from pathlib import Path
++import subprocess,tempfile
++from compat_test_support import ROOT,compile_fixture
++base=(ROOT/'tests/compat_exports_fixture.cpp').read_text()
++prefix=base[:base.index('int main(int argc,char **argv)')]
++for gg in (False,True):
++ fixture=prefix.replace('Darwin Kernel Version 25.6.9:','Darwin Kernel Version 27.2.0:') if gg else prefix
++ fixture+=r'''
++int main(){activateFixturePlugin();assert(WEXGraphicsActivation::ready());assert(tglStart(nullptr,nullptr)==(GOLDENGATE?KERN_FAILURE:KERN_SUCCESS));
++for(unsigned physical:{0x9a498086U,0x9a408086U,0x9a598086U,0x46908086U,0x46808086U,0xa7808086U,0x46a68086U,0x9a491234U})for(unsigned effective:{0U,0x9a49U,0x9a40U,0x9a59U,0x4680U,0xa780U}){
++ Machine m;OSData spoof;spoof.value=effective;m.pci.identity=physical;m.pci.property=effective?&spoof:nullptr;
++ const auto profile=XELP::deviceProfile(&m.pci);const auto adapter=XELP::displayAdapter(profile.family);
++ const bool original=profile.admitted()&&(adapter==XELP::DisplayAdapter::TGL||adapter==XELP::DisplayAdapter::ADLS);
++ const bool admitted=original&&(!GOLDENGATE||((physical==0x9a498086U||physical==0x9a408086U||physical==0x9a598086U||physical==0x46808086U||physical==0xa7808086U)&&(!effective||effective==(physical>>16))));
++ if(GOLDENGATE){WEXGraphicsActivation::resetGoldenGateOwner();
++ WEXGraphicsActivation::publishGoldenGateOwner(XELP::kernelOS(version),profile.identity,profile.effectiveIdentity,true,original);
++ assert(tglStart(nullptr,nullptr)==(admitted?KERN_SUCCESS:KERN_FAILURE));}
++ calls=0;legacyTGLAccess=nullptr;const auto before=m.memory;
++ tglWrite32(&m.controller,4,0x1234);assert(calls==unsigned(admitted));
++ if(!admitted){assert(!tglRead32(&m.controller,0));assert(!tglRead64(&m.controller,reinterpret_cast<void*>(1),0));
++ tglWrite64(&m.controller,reinterpret_cast<void*>(1),0,1);assert(!calls&&m.memory==before&&!legacyTGLAccess);
++ assert(tglSetupDSB(&m.controller)==kIOReturnUnsupported);}
++ IOService controller;OSObject access;IOMemoryMap map;uint8_t platform[64]{};platform[0x12]=9;
++ controller.provider=&m.pci;controller.meta.size=0x1c20;access.meta.size=0x68;
++ map.address=reinterpret_cast<uintptr_t>(m.memory.data());map.bytes=64;
++ field<void*>(&controller,0xc40)=&access;field<void*>(&controller,0xd40)=platform;field<OSObject*>(&controller,0xc70)=&map;
++ field<uintptr_t>(&access,0x50)=map.address;field<uint32_t>(&access,0x60)=map.bytes;
++ XELP::ProbeConfig config;config.profile=profile;config.combo=1;
++ config.comboBackend=adapter==XELP::DisplayAdapter::ADLS?XELP::ADLSComboBackend::mask(profile.donor):profile.display==XELP::Display::XeD?7:3;
++ probeBindingState=0;probeBinding={};
++ const bool allowed=config.valid()&&(!GOLDENGATE||((physical==0x9a498086U||physical==0x9a408086U||physical==0x9a598086U||physical==0x46808086U||physical==0xa7808086U)&&(!effective||effective==(physical>>16))));
++ assert(xelpConfigureDisplay(&controller,&config)==allowed);
++ assert(bool(probeBindingState)==allowed);assert(bool(controller.retains)==allowed&&bool(access.retains)==allowed&&bool(map.retains)==allowed);
++}
++puts("PASS: complete Compat exported register/DSB and binding gates; old Display12 controls retained");}
++'''.replace('GOLDENGATE','true' if gg else 'false')
++ with tempfile.TemporaryDirectory(prefix='hao-gg-compat-') as name:
++  exe=compile_fixture(name,fixture,kernel_major=27 if gg else 25,opt_in=gg)
++  subprocess.run([str(exe)],check=True)
+diff --git a/tests/hao_golden_gate_lifecycle.py b/tests/hao_golden_gate_lifecycle.py
+new file mode 100644
+index 0000000..ce825e2
+--- /dev/null
++++ b/tests/hao_golden_gate_lifecycle.py
+@@ -0,0 +1,63 @@
++#!/usr/bin/env python3
++"""Real plugin activation -> real selector/route -> owner token -> Compat start.
++
++Kernel IOKit and Lilu scheduling are modeled. No native probe, rdmsr, panic or
++GPU work executes. Required dependency/start ordering is a separate boundary.
++"""
++import ast
++from pathlib import Path
++import re
++import subprocess
++import tempfile
++from compat_test_support import ROOT,compile_fixture
++
++source=(ROOT/'WhateverXe/kern_xe.cpp').read_text()
++select=re.search(r'void XE::selectProfile\(.*?\n\}',source,re.S)[0]
++requires=re.search(r'bool XE::requiresIntelProvider\(.*?\n\}',source,re.S)[0]
++tree=ast.parse((ROOT/'tests/profile_admission.py').read_text())
++assignment=next(n for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='code' for t in n.targets))
++raw=assignment.value.func.value.value
++declarations=raw[raw.index('int kextIntelTGL'):raw.index('FUNCTION')]
++declarations=declarations.replace('void selectProfile(const XELP::Profile &);',
++    'bool adlpLoadOnly=false; bool requiresIntelProvider()const; void selectProfile(const XELP::Profile &);')
++prefix=(ROOT/'tests/compat_exports_fixture.cpp').read_text().split('int main(int argc,char **argv)')[0]
++prefix=prefix.replace('Darwin Kernel Version 25.6.9:','Darwin Kernel Version 27.2.0:')
++fixture=prefix+'\n#include <initializer_list>\n'+declarations+select+'\n'+requires+r'''
++int main(){
++ unsigned cases=0;
++ for(unsigned physical:{0x9a498086U,0x9a408086U,0x9a598086U,0x46808086U,0xa7808086U,
++                        0x46908086U,0x9a608086U,0x46a68086U,0x9a491234U,0U})
++ for(unsigned effective:{0U,0x9a49U,0x9a40U,0x9a59U,0x4680U,0xa780U,0xFFFFU})
++ for(bool opt:{false,true})for(bool off:{false,true})for(bool noaccel:{false,true}) {
++  auto root=IORegistryEntry::getRegistryRoot();root->activation=nullptr;root->owner=nullptr;
++  fixtureOptIn=opt;fixtureNoAccel=noaccel;fixtureTglOff=off;
++  activateFixturePlugin();assert(tglStart(nullptr,nullptr)==KERN_FAILURE);
++  uint32_t overrideID=effective;
++  const auto p=XELP::select(physical,5,effective!=0,&overrideID,4);
++  XE x;x.selectProfile(p);
++  WEXGraphicsActivation::publishGoldenGateOwner(XELP::kernelOS(version),p.identity,p.effectiveIdentity,
++                                               opt,x.requiresIntelProvider());
++  const bool supported=physical==0x9a498086U||physical==0x9a408086U||physical==0x9a598086U||
++                       physical==0x46808086U||physical==0xa7808086U;
++  const bool admitted=opt&&!off&&supported&&(!effective||effective==(physical>>16));
++  assert(tglStart(nullptr,nullptr)==(admitted?KERN_SUCCESS:KERN_FAILURE));
++  assert(WEXGraphicsActivation::goldenGateOwnerReady()==admitted);
++  if(admitted){assert(x.tglRequested&&x.currentFramebuffer);assert(x.tglAcceleratorRequested==!noaccel);}
++  ++cases;
++ }
++ fixtureOptIn=true;fixtureNoAccel=fixtureTglOff=false;activateFixturePlugin();
++ WEXGraphicsActivation::publishGoldenGateOwner(XELP::OS::GoldenGate,0x9a498086,0x9a498086,true,true);
++ auto root=IORegistryEntry::getRegistryRoot();assert(tglStart(nullptr,nullptr)==KERN_SUCCESS);
++ for(unsigned size:{0U,4U,8U,11U,13U,16U}){root->ownerToken.size=size;assert(tglStart(nullptr,nullptr)==KERN_FAILURE);}
++ root->ownerToken.size=12;root->ownerToken.value=2;assert(tglStart(nullptr,nullptr)==KERN_FAILURE);
++ root->ownerToken.value=1;OSObject foreign;root->owner=&foreign;assert(tglStart(nullptr,nullptr)==KERN_FAILURE);
++ WEXGraphicsActivation::resetGoldenGateOwner();assert(tglStart(nullptr,nullptr)==KERN_FAILURE);
++ // A stale-looking token is cleared by another accepted GG plugin start.
++ WEXGraphicsActivation::publishGoldenGateOwner(XELP::OS::GoldenGate,0x9a498086,0x9a498086,true,true);
++ assert(tglStart(nullptr,nullptr)==KERN_SUCCESS);activateFixturePlugin();assert(tglStart(nullptr,nullptr)==KERN_FAILURE);
++ printf("PASS GG owner lifecycle %u cases; tgl-off refuses, noaccel retains framebuffer guard; malformed/stale tokens reject\n",cases);
++}
++'''
++with tempfile.TemporaryDirectory(prefix='hao-gg-lifecycle-') as name:
++    exe=compile_fixture(name,fixture,kernel_major=27,opt_in=True,variable_arguments=True)
++    subprocess.run([str(exe)],check=True)
+diff --git a/tests/hao_golden_gate_start.py b/tests/hao_golden_gate_start.py
+new file mode 100644
+index 0000000..5c29b6d
+--- /dev/null
++++ b/tests/hao_golden_gate_start.py
+@@ -0,0 +1,43 @@
++#!/usr/bin/env python3
++"""Execute the actual plugin activation body for old and HAO kernel selections."""
++from pathlib import Path
++import re
++import subprocess
++import tempfile
++
++root=Path(__file__).resolve().parents[1]
++source=(root/'WhateverXe/kern_start.cpp').read_text()
++body=re.search(r'\[\]\(\) \{.*?\n\t\}',source,re.S)[0]
++code=r'''
++#include "kern_xelp_os.hpp"
++#include <cassert>
++#include <cstring>
++namespace KernelVersion {enum {Tahoe=25};}
++unsigned major=25,started=0,published=0;
++bool optIn=false;
++const char *version="Darwin Kernel Version 25.6.9: fixture/RELEASE_X86_64";
++unsigned getKernelVersion(){return major;}
++bool checkKernelArgument(const char *arg){return !strcmp(arg,"-wex-haogg") && optIn;}
++struct {void init(){++started;}} host;
++namespace WEXGraphicsActivation {void resetGoldenGateOwner(){} void publish(){++published;}}
++void activate(){(BODY)();}
++void check(unsigned m,const char *banner,bool opt,bool accept){
++ major=m;version=banner;optIn=opt;started=published=0;activate();
++ assert(started==unsigned(accept) && published==unsigned(accept));
++}
++int main(){
++ check(25,"Darwin Kernel Version 25.6.9: fixture/RELEASE_X86_64",false,true);
++ check(27,"Darwin Kernel Version 27.2.0: fixture/RELEASE_X86_64",false,false);
++ check(27,"Darwin Kernel Version 27.2.0: fixture/RELEASE_X86_64",true,true);
++ check(27,"Darwin Kernel Version 27.2.1: fixture/RELEASE_X86_64",true,false);
++ check(27,"Darwin Kernel Version 27.3.0: fixture/RELEASE_X86_64",true,false);
++ check(26,"Darwin Kernel Version 26.0.0: fixture/RELEASE_X86_64",true,false);
++ check(27,"malformed",true,false);
++}
++'''.replace('BODY',body)
++with tempfile.TemporaryDirectory(prefix='hao-xe-activation-') as name:
++    out=Path(name);(out/'test.cpp').write_text(code)
++    subprocess.run(['clang++','-std=c++17','-fsanitize=address,undefined',
++                    '-I'+str(root/'WhateverXe'),str(out/'test.cpp'),'-o',str(out/'test')],check=True)
++    subprocess.run([str(out/'test')],check=True)
++print('PASS: actual plugin activation; explicit 27.2.0 opt-in, future/malformed rejection, Tahoe preserved')
+diff --git a/tests/host_publication.py b/tests/host_publication.py
+index eb1510f..9096ab5 100644
+--- a/tests/host_publication.py
++++ b/tests/host_publication.py
+@@ -27,11 +27,16 @@ code=r'''
+ #include "kern_xelp_platform.hpp"
+ #include "kern_host_power_contract.hpp"
+ #include "kern_xelp_native_placement.hpp"
++#include "kern_xelp_os.hpp"
++const char *version="Darwin Kernel Version 25.6.9: fixture/RELEASE_X86_64";
++bool haoOptIn=false;
++bool checkKernelArgument(const char *arg){return !strcmp(arg,"-wex-haogg") && haoOptIn;}
+ size_t hostInstructionSize(const uint8_t*,size_t){return 0;}
+ size_t hostFunctionExtent(uintptr_t,uintptr_t,size_t){return 0;}
+ using mach_vm_address_t=uintptr_t;
+ void clock_get_uptime(uint64_t *value){*value=0;}
+ struct IORegistryEntry {static IORegistryEntry *getRegistryRoot(){static IORegistryEntry r;return &r;}void setProperty(const char*,bool){}void setProperty(const char*,const void*,size_t){}};
++namespace WEXGraphicsActivation { void publishGoldenGateOwner(XELP::OS,unsigned,unsigned,bool,bool) {} }
+ std::vector<int> events;bool publish=true,published=false;uint32_t identity=0x9a498086;uint8_t revision=0;
+ struct Object {virtual ~Object()=default;};
+ struct OSData:Object {uint32_t value=0;void *getBytesNoCopy(){return &value;}size_t getLength(){return 4;}};
+@@ -394,7 +399,17 @@ for(unsigned rev:{0U,12U,255U})for(bool override:{false,true}) {
+  host.processKext(patcher,1,0,0);assert(events.back()==101);
+  host.processKext(patcher,2,0,0);assert(events.back()==102);
+ }
+-puts("PASS actual host admission: absent/unpublished/unsupported GPUs never enter Xe; published PCI reads precede selected-driver dispatch");}
++version="Darwin Kernel Version 27.2.0: fixture/RELEASE_X86_64";
++for(bool opt:{false,true})for(unsigned id:{0x9a498086U,0x9a408086U,0x9a598086U,0x46808086U,0xa7808086U,0x46a68086U,0x46908086U}){
++ haoOptIn=opt;identity=id;deviceProperty=nullptr;publish=true;published=false;events.clear();graphics.off=false;
++ DeviceInfo::value.videoBuiltin=&gpu;DeviceInfo::value.managementEngine=nullptr;
++ XeHost host;host.processKernel(patcher);const bool accepted=opt && (id==0x9a498086 || id==0x9a408086 || id==0x9a598086 || id==0x46808086 || id==0xa7808086);
++ assert(host.active==accepted);
++ if(!accepted){assert(graphics.off);for(auto event:events)assert(event!=4 && event!=5 && event!=8);}
++ events.clear();published=false;host.captureFirmware();
++ assert((std::find(events.begin(),events.end(),10)!=events.end())==accepted);
++}
++puts("PASS actual host admission: physical Golden Gate scope, absent/unpublished/unsupported GPUs, publication before dispatch");}
+ '''
+ with tempfile.TemporaryDirectory(prefix='wxe-host-') as d:
+  p=Path(d);(p/'test.cpp').write_text(code)
+diff --git a/tests/kernel_os_updates.cpp b/tests/kernel_os_updates.cpp
+index 3865224..039a06a 100644
+--- a/tests/kernel_os_updates.cpp
++++ b/tests/kernel_os_updates.cpp
+@@ -1,3 +1,4 @@
++#include <initializer_list>
+ #include "kern_xelp_os.hpp"
+ #include <cassert>
+ #include <cstdio>
+@@ -7,12 +8,30 @@ int main() {
+     assert(!hostOS(OS::Unknown) && !hostOS(OS::Donor));
+     for (unsigned os=unsigned(OS::BigSur);os<=unsigned(OS::Tahoe);++os)
+         assert(hostOS(static_cast<OS>(os)));
+-    assert(!hostOS(static_cast<OS>(unsigned(OS::Tahoe)+1)));
++    assert(hostOS(OS::GoldenGate));
++    assert(!hostOS(static_cast<OS>(unsigned(OS::GoldenGate)+1)));
+     assert(kernelOS(nullptr)==OS::Unknown);
+     assert(kernelOS("")==OS::Unknown);
+     assert(kernelOS("Darwin Kernel Version 24.6.1: update/RELEASE_X86_64")==OS::Sequoia);
+     assert(kernelOS("Darwin Kernel Version 25.6.1: update/RELEASE_X86_64")==OS::Tahoe);
+     assert(kernelOS("Darwin Kernel Version 25.7.0: update/RELEASE_X86_64")==OS::Tahoe);
++    assert(kernelOS("Darwin Kernel Version 27.2.0: fixture/RELEASE_X86_64")==OS::GoldenGate);
++    assert(goldenGateDevice(OS::GoldenGate,0x9a498086,0x9a498086,true));
++    assert(!goldenGateDevice(OS::GoldenGate,0x9a498086,0x9a498086,false));
++    assert(!goldenGateDevice(OS::GoldenGate,0x9a408086,0x9a498086,true));
++    assert(!goldenGateDevice(OS::GoldenGate,0x9a498086,0x9a408086,true));
++    assert(goldenGateDevice(OS::Tahoe,0x9a408086,0x9a408086,false));
++    // Explicit GG2 acceptance is grounded in the upstream XeD family table;
++    // cross-owner spoofs, wrong vendors and adjacent unqualified IDs reject.
++    for (unsigned a : {0x9a498086U,0x9a408086U,0x9a598086U,0x46808086U,0xa7808086U}) {
++        assert(goldenGateDevice(OS::GoldenGate,a,a,true));
++        assert(!goldenGateDevice(OS::GoldenGate,a,a,false));
++        assert(!goldenGateDevice(OS::GoldenGate,(a&0xffff0000)|0x1234,a,true));
++        for (unsigned b : {0x9a498086U,0x9a408086U,0x9a598086U,0x46808086U,0xa7808086U})
++            if (a!=b) assert(!goldenGateDevice(OS::GoldenGate,a,b,true));
++    }
++    for (unsigned id : {0x9a608086U,0x46908086U,0xa7818086U,0x46a68086U,0x7d678086U})
++        assert(!goldenGateDevice(OS::GoldenGate,id,id,true));
+     // Metamorphic family acceptance: vary servicing minor/patch and arbitrary
+     // build metadata, without adding known Apple builds to an allowlist.
+     for(unsigned major=20;major<=25;++major) for(unsigned minor=6;minor<(major<25 ? 7U : 9U);++minor)
+@@ -27,6 +46,9 @@ int main() {
+         "Darwin Kernel Version 24.7.0: update/RELEASE_X86_64",
+         "Darwin Kernel Version 25.5.0: update/RELEASE_X86_64",
+         "Darwin Kernel Version 26.0.0: update/RELEASE_X86_64",
++        "Darwin Kernel Version 27.1.0: update/RELEASE_X86_64",
++        "Darwin Kernel Version 27.2.1: update/RELEASE_X86_64",
++        "Darwin Kernel Version 27.3.0: update/RELEASE_X86_64",
+         "Darwin Kernel Version 25.6.0: update/DEBUG_X86_64",
+         "Darwin Kernel Version 25.6.0: update/RELEASE_ARM64",
+         "Darwin Kernel Version 25.6.0: update/RELEASE_X86_64.extra",
+diff --git a/tests/native_macho.py b/tests/native_macho.py
+index a3d88d8..7fad19e 100644
+--- a/tests/native_macho.py
++++ b/tests/native_macho.py
+@@ -23,7 +23,7 @@ def get(buf, offset, kind='I'):
+ 
+ 
+ class Image:
+-    def __init__(self, path):
++    def __init__(self, path, write_xor_execute=False):
+         self.data = Path(path).read_bytes()
+         assert get(self.data, 0) == 0xfeedfacf and get(self.data, 4) == 0x1000007
+         segments, commands = [], {}
+@@ -36,8 +36,12 @@ class Image:
+             pos += size
+         end = max(vm+length for _, vm, length, _, _ in segments)
+         self.thunk = (end+4095) & ~4095
++        self.write_xor_execute=write_xor_execute
++        self.rx_ranges=[]
++        self.text_ranges=[(vm,length) for name,vm,length,_,_ in segments if name.rstrip(b'\0')==b'__TEXT']
++        self.thunk_start=self.thunk
+         self.mem = mmap.mmap(-1, self.thunk+0x40000,
+-                            prot=mmap.PROT_READ | mmap.PROT_WRITE | mmap.PROT_EXEC)
++                            prot=mmap.PROT_READ | mmap.PROT_WRITE | (0 if write_xor_execute else mmap.PROT_EXEC))
+         self.base = address(self.mem)
+         for _, vm, _, off, length in segments:
+             self.mem[vm:vm+length] = self.data[off:off+length]
+@@ -64,6 +68,28 @@ class Image:
+     def ptr(self, name):
+         return self.base+self.symbols[name]
+ 
++    def protect(self, offset, length, protection):
++        first=offset & ~(mmap.PAGESIZE-1)
++        end=(offset+length+mmap.PAGESIZE-1) & ~(mmap.PAGESIZE-1)
++        fn=C.CDLL(None,use_errno=True).mprotect
++        fn.argtypes=[C.c_void_p,C.c_size_t,C.c_int];fn.restype=C.c_int
++        if fn(self.base+first,end-first,protection):
++            raise OSError(C.get_errno(),'fixture mprotect')
++
++    def write_code(self, offset, value):
++        protected=self.write_xor_execute and any(offset<end and begin<offset+len(value) for begin,end in self.rx_ranges)
++        if protected:self.protect(offset,len(value),mmap.PROT_READ|mmap.PROT_WRITE)
++        try:self.mem[offset:offset+len(value)]=value
++        finally:
++            if protected:self.protect(offset,len(value),mmap.PROT_READ|mmap.PROT_EXEC)
++
++    def seal_code(self):
++        if not self.write_xor_execute:return
++        for offset,length in self.text_ranges+[(self.thunk_start,self.thunk-self.thunk_start)]:
++            if length:
++                self.protect(offset,length,mmap.PROT_READ|mmap.PROT_EXEC)
++                self.rx_ranges.append((offset,offset+length))
++
+     def function(self, name, result, *args):
+         return C.CFUNCTYPE(result, *args)(self.ptr(name))
+ 
+@@ -107,3 +133,4 @@ class Image:
+                 put(self.mem, site, thunks[name]-(self.base+site+4), 'i')
+             else:
+                 raise AssertionError(('unsupported native relocation', hex(site), hex(info), name))
++        self.seal_code()
+diff --git a/tests/native_placement.cpp b/tests/native_placement.cpp
+index e24768a..60dd0b9 100644
+--- a/tests/native_placement.cpp
++++ b/tests/native_placement.cpp
+@@ -26,6 +26,16 @@ struct Program {
+   return XELPNative::protectCall(bytes.data(),bytes.size(),base,target,tahoe,
+    [this](const uint8_t *p,size_t n){return decode(p,n);});
+  }
++ bool protectGolden(uintptr_t base,uintptr_t target) const {
++  return XELPNative::protectCall(bytes.data(),bytes.size(),base,target,XELPNative::ProtectABI::GoldenGate,
++   [this](const uint8_t *p,size_t n){return decode(p,n);});
++ }
++ void goldenArguments(uintptr_t base,uintptr_t target) {
++  add({0x48,0x83,0xec,8});add({0x4c,0x89,0xff});add({0x4c,0x89,0xee});add({0x89,0xc2});
++  add({0x48,0x8b,0x4d,0xc8});add({0x44,0x8b,0x4d,0xd4});add({0x48,0x8d,0x45,0xb8});
++  add({0x50});add({0x6a,0x20});add({0x6a,1});
++  auto call=add({0xe8,0,0,0,0});relative(call+1,base,target);add({0x48,0x83,0xc4,0x20});
++ }
+  void arguments(uintptr_t base,uintptr_t target,bool tahoe,unsigned padding=0) {
+   if(tahoe)add({0x48,0x83,0xec,8});
+   add({0x4c,0x89,0xff});nop(padding);add({0x4c,0x89,0xee});add({0x89,0xc2});
+@@ -58,6 +68,16 @@ int main() {
+    q.bytes.back()=0x90;assert(!q.protect(base,target,tahoe));
+    ++cases;
+   }
++  Program gg;gg.nop(n);gg.goldenArguments(base,target);gg.add({0xc3});
++  assert(gg.protectGolden(base,target));assert(!gg.protectGolden(base,target+1));
++  assert(!gg.protect(base,target,true));assert(!gg.protect(base,target,false));
++  Program duplicateGG;duplicateGG.goldenArguments(base,target);duplicateGG.goldenArguments(base,target);duplicateGG.add({0xc3});
++  assert(!duplicateGG.protectGolden(base,target));
++  // Every byte of the new argument-load contract is required. Native replay
++  // separately checks these operands against the original 26B131 kernel.
++  for(auto entry:gg.boundaries) if(entry.second==4 && gg.bytes[entry.first]==0x48 && gg.bytes[entry.first+1]==0x8b) {
++   auto changed=gg;changed.bytes[entry.first+3]^=8;assert(!changed.protectGolden(base,target));
++  }
+  }
+  // Instruction-looking data in an opaque instruction is never a call site.
+  for(bool tahoe:{false,true}) {
+diff --git a/tests/pmap_kernel_contract.py b/tests/pmap_kernel_contract.py
+index 4809ebe..9973e9f 100644
+--- a/tests/pmap_kernel_contract.py
++++ b/tests/pmap_kernel_contract.py
+@@ -94,5 +94,5 @@ uint64_t copy(uint64_t from,uint64_t to,uint64_t n){if(from!=mapped)return 0;aut
+ 
+ if __name__=='__main__':
+     import argparse
+-    p=argparse.ArgumentParser();p.add_argument('--kernel',type=Path,required=True);p.add_argument('--family',choices=['BigSur','Monterey','Ventura','Sonoma','Sequoia','Tahoe'],required=True);p.add_argument('--hde-source',type=Path,required=True);a=p.parse_args()
++    p=argparse.ArgumentParser();p.add_argument('--kernel',type=Path,required=True);p.add_argument('--family',choices=['BigSur','Monterey','Ventura','Sonoma','Sequoia','Tahoe','GoldenGate'],required=True);p.add_argument('--hde-source',type=Path,required=True);a=p.parse_args()
+     check(a.kernel,(Path(__file__).resolve().parents[1]/'WhateverXe/kern_xe.cpp').read_text(),a.family,a.hde_source)
+diff --git a/tests/profile_admission.py b/tests/profile_admission.py
+index 31b46a8..faa79c2 100644
+--- a/tests/profile_admission.py
++++ b/tests/profile_admission.py
+@@ -13,8 +13,8 @@ code=r'''
+ #include <initializer_list>
+ #include <cstring>
+ const char *version="Darwin Kernel Version 20.6.0: Thu Jul  6 22:12:47 PDT 2023; root:xnu-7195.141.49.702.12~1/RELEASE_X86_64";
+-bool noaccel=false,tglOff=false;
+-bool checkKernelArgument(const char *s){return (noaccel && !strcmp(s,"-wex-noaccel")) || (tglOff && !strcmp(s,"-wex-tgl-off"));}
++bool noaccel=false,tglOff=false,haoOptIn=false;
++bool checkKernelArgument(const char *s){return (haoOptIn && !strcmp(s,"-wex-haogg")) || (noaccel && !strcmp(s,"-wex-noaccel")) || (tglOff && !strcmp(s,"-wex-tgl-off"));}
+ int kextIntelTGL,kextIntelTGLFb;
+ bool adlnNativeRCSProfileRequested=false,display13TraceEnabled=false,display13Offline=false;
+ struct XE {
+@@ -101,6 +101,14 @@ int main(){
+  }
+  noaccel=false;XE unknown;unknown.selectProfile(XELP::identify(0x4c8a8086,12));
+  assert(!unknown.adlpRenderRequested && !unknown.adlnDetected && !unknown.tglAcceleratorRequested);
++ version="Darwin Kernel Version 27.2.0: fixture/RELEASE_X86_64";
++ for(bool opt:{false,true})for(const auto &target:targets){
++  haoOptIn=opt;XE x;x.selectProfile(XELP::identify((target.id<<16)|0x8086,5));
++  const bool accepted=opt && (target.id==0x9a49 || target.id==0x9a40 || target.id==0x9a59 || target.id==0x4680 || target.id==0xa780);
++  assert(x.tglRequested==accepted && x.tglAcceleratorRequested==accepted);
++  assert(x.modDVMTCalcFix.available==accepted);
++  assert(!x.adlpRenderRequested && !x.adlnDetected && !x.display13FramebufferRequested);
++ }
+  puts("PASS production profile selections: complete profile selection, independent backend families, servicing metadata and opt-outs");
+ }
+ '''.replace('FUNCTION',f)
+diff --git a/tests/small_gt_urb.py b/tests/small_gt_urb.py
+index 10000d1..30431e4 100644
+--- a/tests/small_gt_urb.py
++++ b/tests/small_gt_urb.py
+@@ -28,12 +28,13 @@ void check(unsigned id,unsigned rev,unsigned dss,unsigned eu,unsigned media) {
+  bool adlnDetected=false;unsigned adlnNativeSubslices=0,adlnL3Banks=0;
+  BODY
+  assert(urbReplacement==urbReplaceAlderLakeN);
+- auto program=(unsigned char *)mmap(nullptr,4096,PROT_READ|PROT_WRITE|PROT_EXEC,MAP_PRIVATE|MAP_ANON,-1,0);
++ auto program=(unsigned char *)mmap(nullptr,4096,PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANON,-1,0);
+  assert(program!=MAP_FAILED);memset(program,0xcc,4096);
+  const unsigned char prefix[]={0x41,0x57,0x49,0x89,0xff}; // save R15, destination from RDI
+  const unsigned char done[]={0x41,0x5f,0xc3};
+  memcpy(program,prefix,5);memcpy(program+5,urbReplacement,sizeof(urbFind));
+  memcpy(program+5+sizeof(urbFind),done,3);memcpy(program+5+94,done,3);
++ assert(mprotect(program,4096,PROT_READ|PROT_EXEC)==0);
+  unsigned char state[0x1200];
+  for(unsigned slice:{0U,1U,2U})for(unsigned ss:{0U,2U,4U,6U,10U,12U}) {
+   memset(state,0xa5,sizeof(state));
+diff --git a/tests/tgl_gt2_urb.py b/tests/tgl_gt2_urb.py
+index 9f31a8b..f425236 100644
+--- a/tests/tgl_gt2_urb.py
++++ b/tests/tgl_gt2_urb.py
+@@ -34,12 +34,13 @@ void check(unsigned id,unsigned rev,unsigned dss,unsigned banks,unsigned media,u
+  bool adlnDetected=false;unsigned adlnNativeSubslices=0,adlnL3Banks=0;
+  BODY
+  assert(urbReplacement==urbReplaceAlderLakeN);
+- auto program=(unsigned char *)mmap(nullptr,4096,PROT_READ|PROT_WRITE|PROT_EXEC,MAP_PRIVATE|MAP_ANON,-1,0);
++ auto program=(unsigned char *)mmap(nullptr,4096,PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANON,-1,0);
+  assert(program!=MAP_FAILED);memset(program,0xcc,4096);
+  const unsigned char prefix[]={0x41,0x57,0x49,0x89,0xff}; // save R15, destination from RDI
+  const unsigned char done[]={0x41,0x5f,0xc3};
+  memcpy(program,prefix,5);memcpy(program+5,urbReplacement,sizeof(urbFind));
+  memcpy(program+5+sizeof(urbFind),done,3);memcpy(program+5+94,done,3);
++ assert(mprotect(program,4096,PROT_READ|PROT_EXEC)==0);
+  unsigned char state[0x1200];
+  for(unsigned slice:{0U,1U,2U})for(unsigned ss:{0U,2U,4U,6U,8U,10U,12U}) {
+   memset(state,0xa5,sizeof(state));
+diff --git a/tests/tgl_vdenc.py b/tests/tgl_vdenc.py
+index 87d879a..34136a2 100644
+--- a/tests/tgl_vdenc.py
++++ b/tests/tgl_vdenc.py
+@@ -155,16 +155,16 @@ def jump_bytes(target):
+ @contextmanager
+ def replace_bytes(image, offset, replacement):
+     before = image.mem[offset:offset + len(replacement)]
+-    image.mem[offset:offset + len(replacement)] = replacement
++    image.write_code(offset,replacement)
+     try:
+         yield
+     finally:
+-        image.mem[offset:offset + len(replacement)] = before
++        image.write_code(offset,before)
+ 
+ 
+ class SyntheticDriver:
+     def __init__(self):
+-        self.mem = mmap.mmap(-1, 0xdb000, prot=mmap.PROT_READ | mmap.PROT_WRITE | mmap.PROT_EXEC)
++        self.mem = mmap.mmap(-1, 0xdb000, prot=mmap.PROT_READ | mmap.PROT_WRITE)
+         self.base = address(self.mem)
+         self.symbols = {BASE: 0x775f2, MAIN: 0x36a6c, MEDIA: 0x40d62, PROBE: 0x238e2,
+                         SCHEDULER: 0x38c52, GET_STAMPS: 0x8248}
+@@ -177,6 +177,18 @@ class SyntheticDriver:
+         probe = bytes.fromhex('554889e54157415641554154534883ec28')
+         self.mem[0x238e2:0x238e2 + len(probe)] = probe
+         put(self.mem, 0xdae78, self.base + self.symbols[BASE])
++        self.protect(0,len(self.mem),mmap.PROT_READ|mmap.PROT_EXEC)
++
++    def protect(self, offset, length, protection):
++        first=offset & ~(mmap.PAGESIZE-1);end=(offset+length+mmap.PAGESIZE-1)&~(mmap.PAGESIZE-1)
++        fn=C.CDLL(None,use_errno=True).mprotect
++        fn.argtypes=[C.c_void_p,C.c_size_t,C.c_int];fn.restype=C.c_int
++        if fn(self.base+first,end-first,protection):raise OSError(C.get_errno(),'synthetic fixture mprotect')
++
++    def write_code(self,offset,value):
++        self.protect(offset,len(value),mmap.PROT_READ|mmap.PROT_WRITE)
++        try:self.mem[offset:offset+len(value)]=value
++        finally:self.protect(offset,len(value),mmap.PROT_READ|mmap.PROT_EXEC)
+ 
+     def ptr(self, name):
+         return self.base + self.symbols[name]
+@@ -185,7 +197,8 @@ class SyntheticDriver:
+ def fixed_driver(path):
+     require(hashlib.sha256(path.read_bytes()).hexdigest() == DONOR_SHA256,
+             'unexpected Tahoe accelerator SHA-256')
+-    image = Image(path)
++    image = Image(path,write_xor_execute=True)
++    image.seal_code()
+     for method, vtable in FINALIZER_SLOTS.items():
+         slot = image.symbols[vtable] + 0xa48
+         require(get(image.mem, slot, 'Q') == image.ptr(method),
+@@ -482,7 +495,7 @@ def check_media(replay, expected=True, adln=False):
+ 
+ def run_replay(product, donor, instrumented=False):
+     driver = fixed_driver(donor) if donor else SyntheticDriver()
+-    replay = Replay(Image(product), driver, instrumented)
++    replay = Replay(Image(product,write_xor_execute=True), driver, instrumented)
+     for scheduler_ready in (False, True):
+         for adln in (False, True):
+             replay.initialize(adln=adln, scheduler_ready=scheduler_ready)
+diff --git a/tests/xe_data_access.py b/tests/xe_data_access.py
+index 826d5f4..c927944 100644
+--- a/tests/xe_data_access.py
++++ b/tests/xe_data_access.py
+@@ -11,6 +11,9 @@ harness = r'''
+ #include <cstring>
+ namespace KernelVersion { enum { Catalina=19, BigSur, Monterey, Ventura, Sonoma, Sequoia, Tahoe }; }
+ int version=20; int getKernelVersion() { return version; }
++int minor=2; bool haoOptIn=false;
++int getKernelMinorVersion() { return minor; }
++bool checkKernelArgument(const char *arg) { return !strcmp(arg,"-wex-haogg") && haoOptIn; }
+ bool ready=true, processPresent=true, platform=true, valid=true, pathError=false;
+ const char *identity="com.apple.WebKit.GPU";
+ const char *target="/Library/GPUBundles/AppleIntelTGLGraphicsVADriver.bundle/Contents/MacOS/P";
+@@ -34,6 +37,10 @@ int main(int argc, char **argv) {
+         assert(!allowed((void*)1,false));
+     }
+     target="/Library/GPUBundles/AppleIntelTGLGraphicsVADriver.bundle/Contents/MacOS/P";
++    version=27;
++    assert(!knownOS()); haoOptIn=true; assert(knownOS());
++    minor=1; assert(!knownOS()); minor=3; assert(!knownOS()); minor=2;
++    haoOptIn=false;
+     for(version=19;version<=26;++version) {
+         assert(knownOS()==(version>=20&&version<=25));
+         if(!knownOS())continue;
+diff --git a/tools/build.py b/tools/build.py
+index 0a9a622..570a853 100644
+--- a/tools/build.py
++++ b/tools/build.py
+@@ -1,6 +1,6 @@
+ #!/usr/bin/env python3
+ """Build the standalone x86_64 Lilu plugin and donor symbol provider."""
+-import argparse,hashlib,json,plistlib,subprocess
++import argparse,hashlib,json,plistlib,struct,subprocess
+ from pathlib import Path
+ from check_compat_version import check as check_compat_version, check_exports as check_compat_exports
+ from check_boot_stack import check_objects as check_boot_stack
+@@ -67,6 +67,30 @@ def main():
+   # Preserve DWARF before removing the linker's object-path records.
+   if name=='WhateverXe':run(['xcrun','dsymutil',exe,'-o',out/(name+'.kext.dSYM')])
+   run(['xcrun','strip','-S',exe])
++  # ld hashes object-path STABS into LC_UUID before strip removes those paths.
++  # Bind UUID to final stripped bytes so independent output directories match.
++  data=bytearray(exe.read_bytes());off=32;uuid_offset=None
++  for _ in range(struct.unpack_from('<I',data,16)[0]):
++   command,size=struct.unpack_from('<II',data,off)
++   if command==0x1b:
++    if uuid_offset is not None or size!=24:raise ValueError('unexpected LC_UUID')
++    uuid_offset=off+8
++   off+=size
++  if uuid_offset is None:raise ValueError('missing LC_UUID')
++  data[uuid_offset:uuid_offset+16]=bytes(16)
++  uuid=bytearray(hashlib.sha256(data).digest()[:16]);uuid[6]=(uuid[6]&15)|0x50;uuid[8]=(uuid[8]&63)|0x80
++  data[uuid_offset:uuid_offset+16]=uuid;exe.write_bytes(data)
++  if name=='WhateverXe':
++   debug=out/(name+'.kext.dSYM')/'Contents/Resources/DWARF'/name
++   dwarf=bytearray(debug.read_bytes());at=32;found=0
++   for _ in range(struct.unpack_from('<I',dwarf,16)[0]):
++    command,size=struct.unpack_from('<II',dwarf,at)
++    if command==0x1b:
++     if size!=24:raise ValueError('unexpected dSYM LC_UUID')
++     dwarf[at+8:at+24]=uuid;found+=1
++    at+=size
++   if found!=1:raise ValueError('dSYM must have one matching LC_UUID')
++   debug.write_bytes(dwarf)
+   symbols=subprocess.check_output(['xcrun','nm',str(exe)],text=True)
+   assert ' _kmod_info' in symbols, 'missing kext lifecycle metadata'
+   if name=='WhateverXe':
+diff --git a/tools/test.py b/tools/test.py
+index 633ccec..9d39eaa 100644
+--- a/tools/test.py
++++ b/tools/test.py
+@@ -15,11 +15,11 @@ ROOT = Path(__file__).resolve().parents[1]
+ PYTHON_TESTS = """
+ tgl_aux_observer tgl_no_edp tgl_blit_copy tgl_push_wait tgl_vdenc tgl_aux_parent tgl_ccs
+ tgl_gt2_urb framebuffer_training_registration framebuffer_common display13_shared_registration
+-profile_admission firmware_readout display13_offline adlp_fb_candidate display13_tc_native
++profile_admission hao_golden_gate_start hao_golden_gate_compat hao_golden_gate_lifecycle firmware_readout display13_offline adlp_fb_candidate display13_tc_native
+ display13_ddc adlp_load_only small_gt_urb display_backend_dispatch tgl_agdc_port_status
+ display_contract_adapter tgl_agdc_aux_observer xe_data_access adls_aux_parent adls_lane_power
+ adls_clock_guard adls_clock_runtime adls_boot_runtime xelp_mmio_bar bigsur_pmap tahoe_iosurface
+-tahoe_pmap sequoia_pmap sonoma_iosurface sonoma_pmap ventura_pmap monterey_pmap xelp_forcewake_irq
++tahoe_pmap goldengate_pmap sequoia_pmap sonoma_iosurface sonoma_pmap ventura_pmap monterey_pmap xelp_forcewake_irq
+ boot_arguments tgl_display_observers tgl_stream_ack tgl_transmitter_observer tgl_transition_live
+ tgl_aux_live tgl_bootstrap_host tgl_clock_order provider_binding tgl_start_order tgl_hdmi_wiring
+ tgl_bootstrap_aux tgl_copy_routing tgl_training_leases tgl_wiring tgl_boot_readout tgl_pcode_gate
+@@ -41,7 +41,7 @@ display13_shutdown display13_wake_notifications released_physical_admission rele
+ accelerator_resources display13_power_dispatch tgl_recovery test_runner_contract
+ """.split()
+ FAMILIES = {'BigSur':'bigsur', 'Monterey':'monterey', 'Ventura':'ventura',
+-            'Sonoma':'sonoma', 'Sequoia':'sequoia', 'Tahoe':'tahoe'}
++            'Sonoma':'sonoma', 'Sequoia':'sequoia', 'Tahoe':'tahoe', 'GoldenGate':'goldengate'}
+ DONOR_TESTS = """tgl_edp_training_rate dsi_aperture_adapter display13_boot_handoff tgl_aux_native tgl_boot_power tgl_disable_native display13_agdc display13_shutdown dsi_update_dispatch dsi_path_disposal
+ dsi_surface dsi_native_cache dsi_native_mode dsi_boot_probe dsi_port_adapter
+ dsi_apple_adapter dsi_apple_timing_native adls_ddi_power_native display13_tc_preparation display13_alt_boot
