@@ -290,6 +290,70 @@ by the supplied reports. The historical `disk9s2` / `disk0s4` assignments must
 not be reused. For now, the next execution step is image assembly; this is
 not yet a verified end-to-end physical-boot procedure.
 
+### Collect the review files on Tahoe after the image build
+
+Shut down the Recovery VM normally **before opening its work image on the
+host**. Return to the original Tahoe Terminal, with the working Golden Gate
+EFI mounted at `EFI_REFERENCE`. Reuse the host variables from sections 1–3;
+these commands run on Tahoe, not inside the Recovery guest.
+
+First compare the working EFI with the preparation's retained inventory:
+
+```sh
+"$PY" -I -B "$ZBOOK_TOOLS/check_efi_unchanged.py" \
+  --review "$ASSEMBLY_REVIEW" \
+  --efi "$EFI_REFERENCE"
+```
+
+Export the **Kernel** and **Booter** sections needed for the collection/EFI
+binding review, preserving their patch data:
+
+```sh
+/usr/bin/plutil -extract Kernel xml1 \
+  -o "$ASSEMBLY_REVIEW/working-efi-kernel.plist" \
+  "$EFI_REFERENCE/OC/config.plist"
+
+/usr/bin/plutil -extract Booter xml1 \
+  -o "$ASSEMBLY_REVIEW/working-efi-booter.plist" \
+  "$EFI_REFERENCE/OC/config.plist"
+```
+
+These commands read `config.plist` and write separate files under
+`ASSEMBLY_REVIEW`; they do not edit the EFI. The exports omit the separate
+`PlatformInfo` section containing the SMBIOS identity fields. They are still
+private diagnostic files, not material to publish in a public issue.
+
+Record the current disk and APFS layout for transfer planning:
+
+```sh
+diskutil list > "$ASSEMBLY_REVIEW/current-disk-layout.txt"
+
+diskutil apfs list > "$ASSEMBLY_REVIEW/current-apfs-layout.txt"
+```
+
+These are read-only layout queries. A saved layout is a review record, not
+a permanent disk assignment for a later write command.
+
+Keep the following together for **private** review:
+
+- `$ASSEMBLY_REVIEW` (`$REVIEW/zbook-x299-origin-review`), including
+  `review.json`, `efi-inventory.json`, the derived assembly, exported
+  `working-efi-kernel.plist` / `working-efi-booter.plist`, and the two layout
+  text files.
+- `$REVIEW/zbook-x299-origin-stage-record`, including its `assembly.json`
+  and generated staging records.
+- The complete image-build Terminal output and generated image/collection/
+  binding reports. Save the original output if a command fails.
+
+The image and Apple binaries are not needed for this first report review;
+keep them locally. No complete private EFI upload is requested.
+
+**Stop after the image build and collection of these reports, before any
+physical transfer or boot.** The new collection's compatibility with the
+unchanged working EFI and the actual transfer destination still need review.
+Do not deploy the later RenderBox/Full-Sync overlay at this point; that stage
+follows the first verified accelerated base-image boot.
+
 ### Before the first physical setup boot: language and drive isolation
 
 Check the **EFI actually used to boot** for the known Language Chooser fix,

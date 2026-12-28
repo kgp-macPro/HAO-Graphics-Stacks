@@ -3,6 +3,12 @@
 Use the [complete ZBook guide](../../docs/ZBOOK-UHD630-BUILD.md).
 The same scripts and guide are mirrored in HAO-X299 and HAO Graphics Stacks.
 
+After the candidate image build, use the guide's
+[private review-file collection](../../docs/ZBOOK-UHD630-BUILD.md#collect-the-review-files-on-tahoe-after-the-image-build)
+for the read-only EFI inventory check, Kernel/Booter exports and disk/APFS
+layout records. Stop before physical transfer or boot; the exports do not
+modify the working EFI.
+
 - `prepare_assembly.py` reads the pinned HAO source, exact Kaby extensions
   role, the actual original X299 assembly/target/set, working ZBook EFI reference and matching
   `ocvalidate`. It emits a new review directory only. It refuses overlapping
