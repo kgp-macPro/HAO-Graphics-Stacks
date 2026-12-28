@@ -328,11 +328,18 @@ not yet a verified end-to-end physical-boot procedure.
 ### Collect the review files on Tahoe after the image build
 
 Shut down the Recovery VM normally **before opening its work image on the
-host**. Return to the original Tahoe Terminal, with the working Golden Gate
-EFI mounted at `EFI_REFERENCE`. Reuse the host variables from sections 1–3;
-these commands run on Tahoe, not inside the Recovery guest.
+host**. Run the following commands in Tahoe, not inside the Recovery guest.
 
-First compare the working EFI with the preparation's retained inventory:
+**For Mike's completed review, the working-EFI inventory, Kernel/Booter
+exports and disk layouts have already been supplied. Skip their collection
+blocks and run only [the read-only work-image/ZIP block below](#read-only-work-image-collection-and-zip).**
+It needs no mounted working EFI, helper checkout, sudo, restaging or rebuild.
+Keep the completed `target.img`, verified graphics outputs and functioning
+ZBook EFI unchanged.
+
+For an initial review that does not yet include those files, mount the
+working Golden Gate EFI at `EFI_REFERENCE` and reuse the host variables
+from sections 1–3. First compare it with the preparation's retained inventory:
 
 ```sh
 "$PY" -I -B "$ZBOOK_TOOLS/check_efi_unchanged.py" \
@@ -358,45 +365,88 @@ These commands read `config.plist` and write separate files under
 `PlatformInfo` section containing the SMBIOS identity fields. They are still
 private diagnostic files, not material to publish in a public issue.
 
-Also retain the **already generated** image-EFI sections and original binding
-records. These exist in the completed assembly work directory; collecting
-them does **not** rerun a build, link a collection or change an EFI. With the
-VM shut down and its work disk opened read-only on Tahoe, set the actual
-assembly directory if its mount point differs:
+#### Read-only work-image collection and ZIP
+
+Collect the **already generated** image-EFI sections and original binder/AMFI
+records from the preserved assembly work disk. Set `work_image` to the actual
+preserved `work.img` identified as **Source** in the existing assembly audit. This is
+the enclosing work disk, not its completed `target.img`.
+
+**Keep the Recovery VM fully shut down.** The block expects the work image
+to be detached, as at the end of Mike's audit. If it has since been attached
+again, detach that attachment normally first. Do not start the VM or rebuild
+anything to collect these files.
+
+The block attaches the work disk **read-only** at a new temporary mount
+point, creates a new report directory and ZIP on the Desktop, and attempts
+to detach the read-only attachment on exit. Only newly created report files
+are written. It never mounts or edits the working ZBook EFI, modifies the
+source image or transfers anything to a physical test partition.
 
 ```sh
-ASSEMBLY_ROOT="/Volumes/HAOX299WORK/zbook-uhd630-assembly"
 (
   set -eu
-  generated_config="$ASSEMBLY_ROOT/work/boot-efi/payload/EFI/OC/config.plist"
-  post_records="$ASSEMBLY_ROOT/work/post/hao-opencore"
-  test -f "$generated_config"
-  test -f "$post_records/kc-binder.json"
-  test -f "$post_records/amfi-dyld.json"
-  binding_review=$(mktemp -d "$ASSEMBLY_REVIEW/final-image-binding.XXXXXX")
 
-  plutil -extract Kernel xml1 -o "$binding_review/generated-efi-kernel.plist" \
-    "$generated_config"
-  plutil -extract Booter xml1 -o "$binding_review/generated-efi-booter.plist" \
-    "$generated_config"
-  cp "$post_records/kc-binder.json" "$binding_review/"
-  cp "$post_records/amfi-dyld.json" "$binding_review/"
-  if test -f "$post_records/kernel-repair-binding.json"; then
-    cp "$post_records/kernel-repair-binding.json" "$binding_review/"
+  work_image="/absolute/path/to/your-preserved/work.img"
+  if ! test -f "$work_image"; then
+    printf 'Work image not found: %s\nUse the actual preserved work.img path; do not rebuild.\n' "$work_image" >&2
+    exit 1
   fi
-  cp "$ASSEMBLY_ROOT/work/boot-efi/manifest.json" \
-    "$binding_review/generated-efi-manifest.json"
-  printf 'Existing binding records collected: %s\n' "$binding_review"
+
+  mount_root=$(mktemp -d "$HOME/hao-zbook-work-ro.XXXXXX")
+  output=$(mktemp -d "$HOME/Desktop/KGP-ZBook-final-binding.XXXXXX")
+
+  cleanup() {
+    /usr/bin/hdiutil detach "$mount_root" >/dev/null 2>&1 || true
+    /bin/rmdir "$mount_root" 2>/dev/null || true
+  }
+  trap cleanup EXIT
+
+  /usr/bin/hdiutil attach -readonly -nobrowse \
+    -mountpoint "$mount_root" "$work_image"
+
+  assembly_root="$mount_root/zbook-uhd630-assembly"
+  generated_config="$assembly_root/work/boot-efi/payload/EFI/OC/config.plist"
+  post_records="$assembly_root/work/post/hao-opencore"
+
+  /usr/bin/plutil -extract Kernel xml1 \
+    -o "$output/generated-efi-kernel.plist" "$generated_config"
+  /usr/bin/plutil -extract Booter xml1 \
+    -o "$output/generated-efi-booter.plist" "$generated_config"
+
+  /bin/cp "$post_records/kc-binder.json" "$output/"
+  /bin/cp "$post_records/amfi-dyld.json" "$output/"
+  if test -f "$post_records/kernel-repair-binding.json"; then
+    /bin/cp "$post_records/kernel-repair-binding.json" "$output/"
+  fi
+  /bin/cp "$assembly_root/work/boot-efi/manifest.json" \
+    "$output/generated-efi-manifest.json"
+
+  (
+    cd "$output"
+    /usr/bin/shasum -a 256 \
+      generated-efi-kernel.plist generated-efi-booter.plist \
+      ./*.json > SHA256SUMS.txt
+  )
+
+  /usr/bin/ditto -c -k --keepParent "$output" "$output.zip"
+  printf '\nBinding reports: %s\nZIP to send: %s.zip\n' "$output" "$output"
 )
 ```
 
-`kernel-repair-binding.json` is present when the recorded row bound directly;
-`kc-binder.json` records the actual selected mode in either case. The new
-collection folder preserves previous reports. Include it in the private
-review; no Apple binaries, complete EFI or new tests are requested by this
-collection step.
+Send the ZIP printed on the final line **privately**. It contains the
+image-generated Kernel and Booter sections, `kc-binder.json`, `amfi-dyld.json`,
+the generated EFI manifest and SHA-256 checksums. `kernel-repair-binding.json`
+is also included when present; `kc-binder.json` records the actual selected
+binding mode in either case. Previous reports are preserved.
 
-Record the current disk and APFS layout for transfer planning:
+If a file is missing, retain the successful image and send the exact error;
+**do not rebuild to regenerate it**. No Apple binaries or complete private
+EFI are requested. **Stop after collecting the ZIP, before physical transfer
+or boot.** The later RenderBox/Full-Sync deployment still follows the first
+verified accelerated base-image boot.
+
+For an initial review only, record the current disk and APFS layout for transfer planning:
 
 ```sh
 diskutil list > "$ASSEMBLY_REVIEW/current-disk-layout.txt"
@@ -416,7 +466,9 @@ Keep the following together for **private** review:
 - `$REVIEW/zbook-x299-origin-stage-record`, including its `assembly.json`
   and generated staging records.
 - The complete image-build Terminal output and generated image/collection/
-  binding reports. Save the original output if a command fails.
+  binding reports, including the new Desktop `KGP-ZBook-final-binding.*.zip`.
+  Save the original output if a command fails. If the original review package
+  is already supplied, send only this new ZIP; do not repeat or resend it.
 
 The image and Apple binaries are not needed for this first report review;
 keep them locally. No complete private EFI upload is requested.
