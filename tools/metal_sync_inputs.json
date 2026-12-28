@@ -71,6 +71,26 @@
       "kind": "renderbox",
       "role_sha256": "0f41bd68ebbf32ac89a40d60f7a4bfc5df7f23141d2ef5c1c3a7a35922251653"
     },
+    "navi10-731f": {
+      "baseline": "fresh independent offline Navi 10 731f role and non-installed ring carrier",
+      "container": "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle",
+      "engine": "GFX10",
+      "input_hashes": {
+        "Contents/Frameworks/libHAORingSync.dylib": "418ed36a3bc4d6e41064d048d0d6256dc103842efbaa334eac341c78f8e702cf",
+        "Contents/Info.plist": "30022d3b99692976453279d2eb0e05728f18e39f1bbd3ee5c4715305bea15197",
+        "Contents/MacOS/AMDRadeonX6000MTLDriver": "1dcd28a4944a58c2b2f9ef11812920fa6a94e1fa8c53f1e6ee08e4710c79671a",
+        "Contents/PkgInfo": "2dd3e1e3827dc32b1cebae2ef19750f5019320fe632b9641dcad8566044926b1",
+        "Contents/Resources/GFX10Statistics-analysis.js": "afebfd767c8c8db9ae03aac0639ea341b86bd2ac9fb949b927760646e90e7a9a",
+        "Contents/Resources/GFX10Statistics-counters.plist": "0c4ae8c0dc59301c632272893546db15ac67ffed54bade9676c6f53e8b946f97",
+        "Contents/Resources/GFX10Statistics-derived.js": "a4c0f3809c1fc4d16def015db8fe9c610da74ef04d5deb22c1a811040e439971",
+        "Contents/Resources/MPSPlugin_GFX10.dict": "8e602073a66bf8c17a8db34e3e7a6bf44c29b5e02ba0055c401c382183d04e81",
+        "Contents/Resources/TensileKernels_GFX10.plist": "6877d2476f9a21c7d2d6dd4a1f1d2945a3ac3a3468c7122cee0dd25dfd43e76c",
+        "Contents/_CodeSignature/CodeResources": "29fac968e2b55df04d1adec32f7fea6614e844fee3b9137189ed9f3321515e5e",
+        "Contents/version.plist": "f48d830893b0b66655ec1363ffda9ba0d5957497eeedcdb60145b9aaa0f69c40"
+      },
+      "kind": "metal",
+      "role_sha256": "3eb82fd875eb15498ec24fdcc96c6d017c3e80fc5062bd55903ce718850a473e"
+    },
     "navi21-shared": {
       "baseline": "published offline family ring-sync output; navi21-shared",
       "container": "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle",

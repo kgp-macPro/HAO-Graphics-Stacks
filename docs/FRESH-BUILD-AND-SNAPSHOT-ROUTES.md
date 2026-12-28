@@ -113,8 +113,10 @@ reported test depth, not the current four-file rebuild or generic GPU role.
 2. Select the **GPU** source guide. The [Intel controller](INTEL-FAMILY-BUILD.md)
    produces six separate payloads and scoped RenderBox overlays. The
    [role procedure](OFFLINE-EXTENSIONS-ROLES.md) produces Intel, shared
-   Navi 21 and Navi 23 HAO `extensions` roles; the
-   [Polaris/Vega procedure](AMD-LEGACY-HAO-ROLE.md) handles those older AMD
+   Navi 21 and Navi 23 HAO `extensions` roles. The separate
+   [Navi 10 RX 5700/5700 XT guide](NAVI10-731F-BUILD.md) builds the `731f`
+   role, scoped RenderBox and final Full-Sync candidate; its board/physical
+   qualification remains open. The [Polaris/Vega procedure](AMD-LEGACY-HAO-ROLE.md) handles those older AMD
    branches. Verify the payload manifest, file hashes, modes, symlinks,
    Bundle IDs, dependencies and role's HAO hash before registration.
 3. Register the selected GPU role in the **target-specific HAO image

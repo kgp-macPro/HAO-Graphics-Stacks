@@ -37,6 +37,19 @@ def verify(role: Path, family: str, lock) -> tuple[dict, dict, dict]:
         if any(row.get(field) != actual.get(field) for field in
                ("kind", "size", "sha256", "link_target")):
             raise ValueError(f"payload differs: {role}/{path}")
+        if family == "navi10-731f":
+            # The new role retains original installation metadata while the
+            # local extractor stages inherited files/roots with private modes.
+            user_roots = [str(EXT / name) for name in manifest["offline_gpu_role"]["source_extension_roots"]]
+            same = row["mode"] == actual["mode"]
+            staged_file = (actual["kind"] == "file" and actual["mode"] == "600"
+                           and row["mode"] in ("644", "755"))
+            staged_dir = (actual["kind"] == "directory" and actual["mode"] == "700"
+                          and row["mode"] == "755" and
+                          any(path == r or path.startswith(r + "/") for r in user_roots))
+            if not (same or staged_file or staged_dir):
+                raise ValueError(f"Navi 10 staging mode differs: {role}/{path}")
+            continue
         if actual["kind"] != "file" or path in changed:
             if row["mode"] != actual["mode"]:
                 raise ValueError(f"mode differs: {role}/{path}")
@@ -64,7 +77,9 @@ def main() -> None:
     lock = lock_module(args.hao)
     report = {}
     failed = False
-    for family in args.family or FAMILIES:
+    # The separately verified Navi 10 final-role workflow has its own controller.
+    # Preserve the original eight-role default for existing reconstruction runs.
+    for family in args.family or tuple(f for f in FAMILIES if f != 'navi10-731f'):
         left, left_manifest, left_entries = verify(args.run_a / family, family, lock)
         right, right_manifest, right_entries = verify(args.run_b / family, family, lock)
         differences = []

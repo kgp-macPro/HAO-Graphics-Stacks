@@ -1,5 +1,9 @@
 # Offline HAO extensions roles for eight GPU targets
 
+**Navi 10 `1002:731f`:** use the separate [complete RX 5700/5700 XT build](NAVI10-731F-BUILD.md)
+for the two-run role, scoped RenderBox and final Full-Sync package. It adds
+its own references; the eight historical roles below retain their identities.
+
 For the separate **Tiger Lake Iris Xe 8086:9a49** kernel/GPU test candidate,
 use the [dedicated source/role/assembly guide](IRIS-XE-9A49-BUILD.md).
 Its TGL kernel role and Data GPUBundles have an offline link proof; they do

@@ -32,6 +32,7 @@ radeon = load_neighbor("stage_radeonvii_ringsync_trial.py", "radeon_ring_common"
 ROOT = Path(__file__).resolve().parents[1]
 EXT = Path("System/Library/Extensions")
 FAMILIES = {
+    "navi10-731f": ("AMDRadeonX6000MTLDriver", "GFX10_MtlCmdBuffer", "amd"),
     "ivybridge": ("AppleIntelHD4000GraphicsMTLDriver", "MTLIGAccelCommandBuffer", "intel"),
     "haswell": ("AppleIntelHD5000GraphicsMTLDriver", "MTLIGAccelCommandBuffer", "intel"),
     "broadwell": ("AppleIntelBDWGraphicsMTLDriver", "MTLIGAccelCommandBuffer", "intel"),
@@ -43,7 +44,7 @@ FAMILIES = {
     "navi21-shared": ("AMDRadeonX6000MTLDriver", "GFX10_MtlCmdBuffer", "amd"),
     "navi23-73ff": ("AMDRadeonX6000MTLDriver", "GFX10_MtlCmdBuffer", "amd"),
 }
-DIRECT_DRIVER_FAMILIES = ("vega10-687f", "navi21-shared", "navi23-73ff")
+DIRECT_DRIVER_FAMILIES = ("vega10-687f", "navi21-shared", "navi23-73ff", "navi10-731f")
 
 
 def sha(path: Path) -> str:

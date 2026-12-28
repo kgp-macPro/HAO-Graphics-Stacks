@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify all 13 independent local synchronization builds and overlay scopes."""
+"""Verify independent synchronization builds; default to the 13 historical targets."""
 import argparse
 import importlib.util
 import json
@@ -59,9 +59,10 @@ def main():
     for name in ('run_a', 'run_b', 'physical_a', 'physical_b', 'output'):
         p.add_argument('--' + name.replace('_', '-'), type=Path, required=True)
     p.add_argument('--radeon-reference', type=Path)
+    p.add_argument('--target', choices=sorted(tool.REFS), action='append')
     a = p.parse_args()
     results = {}
-    for target in sorted(tool.REFS):
+    for target in a.target or sorted(t for t in tool.REFS if t != 'navi10-731f'):
         roots = (a.physical_a, a.physical_b) if target in PHYSICAL else (a.run_a, a.run_b)
         first, second = (verify(root / target, target) for root in roots)
         _require(first == second, str((target, 'independent rebuild differs')))
@@ -73,8 +74,9 @@ def main():
             first['hardware_result'] = '12/12 payload files equal physically tested Radeon VII XID 972053; see separate physical evidence'
         results[target] = first
         print('PASS:', target, flush=True)
-    evidence = {'target_build': '26B131', 'build_host': 'Intel X299; no M1', 'engine': 'WindowServer queue + SDR/HDR ring + commit Managed sync + 25 ms completed wait', 'status': '13/13 independent offline pairs match; Radeon VII physical result is separately scoped', 'upstream': 'proshkin2019 v20; required Metal source is byte-identical to the earlier Kit', 'results': results}
+    count = len(results)
+    evidence = {'target_build': '26B131', 'build_host': 'Intel X299; no M1', 'engine': 'WindowServer queue + SDR/HDR ring + commit Managed sync + 25 ms completed wait', 'status': f'{count}/{count} independent offline pairs match; Radeon VII physical result is separately scoped', 'upstream': 'proshkin2019 v20; required Metal source is byte-identical to the earlier Kit', 'results': results}
     a.output.write_text(json.dumps(evidence, indent=2, sort_keys=True) + '\n')
-    print('PASS: 13/13 pairs; complete signatures, modes, symlinks, hashes and exact overlay scopes')
+    print(f'PASS: {count}/{count} pairs; complete signatures, modes, symlinks, hashes and exact overlay scopes')
 if __name__ == '__main__':
     main()

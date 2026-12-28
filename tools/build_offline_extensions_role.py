@@ -25,7 +25,12 @@ from assemble_intel_family import EXT, KEXTS
 from amd_kernel_pci_binding import EXPECTED as AMD_INFO_HASHES, NAVI21, STOCK
 from navi21_overlay import BUNDLES as X6000_BUNDLES
 
-FAMILIES = (*KEXTS, "navi21-shared", "navi23-73ff")
+FAMILIES = (*KEXTS, "navi21-shared", "navi23-73ff", "navi10-731f")
+STOCK = dict(STOCK)
+STOCK["731f"] = {
+ "AMDRadeonX6000.kext":("AMDNavi10GraphicsAccelerator",),
+ "AMDRadeonX6000Framebuffer.kext":("AMDGPUWrangler","AMDRadeonNavi10Controller"),
+ "AMDRadeonX6000HWServices.kext":("AMD Radeon X6000 HW Services",)}
 STOCK_ROLE_HASH = "7fa5a0773fc460dafa50a4720cd2670c19a9691e883b3d84427f186db99df786"
 HAO_COMMIT = "b3367205d7244fb4289a186cb487fea3f3a40235"
 AMD_KERNEL = tuple(AMD_INFO_HASHES)
@@ -130,8 +135,9 @@ def verify_intel_input(candidate: Path, family: str, reference: Path) -> tuple[P
 
 def verify_amd_input(overlay: Path, family: str) -> tuple[Path, dict]:
     manifest = json.loads((overlay / "manifest.json").read_text())
-    target = ("HAO Golden Gate 26B131, Navi 21 1002:73bf" if family == "navi21-shared"
-              else "HAO Golden Gate 26B131, Navi 23 1002:73ff")
+    target = {"navi21-shared":"HAO Golden Gate 26B131, Navi 21 1002:73bf",
+              "navi23-73ff":"HAO Golden Gate 26B131, Navi 23 1002:73ff",
+              "navi10-731f":"HAO Golden Gate 26B131, Navi 10 1002:731f"}[family]
     if (manifest.get("donor") != "Tahoe 25G342" or manifest.get("target") != target
             or manifest.get("status") != "offline-candidate-only"):
         raise ValueError("X6000 overlay target/donor differs")
@@ -177,7 +183,7 @@ def prepare_amd_kexts(output_extensions: Path, kdk: Path, family: str) -> dict:
     if build["ProductBuildVersion"] != "25G342":
         raise ValueError("X6000 KDK build differs")
     donor = kdk / EXT
-    ids = ("73bf", "73af", "73a5") if family == "navi21-shared" else ("73ff",)
+    ids = ("73bf", "73af", "73a5") if family == "navi21-shared" else (("731f",) if family == "navi10-731f" else ("73ff",))
     report = {}
     for name in AMD_KERNEL:
         bundle = output_extensions / name
@@ -200,7 +206,7 @@ def prepare_amd_kexts(output_extensions: Path, kdk: Path, family: str) -> dict:
         changed = False
         checks = {}
         for device in ids:
-            selected = NAVI21[name] if family == "navi21-shared" else STOCK["73ff"][name]
+            selected = NAVI21[name] if family == "navi21-shared" else STOCK[device][name]
             token = f"0x{device.upper()}1002"
             for personality_name in selected:
                 personality = info["IOKitPersonalities"][personality_name]
@@ -285,7 +291,8 @@ def build_manifest(stock_manifest: dict, stock_rows: dict, payload: Path,
         "components": component_report,
         "effective_pci_ids": (["1002:73bf", "1002:73af", "1002:73a5"]
                               if family == "navi21-shared" else
-                              ["1002:73ff"] if family == "navi23-73ff" else []),
+                              ["1002:73ff"] if family == "navi23-73ff" else
+                              ["1002:731f"] if family == "navi10-731f" else []),
         "kernel_kexts": kernel_report or {},
         "scope": "offline extensions role only; no BootKC, EFI, image or physical boot"}
     return manifest

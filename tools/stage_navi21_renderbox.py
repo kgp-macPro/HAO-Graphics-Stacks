@@ -28,6 +28,7 @@ DEVICE = 'AMD Radeon RX 6800 XT'
 SHARED_GUARD = Path(__file__).with_name('navi21_shared')
 FAMILY_GUARD = Path(__file__).with_name('amd_family')
 FAMILY_VARIANTS = {
+    'navi10-731f': {'name':'Navi 10','slug':'navi10','ids':('731f',)},
     'navi23-73ff': {
         'name': 'Navi 23', 'slug': 'navi23', 'ids': ('73ff',),
     },

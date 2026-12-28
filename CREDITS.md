@@ -1,5 +1,13 @@
 # Credits and provenance
 
+- **Navi 10 RX 5700 / RX 5700 XT integration:** Apple donor/native components,
+  [lythka/HAO](https://github.com/lythka/hao),
+  [NullMoth/RenderBox](https://github.com/nullmoth/liberator) and
+  [proshkin2019/Full-Sync](https://github.com/proshkin2019) provide the component
+  foundations. KGP/Codex implemented the [731f candidate and offline checks](docs/NAVI10-731F-BUILD.md).
+  Original licences remain in force; all hardware tests are open.
+
+
 - **[watchthelight / WTLIntelGfx/XeGfx](https://github.com/watchthelight-labs/WTLIntelGfx):**
   primary driver foundation for the separate [Core Ultra 8086:7d67 / 26B131 candidate](docs/CORE-ULTRA-200S-7D67-BUILD.md).
   FreeBSD/LinuxKPI/i915, Intel, NullMoth's inherited carrier/display work,

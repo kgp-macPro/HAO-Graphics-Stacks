@@ -1,5 +1,10 @@
 # Christmas breakthrough: transparent Glass on Radeon VII and full-sync family candidates
 
+**Navi 10 RX 5700/5700 XT (`1002:731f`):** the separate [complete candidate guide](NAVI10-731F-BUILD.md)
+now builds the matching role, Scoped RenderBox and final GFX10 Full-Sync twice.
+Offline checks pass; all hardware tests are open. This additive target does
+not change the thirteen original December 24 output references.
+
 **December 27 Navi 23 user report:** [bliss95 reports an accelerated B360 /
 i5-8400 / RX 6600 XT desktop](DECEMBER-27-NAVI23-B360-USER-REPORT.md), with
 scoped RenderBox, `amd_onequeue` synchronization and a `73ff`-guarded

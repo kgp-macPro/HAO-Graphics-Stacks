@@ -1,10 +1,11 @@
 # Apple donor candidates: Polaris, Vega 10 and Navi 10/21/23
 
-**Status:** donor inventory, with separate research records for
-[Navi 23 `73ff`](NAVI23.md), [Polaris `67df`/`67ef`/`67ff`/`67e3`](POLARIS.md)
-and [Vega 10 `687f`](VEGA10.md).
-None of these families has a physical HAO Golden Gate `26B131` result in this
-repository. No installable Apple driver binary is included here.
+**Status:** donor inventory, with separate HAO candidate records for
+[Navi 10 RX 5700/5700 XT `731f`](NAVI10.md), [Navi 23 `73ff`](NAVI23.md),
+[Polaris `67df`/`67ef`/`67ff`/`67e3`](POLARIS.md) and [Vega 10 `687f`](VEGA10.md).
+Navi 10 now has a [complete offline role/Scoped RenderBox/Full-Sync build](../docs/NAVI10-731F-BUILD.md);
+its hardware tests remain open. Navi 23 has a separately attributed B360/RX
+6600 XT user report. No installable Apple driver binary is included here.
 
 | Discrete AMD family | Example cards | PCI ID observed in our Tahoe `25G342` donor |
 | --- | --- | --- |
@@ -17,7 +18,7 @@ repository. No installable Apple driver binary is included here.
 The plists are **not standalone drivers**. The inspected Tahoe system-image
 kext directories were missing executables, but the locally obtained
 `KDK_26.7.3_25G342.kdk` contains x86_64 executables for the matching
-Navi 21, Navi 23, Polaris and Vega 10 kernel personalities, support kexts and
+Navi 10, Navi 21, Navi 23, Polaris and Vega 10 kernel personalities, support kexts and
 Apple graphics-control dependencies. The [read-only kernel report](../evidence/amd-navi23-polaris-kdk-25g342.json)
 records the Navi 23 and Polaris checks. Matching userspace components,
 family-specific HAO integration and a physical boot still need separate

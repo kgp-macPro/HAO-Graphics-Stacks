@@ -91,7 +91,7 @@ def main() -> int:
                         help="local Python 3.12 or newer for the pinned extractor")
     parser.add_argument("--out", required=True, type=Path,
                         help="new local output directory; must not exist")
-    parser.add_argument("--gpu", choices=("navi21-73bf", "navi23-73ff"),
+    parser.add_argument("--gpu", choices=("navi21-73bf", "navi23-73ff", "navi10-731f"),
                         default="navi21-73bf",
                         help="Navi 23 is an untested X6000 userspace candidate; default preserves the tested Navi 21 manifest")
     args = parser.parse_args()
@@ -224,9 +224,9 @@ def main() -> int:
                                  ", ".join(sorted(missing_dependencies)))
             manifest = {
                 "status": "offline-candidate-only",
-                "target": ("HAO Golden Gate 26B131, Navi 23 1002:73ff"
-                           if args.gpu == "navi23-73ff" else
-                           "HAO Golden Gate 26B131, Navi 21 1002:73bf"),
+                "target": {"navi10-731f":"HAO Golden Gate 26B131, Navi 10 1002:731f",
+                           "navi23-73ff":"HAO Golden Gate 26B131, Navi 23 1002:73ff",
+                           "navi21-73bf":"HAO Golden Gate 26B131, Navi 21 1002:73bf"}[args.gpu],
                 "donor": "Tahoe 25G342",
                 "scope": "userspace overlay; no installation, kernel link, display or Metal proof",
                 "extractor_sha256": EXTRACTOR_SHA256,

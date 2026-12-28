@@ -1,0 +1,561 @@
+{
+  "bootkc_status": "No board-specific BootKC built or native kernel-link proof claimed",
+  "checks": {
+    "existing_full_sync_references": {
+      "count": 13,
+      "status": "PASS"
+    },
+    "existing_public_files": {
+      "file_count": 876,
+      "graphics_commit": "4d7002988a7825b78ef15b8aa979247ccf3a7f1b",
+      "hashes_unchanged": true,
+      "status": "PASS",
+      "worktrees_clean": true,
+      "x299_commit": "cd00f581282a8ede765efdfe85879202e8acaebb"
+    },
+    "extensions_role": {
+      "entry_count": 7710,
+      "full_sync_changed_paths": [
+        "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/Frameworks",
+        "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/Frameworks/libHAORingSync.dylib",
+        "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/MacOS/AMDRadeonX6000MTLDriver",
+        "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/_CodeSignature/CodeResources"
+      ],
+      "full_sync_metadata_only_paths": [
+        "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle",
+        "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents",
+        "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/Info.plist",
+        "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/MacOS",
+        "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/PkgInfo",
+        "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/Resources",
+        "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/Resources/GFX10Statistics-analysis.js",
+        "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/Resources/GFX10Statistics-counters.plist",
+        "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/Resources/GFX10Statistics-derived.js",
+        "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/Resources/MPSPlugin_GFX10.dict",
+        "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/Resources/TensileKernels_GFX10.plist",
+        "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/_CodeSignature",
+        "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/version.plist"
+      ],
+      "hao_role_sha256": "3fa206b69e8e66a8a6bd19e30fd2b13387e027132382b91c154e9e8e9fdf0aae",
+      "manifest_sha256": "55b557803b88efd0e1bf9a122e1d42f83cc430d808125d04a7b7e837b82066e7",
+      "removed_paths": 0,
+      "staged_permissions_with_manifest_install_modes": {
+        "files_0600": 3674,
+        "userspace_directories_0700": 20
+      },
+      "status": "PASS",
+      "totals": {
+        "directories": 3977,
+        "files": 3732,
+        "regular_bytes": 1260690117,
+        "symlinks": 1
+      }
+    },
+    "full_sync": {
+      "carrier": "metal",
+      "carrier_text_unchanged": true,
+      "dependencies_unchanged": true,
+      "engine": "GFX10",
+      "hardware_result": "not established for this output",
+      "helper_sha256": "fe1a21b51f18f6e4440aa1ca62f3597eb46fea4967e45522f0b6659c57786573",
+      "input_hashes": {
+        "Contents/Frameworks/libHAORingSync.dylib": "418ed36a3bc4d6e41064d048d0d6256dc103842efbaa334eac341c78f8e702cf",
+        "Contents/Info.plist": "30022d3b99692976453279d2eb0e05728f18e39f1bbd3ee5c4715305bea15197",
+        "Contents/MacOS/AMDRadeonX6000MTLDriver": "1dcd28a4944a58c2b2f9ef11812920fa6a94e1fa8c53f1e6ee08e4710c79671a",
+        "Contents/PkgInfo": "2dd3e1e3827dc32b1cebae2ef19750f5019320fe632b9641dcad8566044926b1",
+        "Contents/Resources/GFX10Statistics-analysis.js": "afebfd767c8c8db9ae03aac0639ea341b86bd2ac9fb949b927760646e90e7a9a",
+        "Contents/Resources/GFX10Statistics-counters.plist": "0c4ae8c0dc59301c632272893546db15ac67ffed54bade9676c6f53e8b946f97",
+        "Contents/Resources/GFX10Statistics-derived.js": "a4c0f3809c1fc4d16def015db8fe9c610da74ef04d5deb22c1a811040e439971",
+        "Contents/Resources/MPSPlugin_GFX10.dict": "8e602073a66bf8c17a8db34e3e7a6bf44c29b5e02ba0055c401c382183d04e81",
+        "Contents/Resources/TensileKernels_GFX10.plist": "6877d2476f9a21c7d2d6dd4a1f1d2945a3ac3a3468c7122cee0dd25dfd43e76c",
+        "Contents/_CodeSignature/CodeResources": "29fac968e2b55df04d1adec32f7fea6614e844fee3b9137189ed9f3321515e5e",
+        "Contents/version.plist": "f48d830893b0b66655ec1363ffda9ba0d5957497eeedcdb60145b9aaa0f69c40"
+      },
+      "output_hashes": {
+        "Contents/Frameworks/libHAORingSync.dylib": "fe1a21b51f18f6e4440aa1ca62f3597eb46fea4967e45522f0b6659c57786573",
+        "Contents/Info.plist": "30022d3b99692976453279d2eb0e05728f18e39f1bbd3ee5c4715305bea15197",
+        "Contents/MacOS/AMDRadeonX6000MTLDriver": "90645c6ad4898f9206c540eef0536f2dd19bf41844f69a2d63ab21c490bbb53a",
+        "Contents/PkgInfo": "2dd3e1e3827dc32b1cebae2ef19750f5019320fe632b9641dcad8566044926b1",
+        "Contents/Resources/GFX10Statistics-analysis.js": "afebfd767c8c8db9ae03aac0639ea341b86bd2ac9fb949b927760646e90e7a9a",
+        "Contents/Resources/GFX10Statistics-counters.plist": "0c4ae8c0dc59301c632272893546db15ac67ffed54bade9676c6f53e8b946f97",
+        "Contents/Resources/GFX10Statistics-derived.js": "a4c0f3809c1fc4d16def015db8fe9c610da74ef04d5deb22c1a811040e439971",
+        "Contents/Resources/MPSPlugin_GFX10.dict": "8e602073a66bf8c17a8db34e3e7a6bf44c29b5e02ba0055c401c382183d04e81",
+        "Contents/Resources/TensileKernels_GFX10.plist": "6877d2476f9a21c7d2d6dd4a1f1d2945a3ac3a3468c7122cee0dd25dfd43e76c",
+        "Contents/_CodeSignature/CodeResources": "56562322f35e043fada3ca470e7c8b6c91c3ff14a8c60b9b7ffc874155dd6eb5",
+        "Contents/version.plist": "f48d830893b0b66655ec1363ffda9ba0d5957497eeedcdb60145b9aaa0f69c40"
+      },
+      "output_inventory": {
+        "Contents": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Contents/Frameworks": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Contents/Frameworks/libHAORingSync.dylib": {
+          "kind": "file",
+          "mode": "0755",
+          "sha256": "fe1a21b51f18f6e4440aa1ca62f3597eb46fea4967e45522f0b6659c57786573"
+        },
+        "Contents/Info.plist": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "30022d3b99692976453279d2eb0e05728f18e39f1bbd3ee5c4715305bea15197"
+        },
+        "Contents/MacOS": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Contents/MacOS/AMDRadeonX6000MTLDriver": {
+          "kind": "file",
+          "mode": "0755",
+          "sha256": "90645c6ad4898f9206c540eef0536f2dd19bf41844f69a2d63ab21c490bbb53a"
+        },
+        "Contents/PkgInfo": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "2dd3e1e3827dc32b1cebae2ef19750f5019320fe632b9641dcad8566044926b1"
+        },
+        "Contents/Resources": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Contents/Resources/GFX10Statistics-analysis.js": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "afebfd767c8c8db9ae03aac0639ea341b86bd2ac9fb949b927760646e90e7a9a"
+        },
+        "Contents/Resources/GFX10Statistics-counters.plist": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "0c4ae8c0dc59301c632272893546db15ac67ffed54bade9676c6f53e8b946f97"
+        },
+        "Contents/Resources/GFX10Statistics-derived.js": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "a4c0f3809c1fc4d16def015db8fe9c610da74ef04d5deb22c1a811040e439971"
+        },
+        "Contents/Resources/MPSPlugin_GFX10.dict": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "8e602073a66bf8c17a8db34e3e7a6bf44c29b5e02ba0055c401c382183d04e81"
+        },
+        "Contents/Resources/TensileKernels_GFX10.plist": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "6877d2476f9a21c7d2d6dd4a1f1d2945a3ac3a3468c7122cee0dd25dfd43e76c"
+        },
+        "Contents/_CodeSignature": {
+          "kind": "dir",
+          "mode": "0755"
+        },
+        "Contents/_CodeSignature/CodeResources": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "56562322f35e043fada3ca470e7c8b6c91c3ff14a8c60b9b7ffc874155dd6eb5"
+        },
+        "Contents/version.plist": {
+          "kind": "file",
+          "mode": "0644",
+          "sha256": "f48d830893b0b66655ec1363ffda9ba0d5957497eeedcdb60145b9aaa0f69c40"
+        }
+      },
+      "overlays": {
+        "overlay": {
+          "file_count": 3,
+          "manifest_sha256": "cff39edadad0f975ab0ac556eeb6515078eb8c72ce001a1cb366a945b8ece767",
+          "payload": {
+            "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/Frameworks/libHAORingSync.dylib": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "fe1a21b51f18f6e4440aa1ca62f3597eb46fea4967e45522f0b6659c57786573"
+            },
+            "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/MacOS/AMDRadeonX6000MTLDriver": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0755",
+              "owner": "root:wheel",
+              "sha256": "90645c6ad4898f9206c540eef0536f2dd19bf41844f69a2d63ab21c490bbb53a"
+            },
+            "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/_CodeSignature/CodeResources": {
+              "flags": [
+                "restricted"
+              ],
+              "mode": "0644",
+              "owner": "root:wheel",
+              "sha256": "56562322f35e043fada3ca470e7c8b6c91c3ff14a8c60b9b7ffc874155dd6eb5"
+            }
+          }
+        }
+      },
+      "source_sha256": "e81ecd682741924fb367c689ac8c7ce61835ff9d91710ad7043c23a9a9f772b9",
+      "status": "PASS",
+      "target": "navi10-731f",
+      "upstream_file_sha256": {
+        "Sources/amd_onequeue.m": "aae4e7b96446654cc0de7484314256d77dc23b6b8c1bafde7bfd1bc16d46e9d0",
+        "Sources/rs_copy_metallib.h": "f16072ed0b5e514152f57c61828914af06eb3efcc493e6b54b1ad14272284285",
+        "Upstream/LICENSE": "1b5c7a92697863d38fd2779af76732acfb8f521b758781eab057ad966701b0b7",
+        "Upstream/NOTICE.md": "306ca7fe1b2547ce402347f2a73103037213c4b4dddc944e816a2c915e3e20f3"
+      }
+    },
+    "guard-result.json": {
+      "output": "PASS: 47 actual Navi 10 guard cases; wrong GPUs, malformed properties and missing registry paths decline\n",
+      "scope": "actual guard source, CPU model only; no GPU or IOKit client opened",
+      "status": "PASS"
+    },
+    "inactive-a.json": {
+      "hardware_test": false,
+      "output": "PASS: actual signed Full-Sync and Scoped RenderBox helpers load off-scope; sync inactive; zero Metal factories or physical IOKit client opens; environment preserved\n",
+      "status": "PASS"
+    },
+    "inactive-b.json": {
+      "hardware_test": false,
+      "output": "PASS: actual signed Full-Sync and Scoped RenderBox helpers load off-scope; sync inactive; zero Metal factories or physical IOKit client opens; environment preserved\n",
+      "status": "PASS"
+    },
+    "independent_builds": {
+      "comparison": "every byte, file mode, directory and symlink",
+      "matching": [
+        "five-bundle userspace",
+        "base extensions role",
+        "Full-Sync extensions role",
+        "four-file Scoped RenderBox overlay",
+        "three-file Full-Sync overlay"
+      ],
+      "status": "PASS"
+    },
+    "packaging": {
+      "full_sync_overlay": {
+        "file_count": 3,
+        "manifest_sha256": "cff39edadad0f975ab0ac556eeb6515078eb8c72ce001a1cb366a945b8ece767"
+      },
+      "status": "PASS"
+    },
+    "scoped_renderbox": {
+      "allowlist": [
+        "1002:731f"
+      ],
+      "default_metallib_sha256": "50f771b5b2564d36ab25e80b9642cf5e97fbe86e715befea1e37d8ec29252230",
+      "file_count": 4,
+      "manifest_sha256": "b1d39edac0e0002f17246c70649e03699ba21e0aea01d857665786b3c5460ccc",
+      "profile": "corrected scoped status/FileProvider profile",
+      "status": "PASS"
+    },
+    "signatures_and_donor_integrity": {
+      "additional_renderbox_code_objects": 2,
+      "kernel_personalities_unmodified": true,
+      "kernel_text_unmodified": true,
+      "metal_bundle_regular_files": 11,
+      "metal_text_unmodified": true,
+      "status": "PASS",
+      "strict_roots": [
+        "AMDRadeonVADriver2.bundle",
+        "AMDRadeonX6000GLDriver.bundle",
+        "AMDRadeonX6000MTLDriver.bundle",
+        "AMDRadeonX6000Shared.bundle",
+        "AMDShared.bundle",
+        "AMDRadeonX6000.kext",
+        "AMDRadeonX6000Framebuffer.kext",
+        "AMDRadeonX6000HWServices.kext"
+      ],
+      "sync_dependency_count": 1
+    },
+    "stock_role": {
+      "hao_sha256": "7fa5a0773fc460dafa50a4720cd2670c19a9691e883b3d84427f186db99df786",
+      "status": "PASS"
+    }
+  },
+  "donor": "Tahoe 25G342",
+  "hardware_status": "OPEN: no RX 5700/5700 XT tested",
+  "pci_id": "1002:731f",
+  "public_build_route": {
+    "checks": {
+      "build_provenance": {
+        "hao_commit": "b3367205d7244fb4289a186cb487fea3f3a40235",
+        "source_copy": "source/tools",
+        "status": "PASS",
+        "target": "navi10-731f"
+      },
+      "extensions_role": {
+        "entry_count": 7710,
+        "full_sync_changed_paths": [
+          "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/Frameworks",
+          "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/Frameworks/libHAORingSync.dylib",
+          "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/MacOS/AMDRadeonX6000MTLDriver",
+          "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/_CodeSignature/CodeResources"
+        ],
+        "full_sync_metadata_only_paths": [
+          "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle",
+          "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents",
+          "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/Info.plist",
+          "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/MacOS",
+          "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/PkgInfo",
+          "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/Resources",
+          "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/Resources/GFX10Statistics-analysis.js",
+          "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/Resources/GFX10Statistics-counters.plist",
+          "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/Resources/GFX10Statistics-derived.js",
+          "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/Resources/MPSPlugin_GFX10.dict",
+          "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/Resources/TensileKernels_GFX10.plist",
+          "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/_CodeSignature",
+          "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/version.plist"
+        ],
+        "hao_role_sha256": "3fa206b69e8e66a8a6bd19e30fd2b13387e027132382b91c154e9e8e9fdf0aae",
+        "manifest_sha256": "55b557803b88efd0e1bf9a122e1d42f83cc430d808125d04a7b7e837b82066e7",
+        "removed_paths": 0,
+        "staged_permissions_with_manifest_install_modes": {
+          "files_0600": 3674,
+          "userspace_directories_0700": 20
+        },
+        "status": "PASS",
+        "totals": {
+          "directories": 3977,
+          "files": 3732,
+          "regular_bytes": 1260690117,
+          "symlinks": 1
+        }
+      },
+      "full_sync": {
+        "carrier": "metal",
+        "carrier_text_unchanged": true,
+        "dependencies_unchanged": true,
+        "engine": "GFX10",
+        "hardware_result": "not established for this output",
+        "helper_sha256": "fe1a21b51f18f6e4440aa1ca62f3597eb46fea4967e45522f0b6659c57786573",
+        "input_hashes": {
+          "Contents/Frameworks/libHAORingSync.dylib": "418ed36a3bc4d6e41064d048d0d6256dc103842efbaa334eac341c78f8e702cf",
+          "Contents/Info.plist": "30022d3b99692976453279d2eb0e05728f18e39f1bbd3ee5c4715305bea15197",
+          "Contents/MacOS/AMDRadeonX6000MTLDriver": "1dcd28a4944a58c2b2f9ef11812920fa6a94e1fa8c53f1e6ee08e4710c79671a",
+          "Contents/PkgInfo": "2dd3e1e3827dc32b1cebae2ef19750f5019320fe632b9641dcad8566044926b1",
+          "Contents/Resources/GFX10Statistics-analysis.js": "afebfd767c8c8db9ae03aac0639ea341b86bd2ac9fb949b927760646e90e7a9a",
+          "Contents/Resources/GFX10Statistics-counters.plist": "0c4ae8c0dc59301c632272893546db15ac67ffed54bade9676c6f53e8b946f97",
+          "Contents/Resources/GFX10Statistics-derived.js": "a4c0f3809c1fc4d16def015db8fe9c610da74ef04d5deb22c1a811040e439971",
+          "Contents/Resources/MPSPlugin_GFX10.dict": "8e602073a66bf8c17a8db34e3e7a6bf44c29b5e02ba0055c401c382183d04e81",
+          "Contents/Resources/TensileKernels_GFX10.plist": "6877d2476f9a21c7d2d6dd4a1f1d2945a3ac3a3468c7122cee0dd25dfd43e76c",
+          "Contents/_CodeSignature/CodeResources": "29fac968e2b55df04d1adec32f7fea6614e844fee3b9137189ed9f3321515e5e",
+          "Contents/version.plist": "f48d830893b0b66655ec1363ffda9ba0d5957497eeedcdb60145b9aaa0f69c40"
+        },
+        "output_hashes": {
+          "Contents/Frameworks/libHAORingSync.dylib": "fe1a21b51f18f6e4440aa1ca62f3597eb46fea4967e45522f0b6659c57786573",
+          "Contents/Info.plist": "30022d3b99692976453279d2eb0e05728f18e39f1bbd3ee5c4715305bea15197",
+          "Contents/MacOS/AMDRadeonX6000MTLDriver": "90645c6ad4898f9206c540eef0536f2dd19bf41844f69a2d63ab21c490bbb53a",
+          "Contents/PkgInfo": "2dd3e1e3827dc32b1cebae2ef19750f5019320fe632b9641dcad8566044926b1",
+          "Contents/Resources/GFX10Statistics-analysis.js": "afebfd767c8c8db9ae03aac0639ea341b86bd2ac9fb949b927760646e90e7a9a",
+          "Contents/Resources/GFX10Statistics-counters.plist": "0c4ae8c0dc59301c632272893546db15ac67ffed54bade9676c6f53e8b946f97",
+          "Contents/Resources/GFX10Statistics-derived.js": "a4c0f3809c1fc4d16def015db8fe9c610da74ef04d5deb22c1a811040e439971",
+          "Contents/Resources/MPSPlugin_GFX10.dict": "8e602073a66bf8c17a8db34e3e7a6bf44c29b5e02ba0055c401c382183d04e81",
+          "Contents/Resources/TensileKernels_GFX10.plist": "6877d2476f9a21c7d2d6dd4a1f1d2945a3ac3a3468c7122cee0dd25dfd43e76c",
+          "Contents/_CodeSignature/CodeResources": "56562322f35e043fada3ca470e7c8b6c91c3ff14a8c60b9b7ffc874155dd6eb5",
+          "Contents/version.plist": "f48d830893b0b66655ec1363ffda9ba0d5957497eeedcdb60145b9aaa0f69c40"
+        },
+        "output_inventory": {
+          "Contents": {
+            "kind": "dir",
+            "mode": "0755"
+          },
+          "Contents/Frameworks": {
+            "kind": "dir",
+            "mode": "0755"
+          },
+          "Contents/Frameworks/libHAORingSync.dylib": {
+            "kind": "file",
+            "mode": "0755",
+            "sha256": "fe1a21b51f18f6e4440aa1ca62f3597eb46fea4967e45522f0b6659c57786573"
+          },
+          "Contents/Info.plist": {
+            "kind": "file",
+            "mode": "0644",
+            "sha256": "30022d3b99692976453279d2eb0e05728f18e39f1bbd3ee5c4715305bea15197"
+          },
+          "Contents/MacOS": {
+            "kind": "dir",
+            "mode": "0755"
+          },
+          "Contents/MacOS/AMDRadeonX6000MTLDriver": {
+            "kind": "file",
+            "mode": "0755",
+            "sha256": "90645c6ad4898f9206c540eef0536f2dd19bf41844f69a2d63ab21c490bbb53a"
+          },
+          "Contents/PkgInfo": {
+            "kind": "file",
+            "mode": "0644",
+            "sha256": "2dd3e1e3827dc32b1cebae2ef19750f5019320fe632b9641dcad8566044926b1"
+          },
+          "Contents/Resources": {
+            "kind": "dir",
+            "mode": "0755"
+          },
+          "Contents/Resources/GFX10Statistics-analysis.js": {
+            "kind": "file",
+            "mode": "0644",
+            "sha256": "afebfd767c8c8db9ae03aac0639ea341b86bd2ac9fb949b927760646e90e7a9a"
+          },
+          "Contents/Resources/GFX10Statistics-counters.plist": {
+            "kind": "file",
+            "mode": "0644",
+            "sha256": "0c4ae8c0dc59301c632272893546db15ac67ffed54bade9676c6f53e8b946f97"
+          },
+          "Contents/Resources/GFX10Statistics-derived.js": {
+            "kind": "file",
+            "mode": "0644",
+            "sha256": "a4c0f3809c1fc4d16def015db8fe9c610da74ef04d5deb22c1a811040e439971"
+          },
+          "Contents/Resources/MPSPlugin_GFX10.dict": {
+            "kind": "file",
+            "mode": "0644",
+            "sha256": "8e602073a66bf8c17a8db34e3e7a6bf44c29b5e02ba0055c401c382183d04e81"
+          },
+          "Contents/Resources/TensileKernels_GFX10.plist": {
+            "kind": "file",
+            "mode": "0644",
+            "sha256": "6877d2476f9a21c7d2d6dd4a1f1d2945a3ac3a3468c7122cee0dd25dfd43e76c"
+          },
+          "Contents/_CodeSignature": {
+            "kind": "dir",
+            "mode": "0755"
+          },
+          "Contents/_CodeSignature/CodeResources": {
+            "kind": "file",
+            "mode": "0644",
+            "sha256": "56562322f35e043fada3ca470e7c8b6c91c3ff14a8c60b9b7ffc874155dd6eb5"
+          },
+          "Contents/version.plist": {
+            "kind": "file",
+            "mode": "0644",
+            "sha256": "f48d830893b0b66655ec1363ffda9ba0d5957497eeedcdb60145b9aaa0f69c40"
+          }
+        },
+        "overlays": {
+          "overlay": {
+            "file_count": 3,
+            "manifest_sha256": "cff39edadad0f975ab0ac556eeb6515078eb8c72ce001a1cb366a945b8ece767",
+            "payload": {
+              "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/Frameworks/libHAORingSync.dylib": {
+                "flags": [
+                  "restricted"
+                ],
+                "mode": "0755",
+                "owner": "root:wheel",
+                "sha256": "fe1a21b51f18f6e4440aa1ca62f3597eb46fea4967e45522f0b6659c57786573"
+              },
+              "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/MacOS/AMDRadeonX6000MTLDriver": {
+                "flags": [
+                  "restricted"
+                ],
+                "mode": "0755",
+                "owner": "root:wheel",
+                "sha256": "90645c6ad4898f9206c540eef0536f2dd19bf41844f69a2d63ab21c490bbb53a"
+              },
+              "System/Library/Extensions/AMDRadeonX6000MTLDriver.bundle/Contents/_CodeSignature/CodeResources": {
+                "flags": [
+                  "restricted"
+                ],
+                "mode": "0644",
+                "owner": "root:wheel",
+                "sha256": "56562322f35e043fada3ca470e7c8b6c91c3ff14a8c60b9b7ffc874155dd6eb5"
+              }
+            }
+          }
+        },
+        "source_sha256": "e81ecd682741924fb367c689ac8c7ce61835ff9d91710ad7043c23a9a9f772b9",
+        "status": "PASS",
+        "target": "navi10-731f",
+        "upstream_file_sha256": {
+          "Sources/amd_onequeue.m": "aae4e7b96446654cc0de7484314256d77dc23b6b8c1bafde7bfd1bc16d46e9d0",
+          "Sources/rs_copy_metallib.h": "f16072ed0b5e514152f57c61828914af06eb3efcc493e6b54b1ad14272284285",
+          "Upstream/LICENSE": "1b5c7a92697863d38fd2779af76732acfb8f521b758781eab057ad966701b0b7",
+          "Upstream/NOTICE.md": "306ca7fe1b2547ce402347f2a73103037213c4b4dddc944e816a2c915e3e20f3"
+        }
+      },
+      "guard-result.json": {
+        "output": "PASS: 47 actual Navi 10 guard cases; wrong GPUs, malformed properties and missing registry paths decline\n",
+        "scope": "actual guard source, CPU model only; no GPU or IOKit client opened",
+        "status": "PASS"
+      },
+      "inactive-a.json": {
+        "hardware_test": false,
+        "output": "PASS: actual signed Full-Sync and Scoped RenderBox helpers load off-scope; sync inactive; zero Metal factories or physical IOKit client opens; environment preserved\n",
+        "status": "PASS"
+      },
+      "inactive-b.json": {
+        "hardware_test": false,
+        "output": "PASS: actual signed Full-Sync and Scoped RenderBox helpers load off-scope; sync inactive; zero Metal factories or physical IOKit client opens; environment preserved\n",
+        "status": "PASS"
+      },
+      "independent_builds": {
+        "comparison": "every byte, file mode, directory and symlink",
+        "matching": [
+          "five-bundle userspace",
+          "base extensions role",
+          "Full-Sync extensions role",
+          "four-file Scoped RenderBox overlay",
+          "three-file Full-Sync overlay"
+        ],
+        "status": "PASS"
+      },
+      "packaging": {
+        "full_sync_overlay": {
+          "file_count": 3,
+          "manifest_sha256": "cff39edadad0f975ab0ac556eeb6515078eb8c72ce001a1cb366a945b8ece767"
+        },
+        "status": "PASS"
+      },
+      "scoped_renderbox": {
+        "allowlist": [
+          "1002:731f"
+        ],
+        "default_metallib_sha256": "50f771b5b2564d36ab25e80b9642cf5e97fbe86e715befea1e37d8ec29252230",
+        "file_count": 4,
+        "manifest_sha256": "b1d39edac0e0002f17246c70649e03699ba21e0aea01d857665786b3c5460ccc",
+        "profile": "corrected scoped status/FileProvider profile",
+        "status": "PASS"
+      },
+      "signatures_and_donor_integrity": {
+        "additional_renderbox_code_objects": 2,
+        "kernel_personalities_unmodified": true,
+        "kernel_text_unmodified": true,
+        "metal_bundle_regular_files": 11,
+        "metal_text_unmodified": true,
+        "status": "PASS",
+        "strict_roots": [
+          "AMDRadeonVADriver2.bundle",
+          "AMDRadeonX6000GLDriver.bundle",
+          "AMDRadeonX6000MTLDriver.bundle",
+          "AMDRadeonX6000Shared.bundle",
+          "AMDShared.bundle",
+          "AMDRadeonX6000.kext",
+          "AMDRadeonX6000Framebuffer.kext",
+          "AMDRadeonX6000HWServices.kext"
+        ],
+        "sync_dependency_count": 1
+      },
+      "stock_role": {
+        "hao_sha256": "7fa5a0773fc460dafa50a4720cd2670c19a9691e883b3d84427f186db99df786",
+        "status": "PASS"
+      }
+    },
+    "final_manifest_sha256": "55b557803b88efd0e1bf9a122e1d42f83cc430d808125d04a7b7e837b82066e7",
+    "final_role_sha256": "3fa206b69e8e66a8a6bd19e30fd2b13387e027132382b91c154e9e8e9fdf0aae",
+    "independent_runs": 2,
+    "same_as_local_candidate": true,
+    "status": "PASS"
+  },
+  "public_controller_sha256": {
+    "tools/navi10/assemble_candidate.py": "8af454cc0df121f654c6b6c593d2fef6b1d2280c96ddb01ad0a17d8028d08deb",
+    "tools/navi10/build.py": "af90f2f39218211290fa6993bc6323f4aa28325b41577ac1f4049fb0164155af",
+    "tools/navi10/build_components.py": "f5d68c4bfefa44732f22496431c562823685096ea29d6926b996a837aa803bf0",
+    "tools/navi10/build_full_sync.py": "b49b8a75c7bbeb0d2fc4e8325318613ea13f533536bdb78be91bc79c2c7cc9b6",
+    "tools/navi10/complete_renderbox.py": "c4c208247494b25f04ffc4b4b8cdcb1aa6df46e71e949bd5c36cc00152e75a65",
+    "tools/navi10/test_helpers.py": "b3d722fb8710fa6f0e8670105cb2d8fff313cc0f72cc15d19eac4df73d239798",
+    "tools/navi10/verify_candidate.py": "a5b97a137407713be0076d0d3ff8404b68e68118cc9b659c81aa6ce0e3db31a5"
+  },
+  "publication": "Apple/upstream-derived binaries and shader/source kit contents are not distributed",
+  "scope": "Source-only publication of an offline component candidate; no installed System, EFI, Data, snapshots, security settings, boot selection or reboot changed",
+  "status": "PASS",
+  "target": "Navi 10 RX 5700 / RX 5700 XT",
+  "target_build": "26B131"
+}

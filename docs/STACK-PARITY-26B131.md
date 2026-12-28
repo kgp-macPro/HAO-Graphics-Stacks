@@ -73,6 +73,7 @@ later, driver-specific experiment and has a different result on each card.
 | Polaris RX 560/570/580, `1002:67df/67ef/67ff/67e3` | [five-bundle role guide](AMD-LEGACY-HAO-ROLE.md) | guarded source built twice | RenderBox carrier built twice; 5 / 4 files | unbooted |
 | Vega 10 RX Vega 56/64, `1002:687f` | [five-bundle role guide](AMD-LEGACY-HAO-ROLE.md) | source and guard staged | Metal-bundle carrier built twice; 3 files | unbooted |
 | Shared Navi 21 RX 6800/6800 XT/6900 XT/6950 XT, `1002:73bf/73af/73a5` | [role](OFFLINE-EXTENSIONS-ROLES.md), [PCI audit](AMD-KERNEL-PCI-BINDING.md) | source and guard staged | ten-file shared carrier built twice; separate [RX 6900 XT 11-file-input carrier](../evidence/navi21-rx6900xt-ringsync-offline-26b131.json) built twice with 12/12 signature checks | RX 6800 XT and [RX 6900 XT](../evidence/navi21-rx6900xt-ringsync-physical-26b131.json) have separate exact-input ring-sync boot reports; RX 6900 XT passed compute tests but reported no flicker improvement; generic carrier unbooted |
+| Navi 10 RX 5700/5700 XT, `1002:731f` | [complete role/build](NAVI10-731F-BUILD.md) | corrected scoped profile, PCI guard and four-file overlay built twice | final GFX10 Full-Sync and final role built twice; 3-file Metal overlay | **All hardware tests OPEN**; no native collection-link or board boot result claimed |
 | Navi 23 RX 6600/6600 XT, `1002:73ff` | [role](OFFLINE-EXTENSIONS-ROLES.md) | source and guard staged; activation user-reported | Metal-bundle carrier built twice; 3 files | [bliss95's B360/i5-8400/RX 6600 XT accelerated desktop report](DECEMBER-27-NAVI23-B360-USER-REPORT.md), `26B131`; exact generic carrier/source matching remains unverified |
 
 **Earlier ring-only checkpoint:** the following paragraph retains the
@@ -96,10 +97,10 @@ The family map in [`intel_gpu_families.json`](../tools/intel_gpu_families.json)
 excludes HD 510, HD 610, UHD 610 and Ice Lake G1/GT1. UHD 770 4680/a780 use the separate [GG2 source route](XE-LP-FAMILY-BUILD.md).
 Core Ultra exact 8086:7d67 now has a separate [WTLIntelGfx/XeGfx source candidate](CORE-ULTRA-200S-7D67-BUILD.md)
 with Scoped RenderBox and Full-Sync. All physical tests remain OPEN; the Core
-Ultra candidate retains its 26B131 activation binding. The RX 5700/5700 XT row in
-the card index is an [Apple donor route](../stacks/APPLE-DONOR.md), **not**
-one of the independently reproduced Golden Gate roles above. It needs an
-HAO role and board qualification before it can enter this parity matrix.
+Ultra candidate retains its 26B131 activation binding. The separate
+[RX 5700/5700 XT `1002:731f` candidate](NAVI10-731F-BUILD.md) now has two
+matching offline role/Scoped RenderBox/Full-Sync builds. Its board-specific
+kernel-collection/EFI integration and all physical tests remain open.
 
 ## Reproducible fresh image route
 

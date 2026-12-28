@@ -23,6 +23,13 @@ SUPPORT = (
     'AppleGraphicsPowerManagement.kext',
 )
 FAMILIES = {
+    'navi10': {
+        'ids': {'731f': 'AMDNavi10GraphicsAccelerator'},
+        'accelerator': 'AMDRadeonX6000.kext',
+        'controller': ('AMDRadeonX6000Framebuffer.kext', 'AMDRadeonNavi10Controller'),
+        'services': ('AMDRadeonX6000HWServices.kext', 'AMD Radeon X6000 HW Services'),
+        'hwlibs': 'AMDRadeonX6000HWServices.kext/Contents/PlugIns/AMDRadeonX6000HWLibs.kext',
+    },
     'navi23': {
         'ids': {'73ff': 'AMDNavi23GraphicsAccelerator'},
         'accelerator': 'AMDRadeonX6000.kext',
