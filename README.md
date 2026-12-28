@@ -143,9 +143,12 @@ the three reported final hashes match our **unchanged references**.
 The [updated ZBook guide](docs/ZBOOK-UHD630-BUILD.md) uses the reviewed
 **original X299 assembly** with the completed UHD 630 role. It retains the
 working ZBook EFI and includes the known first-boot language policy and
-additional-drive isolation. **The new image, collection/EFI compatibility and
-physical ZBook tests remain open.** No new hardware acceleration or boot
-result is claimed.
+additional-drive isolation. **Mike's X299-origin image assembly is now
+complete (`rc=0`); keep it, no rebuild required.** Final image/working-EFI
+review, physical transfer and ZBook hardware tests remain open. The
+[language-reason metadata correction](https://github.com/kgp-macPro/HAO-X299/blob/main/evidence/zbook-x299-assembly-20261228.json)
+keeps the existing validator and working EFI unchanged. No physical boot
+or new hardware acceleration result is claimed.
 
 ### December 27: bliss95 reports an accelerated Navi 23 desktop on B360
 

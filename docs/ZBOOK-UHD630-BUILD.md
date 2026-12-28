@@ -34,9 +34,23 @@ targets during review.
 The continuation therefore derives the UHD 630 image from
 `pipeline/assemblies/x299-26B131-local.json` in the **actual X299 image-build
 checkout**, changing only `inputs.extensions` and `repo`. Keep the old
-custom ZBook preparation as a record. **The new image, final BootKC binding
-against the unchanged working EFI, physical transfer and hardware tests
-remain open.** No new ZBook image or boot result follows from registration.
+custom ZBook preparation as a record.
+
+**December 28 image-build follow-up: the X299-origin UHD 630 image is now
+assembled successfully (`rc=0`). Do not rebuild it.** Both recorded
+config-reasons checks passed, and the 1,993-entry working-EFI comparison
+passed. The generated-image and working-EFI hashes of `HaoExec` and
+`IntelCommpage` match exactly. Physical transfer/boot and the final
+image/working-EFI review remain separate.
+[Sanitized assembly review and metadata correction](https://github.com/kgp-macPro/HAO-X299/blob/main/evidence/zbook-x299-assembly-20261228.json).
+
+The initial language-entry rejection was a missing **JSON reason**, not a
+GPU, runtime or EFI-schema failure: the old X299 target ledger explained
+`NVRAM/Add/prev-lang:kbd` but omitted the known `NVRAM/Delete` workaround.
+The X299 source patch now includes that reason. Validation remains enabled.
+Mike's successful private retry removed the entry only from a staged build
+EFI; his working ZBook EFI was not changed. Keep the successful image and
+existing graphics outputs; no repeat of the build is required.
 
 ## 1. Complete or recover the offline graphics build
 
@@ -97,6 +111,22 @@ There is no intermediate ring-only boot in this sequence.
 <a id="2-prepare-a-derivative-of-the-original-zbook-assembly"></a>
 
 ## 2. Prepare a derivative of the proven X299 assembly
+
+**Existing source trees prepared before the language-reason correction:**
+only before staging a **future** image, add the missing X299 JSON reason:
+
+```sh
+"$PY" -I -B "$ZBOOK_TOOLS/fix_language_reason.py" \
+  --target "$HAO_SOURCE/pipeline/targets/x299.json" --apply
+```
+
+This changes one reason entry in source metadata, not config.plist, an EFI,
+a role or a completed image. New checkouts using the current X299 source
+patch already have the reason; repeating the helper preserves an existing
+nonempty reason without rewriting the file. **Mike's completed image needs
+no repair/rebuild, restaging or repeated preparation/registration.** Retain
+its original records. An old kit's metadata is not silently rewritten by
+updating the source tree.
 
 Use `HAO_SOURCE` from the X299 project that supplied the working image,
 normally `$X299/build/intel-stage-source`. A separate checkout used only for
@@ -251,9 +281,11 @@ output directory:
 The existing Recovery ownership and security prerequisites remain those of
 the original build. The output is the virtual work disk's
 `zbook-uhd630-assembly/target.img`. These commands were reviewed against the
-pinned source; **this new image has not yet been built or booted on Mike's
-host**. A failed stage retains its records; preserve them rather than
-reusing another assembly's kit or replacing the completed GPU output.
+pinned source. **Mike has now completed this image build successfully;
+keep that output and do not rerun this block for his completed candidate.**
+A physical boot has not been attempted. A failed stage retains its records;
+preserve them rather than reusing another assembly's kit or replacing the
+completed GPU output.
 
 **The running ZBook EFI remains unchanged.** The pipeline can generate and
 bind an X299 EFI inside the candidate image; keep it as a build artifact.
@@ -266,8 +298,11 @@ After the final KDK merge, inspect the installed Intel kernel programs,
 bundle IDs, dependencies and the `0x9BC48086` KBL/CFL PCI bindings. Inspect
 the actual BootKC/SystemKC and compare its required kernel repairs and
 Commpage binding with the **unchanged working EFI**. That comparison remains
-open: neither the completion report nor the supplied custom target contains
-the current EFI or a newly linked collection. Physical transfer follows only
+open at the final-image level. The supplied working Kernel/Booter exports
+and recorded collection/helper hashes now support this review, including
+identical `HaoExec`/`IntelCommpage` files. Retain the already generated binding
+records and generated-image Kernel section as described below; hashes alone
+do not replace the full patch comparison. Physical transfer follows only
 a matching collection/EFI review and uses a separately identified test APFS
 destination while preserving the working ESP. No disk-writer command, EFI
 rebind or security-setting change is prescribed here.
@@ -323,6 +358,44 @@ These commands read `config.plist` and write separate files under
 `PlatformInfo` section containing the SMBIOS identity fields. They are still
 private diagnostic files, not material to publish in a public issue.
 
+Also retain the **already generated** image-EFI sections and original binding
+records. These exist in the completed assembly work directory; collecting
+them does **not** rerun a build, link a collection or change an EFI. With the
+VM shut down and its work disk opened read-only on Tahoe, set the actual
+assembly directory if its mount point differs:
+
+```sh
+ASSEMBLY_ROOT="/Volumes/HAOX299WORK/zbook-uhd630-assembly"
+(
+  set -eu
+  generated_config="$ASSEMBLY_ROOT/work/boot-efi/payload/EFI/OC/config.plist"
+  post_records="$ASSEMBLY_ROOT/work/post/hao-opencore"
+  test -f "$generated_config"
+  test -f "$post_records/kc-binder.json"
+  test -f "$post_records/amfi-dyld.json"
+  binding_review=$(mktemp -d "$ASSEMBLY_REVIEW/final-image-binding.XXXXXX")
+
+  plutil -extract Kernel xml1 -o "$binding_review/generated-efi-kernel.plist" \
+    "$generated_config"
+  plutil -extract Booter xml1 -o "$binding_review/generated-efi-booter.plist" \
+    "$generated_config"
+  cp "$post_records/kc-binder.json" "$binding_review/"
+  cp "$post_records/amfi-dyld.json" "$binding_review/"
+  if test -f "$post_records/kernel-repair-binding.json"; then
+    cp "$post_records/kernel-repair-binding.json" "$binding_review/"
+  fi
+  cp "$ASSEMBLY_ROOT/work/boot-efi/manifest.json" \
+    "$binding_review/generated-efi-manifest.json"
+  printf 'Existing binding records collected: %s\n' "$binding_review"
+)
+```
+
+`kernel-repair-binding.json` is present when the recorded row bound directly;
+`kc-binder.json` records the actual selected mode in either case. The new
+collection folder preserves previous reports. Include it in the private
+review; no Apple binaries, complete EFI or new tests are requested by this
+collection step.
+
 Record the current disk and APFS layout for transfer planning:
 
 ```sh
@@ -365,9 +438,12 @@ under Apple's GUID `7C436110-AB2A-4BBB-A880-FE41995C9F82`:
 The [original first-boot record](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/FIRST-BOOT.md)
 explains the observed language fix. This is a check of the existing working
 ZBook configuration; this GPU continuation does not edit its EFI or reset
-NVRAM. Its current language policy was not supplied for our review. If the
-policy differs, treat that language correction separately; do not substitute
-the generated X299 EFI for the working ZBook EFI.
+NVRAM. Mike's supplied working configuration is now reported to omit the
+entry from **both** Add and Delete. This does not invalidate his completed
+assembly and is not a reason to rebuild it or replace his working EFI.
+Review any retained language value separately before first setup; do not
+remove the documented X299 workaround to satisfy a missing JSON reason, and
+do not substitute the generated X299 EFI for the working ZBook EFI.
 
 **Before the first setup boot, disconnect all additional drives containing
 FAT16, FAT32 or exFAT data volumes, and all additional Windows and Linux

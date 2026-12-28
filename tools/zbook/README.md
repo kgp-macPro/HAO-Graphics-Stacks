@@ -9,6 +9,10 @@ for the read-only EFI inventory check, Kernel/Booter exports and disk/APFS
 layout records. Stop before physical transfer or boot; the exports do not
 modify the working EFI.
 
+- `fix_language_reason.py` adds the missing `prev-lang:kbd` Delete reason to
+  an earlier X299 source JSON ledger before a future staging run. Default
+  mode is read-only; `--apply` changes only that reason. It never edits an EFI
+  or config.plist. A completed image requires no rebuild for this correction.
 - `prepare_assembly.py` reads the pinned HAO source, exact Kaby extensions
   role, the actual original X299 assembly/target/set, working ZBook EFI reference and matching
   `ocvalidate`. It emits a new review directory only. It refuses overlapping
@@ -36,8 +40,11 @@ final Full-Sync. Review of his supplied configurations/history identifies the
 working image's X299 experimental.3 origin. Use that original X299 assembly,
 not the unused custom target with unsupported `efi_build.base = provided`.
 The [completion/configuration record](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/evidence/zbook-tahoe-host-completion-20261227.json)
-separates that offline result from the pending new image, working-EFI/KC
-compatibility and physical ZBook test. Keep the existing EFI unchanged and
+separates the offline graphics result from physical ZBook testing. Mike's
+December 28 X299-origin image assembly has now completed with rc=0; keep
+that image. Final working-EFI/KC review, physical transfer and boot remain
+separate. The collection block now includes the already generated image-EFI
+sections and original binder/AMFI records, without rebuilding anything. Keep the existing EFI unchanged and
 follow the guide's language-policy and drive-isolation notes before first setup.
 
 The [current continuation audit](../../evidence/zbook-assembly-continuation-audit.json)
