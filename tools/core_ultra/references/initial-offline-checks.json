@@ -1,0 +1,110 @@
+{
+  "status": "PASS",
+  "mach_o_count": 24,
+  "mach_o": [
+    {
+      "path": "data/Library/GPUBundles/HAOWTLMetal.bundle/Contents/MacOS/HAOWTLMetal",
+      "uuid": "0511773ba4c633a8a6fadae855e161c3"
+    },
+    {
+      "path": "data/Library/GPUBundles/HAOWTLMetal.bundle/Contents/MacOS/air-opt",
+      "uuid": "d8fcebc98b6533748928b17011ac1f2f"
+    },
+    {
+      "path": "data/Library/GPUBundles/HAOWTLMetal.bundle/Contents/MacOS/air-runtime/libLLVM.dylib",
+      "uuid": "f629a275dc00327cb9f914061b9c6ce2"
+    },
+    {
+      "path": "data/Library/GPUBundles/HAOWTLMetal.bundle/Contents/MacOS/air-runtime/libedit.0.dylib",
+      "uuid": "94f0871ba9573c24baa4a3a140ff8aee"
+    },
+    {
+      "path": "data/Library/GPUBundles/HAOWTLMetal.bundle/Contents/MacOS/air-runtime/libffi.8.dylib",
+      "uuid": "a0f94a7339d73462926f21352736c578"
+    },
+    {
+      "path": "data/Library/GPUBundles/HAOWTLMetal.bundle/Contents/MacOS/air-runtime/libiconv.2.dylib",
+      "uuid": "a7b50b4e6e6a358fb3583f0e3fca537d"
+    },
+    {
+      "path": "data/Library/GPUBundles/HAOWTLMetal.bundle/Contents/MacOS/air-runtime/libicudata.78.3.dylib",
+      "uuid": "27d6e84dda853c88879af286fc5ee40e"
+    },
+    {
+      "path": "data/Library/GPUBundles/HAOWTLMetal.bundle/Contents/MacOS/air-runtime/libicuuc.78.3.dylib",
+      "uuid": "129561f86f1d36edb8bc13a6dfe22a6a"
+    },
+    {
+      "path": "data/Library/GPUBundles/HAOWTLMetal.bundle/Contents/MacOS/air-runtime/libncurses.6.dylib",
+      "uuid": "2df9df0a130737a8adaa94b2921da667"
+    },
+    {
+      "path": "data/Library/GPUBundles/HAOWTLMetal.bundle/Contents/MacOS/air-runtime/libxml2.16.dylib",
+      "uuid": "1327b36368bc368e97dcfcbcec6196a8"
+    },
+    {
+      "path": "data/Library/GPUBundles/HAOWTLMetal.bundle/Contents/MacOS/air-runtime/libz.1.3.2.dylib",
+      "uuid": "1c4ce4e55bda394d9a38f9a08dd80926"
+    },
+    {
+      "path": "data/Library/GPUBundles/HAOWTLMetal.bundle/Contents/MacOS/air-runtime/libzstd.1.5.7.dylib",
+      "uuid": "7935132c5ce7352daa4079b9bb6062bb"
+    },
+    {
+      "path": "data/Library/GPUBundles/HAOWTLMetal.bundle/Contents/MacOS/libHAOWTLFullSync.dylib",
+      "uuid": "5be492da8b6a3721a4fc53efd7609ea1"
+    },
+    {
+      "path": "data/Library/GPUBundles/HAOWTLMetal.bundle/Contents/MacOS/libdrm.2.dylib",
+      "uuid": "29fb558aa06d399fabb3e2d7b4ffac31"
+    },
+    {
+      "path": "data/Library/GPUBundles/HAOWTLMetal.bundle/Contents/MacOS/libnvmtl_translate.dylib",
+      "uuid": "9f81cbc5832d323e80401355d8125f12"
+    },
+    {
+      "path": "data/Library/GPUBundles/HAOWTLMetal.bundle/Contents/MacOS/libvulkan.1.dylib",
+      "uuid": "28615b4127f8372bac4c65ff28c8301a"
+    },
+    {
+      "path": "data/Library/GPUBundles/HAOWTLMetal.bundle/Contents/MacOS/libvulkan_intel.dylib",
+      "uuid": "d200991f872b32d38b41641c963ce739"
+    },
+    {
+      "path": "kernel/XeGfx.kext/Contents/MacOS/XeGfx",
+      "uuid": "dc47adb9ea0e39e198c78b27d10683a0"
+    },
+    {
+      "path": "kernel/XeGfxAGDC.kext/Contents/MacOS/XeGfxAGDC",
+      "uuid": "0b667147d9f53ba79cf43daa9e4e3924"
+    },
+    {
+      "path": "kernel/XeGfxAccel.kext/Contents/MacOS/XeGfxAccel",
+      "uuid": "c9cbdfdb874731a6a99c248b22ef6329"
+    },
+    {
+      "path": "kernel/XeGfxIntelFB.kext/Contents/MacOS/XeGfxIntelFB",
+      "uuid": "8101f90b6e4738efb4abf0fa2993aa2f"
+    },
+    {
+      "path": "optional-panel/NMIntelFB.kext/Contents/MacOS/NMIntelFB",
+      "uuid": "06ae8670dd2c383c89d7504162b6bd04"
+    },
+    {
+      "path": "system/System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox",
+      "uuid": "2cf372bbbc24fcef3c071dfa5844e9f7"
+    },
+    {
+      "path": "system/System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib",
+      "uuid": "e54e2ce4e7353b539c7f9779a2959bf8"
+    }
+  ],
+  "strict_bundles": 7,
+  "native_link_variants": 2,
+  "guard_cases": 38,
+  "CPU_pipelines": 3,
+  "runtime_closure": "closed except standard Apple system libraries/frameworks",
+  "hardware": "NOT TESTED",
+  "publication": "LOCAL ONLY",
+  "installed_system_changes": false
+}

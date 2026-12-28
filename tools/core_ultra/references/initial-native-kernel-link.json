@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "reports": {
+    "firmware": {
+      "expected": {
+        "org.watchthelight.XeGfx": "dc47adb9ea0e39e198c78b27d10683a0",
+        "org.watchthelight.XeGfxAccel": "c9cbdfdb874731a6a99c248b22ef6329",
+        "org.watchthelight.XeGfxAGDC": "0b667147d9f53ba79cf43daa9e4e3924",
+        "org.watchthelight.XeGfxIntelFB": "8101f90b6e4738efb4abf0fa2993aa2f"
+      },
+      "members": {
+        "com.apple.kernel": "037e7b860ac83c67afb87c2c86435e9a",
+        "com.apple.driver.AppleACPIPlatform": "b5af7d5f575b37babbd4dc5bc41e4f7c",
+        "com.apple.AppleGraphicsDeviceControl": "02fecf8a32273bbbb0eb1db31965adb9",
+        "com.apple.security.AppleImage4": "462696e16bc03e0b8f8638c9538ad645",
+        "com.apple.driver.AppleMobileFileIntegrity": "8998d37874673cccb0156e61e9586cf0",
+        "com.apple.driver.AppleSMC": "b1b2524f5c4c39239eb0ddaf52c67847",
+        "com.apple.iokit.CoreAnalyticsFamily": "c2ab717429b131018e7a5f5fb4e9e0bd",
+        "com.apple.kext.CoreTrust": "12d8061f468736e3aeba87c3aa341d49",
+        "com.apple.iokit.IOACPIFamily": "84ebb8fa30fd38a197ebe0b6fb45608f",
+        "com.apple.iokit.IOAcceleratorFamily2": "6c4a16b166dc3a8b9f0bd3e027b16eb1",
+        "com.apple.iokit.IOGraphicsFamily": "74aa64838ab43a9481435e306c16d7da",
+        "com.apple.iokit.IONDRVSupport": "7cd8b8f3acfe3104809b93f0b5736e69",
+        "com.apple.iokit.IOPCIFamily": "227771c6adc230c78408263f723cf81c",
+        "com.apple.iokit.IOReportFamily": "b4feeabe4e12383fad88cf018493eece",
+        "com.apple.iokit.IOSurface": "766df6d31eec34dba9adef72a36fb2a8",
+        "org.watchthelight.XeGfx": "dc47adb9ea0e39e198c78b27d10683a0",
+        "org.watchthelight.XeGfxAGDC": "0b667147d9f53ba79cf43daa9e4e3924",
+        "org.watchthelight.XeGfxAccel": "c9cbdfdb874731a6a99c248b22ef6329",
+        "org.watchthelight.XeGfxIntelFB": "8101f90b6e4738efb4abf0fa2993aa2f",
+        "com.apple.kec.corecrypto": "9869623753823702909aa2323c6f0b76",
+        "com.apple.driver.watchdog": "cb88fd0eeaf433c0bb8e6d2fd0897858"
+      },
+      "collection_sha256": "1bd3aec98c9ea08bb236b684c0629e5b989ceb3340797463874cee5244a98d33"
+    },
+    "panel": {
+      "expected": {
+        "org.watchthelight.XeGfx": "dc47adb9ea0e39e198c78b27d10683a0",
+        "org.watchthelight.XeGfxAccel": "c9cbdfdb874731a6a99c248b22ef6329",
+        "org.watchthelight.XeGfxAGDC": "0b667147d9f53ba79cf43daa9e4e3924",
+        "com.nullmoth.NMIntelFB": "06ae8670dd2c383c89d7504162b6bd04"
+      },
+      "members": {
+        "com.apple.kernel": "037e7b860ac83c67afb87c2c86435e9a",
+        "com.apple.driver.AppleACPIPlatform": "b5af7d5f575b37babbd4dc5bc41e4f7c",
+        "com.apple.AppleGraphicsDeviceControl": "02fecf8a32273bbbb0eb1db31965adb9",
+        "com.apple.security.AppleImage4": "462696e16bc03e0b8f8638c9538ad645",
+        "com.apple.driver.AppleMobileFileIntegrity": "8998d37874673cccb0156e61e9586cf0",
+        "com.apple.driver.AppleSMC": "b1b2524f5c4c39239eb0ddaf52c67847",
+        "com.apple.iokit.CoreAnalyticsFamily": "c2ab717429b131018e7a5f5fb4e9e0bd",
+        "com.apple.kext.CoreTrust": "12d8061f468736e3aeba87c3aa341d49",
+        "com.apple.iokit.IOACPIFamily": "84ebb8fa30fd38a197ebe0b6fb45608f",
+        "com.apple.iokit.IOAcceleratorFamily2": "6c4a16b166dc3a8b9f0bd3e027b16eb1",
+        "com.apple.iokit.IOGraphicsFamily": "74aa64838ab43a9481435e306c16d7da",
+        "com.apple.iokit.IONDRVSupport": "7cd8b8f3acfe3104809b93f0b5736e69",
+        "com.apple.iokit.IOPCIFamily": "227771c6adc230c78408263f723cf81c",
+        "com.apple.iokit.IOReportFamily": "b4feeabe4e12383fad88cf018493eece",
+        "com.apple.iokit.IOSurface": "766df6d31eec34dba9adef72a36fb2a8",
+        "com.nullmoth.NMIntelFB": "06ae8670dd2c383c89d7504162b6bd04",
+        "org.watchthelight.XeGfx": "dc47adb9ea0e39e198c78b27d10683a0",
+        "org.watchthelight.XeGfxAGDC": "0b667147d9f53ba79cf43daa9e4e3924",
+        "org.watchthelight.XeGfxAccel": "c9cbdfdb874731a6a99c248b22ef6329",
+        "com.apple.kec.corecrypto": "9869623753823702909aa2323c6f0b76",
+        "com.apple.driver.watchdog": "cb88fd0eeaf433c0bb8e6d2fd0897858"
+      },
+      "collection_sha256": "07392bacfa1c94c22e2a080eab405cbb1ffb568b860de566a45a7b19bb18c1fe"
+    }
+  },
+  "scope": "offline native 26B131 link only; hardware untested; no installed System, EFI, Data, snapshots, security settings, boot selection or reboot changed"
+}

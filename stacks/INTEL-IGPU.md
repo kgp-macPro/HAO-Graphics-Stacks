@@ -38,12 +38,12 @@ same release boundary for all six Intel families and the AMD roles.
 | Kaby / Coffee / Comet HD / UHD / Iris Plus | [Kaby/Coffee/Comet](../docs/intel/KABY-COFFEE-COMET.md), [hash recovery and resume](../docs/INTEL-BUILD-REPRODUCIBILITY.md) | GPU/RenderBox reproduced; Intel BootKC and exact-package hardware test open; reported ZBook RenderBox mismatch unresolved |
 | Ice Lake Iris Plus G4/G7 | [Ice Lake](../docs/intel/ICE-LAKE.md) | GPU/RenderBox reproduced for the five paired G4/G7 IDs; target EFI, BootKC and hardware test open. G1 excluded. |
 | Tiger Lake Iris Xe (`8086:9a49` only) | [Separate kernel/graphics/RenderBox/Full-Sync guide](../docs/IRIS-XE-9A49-BUILD.md) | Offline built and exact-UUID linked; physical Xe/Surface tests open; separate from six donor profiles |
+| Tiger Lake 9a40/9a59 and UHD 770 4680/a780 | [GG2 family guide](../docs/XE-LP-FAMILY-BUILD.md) | Separate offline source candidates; all hardware tests open |
+| Core Ultra exact 8086:7d67 | [WTLIntelGfx/XeGfx build guide](../docs/CORE-ULTRA-200S-7D67-BUILD.md) | Kernel/Metal/Scoped RenderBox/Full-Sync offline candidate; exact 26B131 binding; all hardware tests OPEN |
 
-UHD 770 (`4680`, `a780`) and Z890 Core Ultra 200S / 200S Plus (with a
-documented `7d67` configuration) are
-[indexed research targets](../docs/intel/XE-FRONTIER.md), not additional
-HAO-built stacks. Each needs its own pinned upstream implementation and
-hardware qualification.
+These separate source routes do not expand the six Apple donor-copy profiles.
+The [frontier registry](../docs/intel/XE-FRONTIER.md) records exact identities
+and upstream boundaries; a product-family name is not a PCI match.
 
 The reports below are **separate physical/community evidence**. Their test
 depth must not be assigned to these newly built packages.

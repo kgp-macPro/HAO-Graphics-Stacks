@@ -93,9 +93,10 @@ results qualifies the generic shared Navi 21 carrier or another card. The
 X299's stable scoped RenderBox files are unchanged by ring-sync.
 
 The family map in [`intel_gpu_families.json`](../tools/intel_gpu_families.json)
-excludes HD 510, HD 610, UHD 610 and Ice Lake G1/GT1. UHD 770 and Core Ultra
-200S/200S Plus are [research targets](intel/XE-FRONTIER.md), without a
-macOS-supported HAO Metal driver package here. The RX 5700/5700 XT row in
+excludes HD 510, HD 610, UHD 610 and Ice Lake G1/GT1. UHD 770 4680/a780 use the separate [GG2 source route](XE-LP-FAMILY-BUILD.md).
+Core Ultra exact 8086:7d67 now has a separate [WTLIntelGfx/XeGfx source candidate](CORE-ULTRA-200S-7D67-BUILD.md)
+with Scoped RenderBox and Full-Sync. All physical tests remain OPEN; the Core
+Ultra candidate retains its 26B131 activation binding. The RX 5700/5700 XT row in
 the card index is an [Apple donor route](../stacks/APPLE-DONOR.md), **not**
 one of the independently reproduced Golden Gate roles above. It needs an
 HAO role and board qualification before it can enter this parity matrix.

@@ -9,6 +9,7 @@ from pathlib import Path
 import plistlib
 import re
 import sys
+import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 DRIVERS = ROOT / "drivers"
@@ -231,10 +232,12 @@ def main() -> int:
         check_z790_firstboot()
         check_rdna4_sources()
         check_rdna3_sources()
+        check_source_candidate("core_ultra")
+        subprocess.run([sys.executable,"-I","-B",str(ROOT/"tools/core_ultra/test_source.py")],check=True)
     except (OSError, ValueError, json.JSONDecodeError) as error:
         print(f"FAIL: {error}", file=sys.stderr)
         return 1
-    print(f"PASS: {len(directories)} HAO driver package(s), upstream pins, Z790 reference/firstboot, RDNA3/RDNA4 source candidates and checksums")
+    print(f"PASS: {len(directories)} HAO driver package(s), upstream pins, Z790 reference/firstboot, RDNA3/RDNA4/Core Ultra source candidates and checksums")
     return 0
 
 

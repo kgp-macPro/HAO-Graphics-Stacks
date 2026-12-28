@@ -1,0 +1,74 @@
+{
+  "format": 1,
+  "date": "2026-12-28",
+  "candidate": "CoreUltra-7d67-26B131-WTL1",
+  "status": "OFFLINE_VERIFIED_SOURCE_CANDIDATE",
+  "hardware_tests": "OPEN",
+  "pci_id": "8086:7d67",
+  "golden_gate": "27.2.1",
+  "target_build": "26B131",
+  "native_darwin": "27.2.0",
+  "version_binding": {
+    "intentional": true,
+    "enforced_in": [
+      "kernel activation exact native version",
+      "Metal carrier service admission",
+      "Scoped RenderBox",
+      "Full-Sync"
+    ],
+    "other_builds": "decline activation; 27.3/27.3.1 not qualified"
+  },
+  "source_revision": "ae3cc3e12f421e47b1c6edc77875bbd8aadf2b0f",
+  "native_kernel_sha256": "3c9317518535791503970fbec322b9bba70e91f3a233536205ccd77b047ffc83",
+  "offline_checks": {
+    "public_build": "fresh work directory; pinned sources/tool archives; no existing binary payload reused",
+    "kernel_C_units": 422,
+    "kernel_C_units_passed": 422,
+    "GPL_only_source_header_hits": 0,
+    "generated_panic_stubs": 0,
+    "native_collection_variants": [
+      "firmware",
+      "panel"
+    ],
+    "exact_kernel_module_UUIDs": "all expected members in each alternative; final packaged kernel files also match private linked input hashes",
+    "payload_inventory_entries": 89,
+    "strict_Mach_O_signatures": 24,
+    "strict_bundles": 7,
+    "kernel_admission_model_combinations": 144,
+    "Metal_guard_model_cases": 38,
+    "actual_Full_Sync_AIR_stages_translated": 2,
+    "CPU_ANV_pipelines": [
+      "compute",
+      "Full-Sync BGRA8Unorm",
+      "Full-Sync RGBA16Float"
+    ],
+    "CPU_model_device": "simulated 8086:7d67; not a physical GPU result",
+    "GPU_submission": false,
+    "inactive_actual_carrier": "PASS; zero Metal factories or physical IOKit opens; process environment retained",
+    "noop_model_in_payload": false,
+    "runtime_dependency_closure": "closed except standard Apple frameworks/libraries"
+  },
+  "hardware_open": [
+    "actual accelerated GPU boot and Metal render/compute readback",
+    "WindowServer Scoped RenderBox/Full-Sync activation and visible effect",
+    "display connectors and full modeset",
+    "HDR",
+    "sleep/wake and display power",
+    "video encode/decode",
+    "MPSGraph/OpenCL",
+    "performance and sustained stability"
+  ],
+  "integration_boundary": "offline component package only; no board-specific EFI, HAO assembly or tested deployment route supplied",
+  "existing_packages_and_reference_hashes": "UNCHANGED",
+  "cross_directory_bit_identical_rebuild_claimed": false,
+  "binary_payload_published": false,
+  "references": {
+    "tools/core_ultra/references/public-build-manifest.json": "30f47eb4e4a98c7f1162c99cded8ae5f907fd758e0688a692f58085946c8d550",
+    "tools/core_ultra/references/public-native-kernel-link.json": "549c0a1055b3b276162d57ee92cf35b8bf6913aaa428950cf3e268594d89594e",
+    "tools/core_ultra/references/public-package-checks.json": "3ba21024a30c9dd19d2edce5f5370151794fabb15c048945b8a3c4b357395a15",
+    "tools/core_ultra/references/public-ui-models.json": "858a6c488014068e84f88c839236e5d536e07fc517b0b2fb8f97c3525a359696",
+    "tools/core_ultra/references/public-shader-translation.json": "e66b0f95eeedf2267c47534d293b03d38fe090583a00c6dd018d89abf3df8d8d",
+    "tools/core_ultra/references/public-cpu-pipelines.json": "b61839b9e5db6ddeb1622a6067195f32a3ec8157b9c0fdd44e205244a1fe84fc",
+    "tools/core_ultra/references/public-translator-api.json": "6a0de97c49e09b02bb8202ef065c33b10f97d1f1b3c05009361df80db501b9b5"
+  }
+}

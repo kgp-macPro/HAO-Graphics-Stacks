@@ -169,10 +169,8 @@
       "hao_builder": "tools/xe_family/build.py",
       "guide": "docs/XE-LP-FAMILY-BUILD.md",
       "status": "offline-verified GG2 source candidate; two builds match; collection link and exact Xe UUID proof passed; all physical tests pending"
-    }
-  },
-  "research_targets": {
-    "core-ultra-200s-plus": {
+    },
+    "core-ultra-7d67": {
       "pci_ids": [
         "8086:7d67"
       ],
@@ -181,9 +179,15 @@
       ],
       "product_family": "Intel Core Ultra 200S / 200S Plus",
       "source_route": "https://github.com/watchthelight-labs/WTLIntelGfx",
-      "status": "upstream research only; desktop probe stages are not a HAO iGPU display or Metal result"
+      "status": "offline kernel/Metal/ANV/Scoped RenderBox/Full-Sync source candidate; exact 26B131 activation binding; all hardware tests OPEN; no family-wide qualification",
+      "target_macos": "27.2.1",
+      "target_build": "26B131",
+      "darwin": "27.2.0",
+      "hao_builder": "tools/core_ultra/build.py",
+      "guide": "docs/CORE-ULTRA-200S-7D67-BUILD.md"
     }
   },
+  "research_targets": {},
   "references": [
     "https://dortania.github.io/GPU-Buyers-Guide/modern-gpus/intel-gpu",
     "https://dgpu-docs.intel.com/overview/supported-hardware/legacy-gpus.html",

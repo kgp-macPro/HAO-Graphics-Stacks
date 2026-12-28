@@ -1,0 +1,699 @@
+{
+  "status": "OFFLINE_LOCAL_CANDIDATE_HARDWARE_UNTESTED",
+  "pci": "8086:7d67",
+  "build": "26B131",
+  "kernel": "native 27.2.0",
+  "upstream_revision": "ae3cc3e12f421e47b1c6edc77875bbd8aadf2b0f",
+  "scope": "private staging only; no installer or boot selection",
+  "kernel_proofs": {
+    "status": "PASS",
+    "reports": {
+      "firmware": {
+        "expected": {
+          "org.watchthelight.XeGfx": "af6106685c163fe6ba39b51c42c2cb45",
+          "org.watchthelight.XeGfxAccel": "c9cbdfdb874731a6a99c248b22ef6329",
+          "org.watchthelight.XeGfxAGDC": "0b667147d9f53ba79cf43daa9e4e3924",
+          "org.watchthelight.XeGfxIntelFB": "8101f90b6e4738efb4abf0fa2993aa2f"
+        },
+        "members": {
+          "com.apple.kernel": "037e7b860ac83c67afb87c2c86435e9a",
+          "com.apple.driver.AppleACPIPlatform": "b5af7d5f575b37babbd4dc5bc41e4f7c",
+          "com.apple.AppleGraphicsDeviceControl": "02fecf8a32273bbbb0eb1db31965adb9",
+          "com.apple.security.AppleImage4": "462696e16bc03e0b8f8638c9538ad645",
+          "com.apple.driver.AppleMobileFileIntegrity": "8998d37874673cccb0156e61e9586cf0",
+          "com.apple.driver.AppleSMC": "b1b2524f5c4c39239eb0ddaf52c67847",
+          "com.apple.iokit.CoreAnalyticsFamily": "c2ab717429b131018e7a5f5fb4e9e0bd",
+          "com.apple.kext.CoreTrust": "12d8061f468736e3aeba87c3aa341d49",
+          "com.apple.iokit.IOACPIFamily": "84ebb8fa30fd38a197ebe0b6fb45608f",
+          "com.apple.iokit.IOAcceleratorFamily2": "6c4a16b166dc3a8b9f0bd3e027b16eb1",
+          "com.apple.iokit.IOGraphicsFamily": "74aa64838ab43a9481435e306c16d7da",
+          "com.apple.iokit.IONDRVSupport": "7cd8b8f3acfe3104809b93f0b5736e69",
+          "com.apple.iokit.IOPCIFamily": "227771c6adc230c78408263f723cf81c",
+          "com.apple.iokit.IOReportFamily": "b4feeabe4e12383fad88cf018493eece",
+          "com.apple.iokit.IOSurface": "766df6d31eec34dba9adef72a36fb2a8",
+          "org.watchthelight.XeGfx": "af6106685c163fe6ba39b51c42c2cb45",
+          "org.watchthelight.XeGfxAGDC": "0b667147d9f53ba79cf43daa9e4e3924",
+          "org.watchthelight.XeGfxAccel": "c9cbdfdb874731a6a99c248b22ef6329",
+          "org.watchthelight.XeGfxIntelFB": "8101f90b6e4738efb4abf0fa2993aa2f",
+          "com.apple.kec.corecrypto": "9869623753823702909aa2323c6f0b76",
+          "com.apple.driver.watchdog": "cb88fd0eeaf433c0bb8e6d2fd0897858"
+        },
+        "collection_sha256": "cc38a21ded2f40870aede65a215e32e534b93d14f62c4239b74071863f72a5fd"
+      },
+      "panel": {
+        "expected": {
+          "org.watchthelight.XeGfx": "af6106685c163fe6ba39b51c42c2cb45",
+          "org.watchthelight.XeGfxAccel": "c9cbdfdb874731a6a99c248b22ef6329",
+          "org.watchthelight.XeGfxAGDC": "0b667147d9f53ba79cf43daa9e4e3924",
+          "com.nullmoth.NMIntelFB": "06ae8670dd2c383c89d7504162b6bd04"
+        },
+        "members": {
+          "com.apple.kernel": "037e7b860ac83c67afb87c2c86435e9a",
+          "com.apple.driver.AppleACPIPlatform": "b5af7d5f575b37babbd4dc5bc41e4f7c",
+          "com.apple.AppleGraphicsDeviceControl": "02fecf8a32273bbbb0eb1db31965adb9",
+          "com.apple.security.AppleImage4": "462696e16bc03e0b8f8638c9538ad645",
+          "com.apple.driver.AppleMobileFileIntegrity": "8998d37874673cccb0156e61e9586cf0",
+          "com.apple.driver.AppleSMC": "b1b2524f5c4c39239eb0ddaf52c67847",
+          "com.apple.iokit.CoreAnalyticsFamily": "c2ab717429b131018e7a5f5fb4e9e0bd",
+          "com.apple.kext.CoreTrust": "12d8061f468736e3aeba87c3aa341d49",
+          "com.apple.iokit.IOACPIFamily": "84ebb8fa30fd38a197ebe0b6fb45608f",
+          "com.apple.iokit.IOAcceleratorFamily2": "6c4a16b166dc3a8b9f0bd3e027b16eb1",
+          "com.apple.iokit.IOGraphicsFamily": "74aa64838ab43a9481435e306c16d7da",
+          "com.apple.iokit.IONDRVSupport": "7cd8b8f3acfe3104809b93f0b5736e69",
+          "com.apple.iokit.IOPCIFamily": "227771c6adc230c78408263f723cf81c",
+          "com.apple.iokit.IOReportFamily": "b4feeabe4e12383fad88cf018493eece",
+          "com.apple.iokit.IOSurface": "766df6d31eec34dba9adef72a36fb2a8",
+          "com.nullmoth.NMIntelFB": "06ae8670dd2c383c89d7504162b6bd04",
+          "org.watchthelight.XeGfx": "af6106685c163fe6ba39b51c42c2cb45",
+          "org.watchthelight.XeGfxAGDC": "0b667147d9f53ba79cf43daa9e4e3924",
+          "org.watchthelight.XeGfxAccel": "c9cbdfdb874731a6a99c248b22ef6329",
+          "com.apple.kec.corecrypto": "9869623753823702909aa2323c6f0b76",
+          "com.apple.driver.watchdog": "cb88fd0eeaf433c0bb8e6d2fd0897858"
+        },
+        "collection_sha256": "eb9a701093e421156fa3babc540fc0ce5a246a3642ce0725e463792299287acc"
+      }
+    },
+    "scope": "offline native 26B131 link only; hardware untested; no installed System, EFI, Data, snapshots, security settings, boot selection or reboot changed"
+  },
+  "ui_models": {
+    "status": "PASS",
+    "results": {
+      "guard": "PASS: 38 actual guard/model cases: build, service token, PCI identity, wrong types/sizes/classes, mixed GPU selection",
+      "sync": "PASS: full-sync model: process/build/device negatives, deferred constructor, idempotent install, queue factories/per-device split, Managed render+compute ranges, Scanout BGRA8/Assembly RGBA16 copies, overlay/protection skips, callback reentrancy, completed wait cap (25.581 ms)",
+      "inactive_helpers": "PASS: actual signed sync/scoped dylibs loaded off-scope, old test bypass ignored, ready=0, manual scoped install=0, Metal factory calls=0"
+    },
+    "scope": "CPU model and inactive helper load; no GPU or driver opened; no hardware result"
+  },
+  "translator_exports": {
+    "status": "PASS",
+    "required": [
+      "nvmtl_link_externs",
+      "nvmtl_link_runtime",
+      "nvmtl_link_visible",
+      "nvmtl_lower_buffer_addresses",
+      "nvmtl_lower_buffer_addresses_ex",
+      "nvmtl_lower_mesh",
+      "nvmtl_lower_mesh2",
+      "nvmtl_reflect",
+      "nvmtl_reflect_fc",
+      "nvmtl_table_to_uniform",
+      "nvmtl_translate",
+      "nvmtl_translate_fc",
+      "nvmtl_translate_free",
+      "nvmtl_translate_samplers",
+      "nvmtl_translate_set_caps",
+      "nvmtl_translate_set_threadgroup_lengths",
+      "nvmtl_visible_refs"
+    ]
+  },
+  "CPU_compiler_probe": {
+    "status": "PASS",
+    "packaged_runtime": false,
+    "device": "SIMULATED 8086:7d67",
+    "pipelines": [
+      "compute fill",
+      "actual Full-Sync BGRA8Unorm",
+      "actual Full-Sync RGBA16Float"
+    ],
+    "physical_GPU_test": false,
+    "IOServiceOpen": "aborts if called",
+    "driver_submission": "none requested by probe",
+    "output": "Unknown drm_i915_query_item id=5\nUnknown DRM_IOCTL_I915_GET_PARAM 1\nDRM_SHIM: unhandled core DRM ioctl 0x2D (0xc00c642d)\nUnknown DRM_IOCTL_I915_GET_PARAM 42\nUnknown drm_i915_query_item id=7\nCPU model: Intel(R) Graphics (ARL) 8086:7d67\nPASS: simulated ARL compute pipeline compiled\nPASS: actual Full-Sync copy shaders compiled for BGRA8Unorm\nPASS: actual Full-Sync copy shaders compiled for RGBA16Float\nPASS: CPU compiler proof only; no command submission or physical IOKit client open\n"
+  },
+  "hardware": "OPEN: acceleration, actual WindowServer UI helper use, display connectors/modeset, sleep/wake, HDR/media/performance",
+  "default_display_variant": "XeGfxIntelFB; NMIntelFB is a separate alternative, never combine both",
+  "noop_model_in_payload": false,
+  "entries": [
+    {
+      "path": "data",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "data/Library",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "data/Library/GPUBundles",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "data/Library/GPUBundles/HAOWTLMetal.bundle",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "data/Library/GPUBundles/HAOWTLMetal.bundle/Contents",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "data/Library/GPUBundles/HAOWTLMetal.bundle/Contents/Info.plist",
+      "mode": "0644",
+      "type": "file",
+      "size": 645,
+      "sha256": "12b10032cfd0439c747916dd1fcf0b8600f902c3682f3b7945d185e086c8ae38"
+    },
+    {
+      "path": "data/Library/GPUBundles/HAOWTLMetal.bundle/Contents/MacOS",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "data/Library/GPUBundles/HAOWTLMetal.bundle/Contents/MacOS/HAOWTLMetal",
+      "mode": "0755",
+      "type": "file",
+      "size": 1599824,
+      "sha256": "a47d870fa32f4fa92d4469482448378943a48ca4dacd7aecd03c0b33142f771f"
+    },
+    {
+      "path": "data/Library/GPUBundles/HAOWTLMetal.bundle/Contents/MacOS/air-opt",
+      "mode": "0755",
+      "type": "file",
+      "size": 367136,
+      "sha256": "8635eca971602e0a875e8488d8406293158e31b0c93a1e2ee35c2c6848bff7ac"
+    },
+    {
+      "path": "data/Library/GPUBundles/HAOWTLMetal.bundle/Contents/MacOS/air-runtime",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "data/Library/GPUBundles/HAOWTLMetal.bundle/Contents/MacOS/air-runtime/libLLVM.dylib",
+      "mode": "0755",
+      "type": "file",
+      "size": 146790224,
+      "sha256": "8c9575c3048976f31381b38a61141e1b60fa482a3fe5eda4cd6fd661f1c7bec3"
+    },
+    {
+      "path": "data/Library/GPUBundles/HAOWTLMetal.bundle/Contents/MacOS/air-runtime/libedit.0.dylib",
+      "mode": "0755",
+      "type": "file",
+      "size": 175472,
+      "sha256": "22ca302f3a262c621229d512c0f3b27e73cf53bdf7176df8da4262890d485bc3"
+    },
+    {
+      "path": "data/Library/GPUBundles/HAOWTLMetal.bundle/Contents/MacOS/air-runtime/libffi.8.dylib",
+      "mode": "0755",
+      "type": "file",
+      "size": 38928,
+      "sha256": "139628c5027f72e2152f1bf879ec676ace7c923f3a912d9ae185ed55e98d61bd"
+    },
+    {
+      "path": "data/Library/GPUBundles/HAOWTLMetal.bundle/Contents/MacOS/air-runtime/libiconv.2.dylib",
+      "mode": "0755",
+      "type": "file",
+      "size": 1140176,
+      "sha256": "5054977ac2c6aad9d13da2a6e3849d6025c08dba0bd45d725c2b94a246ca5d81"
+    },
+    {
+      "path": "data/Library/GPUBundles/HAOWTLMetal.bundle/Contents/MacOS/air-runtime/libicudata.78.3.dylib",
+      "mode": "0755",
+      "type": "file",
+      "size": 33371152,
+      "sha256": "49aa21f704599e524b9cabbea145ab21a0f8ed24719e87b9c14cf35c8e599582"
+    },
+    {
+      "path": "data/Library/GPUBundles/HAOWTLMetal.bundle/Contents/MacOS/air-runtime/libicuuc.78.3.dylib",
+      "mode": "0755",
+      "type": "file",
+      "size": 1823296,
+      "sha256": "42e8145eb846a4751d657f969c60eea099c9dc9ea044bf132b834e8b53d1c12e"
+    },
+    {
+      "path": "data/Library/GPUBundles/HAOWTLMetal.bundle/Contents/MacOS/air-runtime/libncurses.6.dylib",
+      "mode": "0755",
+      "type": "file",
+      "size": 324064,
+      "sha256": "8c205bcc41861e0707b34a81b7e5f78b2d1a60c9adeb0edc641eba9c9429a1c1"
+    },
+    {
+      "path": "data/Library/GPUBundles/HAOWTLMetal.bundle/Contents/MacOS/air-runtime/libxml2.16.dylib",
+      "mode": "0755",
+      "type": "file",
+      "size": 999600,
+      "sha256": "ffef394a3f8f7f6a3b9c90b3e0baada0790a5cffe8c2c789b28498c5dc2891c7"
+    },
+    {
+      "path": "data/Library/GPUBundles/HAOWTLMetal.bundle/Contents/MacOS/air-runtime/libz.1.3.2.dylib",
+      "mode": "0755",
+      "type": "file",
+      "size": 82288,
+      "sha256": "0350190a2d4f0034aedc55d3116b812f41a80bc4d598e17714f1266c35fea4ad"
+    },
+    {
+      "path": "data/Library/GPUBundles/HAOWTLMetal.bundle/Contents/MacOS/air-runtime/libzstd.1.5.7.dylib",
+      "mode": "0755",
+      "type": "file",
+      "size": 653104,
+      "sha256": "65758707654e4c976c5a044db795921fd387e77f1a02e812cd2d376f5763d71a"
+    },
+    {
+      "path": "data/Library/GPUBundles/HAOWTLMetal.bundle/Contents/MacOS/libHAOWTLFullSync.dylib",
+      "mode": "0644",
+      "type": "file",
+      "size": 80592,
+      "sha256": "7b34f37857456c381e4ceef1280e8e247093a9de8efc70d80b67f2d07c91eebd"
+    },
+    {
+      "path": "data/Library/GPUBundles/HAOWTLMetal.bundle/Contents/MacOS/libdrm.2.dylib",
+      "mode": "0755",
+      "type": "file",
+      "size": 86896,
+      "sha256": "9c384832a759e870015301456fcd18556f82062027ca34fd97f50e7a6917c4d5"
+    },
+    {
+      "path": "data/Library/GPUBundles/HAOWTLMetal.bundle/Contents/MacOS/libnvmtl_translate.dylib",
+      "mode": "0644",
+      "type": "file",
+      "size": 15107056,
+      "sha256": "8c09b3d22ddb9b6bdae37f9a3486d47f24b78a7743208276f6f369dadc016424"
+    },
+    {
+      "path": "data/Library/GPUBundles/HAOWTLMetal.bundle/Contents/MacOS/libvulkan.1.dylib",
+      "mode": "0755",
+      "type": "file",
+      "size": 615904,
+      "sha256": "9fc96fb470703bda63e3f5a3f162f226a0be324721273c79196e8a7f117d1f4f"
+    },
+    {
+      "path": "data/Library/GPUBundles/HAOWTLMetal.bundle/Contents/MacOS/libvulkan.dylib",
+      "mode": "0755",
+      "type": "symlink",
+      "target": "libvulkan.1.dylib"
+    },
+    {
+      "path": "data/Library/GPUBundles/HAOWTLMetal.bundle/Contents/MacOS/libvulkan_intel.dylib",
+      "mode": "0755",
+      "type": "file",
+      "size": 33078640,
+      "sha256": "39fbcbcaa0819d6e25173d0cf303d35649de15690b1bf7852173362c55acd476"
+    },
+    {
+      "path": "data/Library/GPUBundles/HAOWTLMetal.bundle/Contents/Resources",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "data/Library/GPUBundles/HAOWTLMetal.bundle/Contents/Resources/intel_icd.json",
+      "mode": "0644",
+      "type": "file",
+      "size": 136,
+      "sha256": "231e45fcc574f6eab8d2fd72d79132c6488bc2d6e05fe9c79698b14a4a550dde"
+    },
+    {
+      "path": "data/Library/GPUBundles/HAOWTLMetal.bundle/Contents/_CodeSignature",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "data/Library/GPUBundles/HAOWTLMetal.bundle/Contents/_CodeSignature/CodeResources",
+      "mode": "0644",
+      "type": "file",
+      "size": 6317,
+      "sha256": "3427ab2f865c273b8fd2490a553d3ce25897959c3ef1a742050ee827151b54da"
+    },
+    {
+      "path": "kernel",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "kernel/XeGfx.kext",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "kernel/XeGfx.kext/Contents",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "kernel/XeGfx.kext/Contents/Info.plist",
+      "mode": "0644",
+      "type": "file",
+      "size": 1479,
+      "sha256": "54a881c3e6215bbe5be016e5506dd5feda87a3cc7e1422ec4aea27fc9bc8d5c0"
+    },
+    {
+      "path": "kernel/XeGfx.kext/Contents/MacOS",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "kernel/XeGfx.kext/Contents/MacOS/XeGfx",
+      "mode": "0755",
+      "type": "file",
+      "size": 4371440,
+      "sha256": "ddb61d7ab20dc196315f260a40bc4be41bd7003c45386059f5c0d78c8e7420a6"
+    },
+    {
+      "path": "kernel/XeGfx.kext/Contents/Resources",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "kernel/XeGfx.kext/Contents/Resources/LICENSE.i915",
+      "mode": "0644",
+      "type": "file",
+      "size": 2080,
+      "sha256": "8542aeabf2761935122d693561e16766ce1bcc2b0d003204f9040b7d6d929f2e"
+    },
+    {
+      "path": "kernel/XeGfx.kext/Contents/Resources/mtl_guc_70.bin",
+      "mode": "0644",
+      "type": "file",
+      "size": 320320,
+      "sha256": "7794f0b6abe5fcd9c6f47035dafe2199f30a6e7d230bd5a53fbf8005a60e5911"
+    },
+    {
+      "path": "kernel/XeGfx.kext/Contents/_CodeSignature",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "kernel/XeGfx.kext/Contents/_CodeSignature/CodeResources",
+      "mode": "0644",
+      "type": "file",
+      "size": 2680,
+      "sha256": "28893b3c38b60de8214f000af3d822ac051d899f231c4ddf57819f8e36f74192"
+    },
+    {
+      "path": "kernel/XeGfxAGDC.kext",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "kernel/XeGfxAGDC.kext/Contents",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "kernel/XeGfxAGDC.kext/Contents/Info.plist",
+      "mode": "0644",
+      "type": "file",
+      "size": 1357,
+      "sha256": "9522b9181d3e3dfc1388262b494e2f9ceaaf3af7164f415815e9701a155f29f9"
+    },
+    {
+      "path": "kernel/XeGfxAGDC.kext/Contents/MacOS",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "kernel/XeGfxAGDC.kext/Contents/MacOS/XeGfxAGDC",
+      "mode": "0755",
+      "type": "file",
+      "size": 57248,
+      "sha256": "5558edf44ea9f6d3a423693d32e5aabe186ea0b6e6799428baccab7540684300"
+    },
+    {
+      "path": "kernel/XeGfxAGDC.kext/Contents/_CodeSignature",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "kernel/XeGfxAGDC.kext/Contents/_CodeSignature/CodeResources",
+      "mode": "0644",
+      "type": "file",
+      "size": 2200,
+      "sha256": "6686de10a28a2fe11b36cbb86dcbacc827cfc4ea116b4dabf1845e5aee629e9b"
+    },
+    {
+      "path": "kernel/XeGfxAccel.kext",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "kernel/XeGfxAccel.kext/Contents",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "kernel/XeGfxAccel.kext/Contents/Info.plist",
+      "mode": "0644",
+      "type": "file",
+      "size": 2049,
+      "sha256": "be74fca31f39310e03434b4391f25671347e8fef7fb638c31f5804212dac19ae"
+    },
+    {
+      "path": "kernel/XeGfxAccel.kext/Contents/MacOS",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "kernel/XeGfxAccel.kext/Contents/MacOS/XeGfxAccel",
+      "mode": "0755",
+      "type": "file",
+      "size": 276528,
+      "sha256": "4b1ba97b60d2f2dded25187ccf380d69f3f90f7d047818ffc3aa8b13226abb2c"
+    },
+    {
+      "path": "kernel/XeGfxAccel.kext/Contents/_CodeSignature",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "kernel/XeGfxAccel.kext/Contents/_CodeSignature/CodeResources",
+      "mode": "0644",
+      "type": "file",
+      "size": 2200,
+      "sha256": "6686de10a28a2fe11b36cbb86dcbacc827cfc4ea116b4dabf1845e5aee629e9b"
+    },
+    {
+      "path": "kernel/XeGfxIntelFB.kext",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "kernel/XeGfxIntelFB.kext/Contents",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "kernel/XeGfxIntelFB.kext/Contents/Info.plist",
+      "mode": "0644",
+      "type": "file",
+      "size": 1722,
+      "sha256": "5c2143fd385f1c9845dec8193a0c21111139d7f1d3f3376f61fec30c3995890d"
+    },
+    {
+      "path": "kernel/XeGfxIntelFB.kext/Contents/MacOS",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "kernel/XeGfxIntelFB.kext/Contents/MacOS/XeGfxIntelFB",
+      "mode": "0755",
+      "type": "file",
+      "size": 50288,
+      "sha256": "be809e4cdf84ffeeddc6ca0e47c149914da6c94b05a06534f67a075529beaef5"
+    },
+    {
+      "path": "kernel/XeGfxIntelFB.kext/Contents/_CodeSignature",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "kernel/XeGfxIntelFB.kext/Contents/_CodeSignature/CodeResources",
+      "mode": "0644",
+      "type": "file",
+      "size": 2200,
+      "sha256": "6686de10a28a2fe11b36cbb86dcbacc827cfc4ea116b4dabf1845e5aee629e9b"
+    },
+    {
+      "path": "optional-panel",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "optional-panel/NMIntelFB.kext",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "optional-panel/NMIntelFB.kext/Contents",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "optional-panel/NMIntelFB.kext/Contents/Info.plist",
+      "mode": "0644",
+      "type": "file",
+      "size": 1579,
+      "sha256": "98ef029ec248b7c275343158929e5a8e1d22fbff3ecf636bd6537cc32e69596e"
+    },
+    {
+      "path": "optional-panel/NMIntelFB.kext/Contents/MacOS",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "optional-panel/NMIntelFB.kext/Contents/MacOS/NMIntelFB",
+      "mode": "0755",
+      "type": "file",
+      "size": 46112,
+      "sha256": "5f02eb84180f7493d0d8400214ecad9537e2d7b0a9aa61b12035271eb0b56d65"
+    },
+    {
+      "path": "optional-panel/NMIntelFB.kext/Contents/_CodeSignature",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "optional-panel/NMIntelFB.kext/Contents/_CodeSignature/CodeResources",
+      "mode": "0644",
+      "type": "file",
+      "size": 2200,
+      "sha256": "6686de10a28a2fe11b36cbb86dcbacc827cfc4ea116b4dabf1845e5aee629e9b"
+    },
+    {
+      "path": "system",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "system/System",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "system/System/Library",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "system/System/Library/PrivateFrameworks",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "system/System/Library/PrivateFrameworks/RenderBox.framework",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "system/System/Library/PrivateFrameworks/RenderBox.framework/RenderBox",
+      "mode": "0755",
+      "type": "symlink",
+      "target": "Versions/Current/RenderBox"
+    },
+    {
+      "path": "system/System/Library/PrivateFrameworks/RenderBox.framework/Resources",
+      "mode": "0755",
+      "type": "symlink",
+      "target": "Versions/Current/Resources"
+    },
+    {
+      "path": "system/System/Library/PrivateFrameworks/RenderBox.framework/Versions",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "system/System/Library/PrivateFrameworks/RenderBox.framework/Versions/A",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "system/System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox",
+      "mode": "0755",
+      "type": "file",
+      "size": 2367792,
+      "sha256": "a55c0360c02c267a1fe7090e1a2e4ba0a0292f684069bbe079a4208b82b9d31a"
+    },
+    {
+      "path": "system/System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "system/System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources/Info.plist",
+      "mode": "0644",
+      "type": "file",
+      "size": 1455,
+      "sha256": "ed6b3f5ba921ca3465b1c8d2e7c4bc76f4b5238d89e82f840e781385580a0e41"
+    },
+    {
+      "path": "system/System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources/archive.metallib",
+      "mode": "0644",
+      "type": "file",
+      "size": 18773952,
+      "sha256": "a80e810e9185a1226113d6f229ac960a243980fbaa20c2db728be0e495c020b3"
+    },
+    {
+      "path": "system/System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources/default.metallib",
+      "mode": "0644",
+      "type": "file",
+      "size": 2017012,
+      "sha256": "50f771b5b2564d36ab25e80b9642cf5e97fbe86e715befea1e37d8ec29252230"
+    },
+    {
+      "path": "system/System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources/version.plist",
+      "mode": "0644",
+      "type": "file",
+      "size": 462,
+      "sha256": "432c57baf5cac5ef6c02b48995c0b632424a11c7c6182b3a88cc7131c9983ef1"
+    },
+    {
+      "path": "system/System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "system/System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources",
+      "mode": "0644",
+      "type": "file",
+      "size": 3365,
+      "sha256": "3a8c3d4ae81baae5ba4a2f6bd873367c988e9d6873a1f86d239b033d64229852"
+    },
+    {
+      "path": "system/System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib",
+      "mode": "0755",
+      "type": "file",
+      "size": 77168,
+      "sha256": "b901853f11ddaa72541abae8bbd928569a3d0d5b3472b6eda111c0ba41e88f18"
+    },
+    {
+      "path": "system/System/Library/PrivateFrameworks/RenderBox.framework/Versions/Current",
+      "mode": "0755",
+      "type": "symlink",
+      "target": "A"
+    }
+  ],
+  "packaged_translator": {
+    "status": "PASS",
+    "packaged_runtime": true,
+    "actual_copy_shaders": [
+      {
+        "stage": "vertex",
+        "air_sha256": "41063de25e3f8dfe2821c6213c9f8625fdead13c349de0d7db5709d024e3a833",
+        "spirv_sha256": "8092fef004f34992e5f3413bb5350aec677789a9b334d0eba31fe2438432b816",
+        "size": 952
+      },
+      {
+        "stage": "fragment",
+        "air_sha256": "1d1004159ed8e1eae9e3115d4c2a2ce6ebd231a595b7e3b2c5c5d7d178e24c1f",
+        "spirv_sha256": "f78efb3803bcad9d56bd9f096a3307ba09ace019ab58b7cb76dc35f8c7da82ee",
+        "size": 1156
+      }
+    ],
+    "scope": "AIR reading and translation on CPU only; no GPU/driver/device submission"
+  },
+  "packaged_CPU_compiler_probe": {
+    "status": "PASS",
+    "packaged_runtime": true,
+    "device": "SIMULATED 8086:7d67",
+    "pipelines": [
+      "compute fill",
+      "actual Full-Sync BGRA8Unorm",
+      "actual Full-Sync RGBA16Float"
+    ],
+    "physical_GPU_test": false,
+    "IOServiceOpen": "aborts if called",
+    "driver_submission": "none requested by probe",
+    "output": "Unknown drm_i915_query_item id=5\nUnknown DRM_IOCTL_I915_GET_PARAM 1\nDRM_SHIM: unhandled core DRM ioctl 0x2D (0xc00c642d)\nUnknown DRM_IOCTL_I915_GET_PARAM 42\nUnknown drm_i915_query_item id=7\nCPU model: Intel(R) Graphics (ARL) 8086:7d67\nPASS: simulated ARL compute pipeline compiled\nPASS: actual Full-Sync copy shaders compiled for BGRA8Unorm\nPASS: actual Full-Sync copy shaders compiled for RGBA16Float\nPASS: CPU compiler proof only; no command submission or physical IOKit client open\n"
+  },
+  "inactive_carrier": "PASS: no Metal factories, no IOKit client opens; basic Metal init permits clean ARC rejection"
+}

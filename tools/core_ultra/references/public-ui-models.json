@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "results": {
+    "guard": "PASS: 38 actual guard/model cases: build, service token, PCI identity, wrong types/sizes/classes, mixed GPU selection",
+    "sync": "PASS: full-sync model: process/build/device negatives, deferred constructor, idempotent install, queue factories/per-device split, Managed render+compute ranges, Scanout BGRA8/Assembly RGBA16 copies, overlay/protection skips, callback reentrancy, completed wait cap (29.303 ms)",
+    "inactive_helpers": "PASS: actual signed sync/scoped dylibs loaded off-scope, old test bypass ignored, ready=0, manual scoped install=0, Metal factory calls=0"
+  },
+  "scope": "CPU model and inactive helper load; no GPU or driver opened; no hardware result"
+}

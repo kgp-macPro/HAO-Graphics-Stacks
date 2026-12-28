@@ -418,3 +418,8 @@ The first pair contains the ten family outputs; the physical-baseline pair
 contains `radeonvii`, `rx6800xt-mpsgraph` and `rx6900xt-mpsgraph`. Compare exact
 values, not merely file names or counts. No Apple or derived helper binary
 belongs in a Git commit. [Credits and provenance](../CREDITS.md).
+
+The separate [Core Ultra 8086:7d67 source candidate](CORE-ULTRA-200S-7D67-BUILD.md)
+now supplies its own kernel/Metal/ANV and gated Scoped RenderBox/Full-Sync route.
+It is not enabled by installing this generic userspace-only upgrade. It retains
+its exact 26B131 binding and all hardware tests remain OPEN.

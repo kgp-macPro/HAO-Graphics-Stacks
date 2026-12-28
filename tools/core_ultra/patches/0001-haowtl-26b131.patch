@@ -1,0 +1,654 @@
+diff --git a/build/build_nmintelfb.sh b/build/build_nmintelfb.sh
+index b707e79..43352f4 100755
+--- a/build/build_nmintelfb.sh
++++ b/build/build_nmintelfb.sh
+@@ -11,7 +11,7 @@ K="$SDK/System/Library/Frameworks/Kernel.framework/Headers"
+ [ -d "$K" ] || { echo "STOP: no Kernel.framework headers in $SDK"; exit 1; }
+ SRC="$REPO/kexts/NMIntelFB"
+ rm -rf "$OUT/NMIntelFB.kext"; mkdir -p "$OUT/NMIntelFB.kext/Contents/MacOS"
+-FLAGS=(-arch x86_64 -mmacosx-version-min=15.0 -fapple-kext -mkernel -nostdinc -isysroot "$SDK" -I"$K" -I"$SRC"
++FLAGS=(-arch x86_64 -mmacosx-version-min=15.0 -fapple-kext -mkernel -fno-stack-check -fno-stack-protector -I"$REPO/shim/include" -nostdinc -isysroot "$SDK" -I"$K" -I"$SRC"
+        -DKERNEL -DKERNEL_PRIVATE -DDRIVER_PRIVATE -DAPPLE -DNeXT
+        -std=c++17 -fno-rtti -fno-exceptions -fno-builtin -fno-common -O2 -Wall -Werror -Wno-unused-parameter -g0
+        -Wno-deprecated-declarations -Wno-inconsistent-missing-override -Wno-overloaded-virtual -Wno-unused-function -Wno-sign-conversion)
+diff --git a/build/build_xegfxagdc.sh b/build/build_xegfxagdc.sh
+index 788f1cc..793cd03 100755
+--- a/build/build_xegfxagdc.sh
++++ b/build/build_xegfxagdc.sh
+@@ -7,7 +7,7 @@ set -uo pipefail
+ REPO=$(cd "$(dirname "$0")/.." && pwd); D="$REPO/kexts/XeGfxAGDC"
+ B="${OUTROOT:-$HOME/src/XeGfx-build/kexts}/XeGfxAGDC"; rm -rf "$B"; mkdir -p "$B/XeGfxAGDC.kext/Contents/MacOS"
+ SDK="$(xcrun --show-sdk-path)"; KHDR="$SDK/System/Library/Frameworks/Kernel.framework/Headers"
+-xcrun clang++ -arch x86_64 -fapple-kext -mkernel -nostdinc -I"$KHDR" -I"$D" -DKERNEL -DKERNEL_PRIVATE -DDRIVER_PRIVATE -DAPPLE -DNeXT \
++xcrun clang++ -arch x86_64 -fapple-kext -mkernel -fno-stack-check -fno-stack-protector -I"$REPO/shim/include" -nostdinc -I"$KHDR" -I"$D" -DKERNEL -DKERNEL_PRIVATE -DDRIVER_PRIVATE -DAPPLE -DNeXT \
+   -DNMX_XEGFX -std=c++17 -fno-rtti -fno-exceptions -fno-builtin -fno-common -Wall -Wno-unused-parameter \
+   -Wno-inconsistent-missing-override -Wno-unused-function -O2 \
+   -c "$D/nvrm-agdc.cpp" -o "$B/k1.o" 2>"$B/cc.err" || { grep error "$B/cc.err" | head; exit 1; }
+diff --git a/build/build_xegfxintelfb.sh b/build/build_xegfxintelfb.sh
+index dec3204..974490d 100755
+--- a/build/build_xegfxintelfb.sh
++++ b/build/build_xegfxintelfb.sh
+@@ -11,7 +11,7 @@ K="$SDK/System/Library/Frameworks/Kernel.framework/Headers"
+ [ -d "$K" ] || { echo "STOP: no Kernel.framework headers in $SDK"; exit 1; }
+ SRC="$REPO/kexts/XeGfxIntelFB"
+ rm -rf "$OUT/XeGfxIntelFB.kext"; mkdir -p "$OUT/XeGfxIntelFB.kext/Contents/MacOS"
+-FLAGS=(-arch x86_64 -mmacosx-version-min=15.0 -fapple-kext -mkernel -nostdinc -isysroot "$SDK" -I"$K" -I"$SRC"
++FLAGS=(-arch x86_64 -mmacosx-version-min=15.0 -fapple-kext -mkernel -fno-stack-check -fno-stack-protector -I"$REPO/shim/include" -nostdinc -isysroot "$SDK" -I"$K" -I"$SRC"
+        -DKERNEL -DKERNEL_PRIVATE -DDRIVER_PRIVATE -DAPPLE -DNeXT
+        -std=c++17 -fno-rtti -fno-exceptions -fno-builtin -fno-common -O2 -Wall -Werror -Wno-unused-parameter -g0
+        -Wno-deprecated-declarations -Wno-inconsistent-missing-override -Wno-overloaded-virtual -Wno-unused-function -Wno-sign-conversion)
+diff --git a/build/kext_flags.sh b/build/kext_flags.sh
+index 9f672ca..c6955bd 100644
+--- a/build/kext_flags.sh
++++ b/build/kext_flags.sh
+@@ -41,7 +41,7 @@ RMDEFS=( -DNV_X86_64 -DNV_ARCH_BITS=64
+   -DNV_PRINTF_STRINGS_ALLOWED=1 -DNV_ASSERT_FAILED_USES_STRINGS=1 -DPORT_ASSERT_FAILED_USES_STRINGS=1 )
+ 
+ # kernel flags exactly as build/accel_build.sh (Apple clang from the Command Line Tools)
+-KFLAGS=( -arch x86_64 -fapple-kext -mkernel -nostdinc -I"$KHDR"
++KFLAGS=( -arch x86_64 -fapple-kext -mkernel -fno-stack-check -fno-stack-protector -nostdinc -I"$KHDR" -I"$REPO/shim/include"
+   -DKERNEL -DKERNEL_PRIVATE -DDRIVER_PRIVATE -DAPPLE -DNeXT
+   -std=c++17 -fno-rtti -fno-exceptions -fno-builtin -fno-common
+   -Wall -Wno-unused-parameter -Wno-inconsistent-missing-override -Wno-unused-function -O2 )
+diff --git a/harness/score.py b/harness/score.py
+index 947b5e2..c241c4d 100644
+--- a/harness/score.py
++++ b/harness/score.py
+@@ -3,7 +3,7 @@
+ # breaks: missing headers first, then the most common first errors. The scoreboard is the X1 progress measure.
+ import argparse, collections, concurrent.futures as cf, glob, json, os, re, shlex, subprocess, sys
+ 
+-SRC = os.path.expanduser("~/src/xe-src")
++SRC = os.environ.get("XEGFX_SOURCE_ROOT", os.path.expanduser("~/src/xe-src"))
+ KMOD = os.path.join(SRC, "drm-kmod")
+ LKPI = os.path.join(SRC, "freebsd/sys/compat/linuxkpi")
+ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+@@ -162,12 +162,13 @@ def make_cflags(mod):
+         m = re.match(r"^CFLAGS\s*\+=\s*(.*)$", line.strip())
+         if not m or "KCONFIG" in line or "SYSDIR" in line:
+             continue
+-        v = m.group(1)
+-        for k, r in sub.items():
+-            v = v.replace(k, r)
+-        if "${" in v:
+-            continue
+-        out += [t.strip("'") for t in re.findall(r"'[^']*'|\S+", v)]
++        # Tokenize the Makefile expression before substituting paths; a source
++        # directory containing spaces must remain one compiler argument.
++        for token in shlex.split(m.group(1)):
++            for k, replacement in sub.items():
++                token = token.replace(k, replacement)
++            if "${" not in token:
++                out.append(token)
+     return out
+ 
+ 
+@@ -184,7 +185,7 @@ def flags(mod):
+            os.path.join(ROOT, "shim/fbsd"), os.path.join(SRC, "freebsd/sys"),
+            os.path.join(SRC, "freebsd/sys/contrib/ck/include")]
+     f = ["-target", "x86_64-apple-macos15.0", "-ffreestanding", "-nostdinc", "-fno-builtin",
+-         "-mkernel", "-fno-common", "-O2",
++         "-mkernel", "-fno-common", "-fno-stack-check", "-fno-stack-protector", "-O2",
+          "-std=gnu11", "-D_KERNEL", "-DKLD_MODULE", "-D__FreeBSD__=15", "-U__APPLE__", "-U__MACH__", "-U__APPLE_CC__", "-D__amd64__", "-D__x86_64__", "-D__XNU_LKPI__",
+          "-include", os.path.join(LKPI, "common/include/linux/compiler_types.h"),
+          "-include", os.path.join(LKPI, "common/include/linux/kconfig.h"),
+@@ -221,7 +222,7 @@ def gpl_only(path):
+ def licence_gate(jobs):
+     files = {p for _, p in jobs}
+     for d in glob.glob(os.path.join(OBJ, "*", "*.o.d")):
+-        for tok in open(d).read().replace("\\\n", " ").split()[1:]:
++        for tok in shlex.split(open(d).read().replace("\\\n", " "))[1:]:
+             if tok.endswith((".h", ".c")):
+                 files.add(os.path.normpath(tok))
+     bad = sorted(f for f in files if gpl_only(f))
+@@ -284,7 +285,7 @@ def main():
+     if a.obj:
+         OBJ = os.path.join(ROOT, "out/obj")
+     jobs = [(m, p) for m in a.mods.split(",") for p in sources(m)]
+-    with cf.ThreadPoolExecutor(max_workers=os.cpu_count()) as ex:
++    with cf.ThreadPoolExecutor(max_workers=min(8,os.cpu_count() or 1)) as ex:
+         res = list(ex.map(compile_one, jobs))
+     if OBJ:
+         bad = licence_gate(jobs)
+diff --git a/kexts/NMIntelFB/Info.plist b/kexts/NMIntelFB/Info.plist
+index 2bf2f09..5074d31 100644
+--- a/kexts/NMIntelFB/Info.plist
++++ b/kexts/NMIntelFB/Info.plist
+@@ -1,31 +1,58 @@
+ <?xml version="1.0" encoding="UTF-8"?>
+ <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+-<plist version="1.0"><dict>
+-  <key>CFBundleIdentifier</key><string>com.nullmoth.NMIntelFB</string>
+-  <key>CFBundleName</key><string>NMIntelFB</string>
+-  <key>CFBundleExecutable</key><string>NMIntelFB</string>
+-  <key>CFBundlePackageType</key><string>KEXT</string>
+-  <key>CFBundleVersion</key><string>0.3</string>
+-  <key>CFBundleShortVersionString</key><string>0.3</string>
+-  <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+-  <key>IOKitPersonalities</key><dict>
+-    <key>NMIntelFB</key><dict>
+-      <key>CFBundleIdentifier</key><string>com.nullmoth.NMIntelFB</string>
+-      <key>IOClass</key><string>NMIntelFB</string>
+-      <key>IOProviderClass</key><string>IOPCIDevice</string>
+-      <!-- any Intel display-class device; probe() keeps only the display versions this driver knows -->
+-      <key>IOPCIMatch</key><string>0x00008086&amp;0x0000ffff</string>
+-      <key>IOPCIClassMatch</key><string>0x03000000&amp;0xff000000</string>
+-      <!-- above the firmware framebuffer (IONDRVFramebuffer); if start() declines, that one still takes the device -->
+-      <key>IOProbeScore</key><integer>60000</integer>
+-      <key>IOMatchCategory</key><string>IOFramebuffer</string>
+-    </dict>
+-  </dict>
+-  <key>OSBundleLibraries</key><dict>
+-    <key>com.apple.kpi.iokit</key><string>8.0</string>
+-    <key>com.apple.kpi.libkern</key><string>8.0</string>
+-    <key>com.apple.kpi.mach</key><string>8.0</string>
+-    <key>com.apple.iokit.IOPCIFamily</key><string>1.0.0</string>
+-    <key>com.apple.iokit.IOGraphicsFamily</key><string>1.0.0</string>
+-  </dict>
+-</dict></plist>
++<plist version="1.0">
++<dict>
++	<key>CFBundleIdentifier</key>
++	<string>com.nullmoth.NMIntelFB</string>
++	<key>CFBundleName</key>
++	<string>NMIntelFB</string>
++	<key>CFBundleExecutable</key>
++	<string>NMIntelFB</string>
++	<key>CFBundlePackageType</key>
++	<string>KEXT</string>
++	<key>CFBundleVersion</key>
++	<string>0.3</string>
++	<key>CFBundleShortVersionString</key>
++	<string>0.3</string>
++	<key>CFBundleInfoDictionaryVersion</key>
++	<string>6.0</string>
++	<key>IOKitPersonalities</key>
++	<dict>
++		<key>NMIntelFB</key>
++		<dict>
++			<key>CFBundleIdentifier</key>
++			<string>com.nullmoth.NMIntelFB</string>
++			<key>IOClass</key>
++			<string>NMIntelFB</string>
++			<key>IOProviderClass</key>
++			<string>IOPCIDevice</string>
++			<key>IOPCIMatch</key>
++			<string>0x7d678086</string>
++			<key>IOPCIClassMatch</key>
++			<string>0x03000000&amp;0xff000000</string>
++			<key>IOProbeScore</key>
++			<integer>60000</integer>
++			<key>IOMatchCategory</key>
++			<string>IOFramebuffer</string>
++			<key>IOPropertyMatch</key>
++			<dict>
++				<key>nmxgpu-claimed</key>
++				<true/>
++			</dict>
++		</dict>
++	</dict>
++	<key>OSBundleLibraries</key>
++	<dict>
++		<key>com.apple.kpi.iokit</key>
++		<string>8.0</string>
++		<key>com.apple.kpi.libkern</key>
++		<string>8.0</string>
++		<key>com.apple.kpi.mach</key>
++		<string>8.0</string>
++		<key>com.apple.iokit.IOPCIFamily</key>
++		<string>1.0.0</string>
++		<key>com.apple.iokit.IOGraphicsFamily</key>
++		<string>1.0.0</string>
++	</dict>
++</dict>
++</plist>
+diff --git a/kexts/NMIntelFB/intelfb.cpp b/kexts/NMIntelFB/intelfb.cpp
+index 3371472..f7b8b02 100644
+--- a/kexts/NMIntelFB/intelfb.cpp
++++ b/kexts/NMIntelFB/intelfb.cpp
+@@ -11,6 +11,21 @@
+ // SIZE +0x10, SURF +0x1C. Transcoder T timings at 0x60000 + T*0x1000, TRANSCONF at 0x70008 + P*0x1000, PIPESRC 0x6001C.
+ 
+ #include <IOKit/IOLib.h>
++
++#include "hao_wtl_contract.hpp"
++#include <IOKit/pci/IOPCIDevice.h>
++#include <libkern/c++/OSData.h>
++static bool haoWtlDisplayProvider(IOService *p){
++ if(!haoWtlRequested())return false;
++ for(unsigned i=0;p&&i<16;i++,p=p->getProvider()) {
++  IOPCIDevice *pci=OSDynamicCast(IOPCIDevice,p);if(!pci)continue;
++  if(!HaoWtl::deviceAllowed(pci->configRead16(0),pci->configRead16(2)))return false;
++  OSData *d=OSDynamicCast(OSData,pci->getProperty("HAO,WTLKernelProof"));
++  if(!d||d->getLength()!=8)return false;
++  const uint32_t *v=(const uint32_t*)d->getBytesNoCopy();return v[0]==1&&v[1]==7;
++ }return false;
++}
++
+ #include <IOKit/pci/IOPCIDevice.h>
+ #include <IOKit/graphics/IOFramebuffer.h>
+ #include <libkern/OSAtomic.h>
+@@ -299,6 +314,7 @@ SYSCTL_PROC(_debug, OID_AUTO, nmintelfb_sample, CTLTYPE_STRING | CTLFLAG_RD | CT
+ 
+ IOService *NMIntelFB::probe(IOService *provider, SInt32 *score)
+ {
++    if(!haoWtlDisplayProvider(provider))return nullptr;
+ #ifdef NMINTELFB_VIRTUAL
+     if (!provider->getProperty("nm-intel-panel")) return nullptr;   // only the nub the loader published
+     // test build: a virtual 1920x1080 "panel" in system memory, so the NVIDIA -> Intel frame path can be proven on a
+diff --git a/kexts/XeGfxAGDC/nvrm-agdc.cpp b/kexts/XeGfxAGDC/nvrm-agdc.cpp
+index 2522e36..2ac765c 100644
+--- a/kexts/XeGfxAGDC/nvrm-agdc.cpp
++++ b/kexts/XeGfxAGDC/nvrm-agdc.cpp
+@@ -5,6 +5,21 @@
+  */
+ 
+ #include "nvrm_off.h"
++
++#include "hao_wtl_contract.hpp"
++#include <IOKit/pci/IOPCIDevice.h>
++#include <libkern/c++/OSData.h>
++static bool haoWtlDisplayProvider(IOService *p){
++ if(!haoWtlRequested())return false;
++ for(unsigned i=0;p&&i<16;i++,p=p->getProvider()) {
++  IOPCIDevice *pci=OSDynamicCast(IOPCIDevice,p);if(!pci)continue;
++  if(!HaoWtl::deviceAllowed(pci->configRead16(0),pci->configRead16(2)))return false;
++  OSData *d=OSDynamicCast(OSData,pci->getProperty("HAO,WTLKernelProof"));
++  if(!d||d->getLength()!=8)return false;
++  const uint32_t *v=(const uint32_t*)d->getBytesNoCopy();return v[0]==1&&v[1]==7;
++ }return false;
++}
++
+ #include <IOKit/IOService.h>
+ #include <IOKit/IOLib.h>
+ #include <sys/sysctl.h>
+@@ -291,7 +306,7 @@ static void nvdaAgdcTargets(IOService **pci, IOService **fb)
+     IOService *f = IOService::copyMatchingService(m); m->release(); if (!f) return;
+     IOService *p = f->getProvider(); int hops = 0;
+     while (p && !p->metaCast("IOPCIDevice") && hops++ < 8) p = p->getProvider();
+-    if (!p || !p->metaCast("IOPCIDevice")) { f->release(); return; }
++    if (!p || !p->metaCast("IOPCIDevice") || !haoWtlDisplayProvider(p)) { f->release(); return; }
+ #ifdef NMX_XEGFX
+     { OSData *v = OSDynamicCast(OSData, p->getProperty("vendor-id"));
+       if (!v || v->getLength() < 2 || *(const uint16_t *)v->getBytesNoCopy() != AGDC_VENDOR_ID) { f->release(); return; } }
+@@ -444,6 +459,7 @@ public:
+ OSDefineMetaClassAndStructors(NVDAGDCLoader, IOService)
+ bool NVDAGDCLoader::start(IOService *provider)
+ {
++    if(!haoWtlRequested())return false;
+ #ifndef NMX_XEGFX
+     { if (nvrm_driver_off()) return false; }
+ #endif
+diff --git a/kexts/XeGfxAccel/accel/nvrm-accel.cpp b/kexts/XeGfxAccel/accel/nvrm-accel.cpp
+index 53f52af..ae7ee48 100644
+--- a/kexts/XeGfxAccel/accel/nvrm-accel.cpp
++++ b/kexts/XeGfxAccel/accel/nvrm-accel.cpp
+@@ -5,6 +5,19 @@
+  */
+ 
+ #include "../nvrm_off.h"
++
++#include "hao_wtl_contract.hpp"
++#include <IOKit/pci/IOPCIDevice.h>
++#include <libkern/c++/OSData.h>
++static bool haoWtlProvider(IOService *provider) {
++    IOPCIDevice *pci=OSDynamicCast(IOPCIDevice,provider);
++    if (!haoWtlRequested() || !pci || !HaoWtl::deviceAllowed(pci->configRead16(0),pci->configRead16(2))) return false;
++    OSData *proof=OSDynamicCast(OSData,pci->getProperty("HAO,WTLKernelProof"));
++    if(!proof || proof->getLength()!=8)return false;
++    const uint32_t *p=(const uint32_t *)proof->getBytesNoCopy();
++    return p[0]==1 && p[1]==7;
++}
++
+ #ifdef NMX_ACCEL
+ // NMXAccel: this accelerator built for the AMD and Intel GPUs that NMXGPU drives (see nmx_accel_names.h)
+ #include "nmx_accel_names.h"
+@@ -792,6 +805,7 @@ public:
+     unsigned fEnableCount = 0;
+     unsigned fUcLogged = 0;
+     virtual IOService *probe(IOService *provider, SInt32 *score) APPLE_KEXT_OVERRIDE {
++        if(!haoWtlProvider(provider)) return nullptr;
+         ALOG("probe(%s) score %d", provider ? provider->getName() : "?", score ? (int)*score : 0);
+         if (IOPCIDevice *pci = OSDynamicCast(IOPCIDevice, provider)) {
+             const unsigned cls = pci->configRead8(0x0B), sub = pci->configRead8(0x0A);
+@@ -812,6 +826,7 @@ public:
+         return IOGraphicsAccelerator2::probe(provider, score);
+     }
+     virtual bool start(IOService *provider) APPLE_KEXT_OVERRIDE {
++        if(!haoWtlProvider(provider)) return false;
+         { if (nvrm_driver_off()) return false; }
+ #ifdef NMX_ACCEL
+         // NMXGPU decides which AMD/Intel GPUs are driven (nmxamd=1 / nmxintel=1 / nullmoth-gpu); this accelerator only
+@@ -850,7 +865,7 @@ public:
+             // accelerator that does not wait, that mark would let a CPU lock or a copied present read a surface before
+             // its pixels landed, so the plugin keeps marking them after the GPU finishes.
+             setProperty("NVAccelSurfaceWait", 1ULL, 32);
+-            registerService(); ALOG("registerService() called — Metal can now find MetalPluginName=%s", "NVMTLDriver");
++            // Register only after the actual backend bring-up below, with the versioned HAO contract.
+             gAccel = this; gEnableAccel = &NVAccel::enableFromHook;
+             for (unsigned i = 0; i < NV_CARRIERS; i++) {
+                 IOAccelNVRMCarrier *c = OSTypeAlloc(IOAccelNVRMCarrier);
+@@ -864,6 +879,9 @@ public:
+               ALOG("user-client carriers: %u of %u ready (each holds ~1019 clients before "
+                    "IOService::attach starts sleeping)", n, (unsigned)NV_CARRIERS); }
+             enableFromHook("start");
++            uint32_t haoBackend[2]={1,15};
++            setProperty("HAO,WTL7d67Backend",haoBackend,sizeof(haoBackend));
++            registerService();
+             fPCI = OSDynamicCast(IOPCIDevice, provider);
+             startTemperature();
+             ALOG("display machine framebuffer count after the family sweep = %u", fDM ? fDM->getFramebufferCount() : 0xFFFFFFFFu);
+diff --git a/kexts/XeGfxAccel/accel/xe/Info.plist b/kexts/XeGfxAccel/accel/xe/Info.plist
+index 22acaf3..c598a65 100644
+--- a/kexts/XeGfxAccel/accel/xe/Info.plist
++++ b/kexts/XeGfxAccel/accel/xe/Info.plist
+@@ -2,41 +2,68 @@
+ <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+ <plist version="1.0">
+ <dict>
+-	<key>CFBundleDevelopmentRegion</key><string>English</string>
+-	<key>CFBundleExecutable</key><string>XeGfxAccel</string>
+-	<key>CFBundleIdentifier</key><string>org.watchthelight.XeGfxAccel</string>
+-	<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+-	<key>CFBundleName</key><string>XeGfxAccel</string>
+-	<key>CFBundlePackageType</key><string>KEXT</string>
+-	<key>CFBundleShortVersionString</key><string>0.9</string>
+-	<key>CFBundleVersion</key><string>0.9</string>
++	<key>CFBundleDevelopmentRegion</key>
++	<string>English</string>
++	<key>CFBundleExecutable</key>
++	<string>XeGfxAccel</string>
++	<key>CFBundleIdentifier</key>
++	<string>org.watchthelight.XeGfxAccel</string>
++	<key>CFBundleInfoDictionaryVersion</key>
++	<string>6.0</string>
++	<key>CFBundleName</key>
++	<string>XeGfxAccel</string>
++	<key>CFBundlePackageType</key>
++	<string>KEXT</string>
++	<key>CFBundleShortVersionString</key>
++	<string>0.9</string>
++	<key>CFBundleVersion</key>
++	<string>0.9</string>
+ 	<key>OSBundleLibraries</key>
+ 	<dict>
+-		<key>com.apple.iokit.IOAcceleratorFamily2</key><string>2.0.0</string>
+-		<key>com.apple.iokit.IOGraphicsFamily</key><string>1.0.0b1</string>
+-		<key>com.apple.iokit.IOPCIFamily</key><string>1.0.0b1</string>
+-		<key>com.apple.iokit.IOSurface</key><string>1.0</string>
+-		<key>com.apple.kpi.iokit</key><string>8.0</string>
+-		<key>com.apple.kpi.libkern</key><string>8.0</string>
+-		<key>com.apple.kpi.mach</key><string>8.0</string>
+-		<key>com.apple.kpi.bsd</key><string>8.0</string>
++		<key>com.apple.iokit.IOAcceleratorFamily2</key>
++		<string>2.0.0</string>
++		<key>com.apple.iokit.IOGraphicsFamily</key>
++		<string>1.0.0b1</string>
++		<key>com.apple.iokit.IOPCIFamily</key>
++		<string>1.0.0b1</string>
++		<key>com.apple.iokit.IOSurface</key>
++		<string>1.0</string>
++		<key>com.apple.kpi.iokit</key>
++		<string>8.0</string>
++		<key>com.apple.kpi.libkern</key>
++		<string>8.0</string>
++		<key>com.apple.kpi.mach</key>
++		<string>8.0</string>
++		<key>com.apple.kpi.bsd</key>
++		<string>8.0</string>
+ 	</dict>
+ 	<key>IOKitPersonalities</key>
+ 	<dict>
+ 		<key>XeGfxAccel</key>
+ 		<dict>
+-			<key>CFBundleIdentifier</key><string>org.watchthelight.XeGfxAccel</string>
+-			<key>IOClass</key><string>NMXAccel</string>
+-			<key>IOProviderClass</key><string>IOPCIDevice</string>
+-			<!-- Intel display functions only, and only once XeGfx has set nmxgpu-claimed: without the property the
+-			     personality never matches, so the live iGPU nub never gets a client that starts and fails (FLR risk). -->
+-			<key>IOPCIPrimaryMatch</key><string>0x00008086&amp;0x0000ffff</string>
+-			<key>IOPCIClassMatch</key><string>0x03000000&amp;0xff000000</string>
+-			<key>IOPropertyMatch</key><dict><key>nmxgpu-claimed</key><true/></dict>
+-			<key>IOMatchCategory</key><string>IOAccelerator</string>
+-			<key>IOProbeScore</key><integer>100</integer>
+-			<key>MetalPluginName</key><string>../../../Library/GPUBundles/NVMTLDriver</string>
+-			<key>MetalPluginClassName</key><string>NVMTLDevice</string>
++			<key>CFBundleIdentifier</key>
++			<string>org.watchthelight.XeGfxAccel</string>
++			<key>IOClass</key>
++			<string>NMXAccel</string>
++			<key>IOProviderClass</key>
++			<string>IOPCIDevice</string>
++			<key>IOPCIPrimaryMatch</key>
++			<string>0x7d678086</string>
++			<key>IOPCIClassMatch</key>
++			<string>0x03000000&amp;0xff000000</string>
++			<key>IOPropertyMatch</key>
++			<dict>
++				<key>nmxgpu-claimed</key>
++				<true/>
++			</dict>
++			<key>IOMatchCategory</key>
++			<string>IOAccelerator</string>
++			<key>IOProbeScore</key>
++			<integer>100</integer>
++			<key>MetalPluginName</key>
++			<string>../../../Library/GPUBundles/HAOWTLMetal.bundle/Contents/MacOS/HAOWTLMetal</string>
++			<key>MetalPluginClassName</key>
++			<string>HAOWTLDevice</string>
+ 		</dict>
+ 	</dict>
+ </dict>
+diff --git a/kexts/XeGfxIntelFB/Info.plist b/kexts/XeGfxIntelFB/Info.plist
+index 7f3f85c..7743000 100644
+--- a/kexts/XeGfxIntelFB/Info.plist
++++ b/kexts/XeGfxIntelFB/Info.plist
+@@ -34,6 +34,11 @@
+ 			<integer>20001</integer>
+ 			<key>IOProviderClass</key>
+ 			<string>IOPCIDevice</string>
++			<key>IOPropertyMatch</key>
++			<dict>
++				<key>nmxgpu-claimed</key>
++				<true/>
++			</dict>
+ 		</dict>
+ 	</dict>
+ 	<key>OSBundleLibraries</key>
+diff --git a/kexts/XeGfxIntelFB/intelfb.cpp b/kexts/XeGfxIntelFB/intelfb.cpp
+index 2bf61a2..7e6d22a 100644
+--- a/kexts/XeGfxIntelFB/intelfb.cpp
++++ b/kexts/XeGfxIntelFB/intelfb.cpp
+@@ -5,6 +5,21 @@
+ #include <IOKit/ndrvsupport/IONDRVFramebuffer.h>
+ #include <IOKit/IODeviceTreeSupport.h>
+ #include <IOKit/IOLib.h>
++
++#include "hao_wtl_contract.hpp"
++#include <IOKit/pci/IOPCIDevice.h>
++#include <libkern/c++/OSData.h>
++static bool haoWtlDisplayProvider(IOService *p){
++ if(!haoWtlRequested())return false;
++ for(unsigned i=0;p&&i<16;i++,p=p->getProvider()) {
++  IOPCIDevice *pci=OSDynamicCast(IOPCIDevice,p);if(!pci)continue;
++  if(!HaoWtl::deviceAllowed(pci->configRead16(0),pci->configRead16(2)))return false;
++  OSData *d=OSDynamicCast(OSData,pci->getProperty("HAO,WTLKernelProof"));
++  if(!d||d->getLength()!=8)return false;
++  const uint32_t *v=(const uint32_t*)d->getBytesNoCopy();return v[0]==1&&v[1]==7;
++ }return false;
++}
++
+ #include <libkern/c++/OSData.h>
+ #include <pexpert/pexpert.h>
+ #include <sys/sysctl.h>
+@@ -298,12 +313,14 @@ public:
+         return kIOReturnSuccess;
+     }
+     IOService *probe(IOService *provider, SInt32 *score) override {
++        if(!haoWtlDisplayProvider(provider))return nullptr;
+         int off = 0;
+         if (PE_parse_boot_argn("-xeintelfboff", &off, sizeof off)) { XIFBLOG("off by boot-arg"); return nullptr; }
+         if (xifbGuardTripped()) { XIFBLOG("boot guard tripped (two starts without WindowServer): declining"); return nullptr; }
+         return IONDRVFramebuffer::probe(provider, score);
+     }
+     bool start(IOService *provider) override {
++        if(!haoWtlDisplayProvider(provider))return false;
+         xifbGuardCount();
+         // System Profiler names the GPU from the PCI device's "model"; without it About This Mac shows a bare "Display"
+         if (!provider->getProperty("model")) {
+diff --git a/shim/include/hao_wtl_contract.hpp b/shim/include/hao_wtl_contract.hpp
+new file mode 100644
+index 0000000..43af814
+--- /dev/null
++++ b/shim/include/hao_wtl_contract.hpp
+@@ -0,0 +1,17 @@
++/* HAO local 7d67/26B131 experiment. Original upstream notices retained. */
++#ifndef HAO_WTL_CONTRACT_HPP
++#define HAO_WTL_CONTRACT_HPP
++namespace HaoWtl {
++constexpr bool same(const char *a,const char *b){return *a==*b&&(!*a||same(a+1,b+1));}
++constexpr bool kernelAllowed(int a,int b,int c,const char *v,bool opt){
++ return opt&&a==27&&b==2&&c==0&&same(v,"Darwin Kernel Version 27.2.0: Wed Oct 14 23:40:09 PDT 2026; root:xnu-13432.41.4~25/RELEASE_X86_64");
++}
++constexpr bool deviceAllowed(unsigned vendor,unsigned device){return vendor==0x8086&&device==0x7d67;}
++constexpr bool proofAllowed(int gt,int exec,int store){return gt==1&&exec==1&&store==1;}
++}
++#ifdef KERNEL
++#include <pexpert/pexpert.h>
++extern "C" {extern const int version_major,version_minor,version_revision;extern const char version[];}
++static inline bool haoWtlRequested(){unsigned flag=0;bool opt=PE_parse_boot_argn("-hao-xegfx",&flag,sizeof(flag));return HaoWtl::kernelAllowed(version_major,version_minor,version_revision,version,opt);}
++#endif
++#endif
+diff --git a/shim/src/xnu/hao_string.cpp b/shim/src/xnu/hao_string.cpp
+new file mode 100644
+index 0000000..2cd24e3
+--- /dev/null
++++ b/shim/src/xnu/hao_string.cpp
+@@ -0,0 +1,10 @@
++/* Original HAO local integration, MIT. Standard byte-string substring search. */
++extern "C" char *strstr(const char *text, const char *needle) {
++ if (!*needle) return const_cast<char *>(text);
++ for (;*text;++text) {
++  const char *a=text,*b=needle;
++  while (*a && *b && *a==*b) {++a;++b;}
++  if (!*b) return const_cast<char *>(text);
++ }
++ return nullptr;
++}
+diff --git a/shim/src/xnu/xg_kext.cpp b/shim/src/xnu/xg_kext.cpp
+index 95bbffa..4834eb7 100644
+--- a/shim/src/xnu/xg_kext.cpp
++++ b/shim/src/xnu/xg_kext.cpp
+@@ -17,6 +17,8 @@
+ #include <libkern/c++/OSDictionary.h>
+ #include <libkern/c++/OSNumber.h>
+ #include <mach/kmod.h>
++#include "hao_wtl_contract.hpp"
++static bool haoWtlArmed;
+ #include <sys/errno.h>
+ #include <sys/sysctl.h>
+ #include <string.h>
+@@ -207,7 +209,7 @@ xg_find_pci(uint16_t vendor, uint8_t cls, uint8_t sub)
+ 		return nullptr;
+ 	while (OSObject *o = it->getNextObject()) {
+ 		IOPCIDevice *p = OSDynamicCast(IOPCIDevice, o);
+-		if (p && p->configRead16(kIOPCIConfigVendorID) == vendor &&
++		if (p && (cls != 0x03 || HaoWtl::deviceAllowed(vendor,p->configRead16(kIOPCIConfigDeviceID))) && p->configRead16(kIOPCIConfigVendorID) == vendor &&
+ 		    p->configRead8(kIOPCIConfigClassCode + 2) == cls && p->configRead8(kIOPCIConfigClassCode + 1) == sub) {
+ 			found = p;
+ 			found->retain();
+@@ -400,6 +402,9 @@ xg_accel_claim(void)
+ 
+ 	if (gpu == nullptr)
+ 		return -19;
++	if (!haoWtlRequested() || !HaoWtl::proofAllowed(gResult[4],gResult[5],gResult[6])) {gpu->release();return -19;}
++	uint32_t proof[2]={1,7};
++	gpu->setProperty("HAO,WTLKernelProof",proof,sizeof(proof));
+ 	gpu->setProperty("nmxgpu-claimed", kOSBooleanTrue);
+ 	gpu->registerService();
+ 	gpu->release();
+@@ -985,6 +990,8 @@ xg_unimpl(const char *name)
+ extern "C" kern_return_t
+ _start(kmod_info_t *ki, void *)
+ {
++	if (!haoWtlRequested()) return KERN_SUCCESS;
++	haoWtlArmed=true;
+ 	gKextBase = ki ? ki->address : 0;
+ 	gIrqoffCall = thread_call_allocate(xg_irqoff_check, nullptr);
+ 	gStageLock = IOLockAlloc();
+@@ -1010,6 +1017,7 @@ _start(kmod_info_t *ki, void *)
+ extern "C" kern_return_t
+ _stop(kmod_info_t *, void *)
+ {
++	if (!haoWtlArmed) return KERN_SUCCESS;
+ 	if (gStage > 0)
+ 		return KERN_FAILURE;	/* no teardown yet */
+ 	for (auto *o : gOids)
+diff --git a/shim/src/xnu/xg_pci.cpp b/shim/src/xnu/xg_pci.cpp
+index 141f6c2..c6fa413 100644
+--- a/shim/src/xnu/xg_pci.cpp
++++ b/shim/src/xnu/xg_pci.cpp
+@@ -11,6 +11,7 @@
+ #include <IOKit/IOMemoryDescriptor.h>
+ #include <IOKit/IODeviceMemory.h>
+ #include <IOKit/pci/IOPCIDevice.h>
++#include "hao_wtl_contract.hpp"
+ #include <libkern/c++/OSIterator.h>
+ #include <libkern/OSAtomic.h>
+ #include <sys/errno.h>
+@@ -286,6 +287,7 @@ xg_pci_wanted(IOPCIDevice *pci)
+ 	int all = 0;
+ 	uint8_t cls = pci->configRead8(kIOPCIConfigClassCode + 2), sub = pci->configRead8(kIOPCIConfigClassCode + 1);
+ 
++	if (cls==0x03 && !HaoWtl::deviceAllowed(pci->configRead16(kIOPCIConfigVendorID),pci->configRead16(kIOPCIConfigDeviceID))) return false;
+ 	if (getenv_int("xegfx.pci_scan_all", &all) && all)
+ 		return true;
+ 	if (pci->getBusNumber() != 0)
+diff --git a/tools/kpi_split.py b/tools/kpi_split.py
+index 4e83167..ff8e0a3 100644
+--- a/tools/kpi_split.py
++++ b/tools/kpi_split.py
+@@ -5,7 +5,7 @@
+ # loaded (I-116), and a symbol the list does not know stops the build.
+ import json, os, subprocess, sys
+ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+-BUILD = subprocess.run(["sw_vers", "-buildVersion"], capture_output=True, text=True).stdout.strip() or "unknown"
++BUILD = os.environ["HAO_TARGET_BUILD"]
+ CACHE = os.path.join(os.environ.get("XEGFX_KPI_CACHE", os.path.expanduser("~/.cache/xegfx")), f"kpi-{BUILD}.json")
+ want = [line.split()[1] for line in open(os.path.join(ROOT, "out/undefined.txt"))]
+ if os.environ.get("NO_LINKCHECK"):
+@@ -17,9 +17,10 @@ if os.environ.get("NO_LINKCHECK"):
+     if new:
+         sys.exit("STOP: not in the saved export list, the kernel collection has to be read for: " + " ".join(new))
+ else:
+-    sys.path.insert(0, os.path.expanduser("~/src/kcabi"))
++    sys.path.insert(0, os.environ["HAO_KCABI"])
+     import kcfile, linkcheck
+-    exp = linkcheck.exported(kcfile.KC("/System/Library/KernelCollections/BootKernelExtensions.kc"))
++    exp = linkcheck.exported(kcfile.KC(os.environ["HAO_PRIVATE_KC"]))
++    exp = {s:o for s,o in exp.items() if o.startswith("com.apple.")}
+     os.makedirs(os.path.dirname(CACHE), exist_ok=True)
+     json.dump({"build": BUILD, "full": True, "exported": exp, "absent": []}, open(CACHE, "w"))
+ # XNU exports some names FreeBSD also uses with another ABI (eventhandler_*, selrecord, ...): a name binds to XNU
+diff --git a/tools/stubs.py b/tools/stubs.py
+index b49f91c..0682716 100644
+--- a/tools/stubs.py
++++ b/tools/stubs.py
+@@ -4,7 +4,7 @@
+ # zeroed, aligned block instead. The panic message names the next function to write.
+ import os, re, subprocess
+ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+-SRC = os.path.expanduser("~/src/xe-src")
++SRC = os.environ["XEGFX_SOURCE_ROOT"]
+ HDRS = [os.path.join(SRC, "freebsd/sys/sys"), os.path.join(SRC, "freebsd/sys/vm"), os.path.join(SRC, "freebsd/sys/amd64/include"),
+         os.path.join(SRC, "freebsd/sys/x86/include"), os.path.join(SRC, "freebsd/sys/compat/linuxkpi/common/include"),
+         os.path.join(SRC, "drm-kmod/linuxkpi"), os.path.join(SRC, "drm-kmod/drivers/gpu/drm"), os.path.join(SRC, "freebsd/sys/dev/pci")]
+@@ -27,7 +27,7 @@ def main():
+     nv = nf = 0
+     for s in sorted(syms):
+         name = s[1:] if s.startswith("_") else s
+-        if name.startswith(("xg_", "section$")):  # the linker defines section bounds itself
++        if name.startswith(("xg_", "section$")) or name == "strstr":  # the linker defines section bounds itself
+             continue
+         if is_variable(name):
+             out.append(f"char {name}[4096] __attribute__((aligned(64)));")

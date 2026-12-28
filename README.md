@@ -33,6 +33,26 @@ members to an already booted System snapshot.
 
 ## Breaking News
 
+### December 28: Core Ultra 8086:7d67 offline candidate, bound to 26B131
+
+A separate **WTLIntelGfx/XeGfx-based Core Ultra source candidate** now combines
+native kernel components, the namespaced **HAOWTLMetal** carrier and Intel ANV
+runtime with **Scoped RenderBox and Full-Sync**. The
+[exact source/build and private-link guide](docs/CORE-ULTRA-200S-7D67-BUILD.md),
+[component/status table](stacks/CORE-ULTRA-200S.md) and
+[offline evidence](evidence/core-ultra-7d67-26b131.json) separate successful
+offline checks from **all still-open hardware tests**.
+
+This candidate is intentionally bound to **Golden Gate 27.2.1 / 26B131, native
+Darwin 27.2.0** in its kernel and Metal/UI activation code. It does not claim
+27.3/27.3.1 compatibility or support for every Core Ultra 200S/200S Plus model.
+No physical accelerated desktop, display/modeset, HDR or sleep/wake result is
+claimed. Existing GPU packages and reference hashes remain unchanged.
+Primary credit to **watchthelight/WTLIntelGfx, FreeBSD/i915, Intel, NullMoth,
+Metal2Vulkan, Mesa, Khronos, LLVM, HAO and proshkin2019**; full attribution and
+[license boundaries](tools/core_ultra/NOTICE.md) are retained.
+
+
 ### December 28: Common RDNA3 candidate with Scoped RenderBox and Full-Sync
 
 One RX4Darwin-derived **Navi31/32/33 source build** now combines the experimental
@@ -486,7 +506,7 @@ remain unconfirmed in the public report.
 | Intel Tiger Lake Xe-LP (`8086:9a59`) | [GG2 family build and qualification guide](docs/XE-LP-FAMILY-BUILD.md) | **Offline built twice and exact-UUID linked**, with 81-file userspace, scoped RenderBox and Full-Sync. All physical GPU/display/workload tests pending. |
 | Alder Lake-S UHD 770 (`8086:4680`) on a compatible Z690/Z790 CPU/board | [GG2 family build and qualification guide](docs/XE-LP-FAMILY-BUILD.md) | **Offline built twice and exact-UUID linked**, using the upstream ADLS small-GT path, scoped RenderBox and Full-Sync. All physical tests pending; owner-board EFI required. |
 | Raptor Lake-S UHD 770 (`8086:a780`) on a compatible Z690/Z790 CPU/board | [GG2 family build and qualification guide](docs/XE-LP-FAMILY-BUILD.md) | **Offline built twice and exact-UUID linked**, using the upstream ADLS small-GT path, scoped RenderBox and Full-Sync. All physical tests pending; owner-board EFI required. |
-| Core Ultra 200S / 200S Plus (`7d67` documented) | [Local research registry](docs/intel/XE-FRONTIER.md) | **No HAO driver package or physical qualification.** Separate architecture/integration work is required. |
+| Core Ultra 200S: exact Intel `8086:7d67` | [WTLIntelGfx/XeGfx source candidate](stacks/CORE-ULTRA-200S.md), [complete build guide](docs/CORE-ULTRA-200S-7D67-BUILD.md) | **Offline checked, all hardware tests OPEN.** Kernel, HAOWTLMetal/ANV, Scoped RenderBox and Full-Sync are intentionally bound to `26B131` / Darwin `27.2.0`. No family-wide 200S/200S Plus qualification or later-build compatibility. |
 
 The table is an index, not an interchangeable driver or EFI list. The next
 section points to the appropriate build or test path for each group.
@@ -561,6 +581,17 @@ driver code, firmware and Apple files retain their own terms; see
 changes the licensing of NullMoth, RX4Darwin or Apple software.
 
 ## Credits
+
+- **[watchthelight / WTLIntelGfx/XeGfx](https://github.com/watchthelight-labs/WTLIntelGfx):**
+  primary driver foundation for the separate [Core Ultra 8086:7d67 / 26B131 candidate](docs/CORE-ULTRA-200S-7D67-BUILD.md).
+  FreeBSD/LinuxKPI/i915, Intel, NullMoth's inherited carrier/display work,
+  steelbrain/Metal2Vulkan, Mesa/ANV/libdrm, Khronos, LLVM/Rust/MacPorts and NVIDIA
+  header authors retain their component credits and licenses. lythka/HAO,
+  vit9696/Acidanthera, NullMoth/RenderBox and proshkin2019/Full-Sync retain their
+  existing attribution. KGP/Codex implemented this HAO integration, namespaced
+  carrier, scoped UI and offline checks. **Exact 26B131 binding retained; all
+  hardware tests OPEN.** [License boundaries and source notices](tools/core_ultra/NOTICE.md).
+
 
 - **Common RDNA3 source and targeted ports:** **[Sunneva N. Mariu/RX4Darwin](https://github.com/RX4Darwin/AMDRadeonRDNA4.kext)** and **[NullMoth](https://github.com/nullmoth/nvidia-macos-driver)** provide the v0.5.0/GEN=3 foundation; **[Helemen7/RedNavi](https://github.com/Helemen7/RedNavi)** supplies selected BSD GC11 clear-state logic and **[leolivm/Vermilion](https://github.com/leolivm/vermilion)** selected canonical queue-address handling. AMD/Linux, Mesa/AddrLib, LLVM, vit9696/Acidanthera, lythka/HAO, NullMoth/RenderBox and proshkin2019/Full-Sync retain their component credits. KGP/Codex implemented the [common HAO source candidate, proof-gated UI integration and offline checks](docs/RDNA3-FAMILY-BUILD.md). Original [notices and licenses](tools/rdna3/NOTICE.md) are retained; all Golden Gate RDNA3 hardware tests remain open.
 

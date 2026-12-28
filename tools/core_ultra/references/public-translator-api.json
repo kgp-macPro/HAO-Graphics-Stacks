@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "required": [
+    "nvmtl_link_externs",
+    "nvmtl_link_runtime",
+    "nvmtl_link_visible",
+    "nvmtl_lower_buffer_addresses",
+    "nvmtl_lower_buffer_addresses_ex",
+    "nvmtl_lower_mesh",
+    "nvmtl_lower_mesh2",
+    "nvmtl_reflect",
+    "nvmtl_reflect_fc",
+    "nvmtl_table_to_uniform",
+    "nvmtl_translate",
+    "nvmtl_translate_fc",
+    "nvmtl_translate_free",
+    "nvmtl_translate_samplers",
+    "nvmtl_translate_set_caps",
+    "nvmtl_translate_set_threadgroup_lengths",
+    "nvmtl_visible_refs"
+  ]
+}

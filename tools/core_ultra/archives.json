@@ -1,0 +1,96 @@
+{
+  "format": 1,
+  "archives": [
+    {
+      "name": "zlib",
+      "url": "https://packages.macports.org/zlib/zlib-1.3.2_0.darwin_25.x86_64.tbz2",
+      "sha256": "ea764153d2738b03c6a21e60a10de6f86f04255bb1e0fe55c754ba2093e5c476",
+      "kind": "macports",
+      "filename": "zlib-1.3.2_0.darwin_25.x86_64.tbz2"
+    },
+    {
+      "name": "zstd",
+      "url": "https://packages.macports.org/zstd/zstd-1.5.7_0.darwin_25.x86_64.tbz2",
+      "sha256": "1b9cc064434c0da52614a6891b8f23f2597c04068ce84898fa907c6ed33cba70",
+      "kind": "macports",
+      "filename": "zstd-1.5.7_0.darwin_25.x86_64.tbz2"
+    },
+    {
+      "name": "libffi",
+      "url": "https://packages.macports.org/libffi/libffi-3.4.8_0.darwin_25.x86_64.tbz2",
+      "sha256": "fedda8946af01ecbf829c3dec032ca1af9f947970d97e4b4371f70bb0a4db8cc",
+      "kind": "macports",
+      "filename": "libffi-3.4.8_0.darwin_25.x86_64.tbz2"
+    },
+    {
+      "name": "libedit",
+      "url": "https://packages.macports.org/libedit/libedit-20260512-3.1_0.darwin_25.x86_64.tbz2",
+      "sha256": "617a258fb8ecbaf304b7e5c874989aca475fd159cfaad824f33af0c10ca6ffc3",
+      "kind": "macports",
+      "filename": "libedit-20260512-3.1_0.darwin_25.x86_64.tbz2"
+    },
+    {
+      "name": "libxml2",
+      "url": "https://packages.macports.org/libxml2/libxml2-2.15.4_0.darwin_25.x86_64.tbz2",
+      "sha256": "415e9fd9fc377c2dfcfa2030a9810c64fbd97106b5eea4020faa45597348f307",
+      "kind": "macports",
+      "filename": "libxml2-2.15.4_0.darwin_25.x86_64.tbz2"
+    },
+    {
+      "name": "ncurses",
+      "url": "https://packages.macports.org/ncurses/ncurses-6.6_0.darwin_25.x86_64.tbz2",
+      "sha256": "fe98951eb0625dac09aef9a49a8690b7334f3f968906393646a48a4291c94c14",
+      "kind": "macports",
+      "filename": "ncurses-6.6_0.darwin_25.x86_64.tbz2"
+    },
+    {
+      "name": "libiconv",
+      "url": "https://packages.macports.org/libiconv/libiconv-1.19_0.darwin_25.x86_64.tbz2",
+      "sha256": "d6f7bbee0f3eeddf396b3fd66b82e4af9b7c1564b17c202faa74062220d46f56",
+      "kind": "macports",
+      "filename": "libiconv-1.19_0.darwin_25.x86_64.tbz2"
+    },
+    {
+      "name": "icu",
+      "url": "https://packages.macports.org/icu/icu-78.3_1.darwin_25.x86_64.tbz2",
+      "sha256": "4cc56fd57684a183de3caf40305c772f08ff5ba756ef74e39dabd42c5390452c",
+      "kind": "macports",
+      "filename": "icu-78.3_1.darwin_25.x86_64.tbz2"
+    },
+    {
+      "name": "llvm-20",
+      "filename": "llvm-20-20.1.8_4.darwin_25.x86_64.tbz2",
+      "url": "https://packages.macports.org/llvm-20/llvm-20-20.1.8_4.darwin_25.x86_64.tbz2",
+      "sha256": "41757f96782e897cbd5e5f619041ae5ecea70b1e98d5c69b7a44ca4bcc00586a",
+      "kind": "macports"
+    },
+    {
+      "name": "clang-20",
+      "filename": "clang-20-20.1.8_5+analyzer.darwin_25.x86_64.tbz2",
+      "url": "https://packages.macports.org/clang-20/clang-20-20.1.8_5+analyzer.darwin_25.x86_64.tbz2",
+      "sha256": "b28c9a39722799a3a3a39f476552ae7648c05ff2936e087e56ac6a8d03153371",
+      "kind": "macports"
+    },
+    {
+      "name": "rustc",
+      "filename": "rustc-1.98.0-x86_64-apple-darwin.tar.xz",
+      "url": "https://static.rust-lang.org/dist/rustc-1.98.0-x86_64-apple-darwin.tar.xz",
+      "sha256": "c82d8f536955a9d6fc4465637fce5dcacf1d3913a98b5eb7edd9ead5a8b3f509",
+      "kind": "rust"
+    },
+    {
+      "name": "rust-std",
+      "filename": "rust-std-1.98.0-x86_64-apple-darwin.tar.xz",
+      "url": "https://static.rust-lang.org/dist/rust-std-1.98.0-x86_64-apple-darwin.tar.xz",
+      "sha256": "8923fa9d0e0407b8a492e59d568e7aceff75949e1eee2e3e1b60e174373890cb",
+      "kind": "rust"
+    },
+    {
+      "name": "cargo",
+      "filename": "cargo-1.98.0-x86_64-apple-darwin.tar.xz",
+      "url": "https://static.rust-lang.org/dist/cargo-1.98.0-x86_64-apple-darwin.tar.xz",
+      "sha256": "3526be8588e7f80cf0604ce184dd8af89798786e389d5deea4ae4ffe2f104265",
+      "kind": "rust"
+    }
+  ]
+}

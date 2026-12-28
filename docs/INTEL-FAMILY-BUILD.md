@@ -88,7 +88,10 @@ records the boundaries. HD 510, HD 610, UHD 610 and other unsupported GT1
 variants have no supported profile or RenderBox activation entry. Ice Lake
 G1/GT1 (`8a5b`, `8a5d`, `8a70`, `8a71`) is likewise excluded. UHD 770
 `4680`/`a780` use the separate [offline-verified GG2 source route](XE-LP-FAMILY-BUILD.md).
-Core Ultra 200S / 200S Plus remains a [research target](intel/XE-FRONTIER.md).
+Core Ultra exact `8086:7d67` now has a separate
+[WTLIntelGfx/XeGfx source build](CORE-ULTRA-200S-7D67-BUILD.md), with Scoped
+RenderBox and Full-Sync, exact 26B131 binding and all hardware tests OPEN. It is
+not another donor-copy profile or a family-wide 200S/200S Plus result.
 
 PCI IDs, connector maps, `AAPL,ig-platform-id`, memory reservation, laptop
 panels, sleep and any existing device-ID mapping remain target specific.

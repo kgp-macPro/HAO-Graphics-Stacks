@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "packaged_runtime": true,
+  "actual_copy_shaders": [
+    {
+      "stage": "vertex",
+      "air_sha256": "41063de25e3f8dfe2821c6213c9f8625fdead13c349de0d7db5709d024e3a833",
+      "spirv_sha256": "8092fef004f34992e5f3413bb5350aec677789a9b334d0eba31fe2438432b816",
+      "size": 952
+    },
+    {
+      "stage": "fragment",
+      "air_sha256": "1d1004159ed8e1eae9e3115d4c2a2ce6ebd231a595b7e3b2c5c5d7d178e24c1f",
+      "spirv_sha256": "f78efb3803bcad9d56bd9f096a3307ba09ace019ab58b7cb76dc35f8c7da82ee",
+      "size": 1156
+    }
+  ],
+  "scope": "AIR reading and translation on CPU only; no GPU/driver/device submission"
+}

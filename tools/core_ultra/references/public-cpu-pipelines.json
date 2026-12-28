@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "packaged_runtime": true,
+  "device": "SIMULATED 8086:7d67",
+  "pipelines": [
+    "compute fill",
+    "actual Full-Sync BGRA8Unorm",
+    "actual Full-Sync RGBA16Float"
+  ],
+  "physical_GPU_test": false,
+  "IOServiceOpen": "aborts if called",
+  "driver_submission": "none requested by probe",
+  "output": "Unknown drm_i915_query_item id=5\nUnknown DRM_IOCTL_I915_GET_PARAM 1\nDRM_SHIM: unhandled core DRM ioctl 0x2D (0xc00c642d)\nUnknown DRM_IOCTL_I915_GET_PARAM 42\nUnknown drm_i915_query_item id=7\nCPU model: Intel(R) Graphics (ARL) 8086:7d67\nPASS: simulated ARL compute pipeline compiled\nPASS: actual Full-Sync copy shaders compiled for BGRA8Unorm\nPASS: actual Full-Sync copy shaders compiled for RGBA16Float\nPASS: CPU compiler proof only; no command submission or physical IOKit client open\n"
+}

@@ -1,5 +1,16 @@
 # Credits and provenance
 
+- **[watchthelight / WTLIntelGfx/XeGfx](https://github.com/watchthelight-labs/WTLIntelGfx):**
+  primary driver foundation for the separate [Core Ultra 8086:7d67 / 26B131 candidate](docs/CORE-ULTRA-200S-7D67-BUILD.md).
+  FreeBSD/LinuxKPI/i915, Intel, NullMoth's inherited carrier/display work,
+  steelbrain/Metal2Vulkan, Mesa/ANV/libdrm, Khronos, LLVM/Rust/MacPorts and NVIDIA
+  header authors retain their component credits and licenses. lythka/HAO,
+  vit9696/Acidanthera, NullMoth/RenderBox and proshkin2019/Full-Sync retain their
+  existing attribution. KGP/Codex implemented this HAO integration, namespaced
+  carrier, scoped UI and offline checks. **Exact 26B131 binding retained; all
+  hardware tests OPEN.** [License boundaries and source notices](tools/core_ultra/NOTICE.md).
+
+
 - **Common RDNA3 source and targeted ports:** **[Sunneva N. Mariu/RX4Darwin](https://github.com/RX4Darwin/AMDRadeonRDNA4.kext)** and **[NullMoth](https://github.com/nullmoth/nvidia-macos-driver)** provide the v0.5.0/GEN=3 foundation; **[Helemen7/RedNavi](https://github.com/Helemen7/RedNavi)** supplies selected BSD GC11 clear-state logic and **[leolivm/Vermilion](https://github.com/leolivm/vermilion)** selected canonical queue-address handling. AMD/Linux, Mesa/AddrLib, LLVM, vit9696/Acidanthera, lythka/HAO, NullMoth/RenderBox and proshkin2019/Full-Sync retain their component credits. KGP/Codex implemented the [common HAO source candidate, proof-gated UI integration and offline checks](docs/RDNA3-FAMILY-BUILD.md). Original [notices and licenses](tools/rdna3/NOTICE.md) are retained; all Golden Gate RDNA3 hardware tests remain open.
 
 - **[bliss95](https://www.insanelymac.com/forum/profile/1215226-bliss95/):**
