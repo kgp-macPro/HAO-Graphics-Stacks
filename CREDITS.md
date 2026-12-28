@@ -51,7 +51,10 @@
 - **[mnfesq](https://www.insanelymac.com/forum/profile/270804-mnfesq/):** Kaby/UHD 630
   build-reproducibility reports, preserved manifests and the signature-allocation
   observation that enabled the [exact offline reproduction and recovery](docs/INTEL-BUILD-REPRODUCIBILITY.md#recover-the-reproduced-signature-reservation-variant).
-  His host recovery rerun and physical ZBook test of this candidate remain pending.
+  His Tahoe `25G5511c` completion report now confirms all four offline stages,
+  with unchanged final role/Full-Sync reference hashes. His workflow reconstruction
+  established the original X299 image baseline; new-image/KC and physical ZBook
+  tests remain pending.
 - **[proshkin2019](https://github.com/proshkin2019):** Published the
   [dual-surface ring-sync source](https://github.com/nullmoth/liberator/issues/88#issuecomment-7957288840)
   used in local HAO trials. Derived source and helpers retain his Kit's

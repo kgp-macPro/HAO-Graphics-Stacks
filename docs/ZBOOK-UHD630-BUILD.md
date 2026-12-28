@@ -8,31 +8,44 @@ The reported machine is an i9-10885H ZBook with effective Intel PCI ID
 RTX 3000. The Quadro is not part of this Intel graphics package.
 
 **Retain the complete working ZBook EFI unchanged**, including its current
-SMBIOS, device properties, platform ID and existing Quadro handling. The
-reported current SMBIOS is `iMac20,2`; the earlier installation used
-`MacBookPro16,4`. Preparation records this historical model difference and
-retains both the original target and working EFI. It is not a reason to
-change the EFI or block preparation of the GPU-only derivative.
+`iMac20,2` SMBIOS, device properties, platform ID and existing Quadro handling.
+The earlier `MacBookPro16,4` custom target is historical metadata; it is not
+an instruction to change the working EFI.
 
-**Current status:** the 18-path signature-reservation variant was reproduced
-exactly and recovered locally to the original GPU/scoped RenderBox hashes.
-Fresh and resumed Kaby role/final Full-Sync builds passed. The tester's
-`7851ead` retry selected the exact compiler/SDK/allocator but retained the
-original 18 signing differences. The explicit **8-byte allocation fix** and
-[one-command recovery/completion](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/INTEL-BUILD-REPRODUCIBILITY.md#finish-the-preserved-kaby-build-in-one-command)
-now cover recovery through final Full-Sync; the actual Tahoe-host rerun is
-still open. Actual ZBook assembly/
-target/patch-set review, image/KC integration and physical testing remain pending.
-The original ZBook recipe files and image/transfer commands have not been
-supplied. No image-build, disk-writer or EFI-deployment command is inferred
-from the X299 or Z790 recipe.
+**December 28 review of Mike's December 27 completion report:** the explicit
+**8-byte signing allocation** succeeded on his Tahoe **`25G5511c`** host.
+His `finish-result.json` records four successful stages: stock-role check,
+GPU/scoped RenderBox signature recovery, reference comparison, and the
+Extensions-role/final Full-Sync build. The three reported final hashes match
+the unchanged published references below. This is a **tester-confirmed
+offline build**, not a physical ZBook GPU or display result.
+[Sanitized completion and configuration review](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/evidence/zbook-tahoe-host-completion-20261227.json).
+
+**Use the reviewed X299 origin.** Mike's workflow reconstruction identifies
+his experimental.3 **X299 assembly** as the source of the working image,
+which he subsequently adapted for the ZBook. It does not establish a
+successful image build with the enclosed custom ZBook recipe. That custom
+target selects `efi_build.base = provided`, which the pinned builder does
+not support. The [published X299 source patch](https://github.com/kgp-macPro/HAO-X299/blob/main/patches/0001-hao-patcher-x299-local.patch)
+adds `x299_reference` to the upstream `oclp` / `qemu_reference` choices; it
+does not implement `provided`. The actual selector was checked against both
+targets during review.
+
+The continuation therefore derives the UHD 630 image from
+`pipeline/assemblies/x299-26B131-local.json` in the **actual X299 image-build
+checkout**, changing only `inputs.extensions` and `repo`. Keep the old
+custom ZBook preparation as a record. **The new image, final BootKC binding
+against the unchanged working EFI, physical transfer and hardware tests
+remain open.** No new ZBook image or boot result follows from registration.
 
 ## 1. Complete or recover the offline graphics build
 
 Follow the [Intel build recovery guide](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/INTEL-BUILD-REPRODUCIBILITY.md#finish-the-preserved-kaby-build-in-one-command).
 Its completion helper creates a separate corrected candidate and resumes
-stages 06–09 without extracting the donor again. Keep its original
-inputs, reports, generated overlays and transaction records locally.
+stages 06–09 without extracting the donor again. **If the completion report
+already passed, keep that output and do not repeat the successful GPU build.**
+Keep the original inputs, reports, generated overlays and transaction records
+locally.
 
 The following paths refer to that successful build. Replace the examples
 with the actual paths printed by the recovery procedure:
@@ -41,7 +54,8 @@ with the actual paths printed by the recovery procedure:
 PY=python3.14
 REVIEW="/absolute/path/to/zbook-signature-recovery-directory"
 COMPLETED="$REVIEW/completed"
-HAO_SOURCE="/absolute/path/to/hao-patcher-at-b3367205"
+X299="/absolute/path/to/your-original-X299-build-project"
+HAO_SOURCE="$X299/build/intel-stage-source"
 ```
 
 Use a current helper checkout for assembly. Revision `9c8c9fc` remains valid
@@ -80,20 +94,28 @@ separate output. Final scoped RenderBox and Full-Sync are installed together
 after the first verified accelerated boot, using the five-file overlay.
 There is no intermediate ring-only boot in this sequence.
 
-## 2. Prepare a derivative of the original ZBook assembly
+<a id="2-prepare-a-derivative-of-the-original-zbook-assembly"></a>
 
-Supply the original ZBook assembly and its existing target and patch set in
-the pinned HAO checkout. The EFI reference can be a retained copy; it must
-contain `OC/config.plist`, or supply the enclosing ESP root containing
-`EFI/OC/config.plist`. Use `ocvalidate` matching that working OpenCore. Use
-the current public helpers for this stage; the completed GPU build does not
-need repeating when the helper checkout is updated.
+## 2. Prepare a derivative of the proven X299 assembly
+
+Use `HAO_SOURCE` from the X299 project that supplied the working image,
+normally `$X299/build/intel-stage-source`. A separate checkout used only for
+the graphics build is not automatically the checkout used by the image
+stager. The original X299 assembly, target, patch set and locked inputs must
+already be present there. Their HAO source pin remains unchanged.
+
+The EFI reference must be the same currently working **Golden Gate ZBook
+EFI** used in the previous preparation. It must contain `OC/config.plist`,
+or supply the enclosing ESP root containing `EFI/OC/config.plist`. Retain
+its matching `ocvalidate`; do not repeat EFI renames or configuration edits.
+Use a new review path for this X299-origin derivative, leaving the earlier
+custom ZBook preparation untouched:
 
 ```sh
-BASE_ASSEMBLY="/absolute/path/to/original-ZBook-assembly.json"
-EFI_REFERENCE="/absolute/path/to/working-EFI/EFI"
+BASE_ASSEMBLY="$HAO_SOURCE/pipeline/assemblies/x299-26B131-local.json"
+EFI_REFERENCE="/absolute/path/to/working-Golden-Gate-EFI/EFI"
 OCVALIDATE="/absolute/path/to/matching/ocvalidate"
-ASSEMBLY_REVIEW="$REVIEW/zbook-assembly-review"
+ASSEMBLY_REVIEW="$REVIEW/zbook-x299-origin-review"
 
 "$PY" -I -B "$ZBOOK_TOOLS/prepare_assembly.py" \
   --hao "$HAO_SOURCE" \
@@ -114,8 +136,12 @@ preparation solely for those metadata differences. It does not generate a
 target, alter the model or claim another board's recipe is portable.
 
 Only `inputs.extensions` and the isolated image-repository path change in
-the derivative. The original assembly, target, patch set and complete working
-EFI remain unchanged. The output includes the derived JSON, locked role row,
+the derivative. The result is `x299-uhd630-26B131.json`, with
+`inputs.extensions = zbook_uhd630_extensions` and
+`repo = store/images/x299-uhd630-26B131`. The original X299 assembly, target,
+patch set and complete working ZBook EFI remain unchanged. X299 target/model
+metadata is retained for this image-building path; it does not select an EFI
+or SMBIOS for the physical ZBook. The output includes the derived JSON, locked role row,
 `review.json` and a private hash-only `efi-inventory.json`. Keep the review
 notes for the actual image/KC compatibility review; they are not an approval
 requirement for preparing or registering the files.
@@ -136,8 +162,15 @@ registration, without deleting a previous artifact.
 ```
 
 The command performs the actual HAO row check. Require its final `PASS` and
-retain the printed assembly path. Optional `--dry-run` inspects registration
-without writing; it is not an additional mandatory step.
+retain the printed assembly path:
+
+```sh
+DERIVED_ASSEMBLY="$HAO_SOURCE/pipeline/assemblies/x299-uhd630-26B131.json"
+```
+
+Optional `--dry-run` inspects registration without writing; it is not an
+additional mandatory step. Reuse the already completed role when identical;
+registration is not another GPU build.
 
 The new assembly selects `inputs.extensions = zbook_uhd630_extensions`.
 This is the **image assembly JSON**, distinct from the offline component
@@ -158,40 +191,130 @@ Use the mounted **working EFI**, rather than a backup copy, for the later
 transfer check. The checker only reads and reports differences in contents,
 modes and symlink targets; it never restores or edits an EFI.
 
-## 4. Board-specific image assembly and transfer
+## 4. Stage and assemble using the original Intel Recovery workflow
 
-The private original image-build/transfer commands have not been supplied,
-so an exact replacement command cannot be inferred. **Preparation and role
-registration above can proceed without waiting for that information.** To
-review the actual image entry point, retain/provide the original assembly,
-its target/set, the derived `review.json` and the previously used image-build
-and transfer commands. No complete private EFI or Apple binaries are needed.
+The supplied history identifies the existing experimental.3 X299 workflow:
+`golden-run --stage-kit --link-on-target --no-cryptex-cache`, followed by
+image assembly in Intel Tahoe **`25G342` Recovery**. Continue that workflow
+with the registered derivative above. The unchanged historical
+`stage-and-boot.sh` hardcodes `x299-26B131-local.json`; running it unchanged
+would select the old Extensions input. Select `DERIVED_ASSEMBLY` explicitly.
 
-Select the printed derived assembly using that existing ZBook workflow and
-a dedicated test installation. The
-[Z790 build](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/ports/z790-navi21/BUILD.md)
-is a workflow reference; its board-bound builder and ADATA writer are not
-ZBook commands.
+Use the existing dedicated **file-backed** kit/work media from that build
+setup, as described in the [X299 Recovery image guide](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/BUILD.md#assemble-and-verify).
+The following host command uses separate staging and record directories.
+It retains the original staging script's kit-volume UUID check, against
+`vm/intel-assembly-media/media.json`. Mount the matching virtual kit volume
+before running it; no physical ZBook destination is selected:
 
-**The running EFI remains external to this graphics change.** An upstream
-image recipe may generate an EFI copy, replace OpenCore binaries or bind
-its new BootKC; none of those generated EFI files should replace Mike's
-working EFI. A whole-disk image transfer that overwrites its ESP would
-violate this route. Review a System/APFS-only transfer that preserves the
-working ESP, then run `check_efi_unchanged.py` against that ESP again.
+```sh
+(
+  set -eu
+  actual_kit_uuid=$(diskutil info -plist /Volumes/HAOX299KIT | \
+    plutil -extract VolumeUUID raw -o - -)
+  expected_kit_uuid=$("$PY" -I -B -c \
+    'import json,sys; print(json.load(open(sys.argv[1]))["kit"]["uuid"])' \
+    "$X299/vm/intel-assembly-media/media.json")
+  test "$actual_kit_uuid" = "$expected_kit_uuid"
+
+  "$PY" -B "$HAO_SOURCE/pipeline/golden-run" \
+    "$DERIVED_ASSEMBLY" \
+    --stage-kit --link-on-target --no-cryptex-cache \
+    --work /Volumes/HAOX299KIT/zbook-uhd630-stage \
+    --record "$REVIEW/zbook-x299-origin-stage-record"
+)
+```
+
+After successful staging, detach the virtual media from the host and use the
+same Recovery VM/frontend as before, with the kit read-only or snapshot-backed
+and the work image writable. In that **Recovery guest**, use a new image
+output directory:
+
+```sh
+(
+  set -eu
+  test "$(uname -m)" = x86_64
+  test "$(sw_vers -buildVersion)" = 25G342
+  test "$(id -u)" = 0
+  test -d /Volumes/HAOX299WORK
+  test ! -e /Volumes/HAOX299WORK/zbook-uhd630-assembly
+
+  umask 077
+  /bin/sh \
+    /Volumes/HAOX299KIT/zbook-uhd630-stage/share/assembly-source/golden-assemble.sh \
+    /Volumes/HAOX299KIT/zbook-uhd630-stage/share \
+    /Volumes/HAOX299WORK/zbook-uhd630-assembly \
+    --no-cryptex-cache
+)
+```
+
+The existing Recovery ownership and security prerequisites remain those of
+the original build. The output is the virtual work disk's
+`zbook-uhd630-assembly/target.img`. These commands were reviewed against the
+pinned source; **this new image has not yet been built or booted on Mike's
+host**. A failed stage retains its records; preserve them rather than
+reusing another assembly's kit or replacing the completed GPU output.
+
+**The running ZBook EFI remains unchanged.** The pipeline can generate and
+bind an X299 EFI inside the candidate image; keep it as a build artifact.
+Do not copy it over the working ZBook EFI or transfer a whole-disk image over
+its ESP. The old Terminal-history disk numbers and partition-prefix checksum
+refer to a historical transfer and are not commands or expected hashes for
+this new image.
 
 After the final KDK merge, inspect the installed Intel kernel programs,
-bundle IDs, dependencies and the `0x9BC48086` KBL/CFL PCI bindings. Link and
-inspect the actual BootKC/SystemKC and check compatibility with the
-**unchanged existing EFI**, including its image-bound repairs/Commpage
-configuration. If compatibility is not established, retain the EFI and
-report the exact failure before proceeding. No EFI rebind or security-setting
-change is prescribed by this guide.
+bundle IDs, dependencies and the `0x9BC48086` KBL/CFL PCI bindings. Inspect
+the actual BootKC/SystemKC and compare its required kernel repairs and
+Commpage binding with the **unchanged working EFI**. That comparison remains
+open: neither the completion report nor the supplied custom target contains
+the current EFI or a newly linked collection. Physical transfer follows only
+a matching collection/EFI review and uses a separately identified test APFS
+destination while preserving the working ESP. No disk-writer command, EFI
+rebind or security-setting change is prescribed here.
 
-For fresh Setup Assistant, temporarily isolate other Windows/Linux drives
-and extra FAT16/FAT32/exFAT data volumes where possible. Keep the Golden Gate
-target and its FAT EFI partition available. This ZBook route does not edit
-the working EFI's language/NVRAM configuration.
+### What remains before the physical boot
+
+The commands above end at the candidate **image build**. To reach the physical
+ZBook desktop, the remaining sequence is:
+
+1. Verify the new image's kernel collections against the unchanged working
+   ZBook EFI, using the actual completed build output.
+2. Transfer the reviewed **APFS partition only** to the separately identified
+   test destination, preserving the working EFI partition and fallback.
+3. Verify the written System/Data group, Preboot and boot snapshot, then
+   select the new test system through the existing OpenCore.
+
+The final write/transfer commands depend on the completed image and the
+**current** source/destination partition identities. They are not yet qualified
+by the supplied reports. The historical `disk9s2` / `disk0s4` assignments must
+not be reused. For now, the next execution step is image assembly; this is
+not yet a verified end-to-end physical-boot procedure.
+
+### Before the first physical setup boot: language and drive isolation
+
+Check the **EFI actually used to boot** for the known Language Chooser fix,
+under Apple's GUID `7C436110-AB2A-4BBB-A880-FE41995C9F82`:
+
+- `NVRAM/Add`: **no** `prev-lang:kbd` entry.
+- `NVRAM/Delete`: `prev-lang:kbd` present **exactly once**.
+
+The [original first-boot record](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/FIRST-BOOT.md)
+explains the observed language fix. This is a check of the existing working
+ZBook configuration; this GPU continuation does not edit its EFI or reset
+NVRAM. Its current language policy was not supplied for our review. If the
+policy differs, treat that language correction separately; do not substitute
+the generated X299 EFI for the working ZBook EFI.
+
+**Before the first setup boot, disconnect all additional drives containing
+FAT16, FAT32 or exFAT data volumes, and all additional Windows and Linux
+drives.** Keep the Golden Gate test drive and the EFI partition actually
+needed to boot it connected, including that required FAT EFI partition.
+If a laptop drive cannot be physically disconnected, disable it temporarily
+through an existing firmware option where available. Do not erase, repartition
+or delete anything. Reconnect those additional drives after Setup Assistant
+has completed and the desktop is working. This follows the documented X299
+first-setup isolation result; it is not a claim that every such filesystem
+causes a setup failure on every machine.
 
 ## 5. Verify the fresh accelerated installation
 
@@ -401,18 +524,23 @@ workflow throughout this trial.
 
 ## Sources, validation and reporting
 
-Send the preparation review and original recipe files before the board/image
-stage. After the trial, retain the actual installed GPU and framework checks,
-loaded-kext/display/readback results, native receipts and snapshot identities,
-activation log and observed UI behavior. No generated Apple files, personal
-EFI identities or private diagnostics are published by these helpers.
+The original configuration and workflow reconstruction have now been reviewed;
+no repeat configuration request or GPU rebuild is needed for this continuation.
+Retain the new staging/preparation records, final image/collection records and,
+after the physical trial, installed GPU/framework checks, loaded-kext/display/
+readback results, native receipts, snapshot identities and observed UI behavior.
+No generated Apple files, personal EFI identities or private diagnostics are
+published by these helpers.
 
 [Public helper validation](../evidence/zbook-public-handoff-validation.json)
-distinguishes controlled offline fixtures from Mike's pending real recipe,
-Tahoe-host rerun, BootKC/image work and physical ZBook test. Both repositories
-carry identical helper and guide copies. The [continuation audit](../evidence/zbook-assembly-continuation-audit.json)
-records metadata-note handling, registration reuse and read-only EFI checks. The native snapshot helper and
-existing GPU/RenderBox/reference-lock files remain unchanged.
+records controlled offline fixtures. The
+[tester completion/configuration review](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/evidence/zbook-tahoe-host-completion-20261227.json)
+confirms the reported Tahoe-host build separately from the still-open new
+image, collection/EFI compatibility and physical ZBook trial. Both repositories
+carry identical helper and guide copies. The [earlier continuation audit](../evidence/zbook-assembly-continuation-audit.json)
+retains its historical metadata/reuse checks; it is not a new hardware result.
+The native snapshot helper and existing GPU/RenderBox/reference-lock files
+remain unchanged.
 
 Credits: [mnfesq](https://www.insanelymac.com/forum/profile/270804-mnfesq/)
 for the ZBook reports and reproducibility diagnosis; lythka and HAO

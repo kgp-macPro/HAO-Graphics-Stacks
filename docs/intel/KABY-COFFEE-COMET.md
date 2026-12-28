@@ -73,14 +73,17 @@ procedure](../INTEL-BUILD-REPRODUCIBILITY.md). It fixes compiler/signing selecti
 and compares actual files. Separate guarded tools recover mode-only differences
 or the exactly reproduced 18-path signature-reservation variant in new copies.
 The GPU and scoped RenderBox hashes were recovered locally without changing
-references; the tester's Tahoe-host rerun and physical ZBook test remain pending.
-This is not a physical UHD 630 success.
+references. Mike's Tahoe `25G5511c` completion report now confirms all four
+offline stages, with matching final role and Full-Sync hashes.
+[Completion/configuration record](../../evidence/zbook-tahoe-host-completion-20261227.json).
+Physical ZBook testing remains pending; this is not a physical UHD 630 success.
 
 For mnfesq's selected fresh ZBook route, the
 [complete public handoff](../ZBOOK-UHD630-BUILD.md) includes assembly review,
 GPU-role registration, installed-file checks and the final five-file scoped
 RenderBox/Full-Sync deployment. It retains the working EFI unchanged and
-records the still-missing real recipe/KC and physical validation steps.
+uses the reviewed original X299 assembly that supplied the working image.
+The new image, working-EFI/KC compatibility and physical validation remain open.
 
 From the repository root, with the input JSON and Metal tool environment from
 the shared guide:

@@ -4,7 +4,7 @@ Use the [complete ZBook guide](../../docs/ZBOOK-UHD630-BUILD.md).
 The same scripts and guide are mirrored in HAO-X299 and HAO Graphics Stacks.
 
 - `prepare_assembly.py` reads the pinned HAO source, exact Kaby extensions
-  role, original ZBook assembly/target/set, working EFI reference and matching
+  role, the actual original X299 assembly/target/set, working ZBook EFI reference and matching
   `ocvalidate`. It emits a new review directory only. It refuses overlapping
   outputs, reuses an identical preparation and records the whole EFI inventory
   before/after. Inherited target names, the existing generator and historical SMBIOS differences are review
@@ -24,8 +24,15 @@ The same scripts and guide are mirrored in HAO-X299 and HAO Graphics Stacks.
 Preparation and the installed checker originate in the earlier private
 handoff. Registration/reuse and the EFI comparison are public continuation
 tools. Existing role/manifest reference hashes are unchanged. Use the current
-public versions; no private ZIP or repeated GPU build is needed. Mike's actual
-recipe files and working EFI have not been supplied for a real board/BootKC review.
+public versions; no private ZIP or repeated GPU build is needed. Mike's
+Tahoe `25G5511c` completion report now confirms all four stages, including
+final Full-Sync. Review of his supplied configurations/history identifies the
+working image's X299 experimental.3 origin. Use that original X299 assembly,
+not the unused custom target with unsupported `efi_build.base = provided`.
+The [completion/configuration record](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/evidence/zbook-tahoe-host-completion-20261227.json)
+separates that offline result from the pending new image, working-EFI/KC
+compatibility and physical ZBook test. Keep the existing EFI unchanged and
+follow the guide's language-policy and drive-isolation notes before first setup.
 
 The [current continuation audit](../../evidence/zbook-assembly-continuation-audit.json)
 records reuse, metadata notes, conflict protection and EFI checks. The

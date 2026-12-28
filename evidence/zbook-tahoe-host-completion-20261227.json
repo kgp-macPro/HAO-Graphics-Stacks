@@ -1,0 +1,88 @@
+{
+  "format": 1,
+  "review_date": "2026-12-28",
+  "tester": "mnfesq (Mike)",
+  "status": "tester-confirmed offline build; new ZBook image and hardware testing pending",
+  "host": {
+    "reported_tahoe_build": "25G5511c",
+    "reported_xcode": "26.5"
+  },
+  "target": {
+    "board": "HP ZBook Fury 17 G7",
+    "cpu": "Intel Core i9-10885H",
+    "gpu": "Intel UHD 630",
+    "effective_pci_id": "8086:9bc4",
+    "golden_build": "26B131",
+    "donor_build": "25G342"
+  },
+  "source_report": {
+    "filename": "finish-result.json",
+    "sha256": "701f2d61308234692e43e849237d5e6b3120035b83e9c0d4bb13053935bf7fc2",
+    "private_paths_removed": true,
+    "result": "PASS",
+    "signature_size_argument": "8",
+    "stages": [
+      {
+        "stage": "01-stock-check",
+        "returncode": 0
+      },
+      {
+        "stage": "02-signature-recovery",
+        "returncode": 0
+      },
+      {
+        "stage": "03-reference-comparison",
+        "returncode": 0
+      },
+      {
+        "stage": "04-role-and-full-sync",
+        "returncode": 0
+      }
+    ]
+  },
+  "reported_outputs_matching_unchanged_references": {
+    "hao_extensions_role_sha256": "0f41bd68ebbf32ac89a40d60f7a4bfc5df7f23141d2ef5c1c3a7a35922251653",
+    "first_install_manifest_sha256": "1349957ed1164d747e28392571a87eb0ab419d40b2f9c5217305d201e3aebca9",
+    "post_install_manifest_sha256": "b8c8e0f44f0f57eae50dab2088c03ee27b851a39ec965e77f8ffe7a2b4245eb6"
+  },
+  "configuration_review": {
+    "checksums": {
+      "pipeline/assemblies/zbook-fury-g7-26B131-local.json": "cf0fe56c1101a2633aedf5cf15b03a15b6c587b1214ca32d4ea4e7c478ad89fe",
+      "pipeline/targets/zbook-fury-g7.json": "f3bcea9b1c93813d93817522fac976313deeba914ef23cf918e50f612166a736",
+      "pipeline/sets/zbook-fury-g7.txt": "f940059f44e347a3014c2fe7885810c7fdc7dff924d7cc69664d95cba1614210"
+    },
+    "all_three_supplied_checksums_match": true,
+    "workflow_origin": "X299 experimental.3, per tester workflow reconstruction; custom ZBook recipe not established as its source",
+    "custom_assembly_differences_from_x299": [
+      "patch_set",
+      "repo",
+      "target"
+    ],
+    "custom_patch_set_equals_x299": true,
+    "custom_target_selector_error": "target zbook-fury-g7: unknown \"efi_build\" base 'provided' (known: oclp, qemu_reference, x299_reference)",
+    "reviewed_builder_bases": [
+      "oclp",
+      "qemu_reference",
+      "x299_reference"
+    ],
+    "selected_base_assembly": "pipeline/assemblies/x299-26B131-local.json",
+    "derived_assembly": "pipeline/assemblies/x299-uhd630-26B131.json",
+    "changed_fields": [
+      "inputs.extensions",
+      "repo"
+    ],
+    "extensions_input": "zbook_uhd630_extensions",
+    "image_repository": "store/images/x299-uhd630-26B131"
+  },
+  "boundaries": {
+    "tester_binaries_independently_rechecked": false,
+    "new_image_built": false,
+    "new_bootkc_working_efi_binding_verified": false,
+    "physical_transfer_qualified": false,
+    "target_hardware_tested": false,
+    "language_policy_verified_on_tester_efi": false,
+    "working_efi_policy": "retain unchanged; generated X299 image EFI must not replace it",
+    "reference_hashes_changed": false,
+    "first_boot": "Check known prev-lang:kbd policy read-only; disconnect additional FAT16/FAT32/exFAT data and Windows/Linux drives, retaining the target and required EFI partition."
+  }
+}

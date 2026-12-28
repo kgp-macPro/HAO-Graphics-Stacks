@@ -33,6 +33,22 @@ members to an already booted System snapshot.
 
 ## Breaking News
 
+### December 28: Mike confirms the UHD 630 offline build on Tahoe
+
+Thank you, [mnfesq (Mike)](https://www.insanelymac.com/forum/profile/270804-mnfesq/):
+the **8-byte signing allocation** now succeeds on his Tahoe **`25G5511c`**
+host. His completion report records all four offline stages passing, including
+the UHD 630 GPU/scoped RenderBox recovery, Extensions role and final Full-Sync;
+the three reported final hashes match our **unchanged references**.
+[Reviewed completion evidence](evidence/zbook-tahoe-host-completion-20261227.json).
+
+The [updated ZBook guide](docs/ZBOOK-UHD630-BUILD.md) uses the reviewed
+**original X299 assembly** with the completed UHD 630 role. It retains the
+working ZBook EFI and includes the known first-boot language policy and
+additional-drive isolation. **The new image, collection/EFI compatibility and
+physical ZBook tests remain open.** No new hardware acceleration or boot
+result is claimed.
+
 ### December 27: bliss95 reports an accelerated Navi 23 desktop on B360
 
 **Thank you, [bliss95](https://www.insanelymac.com/forum/profile/1215226-bliss95/)!**
@@ -93,8 +109,10 @@ The [complete ZBook continuation](docs/ZBOOK-UHD630-BUILD.md) and both
 It covers the verified GPU-role registration, unchanged-EFI assembly review,
 installed GPU checks and the combined five-file scoped RenderBox/Full-Sync
 trial with native `--deploy`/`--rollback`. Original reference hashes are
-retained. The real ZBook recipe/image/KC review and target hardware test
-remain pending; no transferable image or EFI is claimed.
+retained. The Tahoe-host build is now confirmed, and configuration review
+identifies the original X299 assembly as the working-image baseline. The new
+image, collection/EFI compatibility and target hardware test remain pending;
+no transferable image or EFI is claimed.
 
 ### December 26: Intel signing reproducibility follow-up
 
@@ -107,16 +125,19 @@ allocator, but zero still retained the original signature allocation. The
 explicit **8-byte CMS estimate** preserves our original references through
 GPU recovery, role merge and final Full-Sync. A
 [single completion command](docs/INTEL-BUILD-REPRODUCIBILITY.md#finish-the-preserved-kaby-build-in-one-command)
-reuses the preserved inputs. Actual Tahoe-host confirmation and physical
-ZBook testing remain pending.
+reuses the preserved inputs. **Tahoe-host confirmation has now passed:**
+Mike reports all four stages successful on `25G5511c`, with the unchanged
+final role and Full-Sync hashes. Physical ZBook testing remains pending.
+[Reviewed completion record](evidence/zbook-tahoe-host-completion-20261227.json).
 
 **ZBook continuation audit:** original target labels and historical SMBIOS
 differences are recorded without blocking GPU-only preparation. Identical
 preparations/registrations are reused, conflicting files are preserved, and
 a read-only checker verifies the working EFI. The
 [updated continuation](docs/ZBOOK-UHD630-BUILD.md#2-prepare-a-derivative-of-the-original-zbook-assembly)
-keeps the existing EFI and original recipe; actual image/KC compatibility
-and physical testing remain open.
+keeps the existing ZBook EFI and now selects the reviewed original X299
+assembly, rather than the unused custom ZBook target's unsupported `provided`
+EFI base. Actual new-image/KC compatibility and physical testing remain open.
 
 ### December 26: app camera and audio permissions
 
@@ -324,7 +345,8 @@ guide](docs/INTEL-BUILD-REPRODUCIBILITY.md) provides read-only comparisons,
 guarded corrections into new copies and a Kaby role/full-sync resume route.
 Existing reference hashes are unchanged; the reported ZBook signing variant,
 including scoped RenderBox, was reproduced and recovered locally. The
-tester-host rerun and physical qualification remain pending. Continue through
+tester-host rerun has now passed with matching final role/Full-Sync hashes.
+Physical qualification remains pending. Continue through
 the [public ZBook handoff](docs/ZBOOK-UHD630-BUILD.md) for role registration
 and the final combined scoped RenderBox/Full-Sync snapshot.
 

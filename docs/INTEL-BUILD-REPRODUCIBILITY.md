@@ -9,9 +9,14 @@ and recovered locally**, including the scoped RenderBox. The tester's
 but retained all 18 original signing differences. The fix is an explicit
 nonzero **8-byte CMS allocation estimate**, also used by the role merge and
 Full-Sync stages. Recovery and continuation reproduce the original hashes
-locally under a controlled older signing default. The actual tester-host
-rerun and physical ZBook GPU/full-sync test remain **open**.
-These are separate checks; this is not a ZBook boot result.
+locally under a controlled older signing default. **Mike has now confirmed
+success on his Tahoe `25G5511c` host:** his completion report records all four
+stages passing, with the final Extensions-role and both Full-Sync manifest
+hashes matching the unchanged references. The
+[reviewed completion record](../evidence/zbook-tahoe-host-completion-20261227.json)
+is tester-supplied offline evidence. The new image, final working-EFI/KC
+compatibility and physical ZBook GPU/full-sync test remain **open**; this is
+not a ZBook boot result.
 
 The [explicit-allocation evidence](../evidence/intel-signing-explicit-8-26b131.json)
 records the unchanged tester output, exact local recovery, resumed and fresh
@@ -21,8 +26,11 @@ After the GPU/role/final Full-Sync hashes pass, use the
 [public ZBook continuation](ZBOOK-UHD630-BUILD.md). Both HAO repositories
 now include the preparation and installed-GPU checker sources, so no private
 ZIP is required. The guide registers a new GPU-role input while retaining
-the working EFI, identifies the missing actual board recipe/transfer review,
-and gives the five-file scoped RenderBox/Full-Sync native snapshot sequence.
+the working EFI and uses the reviewed original X299 assembly as the image
+baseline. The unused custom ZBook target's `provided` EFI base is unsupported.
+The guide gives the existing Intel Recovery staging/image commands, first-boot
+language/drive-isolation notes and the later five-file scoped RenderBox/Full-Sync
+native snapshot sequence. Image/EFI binding and physical testing remain open.
 
 ## Explicit Xcode, SDK and staging modes
 
@@ -271,8 +279,10 @@ This route does not re-extract the donor. Keep the previously verified stock
 role, original `26B131` resources/cache, `25G342` donor/KDK and Xcode inputs.
 All six reference hashes in the table below remain unchanged. The
 [signing follow-up evidence](../evidence/intel-signing-reservation-26b131.json)
-separates the exact local reproduction/recovery from the still-open
-Tahoe-host recovery and physical ZBook test.
+retains the earlier local reproduction/recovery. The
+[later tester completion](../evidence/zbook-tahoe-host-completion-20261227.json)
+confirms the Tahoe-host recovery/role/full-sync build; physical ZBook testing
+remains open.
 
 ## Build or resume the Kaby role and final full-sync
 
@@ -347,5 +357,5 @@ accelerated systems use the [full-sync native snapshot procedure](CHRISTMAS-META
 only after exact GPU/scoped RenderBox input checks, with `--check`,
 `--deploy`, `--verify` and `--rollback`. None of the recovery commands above
 deploys an overlay. Offline Kaby reproduction does not establish a physical
-UHD 630 boot or display/Metal result. Local recovery of the signing mismatch
-does not substitute for the tester's own host rerun and hardware verification.
+UHD 630 boot or display/Metal result. The tester-host rerun is now confirmed;
+hardware verification remains a separate, still-open step.

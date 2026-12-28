@@ -25,11 +25,11 @@ only the later RenderBox overlay uses native System `--deploy`/`--rollback`.
 checks and Kaby GPU/scoped RenderBox comparison/resume](INTEL-BUILD-REPRODUCIBILITY.md)
 are now available without changing the existing reference hashes or deploying
 anything. The 18-path signing-reservation variant, including scoped RenderBox,
-was reproduced and recovered locally; the tester-host rerun remains pending.
-The [public ZBook guide](ZBOOK-UHD630-BUILD.md) now includes both source
-helpers, role registration and final scoped RenderBox/Full-Sync installation
-with the working EFI retained. Its actual board recipe/image/KC and hardware
-checks remain pending.
+was reproduced and recovered locally; Mike's Tahoe `25G5511c` completion
+report now confirms all four stages and the final unchanged reference hashes.
+The [public ZBook guide](ZBOOK-UHD630-BUILD.md) uses the reviewed original
+X299 assembly, the completed UHD 630 role and unchanged working ZBook EFI.
+The new image, collection/EFI binding and hardware checks remain pending.
 
 **December 25 HDR follow-up:** on the physical X299/Radeon VII, the owner now reports **artifact-free HDR/SDR switching with original RadeonBoost enabled**. Disabling only `LGUltraWide.kext` in the EFI restores the monitor's 384-byte HDR-capable EDID, replacing the old 256-byte no-HDR override. System XID **972053**, scoped RenderBox and full-sync remain unchanged; no new System snapshot was created. [Evidence, build and existing-EFI instructions](RADEON-VII-HDR.md). This is specific to the tested LG 34WK95U-W (macOS display name: LG HDR 5K); dogansan's RX 6800 XT HDR artifacts remain open and galisrule's RX 6900 XT HDR remains untested.
 
@@ -87,7 +87,7 @@ data out of reports.
 | dogansan Z790 RX 6800 XT `73bf` | [Z790 image and EFI](../ports/z790-navi21/BUILD.md), then its reported post-boot chain | Exact physically tested **11-file** shared MPSGraph bundle and scoped `rx6800xt` RenderBox | [RX 6800 XT exact-input ring-sync](AMD-RINGSYNC-TRIAL.md) boot reported; HDR active and Geekbench 7 Metal `132,877`, flicker still present; visual improvement and 12/12 installed hashes not yet reported |
 | galisrule RX 6900 XT `73bf` | Already booted Z370 installation with the pinned ten-file X6000 input; [11-file MPSGraph snapshot](../evidence/navi21-rx6900xt-mpsgraph-physical-20261223.json), [24-file OpenCL snapshot](../evidence/navi21-rx6900xt-opencl-physical-20261223.json) and [exact-input ring-sync snapshot](../evidence/navi21-rx6900xt-ringsync-physical-26b131.json) physically reported | Metal and MPSGraph readback passed; Geekbench 7.1.0 Metal `138,665` on Metal-only XID `201357`, `136,904` on combined XID `203970` and `135,923` on ring-sync XID `208362`. OpenCL readback passed; Geekbench OpenCL `121,447` before and `120,762` after ring-sync. These are post-install results, not a fresh image/EFI qualification. | The earlier ring-only snapshot did not improve flicker. The later [full-sync snapshot](RX6900XT-FULL-SYNC-RESULT.md), XID 280278, is SDR flicker-free with Metal 138,539 / OpenCL 119,209 (11/11 each), retained scoped RenderBox and preserved compute fixes. HDR untested; reported sluggishness open. Use the exact `rx6900xt-mpsgraph` branch; do not substitute the generic ten-file carrier. |
 | litemint09 HD 630 / HD 5500 | [Kaby](intel/KABY-COFFEE-COMET.md) / [Broadwell](intel/BROADWELL.md) | Target-specific GPU role, linked BootKC, EFI, accelerated desktop and scoped RenderBox | Four-file [family RenderBox ring-sync update](RINGSYNC-FAMILY-BUILD.md) only after exact input/signature checks; the reported HD 5500 generic software boot does not meet this gate |
-| mnfesq UHD 630 | [ZBook continuation and public helpers](ZBOOK-UHD630-BUILD.md), using the Kaby/Coffee/Comet role and unchanged working EFI | Exact role registration, real ZBook recipe/KC review, accelerated Intel desktop and readbacks | Combined final five-file scoped RenderBox/Full-Sync first install; native fixed-fallback deployment/rollback. Actual target test remains pending. |
+| mnfesq UHD 630 | [ZBook continuation and public helpers](ZBOOK-UHD630-BUILD.md), using the completed Kaby/Coffee/Comet role, reviewed original X299 assembly and unchanged working ZBook EFI | Tahoe-host offline completion confirmed; new image, actual collection/EFI binding, accelerated Intel desktop and readbacks pending | Combined final five-file scoped RenderBox/Full-Sync first install after the base boot; native fixed-fallback deployment/rollback. Actual target test remains pending. |
 | Other built AMD/Intel families | [Family matrix](STACK-PARITY-26B131.md) | Matching source build, HAO role, target EFI/BootKC and physical acceleration | Card-specific scoped RenderBox and optional ring-sync only after the base works |
 
 Galisrule now reports an installed corrected **`shared-navi21 / status`**
