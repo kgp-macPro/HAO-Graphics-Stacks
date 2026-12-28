@@ -17,3 +17,13 @@ does not automatically qualify every offline output for the same GPU family.
 Candidate pages in `stacks/` retain their exact package/build boundaries;
 [CONTRIBUTING.md](../CONTRIBUTING.md) describes the source and artifact evidence
 needed for full package qualification.
+
+## Other contributor reports: application activation
+
+| Application and system | Report and evidence depth |
+| --- | --- |
+| LuLu 4.6.0 / Golden Gate 27.2.1 / `26B131`, bliss95 | **User-reported success after migrating a Tahoe-approved installation.** Screenshot shows the extension `[activated enabled]` and LuLu enabled. [Canonical report and screenshot](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/DECEMBER-28-LULU-USER-REPORT.md) · [Application-list entry](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/APP-COMPATIBILITY.md#december-28-community-report-lulu-460-after-tahoe-migration). Controlled allow/block and repeated-reboot tests are not documented; no general migration recipe is supplied. |
+
+This application report does not qualify a graphics package or a maintainer
+X299 result. Credit to bliss95 for the report and [Objective-See](https://github.com/objective-see/LuLu)
+for LuLu.

@@ -18,7 +18,7 @@
   on ASUS TUF B360 Pro Gaming / Core i5-8400 / RX 6600 XT / Golden Gate
   `26B131`, with the working baseline, validation summary and screenshot.
   Exact installed-reference correspondence and broader hardware qualification
-  remain separate. Thank you for contributing this first Navi 23 desktop report.
+  remain separate. Thank you for contributing this first Navi 23 desktop report. He also supplied the [LuLu 4.6.0 Tahoe-migration activation report](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/DECEMBER-28-LULU-USER-REPORT.md) and screenshot, retained as a separate user report.
 
 - **KGP / HAO-X299:** Radeon VII adaptation, the two HAO helper binaries,
   physical X299 testing and the build-specific documentation in this repo.

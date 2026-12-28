@@ -33,6 +33,24 @@ members to an already booted System snapshot.
 
 ## Breaking News
 
+### December 28, 2026 · LuLu 4.6.0: bliss95's Tahoe-migration user report
+
+**Thank you, [bliss95](https://www.insanelymac.com/forum/profile/1215226-bliss95/)!** He reports
+**LuLu 4.6.0 working on Golden Gate 27.2.1 / 26B131** after migrating an
+installation already approved under **Tahoe 26.x**. His screenshot shows
+`com.objective-see.lulu.extension` at `[activated enabled]` and LuLu enabled.
+
+Recorded as **user-reported success after Tahoe migration**, with activation
+visible in the supplied image. Independent connection allow/block testing and
+repeated-reboot qualification remain open. Credit to
+**[Objective-See / LuLu](https://github.com/objective-see/LuLu)**.
+
+[Full report and scope](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/DECEMBER-28-LULU-USER-REPORT.md) · [Application-list entry](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/APP-COMPATIBILITY.md#december-28-community-report-lulu-460-after-tahoe-migration)
+
+<a href="screenshots/images/december-28-bliss95-lulu/lulu-4.6.0-activated-26b131.jpg"><img src="screenshots/images/december-28-bliss95-lulu/lulu-4.6.0-activated-26b131.jpg" alt="bliss95's LuLu 4.6.0 activated and enabled on Golden Gate 27.2.1 build 26B131 after Tahoe migration" width="760"></a>
+
+*Original unmodified contributor screenshot. [SHA-256 checksum](screenshots/images/december-28-bliss95-lulu/SHA256SUMS).*
+
 ### December 28: Core Ultra 8086:7d67 offline candidate, bound to 26B131
 
 A separate **WTLIntelGfx/XeGfx-based Core Ultra source candidate** now combines
@@ -599,6 +617,8 @@ changes the licensing of NullMoth, RX4Darwin or Apple software.
   the first [user-reported accelerated Navi 23 desktop](docs/DECEMBER-27-NAVI23-B360-USER-REPORT.md)
   on ASUS B360 / i5-8400 / RX 6600 XT / `26B131`, with a detailed working
   configuration, validation summary and screenshot. Thank you for sharing it.
+  Also supplied the [LuLu 4.6.0 Tahoe-migration activation report](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/DECEMBER-28-LULU-USER-REPORT.md) and its screenshot; thank you.
+
 
 - **[b00t0x and WhateverXe contributors](https://github.com/b00t0x/WhateverXe):**
   WhateverXe 0.9.0, AppleIntelTGLCompat and [WhateverXe Graphics 0.4.6](https://github.com/b00t0x/WhateverXe-Graphics/releases/tag/v0.4.6)
