@@ -1,7 +1,7 @@
 {
   "format": 1,
   "name": "Common RDNA3 HAO 26B131 Scoped RenderBox and Full-Sync source candidate",
-  "status": "experimental source candidate",
+  "status": "candidate",
   "hardware_tests": "OPEN",
   "binary_payload_included": false,
   "files": {
@@ -58,5 +58,6 @@
     "references/ui-model-tests.json": "042b3ecdbc31a3957cb61b9e095d06949e955170545d8c6d05bba2a300aa74b1",
     "source-identities.json": "db190585561aa8209e657716c3ee1093bdf7432ea80bdd10a52b4ea515ed91e4",
     "test_ui.py": "abb83166d5c866001fe1f8edfee6d16f96cbb04f17b6e2f9c3ef32b2a0e6d662"
-  }
+  },
+  "experimental": true
 }

@@ -45,12 +45,14 @@
     "rednavi-selected-gc11": {
       "url": "https://github.com/Helemen7/RedNavi",
       "commit": "636ab7dfb266de46fe68107bf225f0190327c887",
-      "role": "Selected BSD-3-Clause GC11 clear-state logic; root GPL and component notices retained"
+      "role": "Selected BSD-3-Clause GC11 clear-state logic; root GPL and component notices retained",
+      "license": "BSD-3-Clause for the selected GC11 source; original root GPL-3.0-only and component notices retained"
     },
     "vermilion-selected-queue": {
       "url": "https://github.com/leolivm/vermilion",
       "commit": "9f138ed265c7c6e2bee3f239e72534fa3d1e7482",
-      "role": "Selected MIT canonical indirect-buffer address handling; not a separate distribution"
+      "role": "Selected MIT canonical indirect-buffer address handling; not a separate distribution",
+      "license": "MIT; original copyright and notice retained"
     }
   },
   "scope": "source/build candidate; inherited boot display SDR; no upstream Tahoe hardware report inherited",
