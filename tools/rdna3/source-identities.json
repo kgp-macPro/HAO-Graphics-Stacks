@@ -1,0 +1,563 @@
+{
+  "base": "46310422da175493ecb1198cc0410781b78334eb",
+  "files": [
+    {
+      "path": "Makefile",
+      "base_sha256": "749513ef813bf704b13dc830e46261cdabe3f2690889fb40906f975b08643040",
+      "sha256": "53aa42fffc864a0d49592eb71c2cbc52832a522064db692a408dddf97df0f060",
+      "mode": "0644"
+    },
+    {
+      "path": "src/amdfw.cpp",
+      "base_sha256": "36274dc1fa842151eaac5cdf5132a0ef8ee34ea9fd2dce47063a91be8864052a",
+      "sha256": "80034f2a12a2d2a01516b7c37851388af09061c49b70c0e5ed49c78f0f64d288",
+      "mode": "0644"
+    },
+    {
+      "path": "src/amdfw.hpp",
+      "base_sha256": "90e89d366ef53d9763af0f984fe6795d2e5f9542cd1cc70c0827a948a14109c7",
+      "sha256": "1cdadc9e2a592fb23ce6ba50f7f376f925f1c5646145235c670b73120895243d",
+      "mode": "0644"
+    },
+    {
+      "path": "src/amdgpu/mes_v11_api_def.h",
+      "base_sha256": null,
+      "sha256": "896eded145083b9447a9e5f2153ba330478f6b7f948b78ee2246cb6397af76d0",
+      "mode": "0644"
+    },
+    {
+      "path": "src/amdgpu/v11_structs.h",
+      "base_sha256": null,
+      "sha256": "03ea40b254f02f054166b028b500c8b9e618daad24bb19ea85eaa8956ba2a38d",
+      "mode": "0644"
+    },
+    {
+      "path": "src/codeobj.cpp",
+      "base_sha256": "198c066f2bc3b0a85c0b58ccd037610868a877c15f9828d79a6b6a94b1819dbc",
+      "sha256": "9028398f340535e424e274ebc54f167bd95e187181ab59e701c84d26f37bf9ee",
+      "mode": "0644"
+    },
+    {
+      "path": "src/codeobj.hpp",
+      "base_sha256": "1ef8a784e098d119640da8e4bb257ec78f797902c883d9572690ca191eb9c674",
+      "sha256": "703f6f507cb6df3c2e87a972751edb1485e90aa9090f0ca5694bb008287c91db",
+      "mode": "0644"
+    },
+    {
+      "path": "src/compute.cpp",
+      "base_sha256": "c90ea12420de4c8fdf2f4fb814f1f8170e656e493bf160b1099f3217acc535e5",
+      "sha256": "cbe94477d6173c06553a6e5ce089eb84ecc88abac1d7463ba54b0e119d0ada68",
+      "mode": "0644"
+    },
+    {
+      "path": "src/compute.hpp",
+      "base_sha256": "51cc534004dcd4c15f862d18445fa99231396a10ee8b098084bb12bacbecea5c",
+      "sha256": "892aa0bc9c6cf534a0bd23937af491ee9d4a832f71d74101c7c0c4c31a1c974a",
+      "mode": "0644"
+    },
+    {
+      "path": "src/cursor.cpp",
+      "base_sha256": "7dbe6593fe5219554a8487433b62019fe4e8686d15374fb7e2fe8b8fe6b405c1",
+      "sha256": "148e298efab81fedb7d3988cf24386ad90122deb7fddfe9ae1f15068768c987a",
+      "mode": "0644"
+    },
+    {
+      "path": "src/device.cpp",
+      "base_sha256": "0cc55693f0f7cf54fd9d43a0c7a4859cb415419653b8a03f5ddee9ea8ad08950",
+      "sha256": "6321eea1519f2371cfcc903590b93435a6ae56e8153782d255461c751c2d8bc7",
+      "mode": "0644"
+    },
+    {
+      "path": "src/device.hpp",
+      "base_sha256": "d1c04e30da5f2de58d3cbfaefd08fe17af8bf631b9d90cb7e7f9afb4402aa198",
+      "sha256": "f2f1b74d19974c5191d4b8b48437b7eb10c3035ba9922b7b2bf116ed37afd781",
+      "mode": "0644"
+    },
+    {
+      "path": "src/dmubload.cpp",
+      "base_sha256": "3a78f8280bd472aba4cae81b54c88e1285eaea90328358d7ffd83547a23f80a4",
+      "sha256": "ca586fc131bbe4aff154394b9dfe6c420c32d338ea7910cd8b696aff66c7b796",
+      "mode": "0644"
+    },
+    {
+      "path": "src/dmubload.hpp",
+      "base_sha256": "30e7bd73d3bc7cebc687b5adf3da7c319250a07548a180a00d50b54e8a7de1cf",
+      "sha256": "ccd9b23d48411cc132d7129b72b2344132664cb8f258efcc6ce1781c646e8787",
+      "mode": "0644"
+    },
+    {
+      "path": "src/flip.cpp",
+      "base_sha256": "0bbca7f0962e7f8655f7c893adb7371b613f048f18fe8a2b960fd8862eafd39b",
+      "sha256": "f9d6c68c4905942b1f41ca7ea107e12189dcb88d5cc4c43011957b266bb2497f",
+      "mode": "0644"
+    },
+    {
+      "path": "src/fwblobs.S",
+      "base_sha256": "c23d2d4dbddd1b2b0fc2fd3233591627c81d50fb34d14eb2578bfc40bd99c0eb",
+      "sha256": "7f7042e6b00de54f84f448f15f9524e6ebcc3a7ea9441f3e3f111bcff849d454",
+      "mode": "0644"
+    },
+    {
+      "path": "src/fwset.hpp",
+      "base_sha256": "5461aa402f490a40ed9f18b97bcb0802ef8c865f7ba73e9275d2107c13049356",
+      "sha256": "64f5be000f849b8fe36f42ea28baec7d33cb7507a7d12be1de0796b01c1bfd9d",
+      "mode": "0644"
+    },
+    {
+      "path": "src/gfxregs.hpp",
+      "base_sha256": "fd5a3fd0c4e2c883eab54359d4a9a803f10593f6f35974d84fee597838e08203",
+      "sha256": "c340edd8aa21af1afaea176fb8cfd1f11650337387960377a62122b3f30af7f8",
+      "mode": "0644"
+    },
+    {
+      "path": "src/gfxresource.hpp",
+      "base_sha256": null,
+      "sha256": "d0b2023894d1ded6fe3ab153b898bb16f93b5864d84c59e3c1269b950028f42a",
+      "mode": "0644"
+    },
+    {
+      "path": "src/gfxring.cpp",
+      "base_sha256": "cd46251fa4a3725c70b2bc22618ec9831370cba0967019ffee2838be161cb183",
+      "sha256": "72b890fbeb52f2215355c30787761b4d1e564e93d164445d0979f1688074b253",
+      "mode": "0644"
+    },
+    {
+      "path": "src/hao_rdna3_contract.hpp",
+      "base_sha256": null,
+      "sha256": "0cd935cff66b3a82ade45d45cecab60a38bf001f872ba22d1b8d6785ac771fff",
+      "mode": "0644"
+    },
+    {
+      "path": "src/ih.cpp",
+      "base_sha256": "b6f8abd469645b233a598ec67f3d25b98ac4af3105ae0775a956437f7b1afd35",
+      "sha256": "9e2d90d94f0d1b5bc4cbc97056c098ec9593aa05626f0f0609fd8c5be7caf180",
+      "mode": "0644"
+    },
+    {
+      "path": "src/ipdiscovery.cpp",
+      "base_sha256": "7147e913af213e551253a0ac5160f2e8231360b73d81199c2f98589a65b6a1c2",
+      "sha256": "5903cb6d5129d3a64dd01da1a72f3acdfebcd256c95db5904b7377cb85a0a876",
+      "mode": "0644"
+    },
+    {
+      "path": "src/ipdiscovery.hpp",
+      "base_sha256": "fcd6160ae75e5dd9b98d991e510dbdf0feffe5b7559b052d59f9e7e297981fb1",
+      "sha256": "077ed6f11a9273cd67b9923a021d9ae38204af99c4bb388423ccf776dcd2a7a9",
+      "mode": "0644"
+    },
+    {
+      "path": "src/kext.mk",
+      "base_sha256": "ecc24abdce8d710c5334039f673236b05ff54471572d4e6be46555de2f536f0a",
+      "sha256": "6b5eafe60fd50a865fc5d5b9a8303dba7bc55bad1dde215bcbd7e9c9ed05b6a0",
+      "mode": "0644"
+    },
+    {
+      "path": "src/mes.cpp",
+      "base_sha256": "398a05f8a443d8e34257c39df33ffabd3748a603e3a57d799230ad44f83b34a7",
+      "sha256": "d53399f7642663f8b1903865ba91885581cddf4082e51ff426e7976f65f0d477",
+      "mode": "0644"
+    },
+    {
+      "path": "src/modeset.cpp",
+      "base_sha256": "e7b740c73a1512167e8d16dd51abb910e0b4a58b9ffdd355b3b6ea1950546bc0",
+      "sha256": "038c784fdf8a4ceb89875346d9a916d8f61626da188711f87c429e6c21112097",
+      "mode": "0644"
+    },
+    {
+      "path": "src/modeset.hpp",
+      "base_sha256": "93aca043b89bbbdd341f59b84d421a5456d358c7f92828d577d29c599fc31753",
+      "sha256": "a02a98b63792692e11a438897b01429ef922bb65970faa33738cfec5e7345f1a",
+      "mode": "0644"
+    },
+    {
+      "path": "src/mtlkernels.h",
+      "base_sha256": "3ca7fcc78e174a93d30b2802e03353fe6a9dac655c735146a96551cbf6c518d0",
+      "sha256": "e7edeb9f0bf1e01fe9eeaec2353c79c3c5afcea627b407e8c1f7ff8d7f0830d8",
+      "mode": "0644"
+    },
+    {
+      "path": "src/pipe.cpp",
+      "base_sha256": "b1ed7f0d3f460f5638f2dab6511c8d313f0673fd6a23aca08a5bf98da24ab02d",
+      "sha256": "9fb94ea8e4d3b38ac1019756d7b2f93f5b1916ab6d56b97f63ffa4df1fc5426e",
+      "mode": "0644"
+    },
+    {
+      "path": "src/pipe.hpp",
+      "base_sha256": "0d44e74c57e455fa3baa55a8774ba4de25b5a5323bb5bd7f1638904e3f139afd",
+      "sha256": "bc0b5483c81a574a58f6c7ce8fabf2ed30d9c06bb561010a1c234cc10ca575a5",
+      "mode": "0644"
+    },
+    {
+      "path": "src/plugin.cpp",
+      "base_sha256": "fd101db420b40b477021097873a31b25c2807a2f1aa17fb4af5c051fcf3e791e",
+      "sha256": "209ef66f62d458346df7eed7dae27f26a9e04e3afde002ad512b929b0722088d",
+      "mode": "0644"
+    },
+    {
+      "path": "src/pm4.cpp",
+      "base_sha256": "5ab6dc7ebb0fa9e001059948e19d848bbc9b1a0de33845d50329645e7a9d2362",
+      "sha256": "c3e96ccc3dd3e2c3a16e5518752d470f92894e8e700d18ae0b32643ef6002c72",
+      "mode": "0644"
+    },
+    {
+      "path": "src/pvdraw.hpp",
+      "base_sha256": "9e3956bbcf5c396ff948317009f8422fe945dc24e616a29d40e61d5113528589",
+      "sha256": "a1b6e6ed7809f485ea370efdebac0e580bab6a73a2d6277c194e7e6488194aff",
+      "mode": "0644"
+    },
+    {
+      "path": "src/pvgpu.cpp",
+      "base_sha256": "dd126a046d48e8c544f629e8fc1b26685f19399aa85cd3f1efb1c5ecbbc861ea",
+      "sha256": "62d44e67b16b6e734ca29161fa71ecd8e84d106e19867341a1ac31b4d0ca65c8",
+      "mode": "0644"
+    },
+    {
+      "path": "src/pvgpu.hpp",
+      "base_sha256": "b1399c1fa49e925b00fe96bfb76890af17e77bbb82481735b5e9e300a2e2f278",
+      "sha256": "c93c9acdc5986e96888b5a5765d120d6bef5a241c55be6c3fbc89c02a6bd6553",
+      "mode": "0644"
+    },
+    {
+      "path": "src/rdna3/apu_names.hpp",
+      "base_sha256": null,
+      "sha256": "f8400af6f39cadfc3ad050c2aa1825ce76d9534227c51359fe521d2e09d30acc",
+      "mode": "0644"
+    },
+    {
+      "path": "src/rdna3/backend-proof.hpp",
+      "base_sha256": null,
+      "sha256": "94e84aa6e77ac74721577953595409533916ddfcf1e11024f51305b177c3963a",
+      "mode": "0644"
+    },
+    {
+      "path": "src/rdna3/builtins/gfx1100.h",
+      "base_sha256": null,
+      "sha256": "5850edceaeaff61182860c0c5d07e45da07fae9519fbd3d3323cd7be9a0f8a3c",
+      "mode": "0644"
+    },
+    {
+      "path": "src/rdna3/builtins/gfx1101.h",
+      "base_sha256": null,
+      "sha256": "9321a2caf2645ba213e8bb3fd652bcd0367bd0da70d3e540393111b43a88c62a",
+      "mode": "0644"
+    },
+    {
+      "path": "src/rdna3/builtins/gfx1102.h",
+      "base_sha256": null,
+      "sha256": "6962f874d01e374f3c6083ba04f9cc18f28aa96a6636aaf55b30a80e5b436943",
+      "mode": "0644"
+    },
+    {
+      "path": "src/rdna3/dcn32-display.hpp",
+      "base_sha256": null,
+      "sha256": "200c7339b977382f5896ea7491f16ddb8206bcc7f8429ebe89bfdc103504bce0",
+      "mode": "0644"
+    },
+    {
+      "path": "src/rdna3/dcn32-modeset-registers.hpp",
+      "base_sha256": null,
+      "sha256": "128f198fc7d27c4e70df76a66101994722329254ef1e8245c81bd2cd8e3c4854",
+      "mode": "0644"
+    },
+    {
+      "path": "src/rdna3/gfx11-backend.hpp",
+      "base_sha256": null,
+      "sha256": "e5972b5eb685e07ce399183ffff6bbff7b448e0a4ffff9c1f7fe655a5d20a8d4",
+      "mode": "0644"
+    },
+    {
+      "path": "src/rdna3/gfx11-builtin-kernels.hpp",
+      "base_sha256": null,
+      "sha256": "6abeb41a7a592fa4be3a21fab0bdd6e802001d0f152dd02c2dcb0a1b9b23226c",
+      "mode": "0644"
+    },
+    {
+      "path": "src/rdna3/gfx11-clear-state.hpp",
+      "base_sha256": null,
+      "sha256": "3ce2b803c18c6366ac7b774c3467108caabd9dba93c5fd479fff81cdf5eccc51",
+      "mode": "0644"
+    },
+    {
+      "path": "src/rdna3/gfx11-dispatch.hpp",
+      "base_sha256": null,
+      "sha256": "02e125df2407f9a6ad2cc0791694074399073b3136ad62cde69a438a854eae03",
+      "mode": "0644"
+    },
+    {
+      "path": "src/rdna3/gfx11-draw-lowering.hpp",
+      "base_sha256": null,
+      "sha256": "1d16f37b8912d2f6afb684d0ed84f48880ac6d13fa3cc03c5aa51f26e9500406",
+      "mode": "0644"
+    },
+    {
+      "path": "src/rdna3/gfx11-draw-preamble.hpp",
+      "base_sha256": null,
+      "sha256": "204b17e9b70115645dca168d96b8d13f8ff2447e599e08f76194118ac49e5481",
+      "mode": "0644"
+    },
+    {
+      "path": "src/rdna3/gfx11-ib-address.hpp",
+      "base_sha256": null,
+      "sha256": "da51b45e0acaf88827e28f83b38e6de7aeb8ab277f449f84974ee25e48ca41dc",
+      "mode": "0644"
+    },
+    {
+      "path": "src/rdna3/gfx11-kernels.hpp",
+      "base_sha256": null,
+      "sha256": "f04208287002e74f44535778e90dbf3c1f2ca3e5cacdc46f4ef9b2e5cb134bca",
+      "mode": "0644"
+    },
+    {
+      "path": "src/rdna3/gfx11-ngg-kernel.h",
+      "base_sha256": null,
+      "sha256": "de8c0af90c6d7a98c94971b41ecfad37bb5b0b792b54dc0351104f00bb0f8669",
+      "mode": "0644"
+    },
+    {
+      "path": "src/rdna3/gfx11-psred-kernel.h",
+      "base_sha256": null,
+      "sha256": "57f4be839aa43adf8d1937db1f5f24534042f13ec95c88d6f51e2f59176692cd",
+      "mode": "0644"
+    },
+    {
+      "path": "src/rdna3/gfx11-queue-control.hpp",
+      "base_sha256": null,
+      "sha256": "9eda876fcec741384762705b8ead1d9083fe6192729193a32bc2bf66985b7ee2",
+      "mode": "0644"
+    },
+    {
+      "path": "src/rdna3/gfx11-surface.h",
+      "base_sha256": null,
+      "sha256": "e018d2f60b4893ef1e8a4f26eec763fafeabcb6be47e1bb4012da18e63946ba5",
+      "mode": "0644"
+    },
+    {
+      "path": "src/rdna3/gfxregs_apu.hpp",
+      "base_sha256": null,
+      "sha256": "2666127e09071f0a8eea54260ccd660cf09e8d215f1581e2c79d8895db9a28f5",
+      "mode": "0644"
+    },
+    {
+      "path": "src/rdna3/gfxregs_gc11.hpp",
+      "base_sha256": null,
+      "sha256": "632dc6b1839ea5f85208602512764aa9ec68527a78389d8863691bdaa360094e",
+      "mode": "0644"
+    },
+    {
+      "path": "src/rdna3/ih6-binding.hpp",
+      "base_sha256": null,
+      "sha256": "d2c6cd796b490dc1c738001966e73e8a35bf3be8e155d7fba78276297b8b03ea",
+      "mode": "0644"
+    },
+    {
+      "path": "src/rdna3/probe-gfx11.s",
+      "base_sha256": null,
+      "sha256": "8976b1330c3b4ec91aeedbd6bda238ce183281a21f4d1cb6a07406f8c460baf0",
+      "mode": "0644"
+    },
+    {
+      "path": "src/rdna3/shaders/ngg.s",
+      "base_sha256": null,
+      "sha256": "1de548e01e7ba06a5eadd8af33843956d9dd5ba389db79f709da62ccfb657a8c",
+      "mode": "0644"
+    },
+    {
+      "path": "src/rdna3/shaders/psred.s",
+      "base_sha256": null,
+      "sha256": "e42ca4326d7aa6e41e9ee48848409a282a84e73c074d93b53b17627db1d2a8c7",
+      "mode": "0644"
+    },
+    {
+      "path": "src/rdna3/smu_apu.hpp",
+      "base_sha256": null,
+      "sha256": "48292f5ce40517651401a7b6a53fdfce1d2a658a9f5a97569267645c2cc49d90",
+      "mode": "0644"
+    },
+    {
+      "path": "src/rdna3/upstream-notices/RedNavi-BSD-3-Clause.txt",
+      "base_sha256": null,
+      "sha256": "cfb3e3faab00d8cb599358bc71b250d8f1bb88fd8bcc1853991121c6549d5972",
+      "mode": "0644"
+    },
+    {
+      "path": "src/rdna3/upstream-notices/RedNavi-NOTICE.txt",
+      "base_sha256": null,
+      "sha256": "691326bfbc52605f0bbaba04d90793fa1a7280e25b0a218de91b77b0ca656b56",
+      "mode": "0644"
+    },
+    {
+      "path": "src/rdna3/upstream-notices/RedNavi-root-GPL-3.0.txt",
+      "base_sha256": null,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "mode": "0644"
+    },
+    {
+      "path": "src/rdna3/upstream-notices/Vermilion-MIT.txt",
+      "base_sha256": null,
+      "sha256": "b14fc4ecc20872abaf31d681e0c680a028928477b3e3385f5b7741f8057bc9b1",
+      "mode": "0644"
+    },
+    {
+      "path": "src/rdna3/wmma11-layout.h",
+      "base_sha256": null,
+      "sha256": "306f90018542c65ad5291848c9e7b9e7dd79de0bb8917ab463a2ed070539a69a",
+      "mode": "0644"
+    },
+    {
+      "path": "src/rdna4accel.cpp",
+      "base_sha256": "356af7f27136e4366ef14a53b00d14046ae7b3b8897e6011826ccb0ae68c132c",
+      "sha256": "7c036afbe60d88def933ed489eacdcc4fd4d217756c9926a55d7ae06119d6410",
+      "mode": "0644"
+    },
+    {
+      "path": "src/rdna4accel.hpp",
+      "base_sha256": "4c345a0b63a03e794823921102376f39bf6c4a63650db79a5d52fb6313f33940",
+      "sha256": "2ff8b09b13b3fb6571eabc725910125010a7dfde30213097f2581d43585f6dff",
+      "mode": "0644"
+    },
+    {
+      "path": "src/runtime.cpp",
+      "base_sha256": "a072f777b1e8ea6abb0f8868907e0d236f6751ae308560202a2faf1edd360101",
+      "sha256": "6501f64045d03d2ba27121ae370ac40da728fdeebb5d25d9dcfae0909c25ea61",
+      "mode": "0644"
+    },
+    {
+      "path": "src/sdma.cpp",
+      "base_sha256": "2d7656821cfa7eb0965cf97cad28db514eae439e1b0961d03321a2e23f9111d4",
+      "sha256": "f02de9ade8151a5ecbdbf14feb7b92e74a2a02b16914035fa6249ee11b715f43",
+      "mode": "0644"
+    },
+    {
+      "path": "src/sdma.hpp",
+      "base_sha256": "5f554b671a7ced9762d09789df400927e3a55e499cc4e56cc97b6383e68b7ec4",
+      "sha256": "949f2949883ce0189d1dbfb21a6dc7a33c3de23f03dcf35fc235d4d4b5dd3ac9",
+      "mode": "0644"
+    },
+    {
+      "path": "src/shaders/bench.cl",
+      "base_sha256": "07bfab54957aebb3471e5c6343040281b625b41e724c7b49538ab8ef8fe08651",
+      "sha256": "b0be787d374311ce5af2392ce38e05b8bf69b8e34610608b48be3d1d978334b9",
+      "mode": "0644"
+    },
+    {
+      "path": "src/sku.hpp",
+      "base_sha256": "6e5dbe1c3b6b79ee1b7cac7f695cd2a1d7b0050a4252c84f63d98a7d55a60ac4",
+      "sha256": "3784f15350dc72b63a866627f4452c8aa6a5329f0a21eb043cfe5c10e2051dce",
+      "mode": "0644"
+    },
+    {
+      "path": "src/trial.cpp",
+      "base_sha256": "6191e962c9f3234ddc4c030b80cb75e7893534c72587782fc8528b82efd94271",
+      "sha256": "9d855d0957adce35ce761768c3523de29dc4ba8c432b88730258b0f734bcea01",
+      "mode": "0644"
+    },
+    {
+      "path": "src/vmtest.cpp",
+      "base_sha256": "d41ba547e427c5fb581b3f2dcaf2e15ec5f7e89a316b8ae103c985a363ffb233",
+      "sha256": "c74e6829aae52edff07abe924e4811c822dde5706ebafc9a430d080f43d812a3",
+      "mode": "0644"
+    },
+    {
+      "path": "tools/build/fetch-firmware.sh",
+      "base_sha256": "c221f202520622a6c7bce3058c16d835d7ca49341b2370af18b74c040a896412",
+      "sha256": "50a8ff41e900bf56a0281f8889bb05dd43ccfc0a83d98f7787b72c9f0d82aaa5",
+      "mode": "0644"
+    },
+    {
+      "path": "tools/build/fetch-linux.sh",
+      "base_sha256": "64e767cf3eae79a403b4f67ee276f800f967a5b41815dcd256a5202017c1952c",
+      "sha256": "80cf9ef7ca03542cad48efa0e22ab057b56c5ef0bc8fc31c8df3d31d50b8517e",
+      "mode": "0644"
+    },
+    {
+      "path": "tools/build/rdna3-fwconfig.sh",
+      "base_sha256": null,
+      "sha256": "8517e0e58b9c3c83bf5b3b1f1aaeb887ffe36d39d1c6729fbe6da56ec8eda801",
+      "mode": "0755"
+    },
+    {
+      "path": "tools/gen/build-shaders.sh",
+      "base_sha256": "5b0e5969987184c9d1525d3eff661081f647d19fd7261c070167717859d7d745",
+      "sha256": "a4e75076388a7f3ecc93a06e238bc9789a9919c962ba3073fc8f24b1bee4dd68",
+      "mode": "0644"
+    },
+    {
+      "path": "tools/gen/pipegen32/build-private.sh",
+      "base_sha256": null,
+      "sha256": "dfe0cf2ac29613096c29d09aec0f80c87b047e2ac72d306e698defe158689a68",
+      "mode": "0644"
+    },
+    {
+      "path": "tools/gen/pipegen32/linux-sources.txt",
+      "base_sha256": null,
+      "sha256": "198d3aa78a7a8a91371dfdc0fb5e0f932785bb64f6595044c59e92300e2d688d",
+      "mode": "0644"
+    },
+    {
+      "path": "tools/gen/pipegen32/native-resource-helpers.c",
+      "base_sha256": null,
+      "sha256": "a432c2b44d162867f613a56d428fc214f213cabe3b67f68f2c189088e3138bfe",
+      "mode": "0644"
+    },
+    {
+      "path": "tools/gen/pipegen32/pipegen32.c",
+      "base_sha256": null,
+      "sha256": "29f3c05cc37644df804ce8880711240804ab08829d0b698b562678554df14a90",
+      "mode": "0644"
+    },
+    {
+      "path": "tools/gen/rdna3/apumap.py",
+      "base_sha256": null,
+      "sha256": "94f5066c76da48345a64cdf7ef6c618eab9e1a02bae23bad9600198147e00f6d",
+      "mode": "0644"
+    },
+    {
+      "path": "tools/gen/rdna3/apunames.py",
+      "base_sha256": null,
+      "sha256": "80812d4fe738b4865eb18e69641d225e487757ef11af71d0e4a286558227880a",
+      "mode": "0644"
+    },
+    {
+      "path": "tools/gen/rdna3/fwheaders.py",
+      "base_sha256": null,
+      "sha256": "d7b097482a0588ed54487039310188e1a1a8dd665e5483f197320d2e3cb737f7",
+      "mode": "0644"
+    },
+    {
+      "path": "tools/gen/rdna3/regmap.py",
+      "base_sha256": null,
+      "sha256": "36299c4d0eac51e6bdf7a35bd6f030cdfdc92f0872e35d10261b7d5d527056e2",
+      "mode": "0644"
+    },
+    {
+      "path": "tools/metal/m3/air2amdgpu.cpp",
+      "base_sha256": "bea90b4c14c45d0854348abfc60370237f32aa45a148fb2f5943dde39f2627bd",
+      "sha256": "a711e2c250031bde0ea1f8c2baa986075c193af822f23cebc2e4733fd1f1710e",
+      "mode": "0644"
+    },
+    {
+      "path": "tools/metal/m3/build.sh",
+      "base_sha256": "f7dcf2983a4461ef32ae3b1968767a3363fedb4ac1cc6aeef7de2d3bb51f490a",
+      "sha256": "8282ccd7b7206dc96ba79e2abe302b739e0a9dca893e80fd21603b07427e26a1",
+      "mode": "0644"
+    },
+    {
+      "path": "tools/metal/native/RDNA3Layout.cpp",
+      "base_sha256": null,
+      "sha256": "59b0c99d272f1b0c6c970e896fbeacbb66fba364058e5a9a5f0a4df0c509112d",
+      "mode": "0644"
+    },
+    {
+      "path": "tools/metal/native/RDNA4MTLDevice.mm",
+      "base_sha256": "647b88cfc46ef58724470cd77fffc8969e5f18ca62856daa936a49522a306778",
+      "sha256": "60a3064a32f47a5cba3deec584233e46220fc1545bd7adbbc0668ee29f0d89fc",
+      "mode": "0644"
+    },
+    {
+      "path": "tools/metal/native/build.sh",
+      "base_sha256": "5d5add534e5662e5c7e2ffdeed82b8e734aef7d58ed7570d3503f1951422f39f",
+      "sha256": "64f6b3268b457e0ac6afeb76e636861fba87b2144699c48ea1a3a27883364daf",
+      "mode": "0755"
+    }
+  ]
+}

@@ -1,0 +1,583 @@
+{
+  "status": "PRIVATE_NATIVE_ACCELERATED_BOOT_TRIAL",
+  "target": "GG 27.2.1 / 26B131",
+  "hardware_tested": false,
+  "release_ready": false,
+  "activation": "mode 1 survey; explicit mode 2 uses actual compute/VM/render/client-fence/live-GOP proofs before accelerator and UI activation",
+  "entries": [
+    {
+      "path": "data",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "data/Library",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "data/Library/GPUBundles",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/Frameworks",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/Frameworks/AMDRadeonRDNA4.framework",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/Frameworks/AMDRadeonRDNA4.framework/AMDRadeonRDNA4",
+      "mode": "0755",
+      "type": "symlink",
+      "target": "Versions/Current/AMDRadeonRDNA4"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/Frameworks/AMDRadeonRDNA4.framework/Headers",
+      "mode": "0755",
+      "type": "symlink",
+      "target": "Versions/Current/Headers"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/Frameworks/AMDRadeonRDNA4.framework/Resources",
+      "mode": "0755",
+      "type": "symlink",
+      "target": "Versions/Current/Resources"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/Frameworks/AMDRadeonRDNA4.framework/Versions",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/Frameworks/AMDRadeonRDNA4.framework/Versions/A",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/Frameworks/AMDRadeonRDNA4.framework/Versions/A/AMDRadeonRDNA4",
+      "mode": "0755",
+      "type": "file",
+      "size": 15632,
+      "sha256": "01c79557a0951fc1d559da8bc1d31f7086ae304b42de9c47a4d2dab3e14d2c27"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/Frameworks/AMDRadeonRDNA4.framework/Versions/A/Headers",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/Frameworks/AMDRadeonRDNA4.framework/Versions/A/Headers/AMDRadeonRDNA4.h",
+      "mode": "0644",
+      "type": "file",
+      "size": 122,
+      "sha256": "59b41bcb9fa807f8d4d5257301cc165a5232163755c8d21f2758a80d68e55c12"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/Frameworks/AMDRadeonRDNA4.framework/Versions/A/Headers/librdna4.h",
+      "mode": "0644",
+      "type": "file",
+      "size": 8270,
+      "sha256": "77d945c3bf40f67a16bfd023e29d084e946a385002531789d28e4122465898f6"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/Frameworks/AMDRadeonRDNA4.framework/Versions/A/Headers/rdna4compute.h",
+      "mode": "0644",
+      "type": "file",
+      "size": 10120,
+      "sha256": "e16203932dfde29a9325caad820feeb7438f39ea9ce8fb64c8e3ef1f6803d3a3"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/Frameworks/AMDRadeonRDNA4.framework/Versions/A/Headers/rdna4vulkan.h",
+      "mode": "0644",
+      "type": "file",
+      "size": 1224,
+      "sha256": "10b310eb531af95131629773957704da73f44714a915c25aeebc487836034593"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/Frameworks/AMDRadeonRDNA4.framework/Versions/A/Resources",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/Frameworks/AMDRadeonRDNA4.framework/Versions/A/Resources/Info.plist",
+      "mode": "0644",
+      "type": "file",
+      "size": 608,
+      "sha256": "694206cdb3db00981f28d79cc963d043758e572d2fb52e77acfd581b62228f78"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/Frameworks/AMDRadeonRDNA4.framework/Versions/A/_CodeSignature",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/Frameworks/AMDRadeonRDNA4.framework/Versions/A/_CodeSignature/CodeResources",
+      "mode": "0644",
+      "type": "file",
+      "size": 3015,
+      "sha256": "6b7a56aa00cd26d3e45c8dc6deca30ee8c76d4f81a165d511e240ecbf6e50482"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/Frameworks/AMDRadeonRDNA4.framework/Versions/Current",
+      "mode": "0755",
+      "type": "symlink",
+      "target": "A"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/Frameworks/libHAORingSync.dylib",
+      "mode": "0755",
+      "type": "file",
+      "size": 80448,
+      "sha256": "78b15d622025f10ce7c869b88543a2a7402849247fa170ea0c4cfdb315ec74f1"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/Helpers",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/Helpers/gfx1100",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/Helpers/gfx1100/air2amdgpu",
+      "mode": "0755",
+      "type": "file",
+      "size": 75724688,
+      "sha256": "522c40714b1b06b64c889c409e822f1ff23c6f2d275a0a43f5df56181d28430b"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/Helpers/gfx1101",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/Helpers/gfx1101/air2amdgpu",
+      "mode": "0755",
+      "type": "file",
+      "size": 75724688,
+      "sha256": "1e1a6dd57742e15f80496cf0e0fec4adac844807e822087d164852f3e7919334"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/Helpers/gfx1102",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/Helpers/gfx1102/air2amdgpu",
+      "mode": "0755",
+      "type": "file",
+      "size": 75724688,
+      "sha256": "124edae9e7e045e3a59c321cfcc1f0242627ea4b33a106a59913a50b8834cbde"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/Helpers/rdna4-fan-apply",
+      "mode": "0755",
+      "type": "file",
+      "size": 1364,
+      "sha256": "187107c691f0466c926d5a433715010a021907c443cb746d0eda061a9698301e"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/Helpers/rdna4-iop",
+      "mode": "0755",
+      "type": "file",
+      "size": 18576,
+      "sha256": "bd948de5d4687ce0589b26ba1e0af0ead28536d3a1b819a6e679fb62a738b499"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/Helpers/rdna4-logd",
+      "mode": "0755",
+      "type": "file",
+      "size": 14592,
+      "sha256": "9fa2ad4fb233960fad3aac7fa695f33ba6801432079231aeab995fff1783dc0e"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/Helpers/rdna4-run",
+      "mode": "0755",
+      "type": "file",
+      "size": 113760,
+      "sha256": "4f5c483936f2e510b0b61341fa713c725d766e4daec0223c9a06345823c9b0c9"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/Info.plist",
+      "mode": "0644",
+      "type": "file",
+      "size": 647,
+      "sha256": "db8ccd466540e969e5ded09ed90050b72fcae90303244804215c2c6560451bd3"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/MacOS",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/MacOS/AMDRadeonRDNA4MTLDriver",
+      "mode": "0755",
+      "type": "file",
+      "size": 1933024,
+      "sha256": "9b129ea4650b9c45cc6617a18feda281d42617a8cd71b29a63e9cb1f13a97ecd"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/PlugIns",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/PlugIns/RDNA4VideoDecoders.bundle",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/PlugIns/RDNA4VideoDecoders.bundle/Contents",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/PlugIns/RDNA4VideoDecoders.bundle/Contents/Info.plist",
+      "mode": "0644",
+      "type": "file",
+      "size": 4211,
+      "sha256": "56388fa7b09fb350cda7caa36a5e065484325bbc7d72a95ad5907fb88451b964"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/PlugIns/RDNA4VideoDecoders.bundle/Contents/MacOS",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/PlugIns/RDNA4VideoDecoders.bundle/Contents/MacOS/RDNA4VideoDecoders",
+      "mode": "0755",
+      "type": "file",
+      "size": 276304,
+      "sha256": "8b0e8775d407c2ade856d7e7f7b8969a4373672394eb70c847592f7db03876d0"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/PlugIns/RDNA4VideoDecoders.bundle/Contents/_CodeSignature",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/PlugIns/RDNA4VideoDecoders.bundle/Contents/_CodeSignature/CodeResources",
+      "mode": "0644",
+      "type": "file",
+      "size": 2200,
+      "sha256": "6686de10a28a2fe11b36cbb86dcbacc827cfc4ea116b4dabf1845e5aee629e9b"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/Resources",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/Resources/Licenses",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/Resources/Licenses/AddrLib-source-notice.cpp",
+      "mode": "0644",
+      "type": "file",
+      "size": 72835,
+      "sha256": "a545efd85c88b0de73f4864b69546d9823698d37f3174f4fc74dcff6d098116a"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/Resources/Licenses/FidelityFX-SDK",
+      "mode": "0644",
+      "type": "file",
+      "size": 1115,
+      "sha256": "82cf74fc23885107c7f69249ac3f1dac55898ff68320eb2c753984cae6b2d78a"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/Resources/Licenses/Full-Sync-LICENSE",
+      "mode": "0644",
+      "type": "file",
+      "size": 4647,
+      "sha256": "1b5c7a92697863d38fd2779af76732acfb8f521b758781eab057ad966701b0b7"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/Resources/Licenses/Full-Sync-NOTICE.md",
+      "mode": "0644",
+      "type": "file",
+      "size": 27928,
+      "sha256": "306ca7fe1b2547ce402347f2a73103037213c4b4dddc944e816a2c915e3e20f3"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/Resources/Licenses/LICENSE",
+      "mode": "0644",
+      "type": "file",
+      "size": 1550,
+      "sha256": "04f01719208c182be4c30e0d4102d6ebfee58a3bd398bfe8b68e7057d3f98a21"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/Resources/Licenses/LLVM",
+      "mode": "0644",
+      "type": "file",
+      "size": 15141,
+      "sha256": "8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/Resources/Licenses/Mesa-MIT",
+      "mode": "0644",
+      "type": "file",
+      "size": 1372,
+      "sha256": "323c587d0ccf10e376f8bf9a7f31fb4ca6078105194b42e0b1e0ee2bc9bde71f"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/Resources/Licenses/Mesa-license.rst",
+      "mode": "0644",
+      "type": "file",
+      "size": 1816,
+      "sha256": "0d1a0472ecc81830e75c20d59b0ea02841e3db21255e0ebad97ab682c54d6615"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/Resources/fsr3.metallib",
+      "mode": "0644",
+      "type": "file",
+      "size": 514510,
+      "sha256": "95b86cb95baf3cf1e7212eca04501fad702b1e9be7ee04ff81ec1308616a0f3e"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/Resources/rdna4.metallib",
+      "mode": "0644",
+      "type": "file",
+      "size": 102457,
+      "sha256": "df28eeb7d84d0fee2588ead2aba33fb24996bbe46fd04289e291084bdd03dfe2"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/_CodeSignature",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/_CodeSignature/CodeResources",
+      "mode": "0644",
+      "type": "file",
+      "size": 6986,
+      "sha256": "4d24e1d27347fcc9e091fb130318cbee5cb63f28016045ddc5f717d0db039dba"
+    },
+    {
+      "path": "efi",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "efi/OC",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "efi/OC/Kexts",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "efi/OC/Kexts/AMDRadeonRDNA4.kext",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "efi/OC/Kexts/AMDRadeonRDNA4.kext/Contents",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "efi/OC/Kexts/AMDRadeonRDNA4.kext/Contents/Info.plist",
+      "mode": "0644",
+      "type": "file",
+      "size": 2697,
+      "sha256": "69bc396596d4d181bef63aa07c909f50fcc1db168e89699736f19e737c2169ac"
+    },
+    {
+      "path": "efi/OC/Kexts/AMDRadeonRDNA4.kext/Contents/MacOS",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "efi/OC/Kexts/AMDRadeonRDNA4.kext/Contents/MacOS/AMDRadeonRDNA4",
+      "mode": "0755",
+      "type": "file",
+      "size": 25085632,
+      "sha256": "5960fa62c0226b66d64b80218fb662e8b10e1030894e2457fe06d3ed4f967cd6"
+    },
+    {
+      "path": "efi/OC/Kexts/AMDRadeonRDNA4.kext/Contents/Resources",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "efi/OC/Kexts/AMDRadeonRDNA4.kext/Contents/Resources/LICENSE",
+      "mode": "0644",
+      "type": "file",
+      "size": 1550,
+      "sha256": "04f01719208c182be4c30e0d4102d6ebfee58a3bd398bfe8b68e7057d3f98a21"
+    },
+    {
+      "path": "efi/OC/Kexts/AMDRadeonRDNA4.kext/Contents/Resources/LICENSE.Lilu",
+      "mode": "0644",
+      "type": "file",
+      "size": 1483,
+      "sha256": "74c3ca48189b796b0d262866e67de8efba77a71516667ce68dc3a8f13c2a3c57"
+    },
+    {
+      "path": "efi/OC/Kexts/AMDRadeonRDNA4.kext/Contents/Resources/LICENSE.MacKernelSDK",
+      "mode": "0644",
+      "type": "file",
+      "size": 19829,
+      "sha256": "e5881019d8766c1e88a5fe1dbca4ba40c78011d41fcb18f6e9f50df60182685b"
+    },
+    {
+      "path": "efi/OC/Kexts/AMDRadeonRDNA4.kext/Contents/Resources/LICENSE.amdgpu",
+      "mode": "0644",
+      "type": "file",
+      "size": 2938,
+      "sha256": "572872598565dc3513470de971a32bf9db301f47afeef3636345eadae33b2eee"
+    },
+    {
+      "path": "efi/OC/Kexts/AMDRadeonRDNA4.kext/Contents/Resources/LICENSE.amdgpu-code",
+      "mode": "0644",
+      "type": "file",
+      "size": 1073,
+      "sha256": "9c40dee2082bd1664ab073adffba171f9e76dc9a456655ea4af37240910f579d"
+    },
+    {
+      "path": "efi/OC/Kexts/AMDRadeonRDNA4.kext/Contents/_CodeSignature",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "efi/OC/Kexts/AMDRadeonRDNA4.kext/Contents/_CodeSignature/CodeResources",
+      "mode": "0644",
+      "type": "file",
+      "size": 3390,
+      "sha256": "ebccdbfbe4ccaf39ae475dbf6428931e5a34eda3a200bbc0f1dee764aba74d22"
+    },
+    {
+      "path": "system",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "system/System",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "system/System/Library",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "system/System/Library/PrivateFrameworks",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "system/System/Library/PrivateFrameworks/RenderBox.framework",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "system/System/Library/PrivateFrameworks/RenderBox.framework/RenderBox",
+      "mode": "0755",
+      "type": "symlink",
+      "target": "Versions/Current/RenderBox"
+    },
+    {
+      "path": "system/System/Library/PrivateFrameworks/RenderBox.framework/Resources",
+      "mode": "0755",
+      "type": "symlink",
+      "target": "Versions/Current/Resources"
+    },
+    {
+      "path": "system/System/Library/PrivateFrameworks/RenderBox.framework/Versions",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "system/System/Library/PrivateFrameworks/RenderBox.framework/Versions/A",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "system/System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox",
+      "mode": "0755",
+      "type": "file",
+      "size": 2367792,
+      "sha256": "27125a9e34d536a9472fbf06e8edba92585a54cf1a58bd68a63c0da849bc992c"
+    },
+    {
+      "path": "system/System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "system/System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources/Info.plist",
+      "mode": "0644",
+      "type": "file",
+      "size": 1455,
+      "sha256": "ed6b3f5ba921ca3465b1c8d2e7c4bc76f4b5238d89e82f840e781385580a0e41"
+    },
+    {
+      "path": "system/System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources/archive.metallib",
+      "mode": "0644",
+      "type": "file",
+      "size": 18773952,
+      "sha256": "a80e810e9185a1226113d6f229ac960a243980fbaa20c2db728be0e495c020b3"
+    },
+    {
+      "path": "system/System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources/default.metallib",
+      "mode": "0644",
+      "type": "file",
+      "size": 2017012,
+      "sha256": "50f771b5b2564d36ab25e80b9642cf5e97fbe86e715befea1e37d8ec29252230"
+    },
+    {
+      "path": "system/System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources/version.plist",
+      "mode": "0644",
+      "type": "file",
+      "size": 462,
+      "sha256": "432c57baf5cac5ef6c02b48995c0b632424a11c7c6182b3a88cc7131c9983ef1"
+    },
+    {
+      "path": "system/System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature",
+      "mode": "0755",
+      "type": "directory"
+    },
+    {
+      "path": "system/System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources",
+      "mode": "0644",
+      "type": "file",
+      "size": 3365,
+      "sha256": "63932d0d8e419d06a23918c57c146e590a92d8ccb74fa7e97a0f86d32f693fa2"
+    },
+    {
+      "path": "system/System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib",
+      "mode": "0755",
+      "type": "file",
+      "size": 76992,
+      "sha256": "4c171f1d2cba20341261111f7291eae97dcad0b28d393f7c2533f35c89bf6459"
+    },
+    {
+      "path": "system/System/Library/PrivateFrameworks/RenderBox.framework/Versions/Current",
+      "mode": "0755",
+      "type": "symlink",
+      "target": "A"
+    }
+  ]
+}

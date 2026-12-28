@@ -33,6 +33,29 @@ members to an already booted System snapshot.
 
 ## Breaking News
 
+### December 28: Common RDNA3 candidate with Scoped RenderBox and Full-Sync
+
+One RX4Darwin-derived **Navi31/32/33 source build** now combines the experimental
+RX-7000 native kernel/Metal path with **Scoped RenderBox and Full-Sync** for
+Golden Gate **27.2.1 / 26B131**. Nine desktop PCI/revision mappings cover RX 7900
+XTX/XT, RX 7800 XT/7700 XT, RX 7600 XT/7650 GRE/7600 and RX 7400/7300.
+
+**Offline checked, all hardware tests OPEN.** The reviewed kernel has an exact
+native 26B131/Lilu UUID link; the public source route rebuilds all components
+and verifies the 95-entry payload, 13 Mach-O signatures and three strict bundles.
+Actual GPU boot proofs must pass before Metal and the UI helpers can activate.
+This is an experimental **existing boot-display SDR trial**; accelerated boot,
+visible flicker fix, HDR, complete modesetting and sleep/wake are not established.
+
+[Exact source, build and qualification guide](docs/RDNA3-FAMILY-BUILD.md)
+· [Model/status table](stacks/RDNA3.md)
+· [Offline evidence](evidence/rdna3-family-26b131.json)
+
+Credit to **Sunneva N. Mariu/RX4Darwin, NullMoth, Helemen7/RedNavi,
+leolivm/Vermilion, AMD/Linux, Mesa/AddrLib, LLVM, vit9696/Acidanthera,
+lythka/HAO and proshkin2019**; KGP/Codex implemented this common HAO integration
+and its offline checks. [Retained source notices](tools/rdna3/NOTICE.md).
+
 ### December 28: common RDNA4 candidate with Scoped RenderBox and Full-Sync
 
 A complete **Navi 44 / Navi 48 source candidate** is now available for
@@ -450,7 +473,7 @@ remain unconfirmed in the public report.
 | Navi 23 RX 6600/6600 XT (`1002:73ff`) | [X6000 userspace and offline HAO role](stacks/NAVI23.md), [role procedure and hashes](docs/OFFLINE-EXTENSIONS-ROLES.md), guarded RenderBox source | **[User-reported accelerated RX 6600 XT desktop](docs/DECEMBER-27-NAVI23-B360-USER-REPORT.md):** bliss95, ASUS B360 / i5-8400 / `26B131`, with scoped RenderBox, synchronization/MPSGraph activation, shader compilation, video and OpenGL/OpenCL results reported. Screenshot supplied; complete installed hashes and exact generic Full-Sync correspondence remain unverified. HDR/extended stability not qualified. Offline role references are unchanged; other Navi 23 IDs remain excluded. |
 | RX 6800 XT (`1002:73bf`) on ASUS Z790 Dark Hero | [Integrated Navi 21 candidate and exact Z790 build](ports/z790-navi21/BUILD.md), [post-boot results](ports/z790-navi21/POST-BOOT.md), [RenderBox stages](ports/z790-navi21/RENDERBOX-TRIAL.md), [scoped snapshot evidence](evidence/navi21-z790-scoped-renderbox-physical-20261221.json), [later qualification](evidence/navi21-z790-qualification-20261219.md), [OpenCL/MPSGraph source PR](opencl-mpsgraph/README.md) | **Contributor-reported physical graphics success:** earlier DisplayPort desktop, scoped RenderBox/widgets/live icons, iWork/System Settings and Metal/OpenCL/OpenGL/video probes are recorded in the linked reports. **Latest full-sync SDR test:** dogansan reports a flicker-free Dock, Finder, Control Center and Spotlight with Reduce Transparency off on XID `62987`, Geekbench 7 Metal **133,000**. **HDR cursor-following black boxes remain open.** [Current SDR/HDR report](docs/DECEMBER-24-RX6800XT-SDR.md); **12/12 supplied installed hashes and manifest match the published output**, with supplied native/fallback, strict-signature and WindowServer activation checks. Benchmark file, fresh OpenCL/RenderBox hashes and sustained stability remain separate. Long-uptime stability remains separate. The older `132,877` ring-only result is historical. |
 | Shared Navi 21 source candidate: RX 6800/6800 XT/6900 XT/6950 XT (effective `73bf`, `73af`, `73a5`) | [Navi 21 stack and offline HAO role](stacks/NAVI21.md), [role procedure and hashes](docs/OFFLINE-EXTENSIONS-ROLES.md), [shared RenderBox source](stacks/NAVI21-SHARED-RENDERBOX.md), [complete compute source](docs/NAVI21-COMPUTE-TRIAL.md) | **Offline HAO role:** twice built and matched in HAO hash scope; `73bf` already matches the donor and missing `73af`/`73a5` PCI personalities are added in the local role. OpenCL reproduced 24/24 and MPSGraph 11/11 separately. Dogansan physically tested the `73bf` RX 6800 XT compute output; galisrule reports the same [11-file MPSGraph output](evidence/navi21-rx6900xt-mpsgraph-physical-20261223.json) and a [separate 24-file OpenCL snapshot](evidence/navi21-rx6900xt-opencl-physical-20261223.json) on an RX 6900 XT, with completed Geekbench Metal and OpenCL runs. Metal completed again on the combined snapshot at `136,904`. An exact-input [ring-sync snapshot](evidence/navi21-rx6900xt-ringsync-physical-26b131.json) then booted and passed Metal/OpenCL tests, but no flicker improvement was reported at that checkpoint. The later [full-sync snapshot](docs/RX6900XT-FULL-SYNC-RESULT.md) is SDR flicker-free, with Metal **138,539**, OpenCL **119,209** and 11/11 valid workloads each; existing scoped RenderBox and compute fixes are retained. **HDR untested; desktop sluggishness open.** No fresh Z370 image/EFI or physical `73af`/`73a5` graphics result is claimed. |
-| RX 7000 series, including RX 7700 XT and RX 7800 XT (Navi 32) | [NullMoth RDNA 3 port and RX4Darwin source](stacks/RDNA3.md) | Experimental upstream source; **not HAO-tested**. Navi 32 still has an upstream Vulkan table gap. |
+| RDNA3 RX 7900 XTX/XT, 7800 XT/7700 XT, 7600 XT/7650 GRE/7600, 7400/7300 (nine desktop PCI/revision mappings) | [Common family source candidate](stacks/RDNA3.md), [build with Scoped RenderBox and Full-Sync](docs/RDNA3-FAMILY-BUILD.md) | **Offline checked:** actual builds, native member UUID link, strict signatures and CPU/source models. **All GG hardware tests OPEN**; experimental inherited-display SDR trial; full modesetting, HDR, media and sleep/wake open. |
 | RDNA4 RX 9070 XT/9070/9070 GRE, AI PRO R9700, RX 9060 XT (`7550`, `7551`, `7590`; C8 excluded) | [Common family source candidate](stacks/RDNA4.md), [complete build with Scoped RenderBox and Full-Sync](docs/RDNA4-FAMILY-BUILD.md) | **Offline verified:** exact native-kernel UUID link, matching UI-component rebuilds, strict signatures and CPU checks. **All Golden Gate hardware tests OPEN**; RX 9060 non-XT mapping unqualified. |
 | Intel Ivy Bridge HD 4000 | [Source candidate, HAO role and test guide](docs/intel/IVY-BRIDGE.md) | **Offline GPU, HAO role and separate RenderBox reproduced.** Lythka separately reports physical HD 4000 acceleration on MBP9,2; this exact package has no target EFI, BootKC or hardware test. |
 | Intel Haswell HD 4200/4400/4600/5000, Iris 5100/Pro 5200 | [Source candidate, HAO role and test guide](docs/intel/HASWELL.md) | **Offline GPU, HAO role and separate RenderBox reproduced;** target EFI, BootKC and hardware test open. Exact PCI mapping matters. |
@@ -507,7 +530,7 @@ driver and RenderBox results in the table.
 4. For [Intel HD graphics](stacks/INTEL-IGPU.md), follow the record for your
    exact generation and machine. The five source candidates have offline
    builds, while the separate HD 5500 report has not demonstrated hardware
-   acceleration. RX 7000 remains upstream research. The separate
+   acceleration. The [common RX-7000 source route](docs/RDNA3-FAMILY-BUILD.md) now builds the experimental native SDR boot trial with Scoped RenderBox and Full-Sync; all hardware tests remain open. The separate
    [RDNA4 family route](docs/RDNA4-FAMILY-BUILD.md) now builds the common
    RX 9000 candidate with Scoped RenderBox and Full-Sync; its hardware
    tests remain open.
@@ -538,6 +561,8 @@ driver code, firmware and Apple files retain their own terms; see
 changes the licensing of NullMoth, RX4Darwin or Apple software.
 
 ## Credits
+
+- **Common RDNA3 source and targeted ports:** **[Sunneva N. Mariu/RX4Darwin](https://github.com/RX4Darwin/AMDRadeonRDNA4.kext)** and **[NullMoth](https://github.com/nullmoth/nvidia-macos-driver)** provide the v0.5.0/GEN=3 foundation; **[Helemen7/RedNavi](https://github.com/Helemen7/RedNavi)** supplies selected BSD GC11 clear-state logic and **[leolivm/Vermilion](https://github.com/leolivm/vermilion)** selected canonical queue-address handling. AMD/Linux, Mesa/AddrLib, LLVM, vit9696/Acidanthera, lythka/HAO, NullMoth/RenderBox and proshkin2019/Full-Sync retain their component credits. KGP/Codex implemented the [common HAO source candidate, proof-gated UI integration and offline checks](docs/RDNA3-FAMILY-BUILD.md). Original [notices and licenses](tools/rdna3/NOTICE.md) are retained; all Golden Gate RDNA3 hardware tests remain open.
 
 - **[bliss95](https://www.insanelymac.com/forum/profile/1215226-bliss95/):**
   the first [user-reported accelerated Navi 23 desktop](docs/DECEMBER-27-NAVI23-B360-USER-REPORT.md)

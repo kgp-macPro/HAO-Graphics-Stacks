@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "reference": "exact provider-regenerated native 26B131/25G342 HAO bindings",
+  "files": [
+    {
+      "file": "ioaccel.hpp",
+      "sha256": "9f5a81bc12dee129d3929dcbe1d34d078647ef124f9706a761f9e0f99a87df70",
+      "native_regeneration_sha256": "da0b2f67d9ecfdf89fdf2c7243bbdddeb2b04172410f6568eb769df2cb120eeb",
+      "semantic_equal": true
+    },
+    {
+      "file": "ioaccel_classes.inc",
+      "sha256": "76d4f756f05c2b230c9fb83747016f3a5f77de117e7f8a1295d17cf2c77f59be",
+      "native_regeneration_sha256": "76d4f756f05c2b230c9fb83747016f3a5f77de117e7f8a1295d17cf2c77f59be",
+      "semantic_equal": true
+    },
+    {
+      "file": "ioaccel_kexts.inc",
+      "sha256": "6dff061374e8d8ee81e69f87b19d81263ccc03858991ce24ebf8d210e295744b",
+      "native_regeneration_sha256": "6dff061374e8d8ee81e69f87b19d81263ccc03858991ce24ebf8d210e295744b",
+      "semantic_equal": true
+    },
+    {
+      "file": "ioaccel_slots.inc",
+      "sha256": "f3ffc37619857337aa03597e792560ddbbd5725511b4a6d4c65a104b4e623ffb",
+      "native_regeneration_sha256": "cdbb8a8f29761b022693b210cc7656ea266da329f4bb6db478c1bfe76872fa87",
+      "semantic_equal": true
+    },
+    {
+      "file": "ioaccel_symbols.inc",
+      "sha256": "1b05c72d5002fb41dfe5ef09cf80dfbd74fbb9373df22417586c38e57a7275d1",
+      "native_regeneration_sha256": "6543b936e7121aa928bb107ecd650929559cf767b2748560107ad2a1e7a057d8",
+      "semantic_equal": true
+    },
+    {
+      "file": "ioaccel_thunks.S",
+      "sha256": "92929c36be26fcfeb6f61aaede37c1e5895c833e9e6de1cd503d6e27cbea836c",
+      "native_regeneration_sha256": "3dc5db43b5a3144f42bea0a96cd6fec94c50f4e3e4c78906221880715eb6ced6",
+      "semantic_equal": true
+    }
+  ],
+  "scope": "generated class layout, slots and thunks; actual runtime familyReady still required"
+}

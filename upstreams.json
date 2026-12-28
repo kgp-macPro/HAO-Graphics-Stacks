@@ -23,19 +23,29 @@
       "url": "https://github.com/nullmoth/nvidia-macos-driver",
       "commit": "8e5351e1367fa00663312415f3a371cf7aebfa05",
       "license": "PolyForm-Noncommercial-1.0.0",
-      "role": "Navi 22/24 and RDNA 3 port research; no HAO package imported"
+      "role": "Navi22/24 research; RDNA3 generation/IP/firmware groundwork in the common source candidate; all GG RDNA3 hardware tests OPEN"
     },
     "rx4darwin-v0.5.0": {
       "url": "https://github.com/RX4Darwin/AMDRadeonRDNA4.kext",
       "commit": "46310422da175493ecb1198cc0410781b78334eb",
       "license": "BSD-3-Clause plus component licences",
-      "role": "RDNA 3 base and RDNA 4 research; no HAO package imported"
+      "role": "Common GEN=3 Navi31/32/33 HAO source candidate with Scoped RenderBox and Full-Sync; offline checked, all GG hardware tests OPEN"
     },
     "rx4darwin-v0.6.0-hao-26b131": {
       "url": "https://github.com/RX4Darwin/AMDRadeonRDNA4",
       "commit": "9b20d0f5b663a4a4289957cc9f3b9eda45f700d9",
       "license": "BSD-3-Clause plus retained component/firmware terms; local RenderBox/v20 inputs separate",
       "role": "Common Navi44/Navi48 HAO source/build candidate with Scoped RenderBox and native Full-Sync; offline verified, Golden Gate hardware OPEN"
+    },
+    "rednavi-selected-gc11": {
+      "url": "https://github.com/Helemen7/RedNavi",
+      "commit": "636ab7dfb266de46fe68107bf225f0190327c887",
+      "role": "Selected BSD-3-Clause GC11 clear-state logic; root GPL and component notices retained"
+    },
+    "vermilion-selected-queue": {
+      "url": "https://github.com/leolivm/vermilion",
+      "commit": "9f138ed265c7c6e2bee3f239e72534fa3d1e7482",
+      "role": "Selected MIT canonical indirect-buffer address handling; not a separate distribution"
     }
   }
 }

@@ -1,0 +1,58 @@
+{
+  "format": 1,
+  "name": "Common RDNA3 Navi31/32/33 HAO source candidate",
+  "target": "macOS Golden Gate 27.2.1 / 26B131 / native Darwin 27.2.0",
+  "status": "OFFLINE_CHECKED_EXPERIMENTAL_SDR_BOOT_TRIAL",
+  "hardware_tests": "OPEN",
+  "hardware_tested": false,
+  "release_ready": false,
+  "binary_payload_published": false,
+  "build_guide": "docs/RDNA3-FAMILY-BUILD.md",
+  "source_tools": "tools/rdna3",
+  "models": "tools/rdna3/family.json",
+  "reviewed_native_link": "tools/rdna3/references/native-kernel-link.json",
+  "public_builder": "tools/rdna3/references/public-builder-verification.json",
+  "public_native_link": "tools/rdna3/references/public-native-kernel-link.json",
+  "evidence_types": {
+    "real": "source builds, code-object translation, native member link, inventory and strict signatures, rejected-process user-space class load",
+    "models": "production proof/profile logic, registry/device guards, host scope and queue/ring/range synchronization",
+    "not_performed": "RDNA3 driver load, firmware/GPU execution, physical accelerated boot or visible flicker correction"
+  },
+  "activation": "explicit mode 2 requires actual GPU compute/VM/render/client-fence/live-GOP proofs before accelerator publication, native Metal and UI helper eligibility",
+  "open": [
+    "physical accelerated boot and native Metal readbacks",
+    "visible Scoped RenderBox and Full-Sync activation",
+    "complete DML32 and arbitrary modes",
+    "additional connectors and display power",
+    "HDR",
+    "hardware media",
+    "sleep/wake",
+    "WMMA, MPSGraph, OpenCL and performance on hardware"
+  ],
+  "source_pins": {
+    "nullmoth-v3.3": {
+      "url": "https://github.com/nullmoth/nvidia-macos-driver",
+      "commit": "8e5351e1367fa00663312415f3a371cf7aebfa05",
+      "license": "PolyForm-Noncommercial-1.0.0",
+      "role": "Navi22/24 research; RDNA3 generation/IP/firmware groundwork in the common source candidate; all GG RDNA3 hardware tests OPEN"
+    },
+    "rx4darwin-v0.5.0": {
+      "url": "https://github.com/RX4Darwin/AMDRadeonRDNA4.kext",
+      "commit": "46310422da175493ecb1198cc0410781b78334eb",
+      "license": "BSD-3-Clause plus component licences",
+      "role": "Common GEN=3 Navi31/32/33 HAO source candidate with Scoped RenderBox and Full-Sync; offline checked, all GG hardware tests OPEN"
+    },
+    "rednavi-selected-gc11": {
+      "url": "https://github.com/Helemen7/RedNavi",
+      "commit": "636ab7dfb266de46fe68107bf225f0190327c887",
+      "role": "Selected BSD-3-Clause GC11 clear-state logic; root GPL and component notices retained"
+    },
+    "vermilion-selected-queue": {
+      "url": "https://github.com/leolivm/vermilion",
+      "commit": "9f138ed265c7c6e2bee3f239e72534fa3d1e7482",
+      "role": "Selected MIT canonical indirect-buffer address handling; not a separate distribution"
+    }
+  },
+  "scope": "source/build candidate; inherited boot display SDR; no upstream Tahoe hardware report inherited",
+  "reference_hashes": "existing AMD and Intel reference packages unchanged"
+}

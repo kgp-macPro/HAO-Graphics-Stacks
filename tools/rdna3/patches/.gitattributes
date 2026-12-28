@@ -1,0 +1,2 @@
+# Nested patch context preserves upstream whitespace; exact reapplication is checked.
+*.patch -whitespace

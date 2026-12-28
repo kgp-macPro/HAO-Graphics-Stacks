@@ -1,0 +1,29 @@
+{
+  "status": "PASS_PUBLIC_SOURCE_REBUILD",
+  "source_files": 93,
+  "source_reapplication": "PASS_EXACT_93_SOURCE_IDENTITIES",
+  "inventory_entries": 95,
+  "mach_o_signatures": 13,
+  "strict_bundles": 3,
+  "reference_kernel_uuid": "f00c1245a97d324ca6d36f20aef5ba59",
+  "public_kernel_uuid": "0acb489fbccb3d0ab9494f23b2e698ee",
+  "kernel_text_identical_to_reviewed_reference": true,
+  "full_binary_identical": false,
+  "native_link": "PASS_EXACT_NATIVE_26B131_MEMBERS",
+  "native_link_required_per_build": true,
+  "hardware_tests": "OPEN",
+  "installed": false,
+  "compiler_bootstrap": "existing exact pinned LLVM23 source/build reused; public bootstrap recipe not recompiled from zero",
+  "component_source_matches": {
+    "sync-source/rdna4-full-sync.m": true,
+    "sync-source/RDNA3DeviceGuard.m": true,
+    "scoped-source/source/profiles/ScopedRenderBoxFix-FileProvider-20261220.m": true
+  },
+  "actual_test_reports": {
+    "checks/boot-proof/result.json": "4d8a1abfe05dbd87c819a726165c4afc4b3434eadcdf0731766041fbfb883fa0",
+    "checks/ui-model/result.json": "e3d59ae57025296d92222979dc1d9d95ba69311ee8f99700339572384a5d2ab5",
+    "checks/loader/result.json": "1541eba139517597b143b1a944a1da8799d1ed4e58edb68c12bdca858536cffa",
+    "shaders/result.json": "1a0dcd7cc055397b210a1c1cefb1f24014a42d6e5188c1d5715d8c9fb6d5f29e"
+  },
+  "notice_manifest_sha256": "88d56ea4f4dcee9bc2089831846ac85fd2918f76770217e69d605b77b8d2a3bb"
+}

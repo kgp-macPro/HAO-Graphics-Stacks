@@ -1,0 +1,71 @@
+{
+  "status": "PASS_LOCAL_SOFTWARE_AND_NATIVE_LINK",
+  "target": "macOS Golden Gate 27.2.1 / 26B131",
+  "path": "one common RX4Darwin-derived GEN=3 driver, Navi31/32/33",
+  "accelerated_boot_trial_path_implemented": true,
+  "activation": "explicit mode 2; actual compute readback, client VM, rendered readback/client fences and live boot display required before Metal and UI readiness",
+  "hardware_tested": false,
+  "release_ready": false,
+  "installed": false,
+  "published": false,
+  "native_link": {
+    "status": "PASS",
+    "expected": {
+      "com.hackintosh.AMDRadeonRDNA4": "f00c1245a97d324ca6d36f20aef5ba59",
+      "as.vit9696.Lilu": "61d6c0c956263abca6b5699e0ee8d643"
+    },
+    "collection_sha256": "401efe6f2501e8f435912b3239282e5e498a223aac04fded242e58116ec669e7",
+    "scope": "offline native 26B131 link; not a physical boot"
+  },
+  "inventory_entries": 95,
+  "strict_mach_o_signatures": 13,
+  "strict_bundles": 3,
+  "evidence": {
+    "stage5-tests/kernel-build-result.json": "7aae59875d927270c7a2f75385854abb83a795ad1c3018ab3c15c192cac8dd8e",
+    "stage5-tests/metal-build/result.json": "c5f67ec702079ade75245991fac8a1784f45e7ecee160b39461acb89502d5a3a",
+    "stage5-tests/builtin-kernels/result.json": "040cb0ee806d42003e9a55cff89719d51607115bbc57a0f53bddac23f734c879",
+    "stage5-tests/loader/result.json": "2322432bdaba34033fe715d9551e3f8f635257f3d47554d1a0423452452b0e7b",
+    "stage5-tests/boot-proof/result.json": "4d8a1abfe05dbd87c819a726165c4afc4b3434eadcdf0731766041fbfb883fa0",
+    "stage5-tests/ui-model-final/result.json": "042b3ecdbc31a3957cb61b9e095d06949e955170545d8c6d05bba2a300aa74b1",
+    "stage5-tests/real-runtime/result.json": "4efe9e67239d9cd3e058cb95cb0550581c321a2c2b92a3c1b2054dabbaaa564e",
+    "stage5-tests/family-bindings.json": "15062081ec7ffb89b6742f0269851a8ff0256307a7da0cf26204dde93ac7c547",
+    "stage5-tests/native-abi.json": "690e580b72b0428e9d19e54a1b302ea8c9ffaa542f62cbe48a9724143b2fb361",
+    "stage5-output/payload-check.json": "bedf04ed5b86c8277ce4b0ff41500697e79686071b4d4a37d8db8c9f8bcbe9c6",
+    "stage5-output/source-delta.json": "5b3718b00c42e97ec4bfc40d4a453fd4a328225ebc732acd59c7290b28f111d6",
+    "stage5-output/ui-source-delta.json": "f28b8bde596e3ab007eac19ba59b3b8882b46dc35cbf212cb6463c1222784507",
+    "stage5-ui/component-record.json": "84018d071d4daf31ef2a4e766f669f9dcdc2d8e96b3a539ec75a1a50162d8910",
+    "stage5-tests/compiler-input.json": "74d0a3086f80da28dc0fa9637f6029dd96029d44fcf7f259e336a3930eaaf6fe",
+    "stage5-tests/native-kc-common/exact-kc-proof.json": "574da6f2c62b98fecdc4c2ec669aa4bf266bddef18da492f1aac086ecc79b22c"
+  },
+  "payload_manifest_sha256": "a81853be82d68e92d02794eeeb37cc6da923518caff25d91bd7affb50baae21c",
+  "recipe_sha256": {
+    "stage5-tools/build_builtins.py": "33bd6c0c2c73c668e10ad0b571782a9b5ba84d23c80b7f967cbc3e3014f95f44",
+    "stage5-tools/build_kernel.py": "7844d6413fbd6a6077a079afb5a10071517de22d290f0a07f0e261a0373c79eb",
+    "stage5-tools/build_metal.py": "2682f33bcf7d998f5a6e50c4ca885397a79cc4b8141519054182ced326e25ad5",
+    "stage5-tools/build_ui.py": "78547fefe42dba7318b8d6874ab516d915a229c50cb83df13e393e1739e9d06e",
+    "stage5-tools/check_native.py": "e5214e2ae759d0c6ae698e5b42d64d032c34cd636847be7fee5b46ac5f7b0b90",
+    "stage5-tools/finalize_record.py": "e09825a849380ebee0d7d075a1b912b25d64a67797ec0beb472a5feef9db9104",
+    "stage5-tools/package_private.py": "53d5400b64ece3ab9af49d342fd6494298492e9c16bf3c29d2b0e50e7b97ec68",
+    "stage5-tools/prepare_native_proof.py": "3faa5f358647005876ae0ed901b1dc2ee4fcd34669cb81827818080cedac8a93",
+    "stage5-tools/test_proof.py": "cd6dda5263c622c7ae753360c88a6dda7c06d9dd6c4c7fb5535b0ef04cce236d",
+    "stage5-tools/test_ui.py": "dbc3da5484615e2e824292442625564be13f3f9debd7cdaa1e32c4bcb34c51a4"
+  },
+  "physical_scope": "experimental accelerated inherited boot display in SDR",
+  "open": [
+    "physical RDNA3 boot/Metal/transparent UI",
+    "complete DML32 and arbitrary modes",
+    "additional connectors",
+    "HDR",
+    "hardware video",
+    "full sleep/wake"
+  ],
+  "unchanged": [
+    "installed System",
+    "installed EFI",
+    "Data volume content outside private work directory",
+    "snapshots",
+    "security settings",
+    "boot selection",
+    "public repositories"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "target": "GG 27.2.1 / 26B131 / native Darwin 27.2.0",
+  "shared_build": true,
+  "vendor": "1002",
+  "family_members": [
+    {
+      "model": "RX 7900 XTX",
+      "device": "744c",
+      "revision": "c8",
+      "target": "gfx1100",
+      "hardware": "OPEN"
+    },
+    {
+      "model": "RX 7900 XT",
+      "device": "744c",
+      "revision": "cc",
+      "target": "gfx1100",
+      "hardware": "OPEN"
+    },
+    {
+      "model": "RX 7800 XT",
+      "device": "747e",
+      "revision": "c8",
+      "target": "gfx1101",
+      "hardware": "OPEN"
+    },
+    {
+      "model": "RX 7700 XT",
+      "device": "747e",
+      "revision": "ff",
+      "target": "gfx1101",
+      "hardware": "OPEN"
+    },
+    {
+      "model": "RX 7600 XT",
+      "device": "7480",
+      "revision": "c0",
+      "target": "gfx1102",
+      "hardware": "OPEN"
+    },
+    {
+      "model": "RX 7650 GRE",
+      "device": "7480",
+      "revision": "c2",
+      "target": "gfx1102",
+      "hardware": "OPEN"
+    },
+    {
+      "model": "RX 7600",
+      "device": "7480",
+      "revision": "cf",
+      "target": "gfx1102",
+      "hardware": "OPEN"
+    },
+    {
+      "model": "RX 7400",
+      "device": "7499",
+      "revision": "c0",
+      "target": "gfx1102",
+      "hardware": "OPEN"
+    },
+    {
+      "model": "RX 7300",
+      "device": "7499",
+      "revision": "c1",
+      "target": "gfx1102",
+      "hardware": "OPEN"
+    }
+  ],
+  "default": "inert",
+  "survey": "-rdna3-haogg rdna3-bringup=1",
+  "experimental_native_trial": "-rdna3-haogg rdna3-bringup=2",
+  "readiness": "actual compute/VM/render/client-fence/live-GOP proofs required",
+  "physical_scope": "experimental inherited boot-display SDR",
+  "hardware_tested": false,
+  "publication": "source tools, patch and hash-only evidence; generated payloads stay local"
+}

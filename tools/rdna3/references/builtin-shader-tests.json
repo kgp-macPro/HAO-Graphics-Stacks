@@ -1,0 +1,180 @@
+{
+  "status": "PASS_OFFLINE_AUXILIARY_ISA_BUILDS",
+  "source_sha256": "8579b8194c3de702cf49d52b5b60b964dd067c64ec7eed10603addbc1fe47d7a",
+  "air_sha256": "41a87cad6c3fb3d8e06ae35d341c4ecbddb11466a8b4ce8c2f151a205aa43621",
+  "metal_sha256": "60fa8ee31c7befa609708d853e28adcc1841105b67f4dfb9268030474d6290aa",
+  "targets": [
+    {
+      "target": "gfx1100",
+      "machine": 65,
+      "helper_sha256": "522c40714b1b06b64c889c409e822f1ff23c6f2d275a0a43f5df56181d28430b",
+      "kernels": [
+        {
+          "name": "vadd",
+          "sha256": "05edb162cf855d92afd8785250e42ebb8246c6e4b5bfe2c736f60851ab1698b6",
+          "bytes": 3832,
+          "buffers": 3,
+          "written": 4
+        },
+        {
+          "name": "grid2d",
+          "sha256": "4a1c041afd00458dec233c8edfa25b27906156d455902ca0395deac2fa745883",
+          "bytes": 3576,
+          "buffers": 1,
+          "written": 1
+        },
+        {
+          "name": "rdna4_resolve",
+          "sha256": "e92e36312600d490f92fabde91cd6201d6a6e397eef77ec066456066c3bab570",
+          "bytes": 4232,
+          "buffers": 0,
+          "written": 0
+        },
+        {
+          "name": "rdna4_resolve_srgb",
+          "sha256": "fcbdb7b880e2bf0471fcf3438169b55397c41c4a51aaeebf93019f01a0f9a8de",
+          "bytes": 4752,
+          "buffers": 0,
+          "written": 0
+        },
+        {
+          "name": "rdna4_mip_planes",
+          "sha256": "22fc7d5fea3d9697cc2e4780145ee5d91c976d39077ebd03031a248deebaed72",
+          "bytes": 4496,
+          "buffers": 3,
+          "written": 2
+        },
+        {
+          "name": "rdna4_copy_plane",
+          "sha256": "558a47771013bf76ddb55c31fa27d0a5259fb2dcee72785f0f4475046a7e2dc8",
+          "bytes": 3984,
+          "buffers": 3,
+          "written": 2
+        }
+      ],
+      "fsr1": {
+        "sha256": "3e0588a07b173c1d40126242fdbe4c1bb380d1a6c8b6d0615cd20776d67c8b34",
+        "bytes": 46536
+      },
+      "scale": {
+        "sha256": "b12f2f3845430f49d5cb06339a90069dd47cffbbac8736cd024343a836cf4f8e",
+        "bytes": 11104
+      }
+    },
+    {
+      "target": "gfx1101",
+      "machine": 70,
+      "helper_sha256": "1e1a6dd57742e15f80496cf0e0fec4adac844807e822087d164852f3e7919334",
+      "kernels": [
+        {
+          "name": "vadd",
+          "sha256": "9944d5efaca8c697a578732cafe1866c220aaec160cd7222284e3ba03d0b6a87",
+          "bytes": 3832,
+          "buffers": 3,
+          "written": 4
+        },
+        {
+          "name": "grid2d",
+          "sha256": "6b4f32be58b11316f04527683481f42dcdc17184b7d138099c69a0ceb7e1ddaa",
+          "bytes": 3576,
+          "buffers": 1,
+          "written": 1
+        },
+        {
+          "name": "rdna4_resolve",
+          "sha256": "a43dad9e60c9d2ab3085d3ab329dc667013a127b8256d69ffbca2c0ca3c8ba37",
+          "bytes": 4232,
+          "buffers": 0,
+          "written": 0
+        },
+        {
+          "name": "rdna4_resolve_srgb",
+          "sha256": "3d5630edcaa1cea15617e8f7db9307539b067c5d4335cb3781f316211fabde18",
+          "bytes": 4752,
+          "buffers": 0,
+          "written": 0
+        },
+        {
+          "name": "rdna4_mip_planes",
+          "sha256": "7642dcd8c0e9be61543e84cc09d3e489fb3b2c68ca17b62d4205160ce10cd2a4",
+          "bytes": 4496,
+          "buffers": 3,
+          "written": 2
+        },
+        {
+          "name": "rdna4_copy_plane",
+          "sha256": "6b0c46ad830f5b13907e04a6e960e0bb1c6973b890c4c66dd255a1ae7e4a1110",
+          "bytes": 3984,
+          "buffers": 3,
+          "written": 2
+        }
+      ],
+      "fsr1": {
+        "sha256": "529534dff7b92c5e282347fbca75f1268f02fab79a64a348691e5c8dd060a8dc",
+        "bytes": 46536
+      },
+      "scale": {
+        "sha256": "837d77a374b1450c34558aad93f15531cad5db20fa574c80161d46ccb5915601",
+        "bytes": 11104
+      }
+    },
+    {
+      "target": "gfx1102",
+      "machine": 71,
+      "helper_sha256": "124edae9e7e045e3a59c321cfcc1f0242627ea4b33a106a59913a50b8834cbde",
+      "kernels": [
+        {
+          "name": "vadd",
+          "sha256": "7c88026e65993ab9b3eaf79a9a0f0280e08800425018209e51d3164713df0949",
+          "bytes": 3832,
+          "buffers": 3,
+          "written": 4
+        },
+        {
+          "name": "grid2d",
+          "sha256": "919066a497d217c446f5d20e7d52b564f9b73dc40a6814bdd22b756af9d6e78e",
+          "bytes": 3576,
+          "buffers": 1,
+          "written": 1
+        },
+        {
+          "name": "rdna4_resolve",
+          "sha256": "1980830b086510211b7b858f769b3bf790aba8e39c6c2df0b11a05c04816645b",
+          "bytes": 4232,
+          "buffers": 0,
+          "written": 0
+        },
+        {
+          "name": "rdna4_resolve_srgb",
+          "sha256": "f14025d6609350a993ee4a02387df3864c8ed80afac7c3379b83070682da4a7e",
+          "bytes": 4752,
+          "buffers": 0,
+          "written": 0
+        },
+        {
+          "name": "rdna4_mip_planes",
+          "sha256": "a5c796d26f96aec56792c7e89a720eecc5edf7dc95db474d1b8cb14661a6e253",
+          "bytes": 4496,
+          "buffers": 3,
+          "written": 2
+        },
+        {
+          "name": "rdna4_copy_plane",
+          "sha256": "2be93d0e6ab29452cc0d650e4202bf5ccde7098b96eff5bee6299d48dfb9306e",
+          "bytes": 3984,
+          "buffers": 3,
+          "written": 2
+        }
+      ],
+      "fsr1": {
+        "sha256": "e92dc3109634047f65ff57af403261f2dbf7ea2716cf157f0e5c1b0b6e20108f",
+        "bytes": 46536
+      },
+      "scale": {
+        "sha256": "5359e15dbae24672b2d5215f92e16665f649738fbe49532b6d62aaae7d9e5bd6",
+        "bytes": 11104
+      }
+    }
+  ],
+  "hardware_execution": false
+}

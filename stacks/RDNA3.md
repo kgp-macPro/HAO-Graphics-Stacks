@@ -1,25 +1,43 @@
-# RDNA 3: RX 7000 series
+# RDNA3: common RX-7000 source candidate
 
-**Status:** experimental upstream source; no physical HAO Golden Gate
-`26B131` test yet.
+**Status: offline checked experimental HAO candidate; every hardware test OPEN.**
+Golden Gate **27.2.1 / 26B131**, native Darwin **27.2.0**.
 
-RX 7700 XT and RX 7800 XT are Navi 32 / `gfx1101` candidates. NullMoth's
-pinned port lists their PCI identifiers (`1002:747e`, distinguished by
-PCI revisions) and the GC 11.0.3 firmware family, but its own notes say the
-Vulkan path still lacks a Navi 32 device table. Listing them here is not a
-claim of a booting desktop or a working Metal stack.
+One RX4Darwin-derived GEN=3 build combines the Navi31/32/33 kernel and native
+Metal path with **Scoped RenderBox and Full-Sync**. Selected RedNavi clear-state
+and Vermilion queue-address logic are integrated into that common route.
 
-The starting point is NullMoth v3.3
-[`package/rdna3`](https://github.com/nullmoth/nvidia-macos-driver/tree/v3.3/package/rdna3),
-commit `8e5351e1367fa00663312415f3a371cf7aebfa05`. Its
-[`build_rdna3.sh`](https://github.com/nullmoth/nvidia-macos-driver/blob/v3.3/package/rdna3/build_rdna3.sh)
-checks out [RX4Darwin](https://github.com/RX4Darwin/AMDRadeonRDNA4.kext)
-at `46310422da175493ecb1198cc0410781b78334eb`, applies the RDNA 3 port
-patch and builds with `make kext GEN=3`. The default upstream path is read-only
-on a card. See [upstream RDNA 3 bring-up notes](https://github.com/nullmoth/nvidia-macos-driver/blob/v3.3/docs/RDNA3.md).
+| Model | PCI ID | Revision | ISA | GG hardware |
+| --- | --- | --- | --- | --- |
+| RX 7900 XTX | `1002:744c` | `c8` | `gfx1100` | OPEN |
+| RX 7900 XT | `1002:744c` | `cc` | `gfx1100` | OPEN |
+| RX 7800 XT | `1002:747e` | `c8` | `gfx1101` | OPEN |
+| RX 7700 XT | `1002:747e` | `ff` | `gfx1101` | OPEN |
+| RX 7600 XT | `1002:7480` | `c0` | `gfx1102` | OPEN |
+| RX 7650 GRE | `1002:7480` | `c2` | `gfx1102` | OPEN |
+| RX 7600 | `1002:7480` | `cf` | `gfx1102` | OPEN |
+| RX 7400 | `1002:7499` | `c0` | `gfx1102` | OPEN |
+| RX 7300 | `1002:7499` | `c1` | `gfx1102` | OPEN |
 
-The NullMoth port uses [PolyForm Noncommercial 1.0.0](https://github.com/nullmoth/nvidia-macos-driver/blob/v3.3/LICENSE);
-RX4Darwin source has [BSD-3-Clause](https://github.com/RX4Darwin/AMDRadeonRDNA4.kext/blob/v0.5.0/LICENSE).
-Keep both notices. A qualified Golden Gate package needs the built kext,
-matching userspace components where required, a target-build review and a
-physical card report via [PR](../CONTRIBUTING.md).
+These are exact source mappings, not physical successes. RX 7900 GRE, unknown,
+mobile/Pro and APU variants are outside the admitted set. The actual GC/firmware
+and boot proofs must match. RADV/Vulkan is not qualified by this source route.
+
+[Complete source and step-by-step build](../docs/RDNA3-FAMILY-BUILD.md)
+· [Tools and retained notices](../tools/rdna3/README.md)
+· [Qualification evidence](../evidence/rdna3-family-26b131.json)
+
+The native link, exact member UUIDs, real component builds, strict signatures,
+per-ISA shader/loader checks and CPU/source models pass offline. Actual compute,
+VM, render/client-fence and live-display boot proofs gate Metal/UI activation.
+Mode 1 retains the survey; mode 2 is an explicit accelerated inherited-display
+**SDR trial**, not a complete hardware-qualified driver.
+
+Accelerated boot, visible flicker correction, full DML32/modesetting, additional
+connectors, HDR, media, sleep/wake and hardware compute/readbacks remain OPEN.
+Source/build tools stop before deployment; no installed System, EFI, Data,
+snapshot, security or boot changes are made by qualification.
+
+Credit: RX4Darwin, NullMoth, RedNavi, Vermilion, AMD/Linux, Mesa/AddrLib, LLVM,
+vit9696/Acidanthera, lythka/HAO, NullMoth/RenderBox and proshkin2019/Full-Sync;
+KGP/Codex for this HAO integration. [Exact sources and licenses](../tools/rdna3/NOTICE.md).

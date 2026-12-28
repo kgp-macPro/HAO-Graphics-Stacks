@@ -1,0 +1,68 @@
+--- a/scoped-source/source/RDNA3DeviceGuard.m
++++ b/scoped-source/source/RDNA3DeviceGuard.m
+@@ -15,8 +15,8 @@
+            !strcmp(build, "26B131");
+ }
+ 
+-// Future native backend must publish this two-word contract on its Metal service.
+-// The current GEN=3 survey kernel never publishes it; both UI components stay inactive.
++// Native common producer publishes protocol 1 only after actual boot compute, VM, render/client-fence and live-display proofs.
++// The mode-1 survey never publishes it.
+ static BOOL backendReady(io_registry_entry_t entry) {
+     CFTypeRef token=IORegistryEntryCreateCFProperty(entry,CFSTR("HAO,RDNA3MetalBackend"),kCFAllocatorDefault,0);
+     BOOL ready=NO;
+--- a/sync-source/RDNA3DeviceGuard.m
++++ b/sync-source/RDNA3DeviceGuard.m
+@@ -15,8 +15,8 @@
+            !strcmp(build, "26B131");
+ }
+ 
+-// Future native backend must publish this two-word contract on its Metal service.
+-// The current GEN=3 survey kernel never publishes it; both UI components stay inactive.
++// Native common producer publishes protocol 1 only after actual boot compute, VM, render/client-fence and live-display proofs.
++// The mode-1 survey never publishes it.
+ static BOOL backendReady(io_registry_entry_t entry) {
+     CFTypeRef token=IORegistryEntryCreateCFProperty(entry,CFSTR("HAO,RDNA3MetalBackend"),kCFAllocatorDefault,0);
+     BOOL ready=NO;
+--- a/sync-source/rdna4-full-sync.m
++++ b/sync-source/rdna4-full-sync.m
+@@ -59,9 +59,9 @@
+     }
+     return [q retain];                                    // callers own what a "new" method returns
+ }
+-static id fake_plain(id self, SEL _cmd) { if(hao_v20_creating)return real_plain(self, _cmd); return shared_queue(self, ^{ return real_plain(self, _cmd); }); }
+-static id fake_count(id self, SEL _cmd, NSUInteger n) { if(hao_v20_creating)return real_count(self, _cmd, n); return shared_queue(self, ^{ return real_count(self, _cmd, n); }); }
+-static id fake_desc(id self, SEL _cmd, id d) { if(hao_v20_creating)return real_desc(self, _cmd, d); return shared_queue(self, ^{ return real_desc(self, _cmd, d); }); }
++static id fake_plain(id self, SEL _cmd) { if(hao_v20_creating || !HAORDNA3DeviceAllowed(self))return real_plain(self, _cmd); return shared_queue(self, ^{ return real_plain(self, _cmd); }); }
++static id fake_count(id self, SEL _cmd, NSUInteger n) { if(hao_v20_creating || !HAORDNA3DeviceAllowed(self))return real_count(self, _cmd, n); return shared_queue(self, ^{ return real_count(self, _cmd, n); }); }
++static id fake_desc(id self, SEL _cmd, id d) { if(hao_v20_creating || !HAORDNA3DeviceAllowed(self))return real_desc(self, _cmd, d); return shared_queue(self, ^{ return real_desc(self, _cmd, d); }); }
+ 
+ // Community build. File-based diagnostics and frame recording removed.
+ static id (*real_enc)(id, SEL, id);
+@@ -1363,12 +1363,13 @@
+         for(unsigned i=0;i<sizeof(es)/sizeof(es[0]);i++) if(!class_getInstanceMethod(enc,es[i])) {result=-1;goto done;}
+         if(!class_getInstanceMethod(comp,@selector(setBuffer:offset:atIndex:)) ||
+            !class_getInstanceMethod(buf,@selector(didModifyRange:))) {result=-1;goto done;}
+-        target=MTLCreateSystemDefaultDevice();
+-        if(!target) goto done;
+-        if(!HAORDNA3DeviceAllowed(target)) {result=-1;goto done;}
++        NSArray *devices=MTLCopyAllDevices();
++        for(id<MTLDevice> candidate in devices)if(HAORDNA3DeviceAllowed(candidate)){target=[candidate retain];break;}
++        [devices release];
++        if(!target)goto done;
+         if(!install()) {result=-1;goto done;}
+         hao_v20_ready_state=1;
+-        os_log(OS_LOG_DEFAULT,"hao-rdna4-full-sync: installed; RDNA4-only queue=1 ring=2 dmfix=%d completed=25000us legacy-layouts=off",g_dmfix_on);
++        os_log(OS_LOG_DEFAULT,"hao-rdna3-full-sync: installed; common RDNA3 queue=1 ring=2 dmfix=%d completed=25000us legacy-layouts=off",g_dmfix_on);
+         result=1;
+     }
+ done:
+@@ -1382,7 +1383,7 @@
+         @autoreleasepool { int result=hao_rdna3_install_checked(); if(result) return NULL; }
+         usleep(15000);
+     }
+-    os_log_error(OS_LOG_DEFAULT,"hao-rdna4-full-sync: native device/classes unavailable; inactive");
++    os_log_error(OS_LOG_DEFAULT,"hao-rdna3-full-sync: native device/classes unavailable; inactive");
+     return NULL;
+ }
+ __attribute__((visibility("default"))) int hao_rdna3_sync_ready(void){return hao_v20_ready_state;}

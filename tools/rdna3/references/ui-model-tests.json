@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "phase": "all",
+  "results": {
+    "scoped-device-guard": "PASS: 8239 RDNA3 preparatory class/tuple/backend-token/ownership/build cases",
+    "sync-device-guard": "PASS: 8239 RDNA3 preparatory class/tuple/backend-token/ownership/build cases",
+    "scoped-host-cases": 20,
+    "full-sync-model": "PASS: full-sync model: process/build/device negatives, deferred constructor, idempotent install, queue factories/per-device split, Managed render+compute ranges, Scanout BGRA8/Assembly RGBA16 copies, overlay/protection skips, callback reentrancy, completed wait cap (35.077 ms)"
+  },
+  "scope": "Actual common UI source with modelled registry/kernel proof. The actual producer is compiled and requires real boot probes; no RDNA3 hardware result."
+}

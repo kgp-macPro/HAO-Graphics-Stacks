@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "output": "PASS: 2128 exact boot-proof/profile cases; no readiness on missing proof, wedge, sleep or shutdown\n",
+  "actual_code": "production proof header and Trial bodies",
+  "hardware_execution": false
+}

@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "output": "PASS: real common Metal bundle and scoped adapter loaded; actual class/method ABI present; Full-Sync remains off outside WindowServer; no device factory or GPU called\n",
+  "probe_source_sha256": "93debb4416684f2da5a5158176ef3997b93c699b5c3511fa6522839e14ab342f",
+  "physical_device_created": false,
+  "driver_loaded_in_kernel": false
+}

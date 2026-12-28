@@ -1,0 +1,19 @@
+{
+  "status": "PASS_DIRECT_IMPORTS_AND_PCI_TAIL_ABI",
+  "kernel_sha256": "5960fa62c0226b66d64b80218fb662e8b10e1030894e2457fe06d3ed4f967cd6",
+  "native_provider_sha256": "b248e18af4600aa557afa7afc1e602484180c1fc48116950ee4ecf386e9e9612",
+  "direct_import_count": 517,
+  "missing": [],
+  "weak_imports": false,
+  "native_parent_slots": 314,
+  "common_subclass_slots": 314,
+  "native_tail": "__ZN11IOPCIDevice27powerStateWillChangeToGatedEPmS0_P9IOService",
+  "common_tail": "__ZN10RDNA4PvNub27powerStateWillChangeToGatedEPmS0_P9IOService",
+  "native_collection_link": "PASS_EXACT_NATIVE_26B131_UUID_LINK",
+  "hardware_tested": false,
+  "exact_native_members": {
+    "com.hackintosh.AMDRadeonRDNA4": "f00c1245a97d324ca6d36f20aef5ba59",
+    "as.vit9696.Lilu": "61d6c0c956263abca6b5699e0ee8d643"
+  },
+  "native_collection_sha256": "401efe6f2501e8f435912b3239282e5e498a223aac04fded242e58116ec669e7"
+}

@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "actual_code_object_reader": true,
+  "output": "PASS gfx1100 vadd: kernarg=56 userSGPR=13 scratch=0\nPASS gfx1100 grid2d: kernarg=40 userSGPR=13 scratch=0\nPASS gfx1100 rdna4_resolve: kernarg=32 userSGPR=13 scratch=0\nPASS gfx1100 rdna4_resolve_srgb: kernarg=32 userSGPR=13 scratch=0\nPASS gfx1100 rdna4_mip_planes: kernarg=56 userSGPR=13 scratch=0\nPASS gfx1100 rdna4_copy_plane: kernarg=56 userSGPR=13 scratch=0\nPASS gfx1101 vadd: kernarg=56 userSGPR=2 scratch=0\nPASS gfx1101 grid2d: kernarg=40 userSGPR=2 scratch=0\nPASS gfx1101 rdna4_resolve: kernarg=32 userSGPR=2 scratch=0\nPASS gfx1101 rdna4_resolve_srgb: kernarg=32 userSGPR=2 scratch=0\nPASS gfx1101 rdna4_mip_planes: kernarg=56 userSGPR=2 scratch=0\nPASS gfx1101 rdna4_copy_plane: kernarg=56 userSGPR=2 scratch=0\nPASS gfx1102 vadd: kernarg=56 userSGPR=13 scratch=0\nPASS gfx1102 grid2d: kernarg=40 userSGPR=13 scratch=0\nPASS gfx1102 rdna4_resolve: kernarg=32 userSGPR=13 scratch=0\nPASS gfx1102 rdna4_resolve_srgb: kernarg=32 userSGPR=13 scratch=0\nPASS gfx1102 rdna4_mip_planes: kernarg=56 userSGPR=13 scratch=0\nPASS gfx1102 rdna4_copy_plane: kernarg=56 userSGPR=13 scratch=0\nPASS: 63 exact loader/cross-ISA cases, no GPU execution\n",
+  "hardware_execution": false
+}
