@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "shader_header_sha256": "f16072ed0b5e514152f57c61828914af06eb3efcc493e6b54b1ad14272284285",
+  "metallib_sha256": "3d98e0cb5f04bbcd48bac87aef868c52360b0c69b9ef656f788002373cd9435d",
+  "translator_sha256": "5aff2329b33cbe69daf27e1726a8d44a5bfd394de80ddb56c78800fa7758ddd9",
+  "functions": [
+    {
+      "function": "rs_vs",
+      "sha256": "8b1e949bdfe794f71df96d3d9cdff1583c3fa0347186d99b402510aaed17c2c3",
+      "bytes": 688,
+      "output": "rs_vs 0 0"
+    },
+    {
+      "function": "rs_fs",
+      "sha256": "11a5e0693d2a9c6436d1ba729f79eb22610520d456940b7db5e2cacb94ca6a50",
+      "bytes": 868,
+      "output": "rs_fs 0 0"
+    }
+  ],
+  "scope": "offline pinned upstream gfx1201 translator, native-draw mode; no GPU/driver/daemon opened; not a Navi44/48 hardware result"
+}

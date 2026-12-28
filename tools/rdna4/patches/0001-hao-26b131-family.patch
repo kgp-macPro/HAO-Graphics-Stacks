@@ -1,0 +1,307 @@
+diff --git a/Makefile b/Makefile
+index cf310a0..eac517e 100644
+--- a/Makefile
++++ b/Makefile
+@@ -205,7 +205,7 @@ $(BIN)/rdna4-logd: $(LOGD)/rdna4-logd.c
+ IOP          = src/gpubundle/helpers/rdna4-iop
+ $(BIN)/rdna4-iop: $(IOP)/rdna4-iop.c
+ 	@mkdir -p $(BIN)
+-	$(CXX) -x c $(USER_FLAGS) $(IOP)/rdna4-iop.c -framework CoreFoundation -o $@
++	$(CXX) -x c $(USER_FLAGS) $(IOP)/rdna4-iop.c -framework CoreFoundation -framework IOKit -o $@
+ 
+ userspace: $(BIN)/rdna4-run $(BIN)/rdna4-logd $(BIN)/rdna4-iop
+ 
+diff --git a/src/gpubundle/build.sh b/src/gpubundle/build.sh
+index d43eb26..035ecdb 100755
+--- a/src/gpubundle/build.sh
++++ b/src/gpubundle/build.sh
+@@ -105,7 +105,20 @@ if command -v glslangValidator > /dev/null && command -v spirv-cross > /dev/null
+ else
+ 	echo "build.sh: glslangValidator or spirv-cross missing (brew install glslang spirv-cross): fsr3.metallib left out" >&2
+ fi
+-sh tools/package/licenses.sh bundle "$out"
++if [ -n "${HAO_PINNED_RELEASE_CONTENTS:-}" ]; then
++	# HAO hybrid build: its wrapper verifies the official v0.6.0 archive
++	# before staging unchanged LLVM/RADV binaries and their matching notices.
++	# The runtime, Metal driver, VideoToolbox plug-in and rdna4-iop are rebuilt.
++	cp "$HAO_PINNED_RELEASE_CONTENTS/Resources/fsr3.metallib" "$c/Resources/"
++	cp -R "$HAO_PINNED_RELEASE_CONTENTS/Resources/Licenses" "$c/Resources/"
++else
++	sh tools/package/licenses.sh bundle "$out"
++fi
++# Optional fan tooling is not part of this HAO core trial. Shell signatures
++# stored in xattrs do not survive an ordinary ZIP and break strict verification.
++if [ -n "${HAO_PINNED_RELEASE_CONTENTS:-}" ]; then
++	rm "$c/Helpers/rdna4-fan-apply"
++fi
+ for f in "$c/Frameworks/"* "$c/Helpers/"* "$c/PlugIns/"*; do
+ 	[ -e "$f" ] && codesign -s - -f "$f" > /dev/null 2>&1
+ done
+diff --git a/src/gpubundle/helpers/rdna4-iop/hao_user_contract.h b/src/gpubundle/helpers/rdna4-iop/hao_user_contract.h
+new file mode 100644
+index 0000000..18a36d9
+--- /dev/null
++++ b/src/gpubundle/helpers/rdna4-iop/hao_user_contract.h
+@@ -0,0 +1,25 @@
++/* Original HAO additions: MIT. Pure predicates shared by the helper and CPU tests. */
++#ifndef HAO_RDNA4_USER_CONTRACT_H
++#define HAO_RDNA4_USER_CONTRACT_H
++#include <string.h>
++
++static inline int hao_rdna4_has_optin(const char *args) {
++    const char *token = "-rdna4-haogg";
++    const size_t size = strlen(token);
++    if (!args) return 0;
++    for (const char *p = args; *p;) {
++        while (*p == ' ' || *p == '\t') ++p;
++        const char *end = p;
++        while (*end && *end != ' ' && *end != '\t') ++end;
++        if ((size_t)(end - p) == size && !strncmp(p, token, size)) return 1;
++        p = end;
++    }
++    return 0;
++}
++
++static inline int hao_rdna4_user_target(const char *release, const char *build,
++                                      const char *args, int service_present) {
++    return release && build && !strcmp(release, "27.2.0") &&
++           !strcmp(build, "26B131") && hao_rdna4_has_optin(args) && service_present;
++}
++#endif
+diff --git a/src/gpubundle/helpers/rdna4-iop/rdna4-iop.c b/src/gpubundle/helpers/rdna4-iop/rdna4-iop.c
+index 8aba130..f61d4d3 100644
+--- a/src/gpubundle/helpers/rdna4-iop/rdna4-iop.c
++++ b/src/gpubundle/helpers/rdna4-iop/rdna4-iop.c
+@@ -24,6 +24,51 @@
+ #include <sys/stat.h>
+ #include <sys/sysctl.h>
+ #include <unistd.h>
++#include <sys/utsname.h>
++#include <IOKit/IOKitLib.h>
++#include "hao_user_contract.h"
++
++/* Fail before preference reads/writes or WindowServer actions outside the HAO trial. */
++static int haoTargetReady(void)
++{
++    struct utsname host;
++    char args[8192] = "";
++    size_t args_size = sizeof(args) - 1;
++    if (uname(&host) || strcmp(host.release, "27.2.0") ||
++        sysctlbyname("kern.bootargs", args, &args_size, NULL, 0) ||
++        !hao_rdna4_has_optin(args))
++        return 0;
++    args[sizeof(args) - 1] = 0;
++    CFURLRef url = CFURLCreateWithFileSystemPath(NULL,
++        CFSTR("/System/Library/CoreServices/SystemVersion.plist"), kCFURLPOSIXPathStyle, false);
++    CFReadStreamRef stream = url ? CFReadStreamCreateWithFile(NULL, url) : NULL;
++    CFPropertyListRef info = NULL;
++    if (stream && CFReadStreamOpen(stream)) {
++        info = CFPropertyListCreateWithStream(NULL, stream, 0, kCFPropertyListImmutable, NULL, NULL);
++        CFReadStreamClose(stream);
++    }
++    if (stream) CFRelease(stream);
++    if (url) CFRelease(url);
++    char build[64] = "";
++    if (info && CFGetTypeID(info) == CFDictionaryGetTypeID()) {
++        CFTypeRef value = CFDictionaryGetValue((CFDictionaryRef)info, CFSTR("ProductBuildVersion"));
++        if (value && CFGetTypeID(value) == CFStringGetTypeID())
++            CFStringGetCString((CFStringRef)value, build, sizeof(build), kCFStringEncodingUTF8);
++    }
++    if (info) CFRelease(info);
++    if (strcmp(build, "26B131")) return 0;
++    /* The admitted kernel can still be bringing the card up when launchd starts us. */
++    for (unsigned attempt = 0; attempt < 90; ++attempt) {
++        io_service_t service = IOServiceGetMatchingService(kIOMasterPortDefault,
++            IOServiceMatching("RDNA4ComputeService"));
++        if (service) {
++            IOObjectRelease(service);
++            return hao_rdna4_user_target(host.release, build, args, 1);
++        }
++        sleep(1);
++    }
++    return 0;
++}
+ 
+ #define WAIT_SECONDS 90
+ 
+@@ -108,6 +153,10 @@ static void metalErrorMode(int heads, int dryRun)
+ 
+ int main(int argc, char **argv)
+ {
++    if (!haoTargetReady()) {
++        fprintf(stderr, "hao-rdna4-iop: target build, explicit opt-in or active RDNA4 service absent; no changes\n");
++        return 0;
++    }
+ 	const int dryRun = argc > 1 && !strcmp(argv[1], "-n");
+ 	const int heads = pvHeads();
+ 	const int own = ownAccelerator();
+diff --git a/src/kext/common/hao_contract.hpp b/src/kext/common/hao_contract.hpp
+new file mode 100644
+index 0000000..7cf32e5
+--- /dev/null
++++ b/src/kext/common/hao_contract.hpp
+@@ -0,0 +1,22 @@
++// HAO-specific trial boundary. Original additions: MIT; upstream retains BSD-3-Clause.
++#ifndef HAO_RDNA4_CONTRACT_HPP
++#define HAO_RDNA4_CONTRACT_HPP
++
++#include <stdint.h>
++
++namespace HaoRdna4Contract {
++
++constexpr bool kernelAllowed(int major, int minor, int revision, bool optedIn) {
++    return optedIn && major == 27 && minor == 2 && revision == 0;
++}
++
++constexpr bool deviceAllowed(uint16_t vendor, uint16_t device, uint8_t revision) {
++    // The pinned firmware script explicitly excludes the kicker firmware
++    // required by PCI revision C8. Do not select its ordinary firmware there.
++    return vendor == 0x1002 && revision != 0xC8 &&
++           (device == 0x7550 || device == 0x7551 || device == 0x7590);
++}
++
++} // namespace HaoRdna4Contract
++
++#endif
+diff --git a/src/kext/common/plugin.cpp b/src/kext/common/plugin.cpp
+index e6bee25..c3626ce 100644
+--- a/src/kext/common/plugin.cpp
++++ b/src/kext/common/plugin.cpp
+@@ -22,6 +22,8 @@
+ #include "pcibar.hpp"
+ #include "klog.hpp"
+ #include "sku.hpp"
++#include "hao_contract.hpp"
++extern "C" const int version_revision; // native kernel export; Lilu declares major/minor only
+ #include "trial.hpp"
+ #include "vrambench.hpp"
+ #include <Headers/kern_api.hpp>
+@@ -260,7 +262,7 @@ bool isOurDevice(IOService *provider) {
+ 		return false;
+ 	uint32_t vd = pci->configRead32(kIOPCIConfigVendorID);
+ 	uint16_t vendor = vd & 0xffff, device = static_cast<uint16_t>(vd >> 16);
+-	if (vendor == 0x1002 && (device == Sku::kNavi48 || device == Sku::kNavi48Pro || device == Sku::kNavi44))
++	if (HaoRdna4Contract::deviceAllowed(vendor, device, pci->configRead8(kIOPCIConfigRevisionID)))
+ 		return true;
+ #ifdef AMDRadeonRDNA4_VM_TEST
+ 	if (vendor == 0x15ad && device == 0x0405)
+@@ -3140,6 +3142,15 @@ void pluginStart() {
+ 		IOLog("AMDRadeonRDNA4: disabled by rdna4-off boot-arg\n");
+ 		return;
+ 	}
++	// HAO trial: decline before PCI routing, logging/sysctls or GPU callbacks.
++	// Native 26B131 uses Darwin 27.2.0; upstream's Darwin-26 assumption is different.
++	if (!HaoRdna4Contract::kernelAllowed(static_cast<int>(getKernelVersion()),
++	                                   getKernelMinorVersion(), version_revision,
++	                                   checkKernelArgument("-rdna4-haogg"))) {
++		IOLog("AMDRadeonRDNA4 HAO: requires native Darwin 27.2.0 and -rdna4-haogg; inactive\n");
++		return;
++	}
++	IOLog("AMDRadeonRDNA4 HAO: 26B131 family trial admitted on native Darwin 27.2.0\n");
+ 	// First, while PCI is not configured yet: lift IOPCIFamily's 1 GiB BAR cap, so a full VRAM BAR keeps its size (pcibar.cpp).
+ 	pciBarCompatStart();
+ 	rdna4LogInit();
+@@ -3296,9 +3307,10 @@ PluginConfiguration ADDPR(config) {
+ 	bootargDebug, 1,     // debug args
+ 	nullptr, 0,          // beta args
+ 	KernelVersion::BigSur,
+-	// Darwin 26 = macOS 27 (not run yet, docs/lilu-independence.md section 7): our vendored Lilu headers end at
+-	// Tahoe (25). Lilu checks its own bound as well, so a Lilu without Darwin 26 still needs -lilubetaall there.
+-	static_cast<KernelVersion>(26),
++	// HAO's native 26B131 kernel is Darwin 27.2.0. pluginStart independently
++	// requires its exact major/minor/revision and the explicit HAO opt-in.
++	// Runtime Lilu also needs its beta allowance on this kernel.
++	static_cast<KernelVersion>(27),
+ 	pluginStart,
+ };
+ 
+diff --git a/src/kext/compute/runtime.cpp b/src/kext/compute/runtime.cpp
+index 0e96a27..948fa8e 100644
+--- a/src/kext/compute/runtime.cpp
++++ b/src/kext/compute/runtime.cpp
+@@ -4705,7 +4705,8 @@ int RDNA4Compute::gfxQ0DepthSet(int depth) {
+ 
+ 	IOLockLock(rtLock);
+ 	if (!gfxPumpCall)
+-		gfxPumpCall = thread_call_allocate_with_priority(gfxPumpTick, this, THREAD_CALL_PRIORITY_HIGH);
++		// Public KPI: thread_call_allocate has the same documented HIGH priority.
++		gfxPumpCall = thread_call_allocate(gfxPumpTick, this);
+ 	gfxQ0Depth = static_cast<uint32_t>(depth);
+ 	gfxPump();   // (off, or deeper: what waits goes in)
+ 	IOLockUnlock(rtLock);
+@@ -4753,7 +4754,8 @@ int RDNA4Compute::mesDepthSet(uint8_t depth) {
+ 
+ 	IOLockLock(rtLock);
+ 	if (!gfxPumpCall)
+-		gfxPumpCall = thread_call_allocate_with_priority(gfxPumpTick, this, THREAD_CALL_PRIORITY_HIGH);
++		// Public KPI: thread_call_allocate has the same documented HIGH priority.
++		gfxPumpCall = thread_call_allocate(gfxPumpTick, this);
+ 	mesDepth = depth;
+ 	gfxPump();   // (off, or deeper: what waits goes in)
+ 	IOLockUnlock(rtLock);
+diff --git a/src/kext/kext.mk b/src/kext/kext.mk
+index 158cbb9..9bfed3f 100644
+--- a/src/kext/kext.mk
++++ b/src/kext/kext.mk
+@@ -44,6 +44,9 @@ OBJS      = $(USER_OBJS) kmod_info.o
+ 
+ TARGET    = -arch $(ARCH) -target $(ARCH)-apple-macos$(DEPLOY)
+ 
++# Xcode 26.5 otherwise emits a weak userspace ____chkstk_darwin import
++# for pvgpu.cpp's 0x1120-byte frame. It has no native 26B131 kernel provider.
++# Kernel builds must not acquire this userspace stack-checking dependency.
+ COMMON_FLAGS = \
+ 	$(TARGET) \
+ 	-isysroot $(SDK) \
+@@ -58,7 +61,7 @@ COMMON_FLAGS = \
+ 	-D_FORTIFY_SOURCE=0 \
+ 	-DPRODUCT_NAME=$(PRODUCT) -DMODULE_VERSION=$(VERSION) \
+ 	-nostdinc \
+-	-fno-builtin -fno-common -fno-stack-protector -mkernel -fapple-kext \
++	-fno-builtin -fno-common -fno-stack-protector -fno-stack-check -mkernel -fapple-kext \
+ 	-fno-asynchronous-unwind-tables \
+ 	-Wall -Wno-vla -Wno-unknown-warning-option -Wno-ossharedptr-misuse $(OPT_$(CONFIG)) -g \
+ 	-MMD -MP
+@@ -93,6 +96,10 @@ $(PRODUCT): $(OBJS)
+ 	@# every undefined symbol must be the kernel's, IOPCIFamily's or Lilu's (with a KDK; tools/build/check-undefined.py)
+ 	@python3 $(ROOT)/tools/build/check-undefined.py $@ || { rm -f $@; exit 1; }
+ 
++# Rebuild when kernel-only compiler/link rules change; retain the executable
++# above as this makefile's default goal.
++$(OBJS): $(ROOT)/src/kext/kext.mk
++
+ .cpp.o:
+ 	$(CXX) $(CXXFLAGS) -c $< -o $@
+ 
+diff --git a/src/kext/pvgpu/pvgpu.cpp b/src/kext/pvgpu/pvgpu.cpp
+index 08f1011..f625922 100644
+--- a/src/kext/pvgpu/pvgpu.cpp
++++ b/src/kext/pvgpu/pvgpu.cpp
+@@ -10710,6 +10710,11 @@ void RDNA4PvHost::selfTest() {
+ // The nub
+ // ======================================================================================================================================
+ 
++IOReturn RDNA4PvNub::powerStateWillChangeToGated(unsigned long *capabilities,
++                                             unsigned long *stateNumber, IOService *whatDevice) {
++	return tPowerGated(this, capabilities, stateNumber, whatDevice);
++}
++
+ bool RDNA4PvNub::build() {
+ 	mLock = IOLockAlloc();
+ 	mBar0Desc = IOBufferMemoryDescriptor::withCapacity(kBar0Size, kIODirectionInOut, false);
+diff --git a/src/kext/pvgpu/pvgpu.hpp b/src/kext/pvgpu/pvgpu.hpp
+index 00f2861..1c5360c 100644
+--- a/src/kext/pvgpu/pvgpu.hpp
++++ b/src/kext/pvgpu/pvgpu.hpp
+@@ -58,6 +58,11 @@ class RDNA4Compute;
+ class RDNA4PvNub : public IOPCIDevice {
+ 	OSDeclareDefaultStructors(RDNA4PvNub)
+ public:
++	// The admitted 25G342 IOPCIFamily provider adds this tail virtual at slot
++	// 313; the pinned MacKernelSDK header stops at 312. The synthetic nub
++	// acknowledges the transition, as its existing tPowerGated adapter does.
++	virtual IOReturn powerStateWillChangeToGated(unsigned long *capabilities,
++	                                          unsigned long *stateNumber, IOService *whatDevice);
+ 	// Publish the nub under `parent` (any registered service; the GPU's IOPCIDevice) and start the polling host. level: 1 = nub + host, 2 = + self-test.
+ 	// Once per boot; returns false (and logs) when it could not be built.
+ 	static bool publish(IOService *parent, uint32_t level);

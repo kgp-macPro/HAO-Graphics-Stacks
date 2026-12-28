@@ -74,9 +74,17 @@
   HAO-tested driver. Its own licence and required notice apply to any later
   import.
 - **[Jeremy Legendre / TCCPlus](https://github.com/jslegendre/tccplus), Dortania and [NullMoth / Liberator](https://github.com/nullmoth/liberator):** the TCC.framework technique, missing-prompt configuration reference and reviewed RuntimeCheck source informed the separately published [X299 camera/audio permission repair](docs/APP-DEVICE-PERMISSIONS.md). Its exact source, scope and physical evidence are maintained in HAO-X299; no permission helper binary is packaged in this graphics library.
-- **RX4Darwin contributors:** [AMDRadeonRDNA4](https://github.com/RX4Darwin/AMDRadeonRDNA4.kext)
-  is linked as the RDNA 4 source and as a base for NullMoth's RDNA 3 research.
-  It is not packaged here as an HAO-tested driver and retains its own licence.
+- **[Sunneva N. Mariu / RX4Darwin contributors](https://github.com/RX4Darwin/AMDRadeonRDNA4):**
+  pinned v0.6.0 provides the common Navi 44/Navi 48 kernel, native Metal,
+  runtime, display, firmware integration and compiler route for the
+  [RDNA4 HAO source candidate](docs/RDNA4-FAMILY-BUILD.md). Its BSD-3-Clause
+  notice and dependency licenses are retained. The hybrid build explicitly
+  identifies reused release components. KGP/Codex implemented HAO native
+  PCI/KPI repairs, strict activation guards, corrected scoped RenderBox and
+  native RDNA4 Full-Sync, builders and offline verification. NullMoth/Liberator,
+  proshkin2019, lythka/HAO and Acidanthera retain their component attribution.
+  All Golden Gate hardware results are still open. The older v0.5.0 pin
+  remains a historical RDNA 3 research input, not this candidate's base.
 
 Apple driver and framework inputs are obtained by each user from their own
 matching macOS installation. No Apple graphics binaries are included here.

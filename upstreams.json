@@ -30,6 +30,12 @@
       "commit": "46310422da175493ecb1198cc0410781b78334eb",
       "license": "BSD-3-Clause plus component licences",
       "role": "RDNA 3 base and RDNA 4 research; no HAO package imported"
+    },
+    "rx4darwin-v0.6.0-hao-26b131": {
+      "url": "https://github.com/RX4Darwin/AMDRadeonRDNA4",
+      "commit": "9b20d0f5b663a4a4289957cc9f3b9eda45f700d9",
+      "license": "BSD-3-Clause plus retained component/firmware terms; local RenderBox/v20 inputs separate",
+      "role": "Common Navi44/Navi48 HAO source/build candidate with Scoped RenderBox and native Full-Sync; offline verified, Golden Gate hardware OPEN"
     }
   }
 }

@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "phase": "all",
+  "results": {
+    "scoped-device-guard": "PASS: 8233 exact RDNA4 class/PCI/revision/ownership/build cases",
+    "sync-device-guard": "PASS: 8233 exact RDNA4 class/PCI/revision/ownership/build cases",
+    "scoped-host-cases": 20,
+    "full-sync-model": "PASS: full-sync model: process/build/device negatives, deferred constructor, idempotent install, queue factories/per-device split, Managed render+compute ranges, Scanout BGRA8/Assembly RGBA16 copies, overlay/protection skips, callback reentrancy, completed wait cap (28.848 ms)"
+  },
+  "scope": "exact generated source; modeled IOKit/Metal objects, real CFData/Objective-C/dispatch; no driver or GPU loaded"
+}

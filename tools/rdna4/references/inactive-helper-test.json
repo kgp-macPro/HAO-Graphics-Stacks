@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "actual_signed_helpers_loaded_off_scope": true,
+  "Metal_factory_calls": 0,
+  "RDNA4_driver_loaded": false,
+  "scope": "negative activation of both real dylibs, actual fileproviderd-named test process; no GPU"
+}

@@ -1,0 +1,75 @@
+{
+  "status": "OFFLINE_VERIFIED_HARDWARE_OPEN",
+  "scope": "common Navi44/Navi48 HAO source candidate with Scoped RenderBox and direct Metal Full-Sync; 26B131 / native Darwin 27.2.0",
+  "manifest_sha256": "ed731569a5d0aeb78ca160f0f821bb177c17f4918fba63d9c3027f30223e3d14",
+  "upstream_commit": "9b20d0f5b663a4a4289957cc9f3b9eda45f700d9",
+  "native_kernel_collection": {
+    "status": "PASS",
+    "fixture": "kc-link-public-api",
+    "expected": {
+      "as.vit9696.Lilu": "61d6c0c956263abca6b5699e0ee8d643",
+      "com.hackintosh.AMDRadeonRDNA4": "8064cacc62ca3e04bf90dc925d0b7ef5"
+    },
+    "collection_sha256": "d2b124ea0ac7df761fc21bef54248e9728ceba2ab7bb8bb9ed9a79663b8a8249",
+    "actual_exact_members": true
+  },
+  "kernel_unchanged_sha256": "6bff03134c25ae27aaf38245a12ff5af50e4fd280279f653b93d61ffe0c7c667",
+  "components": {
+    "scoped_renderbox": "corrected UI/status/widget/FileProvider profile, exact RDNA4/build/PCI guard",
+    "full_sync": "WindowServer only; native RDNA4 classes; public Metal queue/Managed/Scanout/Assembly/completion operations"
+  },
+  "offline_checks": {
+    "payload_entries": 98,
+    "strict_mach_o_signatures": 13,
+    "strict_bundles": 3,
+    "independent_complete_builds_identical": true,
+    "guard_cases": {
+      "scoped": 8233,
+      "sync": 8233
+    },
+    "process_widget_fileprovider_cases": 20,
+    "synchronization_model": "PASS: exact generated source, modeled IOKit/Metal objects; no real GPU",
+    "actual_helpers_inactive_load": "PASS: off-scope actual signed dylibs, manual install and old bypass rejected, Metal calls=0",
+    "copy_shader_translation": "PASS: both functions via pinned gfx1201 native-draw CPU translator; gfx1200/hardware unproven",
+    "carrier_type": "MH_BUNDLE",
+    "carrier_code_unchanged": true,
+    "previous_dependencies_unchanged": true,
+    "kernel_and_efi_payload_unchanged": true,
+    "native_renderbox_resources_unchanged": true
+  },
+  "overlay_manifest_sha256": {
+    "scoped-first": "99e07036c7820e3fd41236b5a9e600af57375ce55c7c9a658dceb9f1e7ac3786",
+    "scoped-update": "32402a97d19e304b528a1821a84d3e25ec4745639f717ff40e44b76691810599",
+    "data-sync": "a61687cb0b8504d60cff4d473da49e675f8975b21aa84d891681c81d05e60af4"
+  },
+  "hardware_tests": "OPEN for all cards, including acceleration, visible flicker/SDR/HDR, media, sleep/wake, OpenCL and MPSGraph",
+  "publication": "SOURCE_AND_BUILD_INSTRUCTIONS; generated binaries/frameworks remain local",
+  "installed_system_efi_data_snapshot_boot_changes": false,
+  "build_guide": "../docs/RDNA4-FAMILY-BUILD.md",
+  "source_directory": "../tools/rdna4",
+  "inputs": {
+    "upstream_tag": "v0.6.0",
+    "release_zip_sha256": "73c67b24c089d66a6fbcac9ab89b7b3080dd72cfdcefdd432ca132e540a01d97",
+    "submodules": {
+      "lib/Lilu": "0515f40b7f2a096adc85e832a4c6104fbd07f936",
+      "lib/MacKernelSDK": "05094e5e88cec7caedbfb35e8449ed0db94bf95b",
+      "lib/Mesa": "f5cb8ee032adabef599ae892ec4e42d796b84da9",
+      "lib/linux": "6addb4f385570ebc11c4eb499a4f1c149f313e84",
+      "lib/linux-firmware": "9ff0f3abf72d11793662a04fcfd59c9341804b1e"
+    },
+    "x299_profile_commit": "35ead8ba7fe2f8b02a2eaa63fcb4c60d5bb36a32",
+    "graphics_engine_commit": "53f7dde9b46e4d5c68b3c428cdb4bc2eec6ded3c",
+    "hao_patcher_commit": "b3367205d7244fb4289a186cb487fea3f3a40235"
+  },
+  "reference_reports": {
+    "tools/rdna4/references/copy-shader-tests.json": "ddd7d0bca8c93b98bcb9065b6c636443bf254b60d3486d4ea3629959cfddec4a",
+    "tools/rdna4/references/core-manifest.json": "d7307dca0ce84d2f7adfb88866bd5a9c01a0e0e9cf7ebdef837fb0142541c5b4",
+    "tools/rdna4/references/full-manifest.json": "ed731569a5d0aeb78ca160f0f821bb177c17f4918fba63d9c3027f30223e3d14",
+    "tools/rdna4/references/inactive-helper-test.json": "a4073861a9f7a7143121920dfc9c390547450df3e718bcec58caf663926a43aa",
+    "tools/rdna4/references/integration.json": "e0e706e04d23ecd0f015304e6013535379005fdc011495aa80e5753ffd790857",
+    "tools/rdna4/references/native-kernel-link.json": "697c1f9d46e6e6648ccff6085520abbaa70b003143c9846b53055e84fee0d472",
+    "tools/rdna4/references/public-builder-verification.json": "6ed4f24e495f31c6e7428f179b5c4f1edb5c8e1ede38de016bd18dd981e9d691",
+    "tools/rdna4/references/ui-model-tests.json": "6641af1c696a3016f419d03947238602046860d764d070a6e80342fda8d827fc"
+  },
+  "public_builder_check": "../tools/rdna4/references/public-builder-verification.json"
+}

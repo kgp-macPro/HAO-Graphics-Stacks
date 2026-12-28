@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "candidate_manifest_sha256": "ed731569a5d0aeb78ca160f0f821bb177c17f4918fba63d9c3027f30223e3d14",
+  "independent_payload_entries_identical": 98,
+  "changed_existing_paths": [
+    "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/MacOS/AMDRadeonRDNA4MTLDriver",
+    "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/_CodeSignature/CodeResources"
+  ],
+  "added_paths": [
+    "data/Library/GPUBundles/AMDRadeonRDNA4MTLDriver.bundle/Contents/Frameworks/libHAORingSync.dylib",
+    "system",
+    "system/System",
+    "system/System/Library",
+    "system/System/Library/PrivateFrameworks",
+    "system/System/Library/PrivateFrameworks/RenderBox.framework",
+    "system/System/Library/PrivateFrameworks/RenderBox.framework/RenderBox",
+    "system/System/Library/PrivateFrameworks/RenderBox.framework/Resources",
+    "system/System/Library/PrivateFrameworks/RenderBox.framework/Versions",
+    "system/System/Library/PrivateFrameworks/RenderBox.framework/Versions/A",
+    "system/System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/RenderBox",
+    "system/System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources",
+    "system/System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources/Info.plist",
+    "system/System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources/archive.metallib",
+    "system/System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources/default.metallib",
+    "system/System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/Resources/version.plist",
+    "system/System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature",
+    "system/System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/_CodeSignature/CodeResources",
+    "system/System/Library/PrivateFrameworks/RenderBox.framework/Versions/A/rbfix.dylib",
+    "system/System/Library/PrivateFrameworks/RenderBox.framework/Versions/Current"
+  ],
+  "carrier_type": "MH_BUNDLE",
+  "carrier_text_sha256": "fbe5e5f23f15a58d4a344e692711444f17e179f6ac97c9a38cc5c1c98b489a57",
+  "only_added_dependency": "@loader_path/../Frameworks/libHAORingSync.dylib",
+  "linked_kernel_unchanged_sha256": "6bff03134c25ae27aaf38245a12ff5af50e4fd280279f653b93d61ffe0c7c667",
+  "native_kernel_proof_unchanged": true,
+  "overlay_manifest_sha256": {
+    "scoped-first": "99e07036c7820e3fd41236b5a9e600af57375ce55c7c9a658dceb9f1e7ac3786",
+    "scoped-update": "32402a97d19e304b528a1821a84d3e25ec4745639f717ff40e44b76691810599",
+    "data-sync": "a61687cb0b8504d60cff4d473da49e675f8975b21aa84d891681c81d05e60af4"
+  },
+  "scope": "offline file/signature/integration proof; no loading, installation or hardware test"
+}

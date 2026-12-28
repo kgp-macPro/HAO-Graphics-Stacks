@@ -1,0 +1,54 @@
+{
+  "target": "macOS Golden Gate 27.2.1 / 26B131 / native Darwin 27.2.0",
+  "shared_build": true,
+  "vendor": "1002",
+  "device_ids": [
+    "7550",
+    "7551",
+    "7590"
+  ],
+  "excluded_revision": "c8",
+  "family_members": [
+    {
+      "model": "RX 9070 XT",
+      "device": "7550",
+      "upstream_revision": "c0",
+      "family": "Navi48/gfx1201",
+      "Golden_Gate_hardware": "OPEN"
+    },
+    {
+      "model": "RX 9070",
+      "device": "7550",
+      "upstream_revision": "c3",
+      "family": "Navi48/gfx1201",
+      "Golden_Gate_hardware": "OPEN"
+    },
+    {
+      "model": "RX 9070 GRE",
+      "device": "7550",
+      "upstream_revision": "c2",
+      "family": "Navi48/gfx1201",
+      "Golden_Gate_hardware": "OPEN"
+    },
+    {
+      "model": "AI PRO R9700",
+      "device": "7551",
+      "upstream_revision": null,
+      "family": "Navi48/gfx1201",
+      "Golden_Gate_hardware": "OPEN"
+    },
+    {
+      "model": "RX 9060 XT 8/16 GB",
+      "device": "7590",
+      "upstream_revision": "c0",
+      "family": "Navi44/gfx1200",
+      "Golden_Gate_hardware": "OPEN"
+    }
+  ],
+  "RX9060": "Shares 7590; upstream still reports XT name/32 CUs. Not a qualified model mapping.",
+  "publication": "source candidate and reference manifests; generated payloads local",
+  "ui_components": {
+    "scoped_renderbox": "OFFLINE_VERIFIED_HARDWARE_OPEN",
+    "full_sync": "OFFLINE_VERIFIED_HARDWARE_OPEN"
+  }
+}

@@ -1,5 +1,16 @@
 # GPU candidate parity and installation boundaries on `26B131`
 
+**December 28 RDNA4 addition:** the separate [common Navi 44/Navi 48 source
+candidate](RDNA4-FAMILY-BUILD.md) includes the kernel, Data Metal bundle,
+corrected Scoped RenderBox and native Full-Sync for `7550`, `7551`, `7590`
+(C8 excluded). It passes exact-member native linking and offline full-stack
+checks. All physical GPU results remain open. The historical 10-family and
+13-output counts below remain dated checkpoints and do not include RDNA4.
+
+| Additional family | Core / native link | Scoped RenderBox / Full-Sync | Qualification |
+|---|---|---|---|
+| RDNA4 Navi 44/Navi 48 | Shared kext and Data Metal bundle, both firmware sets; exact RDNA4/Lilu UUIDs linked | System first-install 4 / update 3; Data Full-Sync update 3; complete payload 98 entries / 13 Mach-O / 3 strict bundles | Offline verified; board/collection handoff and every hardware test OPEN |
+
 **December 27 Navi 23 user report:** [bliss95 reports an accelerated RX 6600 XT
 desktop on ASUS B360 / i5-8400](DECEMBER-27-NAVI23-B360-USER-REPORT.md), with
 scoped RenderBox, active synchronization/MPSGraph helpers and reported

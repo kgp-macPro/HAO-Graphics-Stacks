@@ -1,5 +1,11 @@
 # Golden Gate 26B131 graphics: fresh build or existing installation
 
+**RDNA4 owners:** use the separate [common Navi 44/Navi 48 build guide](RDNA4-FAMILY-BUILD.md).
+It builds an independent RDNA4 kernel/Metal implementation with Scoped
+RenderBox and Full-Sync. It is not an Apple X6000 extensions-role swap and
+cannot be deployed as a System-only snapshot update. Data/EFI restoration
+is separate; physical Golden Gate tests remain open.
+
 **Navi 23 user report:** [bliss95 reports an accelerated ASUS B360 /
 i5-8400 / RX 6600 XT desktop on `26B131`](DECEMBER-27-NAVI23-B360-USER-REPORT.md)
 built with the GitHub tools, with scoped RenderBox and synchronization/

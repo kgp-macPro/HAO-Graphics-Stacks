@@ -185,6 +185,30 @@ def check_z790_firstboot() -> None:
             fail("Z790 firstboot: invalid kext file hash")
 
 
+def check_rdna4_sources() -> None:
+    package = ROOT / "tools/rdna4"
+    manifest_path = package / "source-manifest.json"
+    manifest = json.loads(manifest_path.read_text())
+    if manifest.get("format") != 1 or manifest.get("status") != "candidate":
+        fail("RDNA4: invalid source-candidate manifest")
+    if manifest.get("hardware_tests") != "OPEN" or manifest.get("binary_payload_included") is not False:
+        fail("RDNA4: source-only hardware-open boundary differs")
+    files = manifest.get("files", {})
+    actual = {p.relative_to(package).as_posix() for p in package.rglob("*")
+              if p.is_file() and p != manifest_path and "__pycache__" not in p.parts}
+    if actual != set(files):
+        fail("RDNA4: source inventory does not list every file")
+    for relative, expected in files.items():
+        p = package / relative
+        if (Path(relative).is_absolute() or ".." in Path(relative).parts or p.is_symlink()
+                or not HEX64.fullmatch(expected) or hashlib.sha256(p.read_bytes()).hexdigest() != expected):
+            fail(f"RDNA4: source/reference checksum differs: {relative}")
+        with p.open("rb") as stream:
+            magic = stream.read(4)
+        if p.suffix in {".dylib", ".metallib", ".zip", ".kc"} or magic in {b"\xcf\xfa\xed\xfe", b"\xca\xfe\xba\xbe"}:
+            fail(f"RDNA4: generated binary in source publication: {relative}")
+
+
 def main() -> int:
     try:
         check_upstreams()
@@ -193,10 +217,11 @@ def main() -> int:
             check_driver(directory)
         check_z790_reference()
         check_z790_firstboot()
+        check_rdna4_sources()
     except (OSError, ValueError, json.JSONDecodeError) as error:
         print(f"FAIL: {error}", file=sys.stderr)
         return 1
-    print(f"PASS: {len(directories)} HAO driver package(s), upstream pins, Z790 reference, firstboot and checksums")
+    print(f"PASS: {len(directories)} HAO driver package(s), upstream pins, Z790 reference/firstboot, RDNA4 source candidate and checksums")
     return 0
 
 

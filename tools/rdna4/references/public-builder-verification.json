@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "core_payload_entries": 78,
+  "full_stack_entries": 98,
+  "core_manifest_sha256": "d7307dca0ce84d2f7adfb88866bd5a9c01a0e0e9cf7ebdef837fb0142541c5b4",
+  "full_manifest_sha256": "ed731569a5d0aeb78ca160f0f821bb177c17f4918fba63d9c3027f30223e3d14",
+  "public_core_rebuild_exact_reference": true,
+  "public_full_stack_rebuild_exact_reference": true,
+  "existing_native_link_proof_applies_to_identical_kernel": true,
+  "metal_build_source_date_epoch": 1798458591,
+  "metal_build_stamp": "Dec 28 2026 11:49:51",
+  "public_source_hashes": {
+    "build_candidate.py": "c8359e096a50c29214c11ff403577659a85f201353d2b82b7806f665c403bab8",
+    "build_renderbox_full_sync.py": "c4e5554f576b8c60ec8b01bdc475f1e80afa0bf19dc5b376e199875d0132e3b2",
+    "verify_full_stack.py": "0648568d81f9c65d800f5c94334dcf2d843e18a10120da36d45e2665b99e128e",
+    "test_renderbox_full_sync.py": "f88caa95e54354f7dfca678d5d5e8d345d26167a89bc93e7989a4e7034122b39",
+    "test_sync_shaders.py": "d6b5afa4f157158be441a9c9042c0606ccd5e4e9fd2d4c053b7515e09c96a3f4"
+  },
+  "ui_model_rerun": {
+    "status": "PASS",
+    "phase": "all",
+    "results": {
+      "scoped-device-guard": "PASS: 8233 exact RDNA4 class/PCI/revision/ownership/build cases",
+      "sync-device-guard": "PASS: 8233 exact RDNA4 class/PCI/revision/ownership/build cases",
+      "scoped-host-cases": 20,
+      "full-sync-model": "PASS: full-sync model: process/build/device negatives, deferred constructor, idempotent install, queue factories/per-device split, Managed render+compute ranges, Scanout BGRA8/Assembly RGBA16 copies, overlay/protection skips, callback reentrancy, completed wait cap (25.752 ms)"
+    },
+    "scope": "exact generated source; modeled IOKit/Metal objects, real CFData/Objective-C/dispatch; no driver or GPU loaded"
+  },
+  "copy_shader_rerun": "both pinned functions PASS; exact reference output bytes",
+  "integration_rerun": "PASS; signatures/inventory/dependencies/overlays; unchanged kernel and EFI",
+  "hardware_tests": "OPEN",
+  "installed_system_efi_data_snapshot_boot_changes": false
+}
