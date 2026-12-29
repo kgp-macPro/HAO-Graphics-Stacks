@@ -1,0 +1,112 @@
+{
+  "format": 1,
+  "kind": "contributor-user-report",
+  "contributor": "artefvck",
+  "milestone": "first user-reported successful Ryzen build reaching the desktop recorded by this project",
+  "milestone_scope": "HAO-X299 / HAO Graphics Stacks project; no worldwide first claim",
+  "source": {
+    "url": "https://github.com/kgp-macPro/HAO-X299/issues/2#issuecomment-8199589353",
+    "comment_id": 8199589353,
+    "created_at": "2026-12-29T20:55:11Z",
+    "author": "artefvck",
+    "issue_url": "https://github.com/kgp-macPro/HAO-X299/issues/2",
+    "issue_state_at_review": "closed",
+    "issue_closed_at": "2026-12-29T21:13:56Z"
+  },
+  "previously_reported_baseline": {
+    "board": "ASRock B450M-HDV R4.0",
+    "cpu": "AMD Ryzen 5 3400G (Zen+ / Picasso)",
+    "macos": "27.2.1",
+    "build": "26B131",
+    "final_success_fingerprint_supplied": false
+  },
+  "gpu_results": [
+    {
+      "gpu": "Radeon RX 6600 / Navi 23",
+      "reported_pci_id": "1002:73ff",
+      "desktop_boot": "user-reported",
+      "final_acceleration_and_overlay_qualification": "OPEN"
+    },
+    {
+      "gpu": "Picasso iGPU",
+      "reported_pci_id": "1002:15d8",
+      "desktop_boot": "user-reported",
+      "driver_context": "TurboAPU.kext named in preceding issue report; final source/version not supplied",
+      "maintained_hao_picasso_package": false,
+      "covered_by_navi23_73ff_guard": false,
+      "final_acceleration_and_overlay_qualification": "OPEN"
+    }
+  ],
+  "zen_plus_workaround": {
+    "attribution": "author links the blocker to Zen+ and describes a workaround sufficient to skip AvatarKit/VFX",
+    "source_review": "PENDING",
+    "patch_accepted": false,
+    "full_avatarkit_vfx_repair_established": false,
+    "mechanism_and_feature_limits": "not established by success comment",
+    "pr_status": "author announces intent; not an accepted patch"
+  },
+  "post_installation": {
+    "status": "OPEN",
+    "existing_partial_components": "not inventoried in latest report",
+    "to_qualify": [
+      "corrected scoped RenderBox",
+      "exact Full-Sync output and activation",
+      "Finder/Dock/Desktop icons",
+      "Control Center and Wi-Fi/Bluetooth images",
+      "widgets",
+      "flicker/transparency",
+      "media and compute",
+      "reboot/sleep-wake/uptime"
+    ]
+  },
+  "maintainer_hardware_rerun": false,
+  "reference_packages_changed": false,
+  "reference_hashes_changed": false,
+  "efi_or_runtime_changes_in_this_publication": false,
+  "screenshots": [
+    {
+      "path": "screenshots/images/december-29-artefvck-ryzen/ryzen-navi23-picasso-desktop.png",
+      "sha256": "49b3aaf5526cc03532dac366f6ea0aaabd70a8216358abbce9b7310a153b35d2",
+      "unmodified": true,
+      "width": 1920,
+      "height": 1080,
+      "provenance": "owner-supplied original image; corresponding image embedded in linked public contributor comment",
+      "visible": [
+        "running desktop",
+        "Applications and Terminal windows",
+        "placeholder app/Dock icons",
+        "black widgets"
+      ],
+      "active_gpu_identified": false,
+      "os_build_visible": false,
+      "os_version_visible": false
+    },
+    {
+      "path": "screenshots/images/december-29-artefvck-ryzen/ryzen-3400g-about-this-mac.png",
+      "sha256": "000fa086177085046a8a24ce459b1d47f5309697e0e2ca1098f26d9878ba143f",
+      "unmodified": true,
+      "width": 1920,
+      "height": 1080,
+      "provenance": "owner-supplied original second image, also embedded in the linked public contributor comment",
+      "visible": [
+        "System Settings General pane",
+        "About This Mac displays 3.7 GHz AMD Ryzen 5 3400G",
+        "16 GB 3200 MHz DDR4",
+        "Golden Gate 27.2.1",
+        "placeholder/missing UI icons",
+        "black widgets"
+      ],
+      "os_version_visible": "27.2.1",
+      "os_build_visible": false,
+      "active_gpu_identified": false,
+      "private_serial_redaction": "already present in supplied image; no image editing performed"
+    }
+  ],
+  "displayed_system_information": {
+    "cpu": "AMD Ryzen 5 3400G",
+    "memory": "16 GB 3200 MHz DDR4",
+    "macos": "Golden Gate 27.2.1",
+    "evidence": "second contributor screenshot",
+    "not_a_final_build_or_driver_fingerprint": true
+  }
+}

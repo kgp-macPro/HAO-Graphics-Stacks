@@ -10,8 +10,10 @@ is separate; physical Golden Gate tests remain open.
 i5-8400 / RX 6600 XT desktop on `26B131`](DECEMBER-27-NAVI23-B360-USER-REPORT.md)
 built with the GitHub tools, with scoped RenderBox and synchronization/
 MPSGraph activation. Exact installed-reference correspondence remains open.
-This report does not change the installation sequence or resolve the
-separate Ryzen/RX 6600 first-setup failure.
+This B360 report does not change the installation sequence. In a separate
+December 29 milestone, [artefvck reports this project's first successful
+Ryzen desktop boots with Navi 23 and Picasso](DECEMBER-29-RYZEN-NAVI23-PICASSO-USER-REPORT.md)
+after an unreviewed Zen+ workaround; its post-installation remains open.
 
 **Tiger Lake Iris Xe 8086:9a49:** use the [dedicated complete build/assembly/trial guide](IRIS-XE-9A49-BUILD.md).
 The candidate includes the kernel port, 81-file Xe userspace, scoped RenderBox

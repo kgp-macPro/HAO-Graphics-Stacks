@@ -1,5 +1,12 @@
 # Credits and provenance
 
+- **[artefvck](https://github.com/artefvck):** the [first user-reported successful
+  Ryzen build reaching the desktop in this project](docs/DECEMBER-29-RYZEN-NAVI23-PICASSO-USER-REPORT.md),
+  on Ryzen 5 3400G with Navi 23 and Picasso, and the original screenshots.
+  Thank you for the hardware investigation and persistence. The announced
+  Zen+ workaround is unreviewed; this credits his report, not an accepted
+  CPU patch or completed graphics/desktop post-installation.
+
 - **Navi 10 RX 5700 / RX 5700 XT integration:** Apple donor/native components,
   [lythka/HAO](https://github.com/lythka/hao),
   [NullMoth/RenderBox](https://github.com/nullmoth/liberator) and

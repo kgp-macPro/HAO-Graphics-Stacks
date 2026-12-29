@@ -105,9 +105,11 @@ sequence changes for this report, and his working configuration need not
 be replaced to match our packaging.
 
 HDR, benchmark/readback files, snapshot/fallback identities and longer-uptime
-qualification remain separate. This Intel B360 result does not resolve the
-Ryzen 5 3400G / RX 6600 Setup Assistant failure in
-[HAO-X299 issue 2](https://github.com/kgp-macPro/HAO-X299/issues/2).
+qualification remain separate. This Intel B360 result did not diagnose the
+separate Ryzen 5 3400G / RX 6600 Setup Assistant failure. In a later
+[first Ryzen desktop-boot report](DECEMBER-29-RYZEN-NAVI23-PICASSO-USER-REPORT.md),
+artefvck reports Navi 23 and Picasso boots after a Zen+-related workaround.
+His CPU patch is unreviewed and post-installation remains open.
 
 ## Separate Setup Assistant workaround
 

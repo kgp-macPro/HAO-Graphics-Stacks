@@ -1,5 +1,11 @@
 # GPU candidate parity and installation boundaries on `26B131`
 
+**December 29 Ryzen milestone:** [artefvck reports this project's first
+successful Ryzen desktop boots, using Navi 23 and Picasso](DECEMBER-29-RYZEN-NAVI23-PICASSO-USER-REPORT.md).
+The Zen+-related workaround is unreviewed and post-installation remains OPEN.
+This user report does not qualify the generic Navi 23 Full-Sync output or
+add a maintained Picasso package. All reference hashes below are unchanged.
+
 **December 28 RDNA4 addition:** the separate [common Navi 44/Navi 48 source
 candidate](RDNA4-FAMILY-BUILD.md) includes the kernel, Data Metal bundle,
 corrected Scoped RenderBox and native Full-Sync for `7550`, `7551`, `7590`

@@ -33,6 +33,31 @@ members to an already booted System snapshot.
 
 ## Breaking News
 
+### December 29, 2026 · First Ryzen milestone: Navi 23 and Picasso desktop boots
+
+**Our first user-reported successful Ryzen build reaching the desktop!**
+Thank you and congratulations, **[artefvck](https://github.com/artefvck)**,
+who [reports desktop boots with both Navi 23 and Picasso](https://github.com/kgp-macPro/HAO-X299/issues/2#issuecomment-8199589353)
+after a Zen+-related workaround for the AvatarKit/VFX Setup Assistant blocker.
+His preceding baseline is **ASRock B450M-HDV R4.0 / Ryzen 5 3400G /
+Golden Gate 27.2.1 (`26B131`)**, with **RX 6600 `1002:73ff`** and
+**Picasso `1002:15d8`**. The second screenshot displays **Ryzen 5 3400G,
+16 GB RAM and Golden Gate 27.2.1**; the final build/driver fingerprint remains pending.
+
+**Contributor report: Zen+ patch unreviewed; graphics/desktop post-installation
+OPEN.** The screenshots still show missing/placeholder icons and black widgets.
+This milestone is scoped to our project’s recorded results; complete
+GPU/Full-Sync qualification remains open. Picasso's separate contributor
+path does not create a maintained HAO APU package or extend the Navi 23 guard.
+Existing packages and reference hashes remain unchanged.
+[Full report, evidence and qualification limits](docs/DECEMBER-29-RYZEN-NAVI23-PICASSO-USER-REPORT.md).
+
+<a href="screenshots/images/december-29-artefvck-ryzen/ryzen-navi23-picasso-desktop.png"><img src="screenshots/images/december-29-artefvck-ryzen/ryzen-navi23-picasso-desktop.png" alt="artefvck's first user-reported Ryzen desktop milestone, with remaining placeholder icons and black widgets" width="760"></a>
+
+<a href="screenshots/images/december-29-artefvck-ryzen/ryzen-3400g-about-this-mac.png"><img src="screenshots/images/december-29-artefvck-ryzen/ryzen-3400g-about-this-mac.png" alt="artefvck's second supplied screenshot showing Ryzen 5 3400G, 16 GB RAM and Golden Gate 27.2.1, with desktop graphics still incomplete" width="760"></a>
+
+*Both original contributor screenshots are unmodified. [SHA-256 checksums](screenshots/images/december-29-artefvck-ryzen/SHA256SUMS).*
+
 **AMD test candidate:** [RX 5700 / RX 5700 XT, Navi 10 `1002:731f`](stacks/NAVI10.md)
 now has a [complete reproducible build](docs/NAVI10-731F-BUILD.md) with
 Scoped RenderBox and final Full-Sync. Two independent builds and offline
@@ -181,7 +206,9 @@ inventories**, weak-dependency excerpt and GFX10 activation log with
 This is a **contributor hardware report**, not a maintainer rerun or an
 identical generic Full-Sync artifact. Reference packages/hashes and our
 Full-Sync code remain unchanged; HDR and extended stability remain open.
-The separate Ryzen/RX 6600 first-setup issue is unchanged.
+The later separate [first Ryzen boot report](docs/DECEMBER-29-RYZEN-NAVI23-PICASSO-USER-REPORT.md) now records
+Navi 23 and Picasso desktop boots; its Zen+ patch is unreviewed and
+post-installation remains open.
 [Configuration, inventories and comparison](docs/DECEMBER-27-NAVI23-B360-USER-REPORT.md)
 · [Original report](https://www.insanelymac.com/forum/topic/363448-macos-27-golden-gate-on-intel-x299-with-lythka%E2%80%99s-hao-radeon-vii/page/8/#findComment-2858385)
 · [Follow-up](https://www.insanelymac.com/forum/topic/363448-macos-27-golden-gate-on-intel-x299-with-lythka%E2%80%99s-hao-radeon-vii/page/8/#findComment-2858445).
@@ -534,7 +561,8 @@ remain unconfirmed in the public report.
 | RX Vega 56/64 (`1002:687f`, Vega 10) | [X5000 userspace and HAO role](stacks/VEGA10.md), [offline role procedure](docs/AMD-LEGACY-HAO-ROLE.md), guarded RenderBox source | **Offline candidate:** five-bundle userspace and HAO extensions role built and checked locally. A board-specific image, physical display, GPU acceleration and RenderBox remain untested. Radeon VII is a separate Vega 20 result. |
 | Radeon VII | [Source and tested helper binaries](drivers/radeon-vii-26b131/README.md) and [full X299 build path](stacks/RADEON-VII.md) | **Physically tested** on our X299; local Apple Vega 20 driver inputs required.  **[December 25 HDR follow-up](docs/RADEON-VII-HDR.md):** owner reports artifact-free HDR/SDR switching with original RadeonBoost after disabling the old LG EDID override; same System snapshot. |
 | Navi 10 RX 5700 / RX 5700 XT (`1002:731f`) | [Complete candidate](stacks/NAVI10.md), [build with Scoped RenderBox and Full-Sync](docs/NAVI10-731F-BUILD.md) | **Offline checked:** two matching complete builds, signatures/manifests, PCI guard and inactive-helper checks. **All hardware tests OPEN**; board-specific collection/EFI integration remains separate. |
-| Navi 23 RX 6600/6600 XT (`1002:73ff`) | [X6000 userspace and offline HAO role](stacks/NAVI23.md), [role procedure and hashes](docs/OFFLINE-EXTENSIONS-ROLES.md), guarded RenderBox source | **[User-reported flicker-free RX 6600 XT desktop](docs/DECEMBER-27-NAVI23-B360-USER-REPORT.md):** bliss95, ASUS B360 / i5-8400 / `26B131`, with scoped RenderBox, synchronization/MPSGraph activation, shader compilation, video and OpenGL/OpenCL results reported. Follow-up reports flicker-free transparent Glass and stable sleep/wake; supplies 11 Metal / 7 RenderBox hashes and activation/dependency output. Local variant, not an identical generic Full-Sync artifact. HDR/extended stability not qualified. Offline role references are unchanged; other Navi 23 IDs remain excluded. |
+| Navi 23 RX 6600/6600 XT (`1002:73ff`) | [X6000 userspace and offline HAO role](stacks/NAVI23.md), [role procedure and hashes](docs/OFFLINE-EXTENSIONS-ROLES.md), guarded RenderBox source | **[User-reported flicker-free RX 6600 XT desktop](docs/DECEMBER-27-NAVI23-B360-USER-REPORT.md):** bliss95, ASUS B360 / i5-8400 / `26B131`, with scoped RenderBox, synchronization/MPSGraph activation, shader compilation, video and OpenGL/OpenCL results reported. Follow-up reports flicker-free transparent Glass and stable sleep/wake; supplies 11 Metal / 7 RenderBox hashes and activation/dependency output. Local variant, not an identical generic Full-Sync artifact. HDR/extended stability not qualified. Offline role references are unchanged; other Navi 23 IDs remain excluded. **First Ryzen milestone:** [artefvck reports an RX 6600 desktop boot on Ryzen 5 3400G](docs/DECEMBER-29-RYZEN-NAVI23-PICASSO-USER-REPORT.md) after an unreviewed Zen+ workaround; its post-installation remains OPEN. |
+| Ryzen Picasso APU (`1002:15d8`), contributor path only | [artefvck’s separate Ryzen boot report](docs/DECEMBER-29-RYZEN-NAVI23-PICASSO-USER-REPORT.md); TurboAPU named in the preceding issue report | **User-reported desktop boot**, alongside Navi 23, on Ryzen 5 3400G / preceding `26B131` baseline. Zen+ patch unreviewed; post-installation, exact driver provenance and graphics qualification OPEN. No maintained HAO Picasso package; outside the `navi23-73ff` guard. |
 | RX 6800 XT (`1002:73bf`) on ASUS Z790 Dark Hero | [Integrated Navi 21 candidate and exact Z790 build](ports/z790-navi21/BUILD.md), [post-boot results](ports/z790-navi21/POST-BOOT.md), [RenderBox stages](ports/z790-navi21/RENDERBOX-TRIAL.md), [scoped snapshot evidence](evidence/navi21-z790-scoped-renderbox-physical-20261221.json), [later qualification](evidence/navi21-z790-qualification-20261219.md), [OpenCL/MPSGraph source PR](opencl-mpsgraph/README.md) | **Contributor-reported physical graphics success:** earlier DisplayPort desktop, scoped RenderBox/widgets/live icons, iWork/System Settings and Metal/OpenCL/OpenGL/video probes are recorded in the linked reports. **Latest full-sync SDR test:** dogansan reports a flicker-free Dock, Finder, Control Center and Spotlight with Reduce Transparency off on XID `62987`, Geekbench 7 Metal **133,000**. **HDR cursor-following black boxes remain open.** [Current SDR/HDR report](docs/DECEMBER-24-RX6800XT-SDR.md); **12/12 supplied installed hashes and manifest match the published output**, with supplied native/fallback, strict-signature and WindowServer activation checks. Benchmark file, fresh OpenCL/RenderBox hashes and sustained stability remain separate. Long-uptime stability remains separate. The older `132,877` ring-only result is historical. |
 | Shared Navi 21 source candidate: RX 6800/6800 XT/6900 XT/6950 XT (effective `73bf`, `73af`, `73a5`) | [Navi 21 stack and offline HAO role](stacks/NAVI21.md), [role procedure and hashes](docs/OFFLINE-EXTENSIONS-ROLES.md), [shared RenderBox source](stacks/NAVI21-SHARED-RENDERBOX.md), [complete compute source](docs/NAVI21-COMPUTE-TRIAL.md) | **Offline HAO role:** twice built and matched in HAO hash scope; `73bf` already matches the donor and missing `73af`/`73a5` PCI personalities are added in the local role. OpenCL reproduced 24/24 and MPSGraph 11/11 separately. Dogansan physically tested the `73bf` RX 6800 XT compute output; galisrule reports the same [11-file MPSGraph output](evidence/navi21-rx6900xt-mpsgraph-physical-20261223.json) and a [separate 24-file OpenCL snapshot](evidence/navi21-rx6900xt-opencl-physical-20261223.json) on an RX 6900 XT, with completed Geekbench Metal and OpenCL runs. Metal completed again on the combined snapshot at `136,904`. An exact-input [ring-sync snapshot](evidence/navi21-rx6900xt-ringsync-physical-26b131.json) then booted and passed Metal/OpenCL tests, but no flicker improvement was reported at that checkpoint. The later [full-sync snapshot](docs/RX6900XT-FULL-SYNC-RESULT.md) is SDR flicker-free, with Metal **138,539**, OpenCL **119,209** and 11/11 valid workloads each; existing scoped RenderBox and compute fixes are retained. **HDR untested; desktop sluggishness open.** No fresh Z370 image/EFI or physical `73af`/`73a5` graphics result is claimed. |
 | RDNA3 RX 7900 XTX/XT, 7800 XT/7700 XT, 7600 XT/7650 GRE/7600, 7400/7300 (nine desktop PCI/revision mappings) | [Common family source candidate](stacks/RDNA3.md), [build with Scoped RenderBox and Full-Sync](docs/RDNA3-FAMILY-BUILD.md) | **Offline checked:** actual builds, native member UUID link, strict signatures and CPU/source models. **All GG hardware tests OPEN**; experimental inherited-display SDR trial; full modesetting, HDR, media and sleep/wake open. |
@@ -622,13 +650,22 @@ here before hardware validation, always labelled as such.
 This repository covers the documented AMD and Intel GPU paths. An Intel
 result is specific to its graphics generation and machine; the HD 4000,
 HD 5500 and HD 630 paths are not interchangeable. Ryzen APUs remain outside
-the documented scope. Our original documentation and helpers are [MIT-licensed](LICENSE).
+the maintained driver-package/build scope. The separate [Picasso desktop-boot
+user report](docs/DECEMBER-29-RYZEN-NAVI23-PICASSO-USER-REPORT.md) is recorded with its unreviewed Zen+
+workaround and open post-installation; it does not add an APU package or
+extend a Navi 23 GPU guard. Our original documentation and helpers are [MIT-licensed](LICENSE).
 Each new driver directory retains its own licence and notices. Upstream
 driver code, firmware and Apple files retain their own terms; see
 [third-party sources and notices](THIRD-PARTY.md). Nothing in this repository
 changes the licensing of NullMoth, RX4Darwin or Apple software.
 
 ## Credits
+
+- **[artefvck](https://github.com/artefvck):** the [first user-reported successful
+  Ryzen build reaching the desktop in this project](docs/DECEMBER-29-RYZEN-NAVI23-PICASSO-USER-REPORT.md), on Ryzen 5 3400G
+  with Navi 23 and Picasso, and the supplied screenshots. Thank you for the
+  investigation and persistence. The announced Zen+ workaround is unreviewed;
+  graphics/desktop post-installation and exact package qualification remain open.
 
 - **Navi 10 RX 5700 / RX 5700 XT integration:** Apple donor/native components,
   [lythka/HAO](https://github.com/lythka/hao),

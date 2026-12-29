@@ -1,5 +1,12 @@
 # Navi 23 `1002:73ff` on HAO Golden Gate `26B131`
 
+**December 29 — first Ryzen desktop-boot success reported in this project:**
+[artefvck reports Navi 23 and Picasso desktop boots on Ryzen 5 3400G](../docs/DECEMBER-29-RYZEN-NAVI23-PICASSO-USER-REPORT.md)
+after a Zen+-related AvatarKit/VFX workaround. **User report; CPU patch
+unreviewed and post-installation OPEN.** It does not qualify the exact
+Scoped RenderBox/Full-Sync output or extend this `73ff` package to Picasso
+`15d8`. Existing role/reference hashes and installation steps are unchanged.
+
 **Navi 23 follow-up user report:** [bliss95 reports a flicker-free RX 6600 XT
 desktop on ASUS B360 / Core i5-8400 / `26B131`](../docs/DECEMBER-27-NAVI23-B360-USER-REPORT.md),
 with Scoped RenderBox, his external `amd_onequeue` / guarded MPSGraph variant,
@@ -8,7 +15,8 @@ RenderBox file hashes and activation/dependency output. The full compiler
 hash and eight common Metal stock/resource hashes match. This is a
 **contributor report**, not an identical installation of the generic Full-Sync
 reference. HDR and extended stability remain open. Thank you for the detailed
-follow-up. The separate Ryzen/RX 6600 Setup Assistant issue remains open.
+follow-up. The separate Ryzen/RX 6600 issue now has the desktop-boot report
+above; review of its Zen+ workaround and post-installation remains open.
 
 **December 24 full synchronization update:** after the GPU/RenderBox base
 described here, use the [current full-sync build and native snapshot guide](../docs/CHRISTMAS-METAL-SYNC.md)
@@ -171,6 +179,7 @@ RenderBox binary or hashes.
 GPU attach, Metal shader compilation, RenderBox/icons, OpenGL/OpenCL, video
 encode/decode and sleep/wake. Exact installed inventories/source versions,
 render/compute and MPSGraph readback records, HDR, connector/hotplug detail
-and sustained stability remain unqualified. Other boards, the separate Ryzen
-first-setup failure and exact reference-package hardware matching retain
-their own open checks. This report does not change the installation sequence.
+and sustained stability remain unqualified. The separate Ryzen report now
+records desktop boots after an unreviewed CPU workaround; its post-installation
+and exact reference-package hardware matching remain open. Other boards
+retain their own checks. These reports do not change the installation sequence.
