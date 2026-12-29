@@ -1,19 +1,20 @@
 # RX 6600 XT / ASUS B360: bliss95's Golden Gate user report
 
 **[bliss95](https://www.insanelymac.com/forum/profile/1215226-bliss95/)
-reports an accelerated Navi 23 desktop on ASUS TUF B360 Pro Gaming,
-Intel Core i5-8400 and Radeon RX 6600 XT 8 GB (`1002:73ff`), running
-Golden Gate 27.2.1 / `26B131`.** He reports building the image and applying
-the patch stack using HAO-X299 and HAO Graphics Stacks GitHub tools.
+reports an accelerated, flicker-free RX 6600 XT desktop with Scoped RenderBox
+and his local synchronization/MPSGraph configuration on ASUS TUF B360 Pro
+Gaming / Intel Core i5-8400, Golden Gate 27.2.1 / `26B131`.** His follow-up
+reports transparent Liquid Glass (`ReduceTransparency=0`) and stable sleep/wake.
 
-**Thank you, bliss95, for sharing the working configuration, validation
-summary and desktop screenshot.** This is the first contributor-reported
-accelerated Navi 23 desktop recorded by this project. It is a **user report
-with a screenshot**, not a maintainer hardware test or an independently
-matched installation of every published reference artifact.
+**Thank you, bliss95, for the configuration, screenshot and detailed follow-up
+inventories and activation output.** This remains a **contributor hardware
+report**, not a maintainer hardware rerun or an identical installation of
+every published reference artifact. Existing reference packages and hashes
+are unchanged; this report requires no change to our proshkin-based Full-Sync.
 
 [Original InsanelyMac report](https://www.insanelymac.com/forum/topic/363448-macos-27-golden-gate-on-intel-x299-with-lythka%E2%80%99s-hao-radeon-vii/page/8/#findComment-2858385)
-· [Machine-readable record](../evidence/navi23-bliss95-b360-user-report-26b131.json)
+· [Synchronization/hash follow-up](https://www.insanelymac.com/forum/topic/363448-macos-27-golden-gate-on-intel-x299-with-lythka%E2%80%99s-hao-radeon-vii/page/8/#findComment-2858445)
+· [Full supplied inventories and machine-readable comparison](../evidence/navi23-bliss95-b360-user-report-26b131.json)
 · [Navi 23 source/build guide](../stacks/NAVI23.md).
 
 ## Reported configuration
@@ -23,51 +24,90 @@ matched installation of every published reference artifact.
 | Motherboard | ASUS TUF B360 Pro Gaming |
 | CPU / memory | Intel Core i5-8400 (Coffee Lake), 32 GB DDR4 |
 | CPU configuration | Kaby Lake CPUID spoof using `Cpuid1Data` / `Cpuid1Mask`, with `DummyPowerManagement=True`, as reported by the tester |
-| GPU | AMD Radeon RX 6600 XT 8 GB, Navi 23, reported PCI ID `1002:73ff`; revision and original/effective-ID comparison not supplied |
+| GPU | AMD Radeon RX 6600 XT 8 GB, Navi 23, reported `1002:73ff`, revision `0x00c1`; original/effective-ID comparison not supplied |
 | OS / SMBIOS | macOS 27.2.1 Golden Gate `26B131`, `iMacPro1,1` |
 | Boot | OpenCore 1.0.8; `HaoExec.kext`, `IntelCommpage.kext`, CryptexFixup, `-crypt_force_avx`, `agdpmod=pikera` |
-| Assembly | Offline `navi23-73ff` role, according to the report |
-| Metal compiler | `26B131`-matched `libGPUCompilerImplLazy.dylib`; supplied SHA-256 prefix `f6f396f1…` only |
+| Assembly | Offline `navi23-73ff` role, according to the original report |
+| Metal compiler | `libGPUCompilerImplLazy.dylib`, 76,873,216 bytes; full supplied SHA-256 exactly matches the published `26B131` reference |
 
-The CPUID settings describe this user's baseline. The report does not
-establish that those settings are required on every Coffee Lake machine.
+The CPUID settings describe this user's baseline; they are not established
+requirements for every Coffee Lake machine.
 
 ## Reported graphics and stability results
 
 | Area | Reported observation | Evidence boundary |
 | --- | --- | --- |
 | GPU acceleration | `AMDRadeonX6000_AMDNavi23GraphicsAccelerator` active; `DPM=1`, `AccelCaps=15`, `GPUDCCDisplayable=Yes`, Metal 3 | Tester output and screenshot; no maintainer rerun |
-| Metal compiler | `mtlprobe` reports `shaderCompile: OK`, no MTLCompilerService XPC crashes | Shader compilation reported; a separate full render/compute readback record was not supplied |
-| Scoped RenderBox / icons | `rbfix.dylib` active in Dock (`installed=1`); Desktop, Finder, Dock, menu bar and Control Center icons render | Exact helper source revision and complete installed hashes not supplied |
+| Desktop / synchronization | Follow-up reports **100% flicker-free** transparent Liquid Glass, `ReduceTransparency=0`, stable sleep/wake; GFX10 activation output supplied | Specific local helper layout below; HDR and sustained-uptime qualification remain open |
+| Metal compiler | `mtlprobe` reports `shaderCompile: OK`, no MTLCompilerService XPC crashes; full compiler hash now supplied and matches | No separate full render/compute readback record supplied |
+| Scoped RenderBox / icons | `rbfix.dylib` active in Dock (`installed=1`); working Desktop, Finder, Dock, menu bar and Control Center icons; seven framework file hashes supplied | `navi23-73ff` status profile / PCI allowlist reported; exact helper source/guard correspondence not independently verified |
 | Interface units | Full-sized SkyLight (22,599 bytes) and Foundation (118,525 bytes), paired with Tahoe `25G342` `iconservicesagent` | Tester says keeping the full units avoided Dock-bounce / lsd hangs; no independent causal A/B |
-| Liquid Glass / synchronization | WindowServer uses `amd_onequeue.dylib`; `ReduceTransparency=0`, synchronization flags active; sleep/wake reported stable | Reported runtime state; HDR and sustained-uptime qualification not supplied |
-| MPSGraph | `libHAOMPSGraphHeap.dylib`, with a `73ff` PCI guard, reports shared-heap to private-VRAM adaptation active | Helper activation reported; separate MPSGraph matmul/readback or benchmark evidence not supplied |
-| Video | `AMDRadeonVADriver2.bundle`, `AMDVCN2`, HEVC encode/decode flags; live hardware H.264 and HEVC encode/decode reported with status 0 | Reported live tests; original media-test logs not supplied |
-| OpenGL / OpenCL | All four OpenGL contexts (`Default`, `Accelerated`, `RGB8`, `RGB10`); OpenCL `3425AMD`, compiler available | Reported contexts/device/compiler; no complete benchmark files supplied |
-| TCP PRR | X299 `tools/tcp-prr` guard with `net.inet.tcp.prr=0` reportedly stopped `_tcp_prr_update + 0xb2` divide-error panics | Attributed to the user's observed result |
-| Storage | X299 FSKit feature-flag changes, `DAMountMethod=kext` and `FSImplementation=['kext']` reportedly avoided fskitd/LaunchServices hangs with FAT32/exFAT | Post-install filesystem report; does not change first-setup drive-isolation guidance |
+| MPSGraph | Bundled `libHAOMPSGraphHeap.dylib`, reported `73ff` PCI guard and shared-heap to private-VRAM adaptation | Helper hash supplied; source identity and separate matmul/readback/benchmark evidence not supplied |
+| Video | `AMDVCN2`, HEVC encode/decode flags; live hardware H.264 and HEVC encode/decode reported with status 0 | Original media-test logs not supplied |
+| OpenGL / OpenCL | Four OpenGL contexts (`Default`, `Accelerated`, `RGB8`, `RGB10`); OpenCL `3425AMD`, compiler available | No complete benchmark files supplied |
+| TCP PRR | X299 `tools/tcp-prr` guard with `net.inet.tcp.prr=0` reportedly stopped `_tcp_prr_update + 0xb2` divide-error panics | User-observed result |
+| Storage | X299 FSKit feature flags, `DAMountMethod=kext` and `FSImplementation=['kext']` reportedly avoided fskitd/LaunchServices hangs with FAT32/exFAT | Post-install report; first-setup drive-isolation guidance unchanged |
 
-## Exact package correspondence remains separate
+## Follow-up: installed layout, hashes and activation
 
-The user describes a dual weak-link installation of `amd_onequeue.dylib`
-and the PCI-guarded MPSGraph helper into `AMDRadeonX6000MTLDriver`, followed
-by re-signing. Raw Mach-O load commands, source revisions, complete file
-hashes and the final overlay manifest were not supplied. In particular,
-this report does **not** establish that the combination is byte-identical
-to the published generic three-file `navi23-73ff` Full-Sync overlay, or to
-a Navi 21 MPSGraph output. Its own Navi 23 MPSGraph adaptation is recorded
-as reported, without making it a new published reference package.
+The supplied `otool -L` excerpt identifies two **weak** dependencies:
 
-The screenshot and report establish the contributor's reported working
-desktop baseline. Exact binary/reference correspondence, HDR, benchmark
-readbacks, snapshot/fallback identities and longer-uptime validation remain
-unestablished. Those limits do not diminish the contribution or require
-the tester to undertake another debugging programme.
+```text
+/Library/NullMoth/lib/amd_onequeue.dylib
+@loader_path/../Frameworks/libHAOMPSGraphHeap.dylib
+```
 
-This Intel B360 / RX 6600 XT result does not resolve the separate Ryzen
-5 3400G / RX 6600 Setup Assistant failure tracked in
+The supplied WindowServer activation line is:
+
+```text
+amd_onequeue_v14: installed on GFX10_MtlDevice (<private>) (plain 1 count 1 desc 1 ws 1 dmfix 1 fprot 1 wait_mode 2 wait_us 25000)
+```
+
+The tester also reports `codesign --verify --deep --strict` passing for the
+installed eleven-file Metal bundle. These are supplied results, not signatures
+rechecked by the maintainer on his machine. The `v14` log marker alone does
+not identify the source release: the Metal source supplied with the v20
+package is byte-identical to the earlier Kit source, as recorded in
+[the synchronization source comparison](CHRISTMAS-METAL-SYNC.md#what-changed-and-who-developed-it).
+Our HAO adaptation has its own constructor/scope/settings changes.
+
+The full compiler SHA-256 matches the pinned `26B131` value exactly:
+
+```text
+f6f396f1de9da15ade127b54adc20a82a2d482e83453bc67a55e34919fb8b89b
+```
+
+Comparison of the supplied Metal inventory with our **unchanged generic
+`navi23-73ff` output** confirms:
+
+- Both inventories have **11 regular files**. Twelve files are not a universal
+  Full-Sync requirement; separate retained-MPSGraph branches have that layout.
+- Eight common stock/resource files match exactly.
+- The Metal executable and CodeResources hashes differ.
+- His bundle contains `libHAOMPSGraphHeap.dylib`; the generic reference contains
+  `libHAORingSync.dylib`. His `amd_onequeue.dylib` is outside the bundle.
+
+His seven supplied RenderBox file hashes and reported status-profile digest
+are retained in the [machine-readable record](../evidence/navi23-bliss95-b360-user-report-26b131.json).
+They document his installed variant; they do not independently prove its
+source/PCI-guard identity. The external `amd_onequeue.dylib` binary hash and
+source revision were not supplied. The tester describes equivalent sync
+behavior, but the listed flags and inventories do not establish complete
+source, binary or behavioral equivalence to our HAO-derived Full-Sync.
+
+## Qualification
+
+This is a **user-reported flicker-free local Navi 23 configuration**, with
+Scoped RenderBox, synchronization/MPSGraph activation and supplied component
+hash inventories. It is not labelled as the exact generic reference output.
+No driver, Full-Sync code, reference hash, EFI, Runtime or installation
+sequence changes for this report, and his working configuration need not
+be replaced to match our packaging.
+
+HDR, benchmark/readback files, snapshot/fallback identities and longer-uptime
+qualification remain separate. This Intel B360 result does not resolve the
+Ryzen 5 3400G / RX 6600 Setup Assistant failure in
 [HAO-X299 issue 2](https://github.com/kgp-macPro/HAO-X299/issues/2).
-The existing installation and post-install sequence is unchanged.
 
 ## Original desktop screenshot
 

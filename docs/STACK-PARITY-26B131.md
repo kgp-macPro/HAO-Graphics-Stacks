@@ -11,12 +11,14 @@ checks. All physical GPU results remain open. The historical 10-family and
 |---|---|---|---|
 | RDNA4 Navi 44/Navi 48 | Shared kext and Data Metal bundle, both firmware sets; exact RDNA4/Lilu UUIDs linked | System first-install 4 / update 3; Data Full-Sync update 3; complete payload 98 entries / 13 Mach-O / 3 strict bundles | Offline verified; board/collection handoff and every hardware test OPEN |
 
-**December 27 Navi 23 user report:** [bliss95 reports an accelerated RX 6600 XT
-desktop on ASUS B360 / i5-8400](DECEMBER-27-NAVI23-B360-USER-REPORT.md), with
-scoped RenderBox, active synchronization/MPSGraph helpers and reported
-media/OpenGL/OpenCL results. Screenshot supplied; complete installed hashes
-and exact generic Full-Sync correspondence are not established. The
-historical offline hashes/counts below are unchanged.
+**Navi 23 follow-up user report:** [bliss95 reports a flicker-free RX 6600 XT
+desktop on ASUS B360 / i5-8400 / `26B131`](DECEMBER-27-NAVI23-B360-USER-REPORT.md),
+with Scoped RenderBox and his local synchronization/MPSGraph layout,
+transparent Liquid Glass and stable sleep/wake. Eleven Metal and seven
+RenderBox hashes plus activation/dependencies were supplied; the compiler
+and eight common stock hashes match. This contributor report does not
+identify the installation as the exact generic Full-Sync reference.
+The historical offline hashes/counts below are unchanged.
 
 **December 27 Iris Xe addition:** the separate [Tiger Lake 9a49 candidate](IRIS-XE-9A49-BUILD.md)
 now has kernel, GPU/Data, scoped RenderBox and final Full-Sync outputs, with
@@ -74,7 +76,7 @@ later, driver-specific experiment and has a different result on each card.
 | Vega 10 RX Vega 56/64, `1002:687f` | [five-bundle role guide](AMD-LEGACY-HAO-ROLE.md) | source and guard staged | Metal-bundle carrier built twice; 3 files | unbooted |
 | Shared Navi 21 RX 6800/6800 XT/6900 XT/6950 XT, `1002:73bf/73af/73a5` | [role](OFFLINE-EXTENSIONS-ROLES.md), [PCI audit](AMD-KERNEL-PCI-BINDING.md) | source and guard staged | ten-file shared carrier built twice; separate [RX 6900 XT 11-file-input carrier](../evidence/navi21-rx6900xt-ringsync-offline-26b131.json) built twice with 12/12 signature checks | RX 6800 XT and [RX 6900 XT](../evidence/navi21-rx6900xt-ringsync-physical-26b131.json) have separate exact-input ring-sync boot reports; RX 6900 XT passed compute tests but reported no flicker improvement; generic carrier unbooted |
 | Navi 10 RX 5700/5700 XT, `1002:731f` | [complete role/build](NAVI10-731F-BUILD.md) | corrected scoped profile, PCI guard and four-file overlay built twice | final GFX10 Full-Sync and final role built twice; 3-file Metal overlay | **All hardware tests OPEN**; no native collection-link or board boot result claimed |
-| Navi 23 RX 6600/6600 XT, `1002:73ff` | [role](OFFLINE-EXTENSIONS-ROLES.md) | source and guard staged; activation user-reported | Metal-bundle carrier built twice; 3 files | [bliss95's B360/i5-8400/RX 6600 XT accelerated desktop report](DECEMBER-27-NAVI23-B360-USER-REPORT.md), `26B131`; exact generic carrier/source matching remains unverified |
+| Navi 23 RX 6600/6600 XT, `1002:73ff` | [role](OFFLINE-EXTENSIONS-ROLES.md) | source and guard staged; activation user-reported | Metal-bundle carrier built twice; 3 files | [bliss95's B360/i5-8400/RX 6600 XT flicker-free local synchronization/MPSGraph report](DECEMBER-27-NAVI23-B360-USER-REPORT.md), `26B131`; 11 Metal / 7 RenderBox hashes and activation supplied; local variant, not an identical generic carrier/source |
 
 **Earlier ring-only checkpoint:** the following paragraph retains the
 December 23 results; use the full-sync status above for December 24.

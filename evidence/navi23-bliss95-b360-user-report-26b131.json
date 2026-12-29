@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "report_date": "2026-12-27",
-  "status": "contributor-reported accelerated desktop; not independently hardware-verified",
+  "status": "contributor-reported accelerated, flicker-free desktop with scoped RenderBox and local synchronization/MPSGraph variant; not independently hardware-verified",
   "reporter": "bliss95",
   "reporter_url": "https://www.insanelymac.com/forum/profile/1215226-bliss95/",
   "source_url": "https://www.insanelymac.com/forum/topic/363448-macos-27-golden-gate-on-intel-x299-with-lythka%E2%80%99s-hao-radeon-vii/page/8/#findComment-2858385",
@@ -12,7 +12,7 @@
     "gpu": "AMD Radeon RX 6600 XT 8 GB",
     "family": "Navi 23",
     "reported_pci_id": "1002:73ff",
-    "gpu_revision": null,
+    "gpu_revision": "0x00c1 (reported)",
     "original_vs_effective_pci_id_verified": false,
     "display_connector": null
   },
@@ -30,49 +30,163 @@
       "cpuid_spoof": "Coffee Lake via Kaby Lake Cpuid1Data/Cpuid1Mask",
       "DummyPowerManagement": true
     },
-    "reported_boot_components": ["HaoExec.kext", "IntelCommpage.kext", "CryptexFixup"],
-    "reported_boot_arguments": ["-crypt_force_avx", "agdpmod=pikera"]
+    "reported_boot_components": [
+      "HaoExec.kext",
+      "IntelCommpage.kext",
+      "CryptexFixup"
+    ],
+    "reported_boot_arguments": [
+      "-crypt_force_avx",
+      "agdpmod=pikera"
+    ]
   },
   "reported_results": {
     "accelerator": "AMDRadeonX6000_AMDNavi23GraphicsAccelerator",
-    "accelerator_properties": {"DPM": 1, "AccelCaps": 15, "GPUDCCDisplayable": true},
+    "accelerator_properties": {
+      "DPM": 1,
+      "AccelCaps": 15,
+      "GPUDCCDisplayable": true
+    },
     "metal_version": "Metal 3",
     "metal_shader_compile": "mtlprobe shaderCompile: OK; no MTLCompilerService XPC crashes reported",
     "compiler_dylib": "26B131 libGPUCompilerImplLazy.dylib",
-    "compiler_sha256_prefix_only": "f6f396f1",
     "renderbox": "scoped rbfix.dylib active in Dock; installed=1",
-    "icons": ["Desktop", "Finder", "Dock", "Menu Bar", "Control Center"],
-    "interface_units": {"SkyLight_bytes": 22599, "Foundation_bytes": 118525},
+    "icons": [
+      "Desktop",
+      "Finder",
+      "Dock",
+      "Menu Bar",
+      "Control Center"
+    ],
+    "interface_units": {
+      "SkyLight_bytes": 22599,
+      "Foundation_bytes": 118525
+    },
     "iconservicesagent_donor_build": "25G342",
     "sync_helper": "amd_onequeue.dylib",
     "sync_flags": "plain=1 count=1 desc=1 ws=1 dmfix=1 fprot=1",
     "ReduceTransparency": 0,
     "sleep_wake": "stable, user-reported",
     "mpsgraph": "libHAOMPSGraphHeap.dylib with 73ff PCI guard; private-VRAM adaptation active",
-    "metal_linking_description": "tester describes dual weak-link injection and one re-sign; raw load commands not supplied",
+    "metal_linking_description": "supplied otool -L excerpt: external amd_onequeue and bundled 73ff-guarded MPSGraph helper, both weak-linked",
     "video": "AMDVCN2; live hardware H.264 and HEVC encode/decode reported status 0",
-    "opengl_contexts": ["Default", "Accelerated", "RGB8", "RGB10"],
+    "opengl_contexts": [
+      "Default",
+      "Accelerated",
+      "RGB8",
+      "RGB10"
+    ],
     "opencl": "3425AMD; compiler=1",
     "tcp_prr": "X299 guard net.inet.tcp.prr=0 reportedly stopped divide-error panics",
-    "filesystems": "FAT32/exFAT kext route reportedly avoided fskitd/LaunchServices hangs"
+    "filesystems": "FAT32/exFAT kext route reportedly avoided fskitd/LaunchServices hangs",
+    "compiler_sha256": "f6f396f1de9da15ade127b54adc20a82a2d482e83453bc67a55e34919fb8b89b",
+    "desktop_flicker": "100% flicker-free, user-reported",
+    "sync_log_marker": "amd_onequeue_v14",
+    "sync_wait_mode": 2,
+    "sync_wait_us": 25000
   },
   "evidence": {
-    "kind": "user-supplied forum report and desktop screenshot",
+    "kind": "user-supplied original report/screenshot plus follow-up hash inventories, dependency excerpt and activation log",
     "screenshot": "screenshots/images/december-27-bliss95-navi23/b360-rx6600xt-desktop.jpg",
     "screenshot_sha256": "175e171192bf8e043cc09d05a89a2db0ef06d6e851179364c1da1b1fd902fdcf",
     "screenshot_unmodified": true,
     "maintainer_hardware_rerun": false,
-    "complete_installed_hashes_supplied": false,
-    "published_generic_full_sync_reference_match": "not established",
+    "published_generic_full_sync_reference_match": "different local helper layout; eight common stock files and full compiler SHA match; not an identical reference artifact",
     "mpsgraph_readback_supplied": false,
     "benchmark_files_supplied": false,
     "hdr_result": "not reported",
-    "sustained_uptime_qualification": "not established"
+    "sustained_uptime_qualification": "not established",
+    "follow_up_source_url": "https://www.insanelymac.com/forum/topic/363448-macos-27-golden-gate-on-intel-x299-with-lythka%E2%80%99s-hao-radeon-vii/page/8/#findComment-2858445",
+    "metal_bundle_regular_file_hashes_supplied": 11,
+    "renderbox_regular_file_hashes_supplied": 7,
+    "external_sync_helper_sha256_supplied": false,
+    "full_configuration_hashes_supplied": false
   },
   "boundaries": [
     "Qualifies the reported B360/i5-8400/RX6600XT/26B131 configuration at user-report depth only.",
     "Does not independently qualify every offline Navi23 role, RenderBox build or Full-Sync reference output.",
     "Does not resolve the separate Ryzen/RX6600 Setup Assistant issue.",
     "No driver, reference hash, EFI, runtime, installation route or build script changed for this publication."
-  ]
+  ],
+  "follow_up": {
+    "source_url": "https://www.insanelymac.com/forum/topic/363448-macos-27-golden-gate-on-intel-x299-with-lythka%E2%80%99s-hao-radeon-vii/page/8/#findComment-2858445",
+    "evidence_kind": "tester-supplied text; no maintainer rerun of target signatures or hardware",
+    "reported_state": {
+      "flicker_free": true,
+      "ReduceTransparency": 0,
+      "sleep_wake": "stable, user-reported"
+    },
+    "reported_bundle_signature": "codesign --verify --deep --strict PASS",
+    "reported_weak_dependencies": [
+      "/Library/NullMoth/lib/amd_onequeue.dylib",
+      "@loader_path/../Frameworks/libHAOMPSGraphHeap.dylib"
+    ],
+    "activation_log": "WindowServer[183:3cc] (amd_onequeue.dylib) amd_onequeue_v14: installed on GFX10_MtlDevice (<private>) (plain 1 count 1 desc 1 ws 1 dmfix 1 fprot 1 wait_mode 2 wait_us 25000)",
+    "metal_bundle_file_sha256": {
+      "Contents/_CodeSignature/CodeResources": "bed4c7eb307027aa7236f58d481b2ee6629f2c52cf190623b7899e259d84fbe3",
+      "Contents/Frameworks/libHAOMPSGraphHeap.dylib": "b426707d0f2254c2fd2ccebea39a0adf07a79b4417838274e315efe82908b99e",
+      "Contents/Info.plist": "30022d3b99692976453279d2eb0e05728f18e39f1bbd3ee5c4715305bea15197",
+      "Contents/MacOS/AMDRadeonX6000MTLDriver": "fd3c4adeea3fbac8e382c62e014c692a936f206fbaec26690e0f1cde8863655c",
+      "Contents/PkgInfo": "2dd3e1e3827dc32b1cebae2ef19750f5019320fe632b9641dcad8566044926b1",
+      "Contents/Resources/GFX10Statistics-analysis.js": "afebfd767c8c8db9ae03aac0639ea341b86bd2ac9fb949b927760646e90e7a9a",
+      "Contents/Resources/GFX10Statistics-counters.plist": "0c4ae8c0dc59301c632272893546db15ac67ffed54bade9676c6f53e8b946f97",
+      "Contents/Resources/GFX10Statistics-derived.js": "a4c0f3809c1fc4d16def015db8fe9c610da74ef04d5deb22c1a811040e439971",
+      "Contents/Resources/MPSPlugin_GFX10.dict": "8e602073a66bf8c17a8db34e3e7a6bf44c29b5e02ba0055c401c382183d04e81",
+      "Contents/Resources/TensileKernels_GFX10.plist": "6877d2476f9a21c7d2d6dd4a1f1d2945a3ac3a3468c7122cee0dd25dfd43e76c",
+      "Contents/version.plist": "f48d830893b0b66655ec1363ffda9ba0d5957497eeedcdb60145b9aaa0f69c40"
+    },
+    "renderbox_file_sha256": {
+      "Versions/A/_CodeSignature/CodeResources": "971befcf8f91ebdac91688e90481b8c39f0362d86ca23d36dde589a343d1690e",
+      "Versions/A/rbfix.dylib": "c9f57d81a9ebb09fe54bd120454490d401273dd660133c7f2550591f16a4e0ea",
+      "Versions/A/RenderBox": "1f93ce7bd7edc43b1c2bfd62da290b0efb2299d995e16286ba8b03803e0296ef",
+      "Versions/A/Resources/archive.metallib": "a80e810e9185a1226113d6f229ac960a243980fbaa20c2db728be0e495c020b3",
+      "Versions/A/Resources/default.metallib": "50f771b5b2564d36ab25e80b9642cf5e97fbe86e715befea1e37d8ec29252230",
+      "Versions/A/Resources/Info.plist": "ed6b3f5ba921ca3465b1c8d2e7c4bc76f4b5238d89e82f840e781385580a0e41",
+      "Versions/A/Resources/version.plist": "432c57baf5cac5ef6c02b48995c0b632424a11c7c6182b3a88cc7131c9983ef1"
+    },
+    "reported_renderbox_profile": {
+      "target": "navi23-73ff",
+      "profile": "status",
+      "pci_allowlist": [
+        "1002:73ff"
+      ],
+      "staged_status_profile_sha256": "0565110740481697f0d2b2e21fa3420a7491a29ee1cb4977b7d588755aff94f0",
+      "maintainer_source_or_guard_match_verified": false
+    },
+    "compiler": {
+      "bytes": 76873216,
+      "sha256": "f6f396f1de9da15ade127b54adc20a82a2d482e83453bc67a55e34919fb8b89b",
+      "matches_published_26B131_reference": true
+    },
+    "comparison_to_unchanged_generic_navi23_reference": {
+      "reference_evidence": "evidence/christmas-metal-sync-offline-26b131.json#results.navi23-73ff.output_hashes",
+      "reference_file_count": 11,
+      "reported_file_count": 11,
+      "matching_common_paths": [
+        "Contents/Info.plist",
+        "Contents/PkgInfo",
+        "Contents/Resources/GFX10Statistics-analysis.js",
+        "Contents/Resources/GFX10Statistics-counters.plist",
+        "Contents/Resources/GFX10Statistics-derived.js",
+        "Contents/Resources/MPSPlugin_GFX10.dict",
+        "Contents/Resources/TensileKernels_GFX10.plist",
+        "Contents/version.plist"
+      ],
+      "differing_common_paths": [
+        "Contents/MacOS/AMDRadeonX6000MTLDriver",
+        "Contents/_CodeSignature/CodeResources"
+      ],
+      "reported_only_paths": [
+        "Contents/Frameworks/libHAOMPSGraphHeap.dylib"
+      ],
+      "reference_only_paths": [
+        "Contents/Frameworks/libHAORingSync.dylib"
+      ],
+      "package_identity": "different",
+      "source_or_complete_behavior_equivalence": "not established",
+      "external_sync_helper_hash_or_source_revision": "not supplied",
+      "reference_hashes_modified": false
+    },
+    "interpretation": "User-reported flicker-free local Navi23 configuration. The v14 log marker and wait settings do not independently identify a release or prove equivalence to the HAO-derived Full-Sync engine. No Full-Sync code change is implied."
+  }
 }

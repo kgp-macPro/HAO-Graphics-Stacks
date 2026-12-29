@@ -1,13 +1,14 @@
 # Navi 23 `1002:73ff` on HAO Golden Gate `26B131`
 
-**December 27 user report:** [bliss95 reports an accelerated RX 6600 XT
+**Navi 23 follow-up user report:** [bliss95 reports a flicker-free RX 6600 XT
 desktop on ASUS B360 / Core i5-8400 / `26B131`](../docs/DECEMBER-27-NAVI23-B360-USER-REPORT.md),
-with scoped RenderBox, active synchronization/MPSGraph helpers, shader
-compilation and media/OpenGL/OpenCL results. Thank you for the detailed
-baseline and screenshot. This is a contributor report, not a maintainer
-hardware rerun; complete installed hashes and correspondence to the exact
-generic Full-Sync output remain unverified. HDR and extended stability are
-not qualified. The separate Ryzen/RX 6600 Setup Assistant issue remains open.
+with Scoped RenderBox, his external `amd_onequeue` / guarded MPSGraph variant,
+transparent Liquid Glass and stable sleep/wake. He supplied 11 Metal / 7
+RenderBox file hashes and activation/dependency output. The full compiler
+hash and eight common Metal stock/resource hashes match. This is a
+**contributor report**, not an identical installation of the generic Full-Sync
+reference. HDR and extended stability remain open. Thank you for the detailed
+follow-up. The separate Ryzen/RX 6600 Setup Assistant issue remains open.
 
 **December 24 full synchronization update:** after the GPU/RenderBox base
 described here, use the [current full-sync build and native snapshot guide](../docs/CHRISTMAS-METAL-SYNC.md)
@@ -30,8 +31,8 @@ bliss95 report describes an `amd_onequeue` / MPSGraph combination; it does
 not establish a hardware match to this exact historical carrier.
 
 **Status: offline donor, five-bundle source and HAO extensions role reproduced;
-accelerated RX 6600 XT/B360 desktop now user-reported, exact installed-reference
-correspondence not established.** This
+flicker-free RX 6600 XT/B360 desktop user-reported with Scoped RenderBox and
+a documented local sync/MPSGraph layout; the exact generic output is not hardware-matched.** This
 first candidate is for an *effective* PCI ID `1002:73ff`, commonly found on
 RX 6600/6600 XT cards. It does not cover `73ef`, other Navi 23 IDs or every
 retail card sold under those names. Record the card's original ID, revision
@@ -133,7 +134,8 @@ bliss95 hardware report is recorded separately above.
 The current `status` source uses the [corrected scoped host policy](../docs/SCOPED-RENDERBOX-TRIAL.md)
 and a separate `73ff` GPU guard. Its exact three-file post-install output
 remains an offline reference. bliss95 reports scoped `rbfix.dylib` activation
-and working icons on Navi 23; exact output/source matching is not established.
+and working icons on Navi 23, with seven framework hashes supplied in the
+flicker-free follow-up; exact output/source matching is not established.
 
 The separate `navi23-73ff` staging variant reuses the X299 destination-copy
 *source* with a fail-closed PCI guard. It follows the Metal device's
