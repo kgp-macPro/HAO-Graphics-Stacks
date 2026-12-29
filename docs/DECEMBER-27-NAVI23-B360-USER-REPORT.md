@@ -109,6 +109,14 @@ qualification remain separate. This Intel B360 result does not resolve the
 Ryzen 5 3400G / RX 6600 Setup Assistant failure in
 [HAO-X299 issue 2](https://github.com/kgp-macPro/HAO-X299/issues/2).
 
+## Separate Setup Assistant workaround
+
+The author later posted an account-record/home-template Setup Assistant bypass.
+It is documented separately in [HAO-X299, with the original source and clear
+boundaries](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/SETUP-BYPASS-USER-WORKAROUND.md). It is not a full migration, a proven fix for the
+Ryzen AvatarKit/VFX crash, or additional GPU/Full-Sync qualification. The
+standard first-boot procedure and Mike's repair remain unchanged.
+
 ## Original desktop screenshot
 
 <a href="../screenshots/images/december-27-bliss95-navi23/b360-rx6600xt-desktop.jpg"><img src="../screenshots/images/december-27-bliss95-navi23/b360-rx6600xt-desktop.jpg" alt="bliss95's reported ASUS B360, Core i5-8400 and RX 6600 XT Golden Gate 26B131 desktop with validation summary and About This Hack" width="760"></a>
