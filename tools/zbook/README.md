@@ -9,6 +9,15 @@ for the read-only EFI inventory check, Kernel/Booter exports and disk/APFS
 layout records. Stop before physical transfer or boot; the exports do not
 modify the working EFI.
 
+- `fix_kdk_gpu_order.py` installs/checks the self-contained post-KDK/pre-KC
+  source hook for future images. `finalize_kaby_gpu.py` restores only declared
+  Kaby GPU roots and finalizes the Intel compiler/LLVM variant. Other roles
+  are skipped. The source role, Runtime, image and EFI are not edited by the
+  source installer; the hook runs inside the normal disposable image build.
+- `check_image_gpu.py` reads the selected snapshot in a regular file image,
+  compares the complete GPU inventory and corrected compiler bytes/signatures,
+  and records image/KC hashes **before physical transfer or first boot**.
+  It performs no EFI write, collection rebuild or snapshot selection.
 - `fix_language_reason.py` adds the missing `prev-lang:kbd` Delete reason to
   an earlier X299 source JSON ledger before a future staging run. Default
   mode is read-only; `--apply` changes only that reason. It never edits an EFI
@@ -29,7 +38,8 @@ modify the working EFI.
   again after image assembly or an ESP-preserving transfer.
 - `check_installed_gpu.py` reads a `26B131` System root and compares the
   selected GPU extensions with the exact installed-mode role manifest and
-  strict signatures. It changes no file and makes no loaded-KC/GPU claim.
+  strict signatures, including the separately recorded compiler/LLVM variant.
+  Fresh images use `--require-compiler-fix`. It changes no file and makes no loaded-KC/GPU claim.
 
 Preparation and the installed checker originate in the earlier private
 handoff. Registration/reuse and the EFI comparison are public continuation
@@ -42,8 +52,11 @@ not the unused custom target with unsupported `efi_build.base = provided`.
 The [completion/configuration record](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/evidence/zbook-tahoe-host-completion-20261227.json)
 separates the offline graphics result from physical ZBook testing. Mike's
 December 28 X299-origin image assembly has now completed with rc=0; keep
-that image. Final working-EFI/KC review, physical transfer and boot remain
-separate. The collection block now includes the already generated image-EFI
+that image. The first transfer completed but boot failed before Welcome. The current
+fresh-build procedure corrects post-KDK ordering and compiler/LLVM before KCs
+and requires the completed-image audit before transfer. Mike's already
+transferred image uses its separate narrow repair, without rebuilding or EFI
+changes. A successful repaired ZBook hardware boot remains open. The collection block now includes the already generated image-EFI
 sections and original binder/AMFI records, without rebuilding anything. Keep the existing EFI unchanged and
 follow the guide's language-policy and drive-isolation notes before first setup.
 
@@ -52,3 +65,8 @@ records reuse, metadata notes, conflict protection and EFI checks. The
 [earlier validation](../../evidence/zbook-public-handoff-validation.json)
 retains the historical stricter preparation tests for its original source
 version. No Apple binaries or private EFI are included here.
+
+The [KDK/compiler order and X299/Z790 comparison](https://github.com/kgp-macPro/HAO-Graphics-Stacks/blob/main/docs/GPU-ASSEMBLY-ORDER.md)
+explains the normal prevention path and its local validation boundaries.
+Run `python3 -I -B tools/zbook/test_build_order.py` for the portable source,
+compiler-header and image-discovery regression checks.

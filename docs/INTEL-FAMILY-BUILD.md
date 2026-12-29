@@ -270,3 +270,13 @@ IR bodies, sparse-mask/lane scenarios and all reference assertions.
 The resulting test passes 1,282,528 collective comparisons; the suite also
 reports 242,231,936 bit comparisons. This is a CPU semantics check, not an
 Intel GPU execution result. The build controller includes these CPU gates.
+
+## Kaby image integration after KDK
+
+For the UHD 630 ZBook continuation, follow the [normal post-KDK/pre-KC
+sequence and pre-transfer audit](GPU-ASSEMBLY-ORDER.md). The signed offline
+role is retained unchanged; its complete GPU bundles must survive the final
+KDK merge, and the Intel compiler/LLVM variant is finalized before collection
+linking. Do not defer the first installed-file/signature check until boot.
+This correction is scoped to the reviewed Kaby role, not an unverified claim
+that every other Intel family needs the same plugin surgery.

@@ -1,0 +1,43 @@
+{
+  "checks": [
+    "Known pre-fix state rejected before transfer",
+    "Actual HAO installer restores complete GPU roots after KDK; other KDK bundle retained",
+    "132 GPU entries, 13 Mach-O signatures and 8 complete code objects verified",
+    "Fresh isolated loader resolves corrected Intel plugin and LLVM on 26B131",
+    "Changed compiler code rejected even with a matching forged hash record",
+    "Exact self-contained staged hook parses, runs, is idempotent and skips AMD roles",
+    "Image disk selection covers GPT/APFS pairs, slice-only output and ambiguity refusal"
+  ],
+  "gpu_report": {
+    "status": "PASS",
+    "gpu_entries": 132,
+    "variant": "post-KDK compiler/LLVM variant",
+    "complete_code_objects": 8,
+    "signed_macho_files": 13,
+    "source_manifest_sha256": "7fa7ae1f2b62f287c2842e84fa028a53f364b4df0c606d00c53b63c60c10a250",
+    "compiler_sha256": "1575ed56f33366f482f3fb21b38fcd9cf5e3b64be44b62cc88a6786de4952b8e"
+  },
+  "original_role_manifest_sha256": "7fa7ae1f2b62f287c2842e84fa028a53f364b4df0c606d00c53b63c60c10a250",
+  "boundary": "ownership/flags mocked; actual role restoration, signing, verification and isolated loader executed; no native image assembly or hardware boot",
+  "status": "local prevention replay passed; new native image assembly and repaired ZBook hardware boot open",
+  "reported_first_physical_boot": "failed before Welcome; MTLCompilerService and WindowServer crashes reported",
+  "fresh_build_order": [
+    "KDK merge",
+    "complete declared Kaby GPU roots",
+    "Intel compiler subtype + explicit LLVM + existing ad-hoc signature normalization",
+    "GPU inventory/signatures",
+    "KernelCollections and binding",
+    "selected-snapshot image audit before transfer"
+  ],
+  "reference_roles_modified": false,
+  "working_efi_modified": false,
+  "recovery_signing": "pinned HAO adhoc_signature.py; no codesign_allocate or Xcode call",
+  "reference_compiler_variant_note": "Local newly signed replay hash only; deployed variants are verified against original unsigned bytes.",
+  "image_mount_boundary_test": {
+    "checks": [
+      "Image audit selects its own APFS container and passes only the selected read-only snapshot to GPU verification",
+      "Snapshot identity, actual image hash and collection hashes appear in the report; image detached"
+    ],
+    "boundary": "disk/mount/GPU-verifier boundaries mocked; no native image mounting"
+  }
+}

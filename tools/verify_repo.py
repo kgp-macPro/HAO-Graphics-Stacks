@@ -225,6 +225,7 @@ def check_rdna3_sources() -> None:
 def main() -> int:
     try:
         check_upstreams()
+        subprocess.run([sys.executable,"-I","-B",str(ROOT/"tools/zbook/test_build_order.py")],check=True)
         directories = sorted(path for path in DRIVERS.iterdir() if path.is_dir())
         for directory in directories:
             check_driver(directory)

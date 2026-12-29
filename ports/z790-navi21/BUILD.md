@@ -303,7 +303,7 @@ Z790_SCRATCH=/Volumes/HAOBUILD "$Z790_PYTHON" -I \
 Z790_BUILD_VOLUME=/Volumes/HAOIMG Z790_SCRATCH=/Volumes/HAOBUILD \
   "$Z790_PYTHON" -I "$Z790_FIRSTBOOT/build_z790_final.py" \
   --attempt "$Z790_ATTEMPT"
-"$Z790_PYTHON" -I "$Z790_FIRSTBOOT/inspect_navi21_image.py" \
+sudo "$Z790_PYTHON" -I "$Z790_FIRSTBOOT/inspect_navi21_image.py" \
   --final-root "$Z790_FINAL"
 )
 ```
@@ -364,7 +364,7 @@ test -f "$Z790_FINAL/assembly/work/build.json"
 sudo "$Z790_PYTHON" -I \
   "$Z790_GRAPHICS/ports/z790-navi21/firstboot/finalize_navi21_efi.py" \
   --final-root "$Z790_FINAL" --apply
-"$Z790_PYTHON" -I \
+sudo "$Z790_PYTHON" -I \
   "$Z790_GRAPHICS/ports/z790-navi21/firstboot/inspect_navi21_image.py" \
   --final-root "$Z790_FINAL"
 )
@@ -390,7 +390,7 @@ git -C "$Z790_GRAPHICS" status --short
 git -C "$Z790_GRAPHICS" pull --ff-only
 test -f "$Z790_FINAL/final-evidence.json"
 test ! -e "$Z790_FINAL/navi21-image-audit.json"
-"$Z790_PYTHON" -I \
+sudo "$Z790_PYTHON" -I \
   "$Z790_GRAPHICS/ports/z790-navi21/firstboot/inspect_navi21_image.py" \
   --final-root "$Z790_FINAL"
 )
@@ -400,6 +400,21 @@ The audit hashes the existing image, mounts it read-only, compares the five
 installed Navi 21 bundles and the GPU compiler with their pinned inputs,
 detaches the image and writes `navi21-image-audit.json`. It does not rebuild
 or change the file image and does not access the ADATA.
+
+### KDK order and compiler pairing: comparison with the Intel ZBook
+
+The [shared order audit](../../docs/GPU-ASSEMBLY-ORDER.md) documents the newly
+corrected Kaby/ZBook path. It does not change this Navi 21 role, its AMD
+compiler or its verified reference hashes. Where the separate AMD PCI-binding
+source correction is used, it remains after the KDK merge and before KCs;
+see [AMD kernel/PCI binding](../../docs/AMD-KERNEL-PCI-BINDING.md).
+
+This Z790 route already requires `inspect_navi21_image.py` **after the full
+image build and before the writer**: complete installed Navi 21 bundle trees,
+strict signatures and the exact `26B131` GPUCompilerImplLazy pairing must
+match. Keep that ordering. A successful role producer or disk readback alone
+cannot replace the completed-image audit. The Intel subtype/LLVM finalizer
+must not be applied to AMD; its source hook explicitly skips this role.
 
 ## Step 5: ADATA transfer after the file-image audit
 

@@ -40,8 +40,8 @@ custom ZBook preparation as a record.
 assembled successfully (`rc=0`). Do not rebuild it.** Both recorded
 config-reasons checks passed, and the 1,993-entry working-EFI comparison
 passed. The generated-image and working-EFI hashes of `HaoExec` and
-`IntelCommpage` match exactly. Physical transfer/boot and the final
-image/working-EFI review remain separate.
+`IntelCommpage` match exactly. The later transfer passed, but the first boot failed before Welcome; see the
+December 29 prevention note below. A successful repaired ZBook boot remains open.
 [Sanitized assembly review and metadata correction](https://github.com/kgp-macPro/HAO-X299/blob/main/evidence/zbook-x299-assembly-20261228.json).
 
 The initial language-entry rejection was a missing **JSON reason**, not a
@@ -51,6 +51,17 @@ The X299 source patch now includes that reason. Validation remains enabled.
 Mike's successful private retry removed the entry only from a staged build
 EFI; his working ZBook EFI was not changed. Keep the successful image and
 existing graphics outputs; no repeat of the build is required.
+
+> [!IMPORTANT]
+> **December 29: fresh-image prevention, not a repair-based installation.**
+> Mike's first physical boot failed before Welcome. The old role-before-KDK
+> order mixed three signed Intel bundles, and the retained Intel compiler
+> needed architecture/LLVM finalization. For future images, section 4 now
+> installs the post-KDK/pre-KC source correction and requires a read-only
+> audit of the completed image **before transfer or first boot**. Existing
+> role/reference hashes and the working EFI remain unchanged. Mike's already
+> transferred image uses its separate narrow repair; do not rebuild it.
+> [Cause, implementation, X299/Z790 comparison and validation](GPU-ASSEMBLY-ORDER.md).
 
 ## 1. Complete or recover the offline graphics build
 
@@ -124,7 +135,7 @@ This changes one reason entry in source metadata, not config.plist, an EFI,
 a role or a completed image. New checkouts using the current X299 source
 patch already have the reason; repeating the helper preserves an existing
 nonempty reason without rewriting the file. **Mike's completed image needs
-no repair/rebuild, restaging or repeated preparation/registration.** Retain
+no rebuild, restaging or repeated preparation/registration for this reason-only change.** Retain
 its original records. An old kit's metadata is not silently rewritten by
 updating the source tree.
 
@@ -230,6 +241,19 @@ with the registered derivative above. The unchanged historical
 `stage-and-boot.sh` hardcodes `x299-26B131-local.json`; running it unchanged
 would select the old Extensions input. Select `DERIVED_ASSEMBLY` explicitly.
 
+Before staging a **future image**, install/check the current source correction:
+
+```sh
+"$PY" -I -B "$ZBOOK_TOOLS/fix_kdk_gpu_order.py" --hao "$HAO_SOURCE" --apply
+```
+
+This changes only the pristine source script. It runs after the KDK merge,
+restores the complete declared Kaby GPU bundles, finalizes the Intel compiler
+and explicit LLVM provider, and checks them **before KernelCollections are
+linked**. An identical hook is reused. The current X299 source patch already
+includes it. Existing source roles, locks, Runtime and working EFI are retained.
+This command does not change Mike's completed image or request a new build.
+
 Use the existing dedicated **file-backed** kit/work media from that build
 setup, as described in the [X299 Recovery image guide](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/BUILD.md#assemble-and-verify).
 The following host command uses separate staging and record directories.
@@ -247,11 +271,15 @@ before running it; no physical ZBook destination is selected:
     "$X299/vm/intel-assembly-media/media.json")
   test "$actual_kit_uuid" = "$expected_kit_uuid"
 
+  "$PY" -I -B "$ZBOOK_TOOLS/fix_kdk_gpu_order.py" --hao "$HAO_SOURCE"
+
   "$PY" -B "$HAO_SOURCE/pipeline/golden-run" \
     "$DERIVED_ASSEMBLY" \
     --stage-kit --link-on-target --no-cryptex-cache \
     --work /Volumes/HAOX299KIT/zbook-uhd630-stage \
     --record "$REVIEW/zbook-x299-origin-stage-record"
+  cmp "$HAO_SOURCE/pipeline/stages/golden-pristine.sh" \
+    /Volumes/HAOX299KIT/zbook-uhd630-stage/share/assembly-source/golden-pristine.sh
 )
 ```
 
@@ -283,7 +311,9 @@ the original build. The output is the virtual work disk's
 `zbook-uhd630-assembly/target.img`. These commands were reviewed against the
 pinned source. **Mike has now completed this image build successfully;
 keep that output and do not rerun this block for his completed candidate.**
-A physical boot has not been attempted. A failed stage retains its records;
+The first physical boot of the earlier image has since been reported as
+failed before Welcome; the compiler/KDK repair boot is not yet confirmed.
+A failed stage retains its records;
 preserve them rather than reusing another assembly's kit or replacing the
 completed GPU output.
 
@@ -307,13 +337,55 @@ a matching collection/EFI review and uses a separately identified test APFS
 destination while preserving the working ESP. No disk-writer command, EFI
 rebind or security-setting change is prescribed here.
 
+### Mandatory GPU audit before transferring a fresh image
+
+After shutting down the Recovery VM, run this on Tahoe. `WORK_IMAGE` must
+identify the actual completed **file-backed** work disk from this build; the
+standard X299-media path is shown below. This block mounts that work disk
+read-only, audits its nested `target.img`, then detaches the work disk:
+
+```sh
+WORK_IMAGE="$X299/vm/intel-assembly-media/work.img"
+GPU_IMAGE_REPORT="$ASSEMBLY_REVIEW/zbook-gpu-image-audit.json"
+
+(
+  set -eu
+  test -f "$WORK_IMAGE"
+  audit_mount=$(mktemp -d "$HOME/hao-zbook-gpu-ro.XXXXXX")
+  cleanup() {
+    /usr/bin/hdiutil detach "$audit_mount" >/dev/null 2>&1 || true
+    /bin/rmdir "$audit_mount" 2>/dev/null || true
+  }
+  trap cleanup EXIT
+  /usr/bin/hdiutil attach -readonly -nobrowse \
+    -mountpoint "$audit_mount" "$WORK_IMAGE"
+  sudo "$PY" -I -B "$ZBOOK_TOOLS/check_image_gpu.py" \
+    --image "$audit_mount/zbook-uhd630-assembly/target.img" \
+    --role "$COMPLETED/roles/kaby" --report "$GPU_IMAGE_REPORT"
+)
+```
+
+Require `PASS`, 132 GPU entries, 13 verified Mach-O signatures, eight complete
+code objects and `post-KDK compiler/LLVM variant`. The tool attaches only this
+regular file read-only, checks the **selected boot snapshot**, records the
+actual collection hashes and hashes the completed image. It never mounts or
+writes EFI, changes snapshots, writes a physical disk or rebuilds anything.
+The report must accompany the existing final EFI/KC binding review **before
+any new transfer**. Later image changes require a new report for that image.
+
+This is the equivalent of the pre-transfer image check already present in the
+X299/Z790 routes. It replaces the former wait-until-after-boot inventory check
+as the first mandatory GPU validation. The post-boot check below remains a
+second confirmation. Mike's already transferred image is not rebuilt or
+transferred again; use its separate repair continuation.
+
 ### What remains before the physical boot
 
 The commands above end at the candidate **image build**. To reach the physical
 ZBook desktop, the remaining sequence is:
 
-1. Verify the new image's kernel collections against the unchanged working
-   ZBook EFI, using the actual completed build output.
+1. Pass the GPU/compiler audit of the selected image snapshot above, then
+   verify the new image's collections against the unchanged working ZBook EFI.
 2. Transfer the reviewed **APFS partition only** to the separately identified
    test destination, preserving the working EFI partition and fallback.
 3. Verify the written System/Data group, Preboot and boot snapshot, then
@@ -322,8 +394,9 @@ ZBook desktop, the remaining sequence is:
 The final write/transfer commands depend on the completed image and the
 **current** source/destination partition identities. They are not yet qualified
 by the supplied reports. The historical `disk9s2` / `disk0s4` assignments must
-not be reused. For now, the next execution step is image assembly; this is
-not yet a verified end-to-end physical-boot procedure.
+not be reused. For a future image, the sequence is corrected source, assembly, selected-snapshot
+GPU audit and EFI/KC binding review, then transfer. Mike's completed image does
+not require another assembly. A successful repaired physical boot remains open.
 
 ### Collect the review files on Tahoe after the image build
 
@@ -510,6 +583,12 @@ causes a setup failure on every machine.
 
 ## 5. Verify the fresh accelerated installation
 
+These commands are for a **fresh image produced by the corrected build**.
+Mike's already transferred four-file repair has its own retained candidate
+and verifier; continue using the repair PM's `repair.py verify` command for
+that existing variant instead of requiring a new build record here. No
+repeat GPU build, image build or working-EFI change is required for him.
+
 After the reviewed new image boots, use paths accessible from the booted
 Golden Gate system. The Tahoe host's `/Users/…` paths can have different
 mount locations. Keep the source, built overlays and state accessible across
@@ -525,13 +604,14 @@ PY=/usr/local/lib/hao/python/bin/python3.12
 
 sw_vers -buildVersion
 "$PY" -I -B "$ZBOOK_TOOLS/check_installed_gpu.py" \
-  --role "$COMPLETED/roles/kaby" --system /
+  --role "$COMPLETED/roles/kaby" --system / --require-compiler-fix
 kmutil showloaded --list-only > "$REVIEW/zbook-loaded-kexts.txt"
 system_profiler SPDisplaysDataType > "$REVIEW/zbook-displays.txt"
 ```
 
 `PY` must identify a working Python 3.12+ on Golden Gate. Require `26B131`,
-matching installed GPU bytes/modes/links and strict bundle signatures, the
+matching installed GPU bytes/modes/links and strict signatures, the explicit
+compiler/LLVM variant (checked against the unchanged original role), the
 active KBL accelerator/CFL framebuffer and the intended Intel device.
 Repeat the existing Metal render and compute readbacks on the internal
 panel. The file checker is read-only and does not establish which kernel
