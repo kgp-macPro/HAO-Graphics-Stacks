@@ -257,7 +257,10 @@ as `/` read-only when its actual UUID/name and target group/container match.
 It neither mounts that snapshot twice nor unmounts `/`. Other snapshots still
 use a private read-only mount. A maintenance-host backing mountpoint removed
 by Disk Arbitration is recreated before restoring its read-only mount.
-These changes pass the 19 offline snapshot tests, including wrong-identity,
+These changes pass the 21 offline snapshot tests, including wrong-identity,
 read-only and restoration cases; no new native deployment or rollback was
 performed for this change. The repository validation runs this suite.
 See the [HD 630/HD 5500 existing-installation entry](INTEL-EXISTING-HAO.md).
+The Linux CI inventory supports stat objects without BSD `st_flags`; native
+Darwin inventories still require and check the real flags. A missing Darwin
+flags attribute is not silently accepted. Both cases have explicit tests.

@@ -145,6 +145,12 @@ def mounted(device,point,*,snapshot=None,writable=False):
             Path(previous).mkdir(parents=True,exist_ok=True)
             run('/usr/sbin/diskutil','mount','readOnly','-mountOptions','nobrowse','-mountPoint',previous,device)
 
+def file_flags(st):
+    # Native Darwin inventories must always read the real BSD flags. Linux
+    # supplies no st_flags; its offline transaction tests have no BSD flags.
+    flags=st.st_flags if sys.platform=='darwin' else getattr(st,'st_flags',0)
+    return flags&~0x20
+
 def inventory(root,roots,files):
     paths=set(files)
     for rel in roots:
@@ -158,7 +164,7 @@ def inventory(root,roots,files):
     for rel in sorted(paths):
         path=root/rel
         if not path.exists() and not path.is_symlink():continue
-        st=path.lstat();row={'mode':stat.S_IMODE(st.st_mode),'uid':st.st_uid,'gid':st.st_gid,'flags':st.st_flags&~0x20}
+        st=path.lstat();row={'mode':stat.S_IMODE(st.st_mode),'uid':st.st_uid,'gid':st.st_gid,'flags':file_flags(st)}
         if stat.S_ISLNK(st.st_mode):row.update(kind='link',target=os.readlink(path))
         elif stat.S_ISREG(st.st_mode):row.update(kind='file',sha256=sha(path))
         elif stat.S_ISDIR(st.st_mode):row.update(kind='dir')

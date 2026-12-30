@@ -3,12 +3,35 @@
 from contextlib import contextmanager,ExitStack
 from pathlib import Path
 from unittest import mock
+from types import SimpleNamespace
 import importlib.util,json,plistlib,shutil,tempfile,unittest
 
 SPEC=importlib.util.spec_from_file_location('snapshot_tool',Path(__file__).with_name('snapshot.py'))
 tool=importlib.util.module_from_spec(SPEC);SPEC.loader.exec_module(tool)
 
 class Guards(unittest.TestCase):
+    def test_flag_portability_does_not_weaken_darwin_inventory(self):
+        with mock.patch.object(tool.sys,'platform','linux'):
+            self.assertEqual(tool.file_flags(SimpleNamespace()),0)
+            self.assertEqual(tool.file_flags(SimpleNamespace(st_flags=0x26)),0x06)
+        with mock.patch.object(tool.sys,'platform','darwin'):
+            self.assertEqual(tool.file_flags(SimpleNamespace(st_flags=0x26)),0x06)
+            with self.assertRaises(AttributeError):tool.file_flags(SimpleNamespace())
+
+    def test_inventory_with_linux_stat_objects_without_bsd_flags(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);(root/'tree').mkdir();(root/'tree/file').write_bytes(b'test')
+            (root/'tree/link').symlink_to('/not-followed')
+            original=Path.lstat
+            def linux_stat(path,*args,**kwargs):
+                st=original(path,*args,**kwargs)
+                return SimpleNamespace(st_mode=st.st_mode,st_uid=st.st_uid,st_gid=st.st_gid)
+            with mock.patch.object(tool.sys,'platform','linux'),mock.patch.object(Path,'lstat',new=linux_stat):
+                found=tool.inventory(root,['tree'],[])
+            self.assertTrue(all(row['flags']==0 for row in found.values()))
+            self.assertEqual(found['tree/link']['kind'],'link')
+            self.assertEqual(found['tree/file']['sha256'],tool.sha(root/'tree/file'))
+
     def test_userspace_scope(self):
         self.assertEqual(tool.userspace_path('System/Library/Extensions/GPU.bundle/Contents/MacOS/GPU'),'System/Library/Extensions/GPU.bundle/Contents/MacOS/GPU')
         for p in ('/absolute','../escape','Library/LaunchAgents/user.plist','EFI/OC/config.plist','System/Library/Extensions/GPU.kext/Contents/MacOS/GPU','System/Library/KernelCollections/BootKernelExtensions.kc','usr/lib/dyld'):
