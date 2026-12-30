@@ -1,0 +1,77 @@
+{
+  "format": 1,
+  "status": "user-report-only",
+  "reporter": "galisrule",
+  "reporter_url": "https://www.insanelymac.com/forum/profile/848298-galisrule/",
+  "initial_report_date": "2026-12-29",
+  "source": "Written initial report and Runtime follow-up relayed to KGP; no public post URL supplied",
+  "full_original_spindumps_reviewed": false,
+  "maintainer_hardware_reproduction": false,
+  "system": {
+    "board_family": "Gigabyte Z370",
+    "cpu": "Intel Core i9-9900K",
+    "memory_gb": 48,
+    "gpu": "AMD Radeon RX 6900 XT",
+    "macos_version": "27.2.1",
+    "macos_build": "26B131",
+    "smbios": "iMac20,2",
+    "display_pixels": [5120, 2880],
+    "display_ui_pixels": [2560, 1440],
+    "refresh_hz": 60,
+    "hdr_result": "not supplied; report is SDR"
+  },
+  "runtime_change_reported": {
+    "before_commit_prefix": "5a7d3fc",
+    "after_commit_prefix": "d25585f",
+    "after_x299_patches_applied": false,
+    "after_library_hashes_and_uuids": null,
+    "changed_files": ["/usr/lib/hao/libhao.dylib", "/usr/lib/hao/libhao_identity.dylib"],
+    "retained": ["embedded stubs", "HAO launcher", "HaoExec", "kernel collection", "EFI", "graphics stack"],
+    "stub_c_identical": "reported by tester; not an independent full ABI check",
+    "candidate_snapshot_xid": 449766,
+    "fallback_snapshot_xid": 280278,
+    "candidate_snapshot_uuid": null,
+    "fallback_snapshot_uuid": null,
+    "snapshot_verify": "PASS reported by tester",
+    "aot_cached": 961,
+    "aot_failed": 0
+  },
+  "reported_cpu_seconds_in_8_second_captures": {
+    "drag_windowmanager": {"before": 7.964, "after": 5.779},
+    "drag_windowserver": {"before": 1.325, "after": 2.269},
+    "menu_menubaragent": {"before": 5.253, "after": 1.881}
+  },
+  "reported_sample_counts": {
+    "original_drag_capture_samples": 800,
+    "original_menu_capture_samples": 801,
+    "windowmanager_drag_samples": 800,
+    "windowmanager_hao_sv_collect_value_patches": {"before": 303, "after": 86},
+    "windowmanager_hao_dladdr": {"before": 159, "after": 0},
+    "windowmanager_idle": {"before": 0, "after": 227},
+    "windowserver_finish_wait": {"before": 33, "after": 163, "capture_samples": 800},
+    "inclusive_stack_counts_not_additive": true
+  },
+  "build_environment_reported": {
+    "clang": "Xcode 26.5",
+    "compile_sdk": "27.3",
+    "link_sdk": "26.5",
+    "reason": "O_CLOFORK in spawn_pref.c; older linker rejected newer SDK tbd files",
+    "published_upgrade_recipe": false
+  },
+  "qualification": {
+    "subjective_responsiveness": "tester reports smoother dragging, quicker menu and a somewhat quicker desktop; early observation",
+    "frame_rate_or_latency_measurement": "not supplied; CPU seconds and stack samples are not FPS or interaction latency",
+    "full_sync_regression_or_new_limit": "not established by the wait sample counts",
+    "new_gpu_benchmarks": "not supplied for the new Runtime snapshot",
+    "continuity_regression": "AirDrop, Apple Watch Unlock, AirPlay and Freeform results not supplied; no failure inferred",
+    "long_uptime_stability": "not qualified",
+    "next_step": "review existing complete before/after spindumps; no new tests requested"
+  },
+  "project_changes": {
+    "daily_x299_changed": false,
+    "reference_runtime_or_graphics_packages_changed": false,
+    "full_sync_code_or_parameters_changed": false,
+    "airdrop_apple_watch_patch_chain_changed": false
+  },
+  "report": "docs/GALISRULE-RUNTIME-PERFORMANCE.md"
+}

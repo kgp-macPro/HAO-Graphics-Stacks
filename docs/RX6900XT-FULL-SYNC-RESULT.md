@@ -1,5 +1,11 @@
 # RX 6900 XT / Z370: full-sync SDR success, Metal and OpenCL verified
 
+**Later, separate Runtime trial:** galisrule now
+[reports improved desktop responsiveness with a newer unpatched Runtime](GALISRULE-RUNTIME-PERFORMANCE.md).
+That user report concerns XID 449766, retaining this page's XID 280278 as
+fallback. The original graphics measurements and evidence below remain
+their own baseline; no reference package or Full-Sync parameter is changed.
+
 **[galisrule](https://www.insanelymac.com/forum/profile/848298-galisrule/) reports flicker-free SDR on his RX 6900 XT / Z370,
 with Reduce Transparency and Increase Contrast both off.** Geekbench 7.1.0
 Metal **138,539** and OpenCL **119,209** each completed **11/11 valid
