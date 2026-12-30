@@ -755,6 +755,48 @@ changes the licensing of NullMoth, RX4Darwin or Apple software.
   Full-Sync with offline checks. Upstream/component notices are retained;
   Golden Gate hardware tests remain open.
 
+### Community testing and reports
+
+Thank you to the community members whose hardware tests, reproducibility work
+and diagnostic reports help improve these projects, including contributions
+shared outside pull requests. The linked records retain their individual
+verification limits.
+
+- **[Doğan (dogansan)](https://github.com/dogansan):** Z790 / RX 6800 XT
+  hardware testing, snapshot and signature checks, and graphics diagnostics;
+  contributed the OpenCL/MPSGraph source, builder and manifests in
+  [merged PR #1](https://github.com/kgp-macPro/HAO-Graphics-Stacks/pull/1).
+  His [Full-Sync report](docs/DECEMBER-24-RX6800XT-SDR.md)
+  documents flicker-free SDR; HDR artifacts remain open.
+- **[Mike (mnfesq)](https://www.insanelymac.com/forum/profile/270804-mnfesq/):**
+  Kaby/UHD 630 build and signing reproducibility reports, preserved manifests
+  and reconstruction of his X299-origin ZBook assembly. His signature-allocation
+  observations helped establish the [recovery procedure](docs/INTEL-BUILD-REPRODUCIBILITY.md).
+  His reduced shader-sampling test cases and compiler-crash evidence support
+  the ongoing UHD 630 investigation; flicker-free desktop operation is not
+  yet confirmed. [ZBook build and integration guide](docs/ZBOOK-UHD630-BUILD.md).
+- **[bliss95](https://www.insanelymac.com/forum/profile/1215226-bliss95/):**
+  detailed ASUS B360 / Core i5-8400 / RX 6600 XT `26B131` configuration,
+  screenshots, installed hashes and activation output for his
+  [flicker-free Navi 23 user report](docs/DECEMBER-27-NAVI23-B360-USER-REPORT.md).
+  His result uses Scoped RenderBox and his own dual weak-link synchronization
+  and MPSGraph variant; he did not test our generic Full-Sync package. Also shared
+  the [LuLu Tahoe-migration report](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/DECEMBER-28-LULU-USER-REPORT.md) and
+  the separate [Setup Assistant workaround](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/SETUP-BYPASS-USER-WORKAROUND.md).
+- **[artefvck](https://github.com/artefvck):** the
+  [first user-reported Ryzen desktop milestone in these projects](docs/DECEMBER-29-RYZEN-NAVI23-PICASSO-USER-REPORT.md),
+  on Ryzen 5 3400G with Navi 23 and Picasso; supplied screenshots and
+  investigated the Zen+ AvatarKit/VFX setup failure in
+  [HAO-X299 issue #2](https://github.com/kgp-macPro/HAO-X299/issues/2).
+  The announced Zen+ workaround is unreviewed and post-installation remains open.
+- **[galisrule](https://www.insanelymac.com/forum/profile/848298-galisrule/):**
+  Z370 / Core i9-9900K / RX 6900 XT hardware testing of MPSGraph, OpenCL,
+  retained scoped RenderBox and Full-Sync, with readbacks, benchmarks and
+  detailed performance/spindump investigations. His
+  [Full-Sync user report](docs/RX6900XT-FULL-SYNC-RESULT.md)
+  records flicker-free SDR; HDR is untested and desktop responsiveness is
+  documented separately.
+
 The upstream projects' own licences and notices continue to apply. See
 [credits and provenance](CREDITS.md) and [third-party notices](THIRD-PARTY.md)
 for the exact source boundaries.
