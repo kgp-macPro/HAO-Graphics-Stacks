@@ -92,6 +92,70 @@ class Guards(unittest.TestCase):
             self.assertEqual(set(overlays[0]['files']),{'System/mpshelper'})
             self.assertEqual(set(overlays[1]['files']),{'System/driver','System/ringhelper'})
 
+class ExistingMounts(unittest.TestCase):
+    def facts(self):
+        info={'APFSVolumeGroupID':'group','APFSContainerReference':'container'}
+        root=info|{'APFSSnapshot':True,'APFSSnapshotUUID':'UUID',
+                   'APFSSnapshotName':'stable','WritableVolume':False}
+        snapshot={'SnapshotUUID':'uuid','SnapshotName':'stable','SnapshotXID':7}
+        return info,root,snapshot
+
+    def test_booted_fallback_is_reused_without_mount_or_unmount(self):
+        info,root,snapshot=self.facts()
+        with tempfile.TemporaryDirectory() as d:
+            point=Path(d)/'unused'
+            with mock.patch.object(tool,'disk',side_effect=lambda *a:root if a[-1]=='/' else info),mock.patch.object(tool,'run') as run:
+                with tool.mounted('system',point,snapshot=snapshot) as view:
+                    self.assertEqual(view,Path('/'))
+                run.assert_not_called();self.assertFalse(point.exists())
+
+    def test_matching_uuid_does_not_override_name_or_target_identity(self):
+        info,root,snapshot=self.facts()
+        for change in ({'APFSSnapshotName':'other'},{'APFSVolumeGroupID':'other'},
+                       {'APFSContainerReference':'other'},{'WritableVolume':True}):
+            with self.subTest(change=change),tempfile.TemporaryDirectory() as d:
+                with mock.patch.object(tool,'disk',side_effect=lambda *a:(root|change) if a[-1]=='/' else info),mock.patch.object(tool,'run') as run:
+                    with self.assertRaises(RuntimeError):
+                        with tool.mounted('system',Path(d)/'unused',snapshot=snapshot):pass
+                    run.assert_not_called()
+
+    def test_snapshot_cannot_be_requested_writable(self):
+        info,root,snapshot=self.facts()
+        with mock.patch.object(tool,'disk',return_value=info),mock.patch.object(tool,'run') as run:
+            with self.assertRaises(RuntimeError):
+                with tool.mounted('system',Path('/not-created'),snapshot=snapshot,writable=True):pass
+            run.assert_not_called()
+
+    def test_other_snapshot_still_uses_private_read_only_mount(self):
+        info,root,snapshot=self.facts();root['APFSSnapshotUUID']='other'
+        with tempfile.TemporaryDirectory() as d:
+            point=Path(d)/'private';calls=[]
+            def run(*args):
+                calls.append(args)
+                if args==('/sbin/mount',):return f'stable on {point} (apfs, read-only)\n'.encode()
+                return b''
+            with mock.patch.object(tool,'disk',side_effect=lambda *a:root if a[-1]=='/' else info),mock.patch.object(tool,'run',side_effect=run):
+                with tool.mounted('system',point,snapshot=snapshot) as view:self.assertEqual(view,point)
+            self.assertEqual(calls[0],('/sbin/mount_apfs','-s','stable','-o','rdonly,nobrowse','/dev/system',point))
+            self.assertEqual(calls[-1],('/sbin/umount',point))
+
+    def test_removed_maintenance_mountpoint_is_recreated_before_restore(self):
+        with tempfile.TemporaryDirectory() as d:
+            previous=Path(d)/'old';previous.mkdir();point=Path(d)/'private';calls=[]
+            info={'MountPoint':str(previous),'WritableVolume':False}
+            def disk(*args):
+                return {'DeviceIdentifier':'system','WritableVolume':True} if args[-1]==point else info
+            def run(*args):
+                calls.append(args)
+                if args[:2]==('/usr/sbin/diskutil','unmount'):previous.rmdir()
+                if args==('/sbin/mount',):return f'/dev/system on {point} (apfs, local)\n'.encode()
+                if args[:3]==('/usr/sbin/diskutil','mount','readOnly'):self.assertTrue(previous.is_dir())
+                return b''
+            with mock.patch.object(tool,'disk',side_effect=disk),mock.patch.object(tool,'run',side_effect=run):
+                with tool.mounted('system',point,writable=True):pass
+            self.assertTrue(previous.is_dir())
+            self.assertEqual(calls[-1][-2:],(str(previous),'system'))
+
 class Transaction(unittest.TestCase):
     def exercise(self,fail_signature=False,fail_create=False,no_op=False,rollback=False,cumulative=False):
         with tempfile.TemporaryDirectory() as d:

@@ -1,5 +1,13 @@
 # Skylake HD / Iris — Golden Gate 26B131 source candidate
 
+**Already running HAO?** Begin with the [existing-installation overview](../INTEL-EXISTING-HAO.md#other-intel-families-and-separate-xe-ports)
+and retain a matching accelerated GPU base plus the working EFI/Runtime.
+An existing Skylake-to-Kaby spoof is a different profile from this native
+SKL candidate: review physical/effective IDs and loaded drivers before
+selecting `skylake`. Do not reset a working mapping or apply Kaby compiler
+surgery by analogy. Final Scoped RenderBox/Full-Sync is one combined
+userspace install; the Kaby/Broadwell collector does not verify native SKL.
+
 **December 24 full synchronization update:** after the GPU/RenderBox base
 described here, use the [current full-sync build and native snapshot guide](../CHRISTMAS-METAL-SYNC.md)
 for the complete WindowServer queue, SDR/HDR ring, commit-time Managed sync
@@ -112,9 +120,9 @@ The GPU-specific inventory, dependency names and paired PCI bindings passed
 offline checks, matching the AMD inventory stage. A Skylake target needs its
 board/CPU and EFI, PCI revision/location, actual native device ID, SKL
 framebuffer, connector/panel plan and memory reservation. **Static target
-EFI: not checked. BootKC link: not run. Hardware boot: not run.** The current
-HAO route depends on relaxed signing/integrity for modified components and
-cannot establish an accepted BootKC with those checks effective. See the
+EFI: not checked. BootKC link: not run. Hardware boot: not run.** Retain the owner's established HAO startup prerequisites. Local
+file-signature checks do not establish kernel admission, a collection
+link or device attachment. See the
 [common readiness record](../INTEL-BOOT-READINESS.md).
 
 On an authorized target, check loaded SKL pair and exact hashes, native

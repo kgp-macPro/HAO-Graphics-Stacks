@@ -1,5 +1,12 @@
 # Experimental Iris Xe 8086:9a49 on Golden Gate 26B131
 
+**Existing HAO installation:** the [Intel route overview](INTEL-EXISTING-HAO.md#other-intel-families-and-separate-xe-ports)
+distinguishes this port from the six donor families. If this exact candidate
+is already installed, begin with section 5's System/Data/loaded-UUID checks
+and retain matching outputs; a rebuild does not follow merely from an
+existing installation. A different stack is not admitted by installing the
+UI overlay. The HD 630/HD 5500 collector and Kaby compiler repair do not apply.
+
 This is the source build and separate-test-installation route for **Tiger Lake
 Iris Xe, physical and effective PCI `8086:9a49`**, initially requested for a
 Surface Laptop 4 / Core i5-1135G7. It supplies the kernel port, three TGL kernel

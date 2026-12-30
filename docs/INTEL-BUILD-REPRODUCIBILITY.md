@@ -1,5 +1,12 @@
 # Intel build reproducibility and recovery
 
+**Scope of the completion records:** these are offline build/signing results.
+For Mike's later repaired desktop boot and the still unresolved UHD 630
+sampling/artifact investigation, use the [current ZBook status](ZBOOK-UHD630-BUILD.md).
+Other existing Intel installations begin with the
+[existing-HAO guide](INTEL-EXISTING-HAO.md); the ZBook's recovery variant is not
+a generic Broadwell or cross-generation repair.
+
 This procedure prepares **offline files only** on an Intel host. It does not
 change the running System, EFI, BootKC, security settings or snapshot selection.
 The existing GPU, role and RenderBox reference hashes remain unchanged.

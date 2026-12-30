@@ -1,5 +1,15 @@
 # HP ZBook Fury 17 G7: GPU role, scoped RenderBox and final Full-Sync
 
+**Current qualification:** Mike now reports reaching the desktop after the
+existing-image repair and account preparation in Recovery. He reports the
+corrected Scoped RenderBox/Full-Sync activation and matching interface set,
+but substantial black artifacts and flicker persist; UHD 630 sampling and
+compiler faults remain under investigation. This is a user-reported boot,
+not a flicker-free or fully qualified graphics result. The dated build and
+first-boot failures below remain history, not instructions to rebuild his
+current installation. Other HD 630/HD 5500 owners should start with the
+[existing-installation guide](INTEL-EXISTING-HAO.md), not this ZBook's target.
+
 This is the public continuation of mnfesq's Kaby/UHD 630 build handoff.
 It targets Golden Gate `26B131`, the verified Tahoe `25G342` donor/KDK and
 HAO Patcher `b3367205d7244fb4289a186cb487fea3f3a40235` on an Intel build host.
@@ -41,7 +51,7 @@ assembled successfully (`rc=0`). Do not rebuild it.** Both recorded
 config-reasons checks passed, and the 1,993-entry working-EFI comparison
 passed. The generated-image and working-EFI hashes of `HaoExec` and
 `IntelCommpage` match exactly. The later transfer passed, but the first boot failed before Welcome; see the
-December 29 prevention note below. A successful repaired ZBook boot remains open.
+December 29 prevention note below and the current qualification above.
 [Sanitized assembly review and metadata correction](https://github.com/kgp-macPro/HAO-X299/blob/main/evidence/zbook-x299-assembly-20261228.json).
 
 The initial language-entry rejection was a missing **JSON reason**, not a
@@ -312,7 +322,8 @@ the original build. The output is the virtual work disk's
 pinned source. **Mike has now completed this image build successfully;
 keep that output and do not rerun this block for his completed candidate.**
 The first physical boot of the earlier image has since been reported as
-failed before Welcome; the compiler/KDK repair boot is not yet confirmed.
+failed before Welcome; the later repaired desktop boot and remaining graphics
+problems are recorded in the current qualification at the start of this guide.
 A failed stage retains its records;
 preserve them rather than reusing another assembly's kit or replacing the
 completed GPU output.
@@ -396,7 +407,8 @@ The final write/transfer commands depend on the completed image and the
 by the supplied reports. The historical `disk9s2` / `disk0s4` assignments must
 not be reused. For a future image, the sequence is corrected source, assembly, selected-snapshot
 GPU audit and EFI/KC binding review, then transfer. Mike's completed image does
-not require another assembly. A successful repaired physical boot remains open.
+not require another assembly. A repaired desktop boot is now user-reported;
+the remaining graphics qualification is described at the start of this guide.
 
 ### Collect the review files on Tahoe after the image build
 

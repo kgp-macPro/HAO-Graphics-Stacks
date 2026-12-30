@@ -1,5 +1,12 @@
 # Ice Lake G4/G7 — Golden Gate 26B131 source candidate
 
+**Already running HAO?** Use the [existing-installation overview](../INTEL-EXISTING-HAO.md#other-intel-families-and-separate-xe-ports)
+to retain a matching accelerated ICL/ICLLP base and the working EFI/Runtime.
+Use the final combined `ice` Scoped RenderBox/Full-Sync output; its “first
+install” refers to the framework. Keep the family's own compiler chain and
+exact G4/G7 guard. Do not select Kaby, apply its compiler repair or use the
+Kaby/Broadwell collector as an ICL check.
+
 **December 24 full synchronization update:** after the GPU/RenderBox base
 described here, use the [current full-sync build and native snapshot guide](../CHRISTMAS-METAL-SYNC.md)
 for the complete WindowServer queue, SDR/HDR ring, commit-time Managed sync
@@ -122,11 +129,10 @@ The static source inventory and paired PCI bindings passed. **Target-board
 EFI: not checked. BootKC link: not run. Physical Ice Lake boot: not run.** A
 target needs its exact board/CPU and PCI revision/location, native or mapped
 device ID, framebuffer and connector/panel plan, stolen-memory reservation,
-firmware/ACPI settings and an independent recovery route. The current HAO
-modified-component boot route relies on relaxed platform signing/integrity;
-the [boot readiness record](../INTEL-BOOT-READINESS.md) explains why this
-offline package cannot establish an accepted BootKC while those checks remain
-effective.
+firmware/ACPI settings and an independent recovery route. Retain the owner's
+established HAO startup prerequisites. Local file-signature checks do not
+establish kernel admission, a collection link or device attachment; see the
+[boot readiness record](../INTEL-BOOT-READINESS.md).
 
 On an authorized test system, record the loaded ICL accelerator and
 framebuffer, exact installed hashes, display and connector modes, hotplug,

@@ -1,5 +1,12 @@
 # Haswell HD 5000 / Azul — Golden Gate 26B131 source candidate
 
+**Already running HAO?** Retain a matching accelerated GPU base and the
+working EFI/Runtime. Use the [existing-installation overview](../INTEL-EXISTING-HAO.md#other-intel-families-and-separate-xe-ports)
+with this family's HD5000/Azul, own iCBE re-export and selected 3802 layers.
+The final `haswell` Scoped RenderBox/Full-Sync output is installed together;
+“first install” refers to the framework. Do not substitute Ivy's GPU policy
+or the Kaby compiler repair. The Kaby/Broadwell collector is not a Haswell check.
+
 **December 24 full synchronization update:** after the GPU/RenderBox base
 described here, use the [current full-sync build and native snapshot guide](../CHRISTMAS-METAL-SYNC.md)
 for the complete WindowServer queue, SDR/HDR ring, commit-time Managed sync
@@ -113,10 +120,10 @@ offline, corresponding to the GPU inventory stage used by the AMD candidates.
 A Haswell target still needs its board/CPU and EFI, PCI revision/location,
 effective supported mapping, Azul framebuffer and connector plan, memory
 reservation and, for Iris Pro, eDRAM identification. **Static target EFI: not
-checked. BootKC link: not run. Hardware boot: not run.** The current HAO route
-depends on relaxed signing/integrity for modified system components, so it
-cannot establish an accepted BootKC while those checks remain effective. See
-the [common readiness record](../INTEL-BOOT-READINESS.md).
+checked. BootKC link: not run. Hardware boot: not run.** Retain the owner's established HAO startup prerequisites. Local
+file-signature checks do not establish kernel admission, a collection
+link or device attachment. See the
+[common readiness record](../INTEL-BOOT-READINESS.md).
 
 On an authorized target, confirm loaded HD5000/Azul and exact hashes, native
 display, panel/ports, hotplug and sleep/wake. Perform Metal render/compute

@@ -1,5 +1,12 @@
 # Experimental Xe-LP GG2 family builds for Golden Gate 26B131
 
+**Existing HAO installation:** see the [Intel route overview](INTEL-EXISTING-HAO.md#other-intel-families-and-separate-xe-ports).
+If the exact GG2 candidate is already present, section 4's System/Data and
+loaded-UUID checks establish the starting point before section 5's combined
+UI overlay. Retain matching outputs and the owner-specific target. An
+unrelated existing stack needs its own kernel/Data integration; do not use
+the Kaby compiler repair or label this hardware `kaby` in another collector.
+
 **Offline verified, not hardware-tested.** The four candidates below have
 matching independent builds, CPU/source checks and exact-member offline
 kernel links. Each target still needs its own board/image integration and

@@ -1,5 +1,11 @@
 # Intel graphics candidates: offline and boot readiness
 
+**Existing installation or new source build?** Start with the
+[current Intel route overview](INTEL-EXISTING-HAO.md). The six-family table
+below records the original offline packages, not a requirement to reinstall
+an already working system. Existing or repaired variants retain their own
+records and qualification; they do not prove every original package.
+
 **Separate Iris Xe 9a49 update:** the [dedicated port](IRIS-XE-9A49-BUILD.md)
 now includes an exact-UUID offline collection proof for its three TGL kernel
 extensions. That proof concerns this new 9a49 port, not the six donor-family
@@ -66,16 +72,18 @@ memory reservation, existing device mapping, original EFI, and a recoverable
 boot target. The family manifests provide candidate kext names, bundle IDs,
 declared dependencies and PCI personalities. A board-specific static EFI review
 can then compare the effective iGPU identity and proposed kext inventory with
-those records while confirming that signature, integrity and startup checks
-remain effective. **No such Intel board EFI was supplied or statically passed
-in this work.**
+those records under the owner's established HAO boot configuration.
+**No such Intel board EFI was supplied or statically passed at this original
+six-family offline checkpoint.**
 
-The pinned HAO boot route uses modified system/kernel components and describes
-a dependency on relaxing platform signing and integrity enforcement. Under the
-requirement to keep those checks effective, that route cannot establish an
-accepted BootKC for these candidates. A future target build needs an authorized
-integration path that satisfies the active checks, followed by a real BootKC
-link and validation on that exact target. **No Intel BootKC was linked here.**
+The pinned HAO boot route has its own modified-component startup prerequisites.
+This documentation does not change those settings or introduce an additional
+requirement to restore stock enforcement before a test. Local ad-hoc signature
+verification alone does not establish kernel admission. Any changed kernel
+stack still needs its exact target's actual collection link and existing
+EFI/KC binding review before boot. **No six-family Intel BootKC was linked
+at this offline checkpoint.** The separate GG1/GG2/Core Ultra link proofs
+retain the scopes stated in their own guides.
 The X299's only displayed GPU is an AMD Radeon VII, so **no Intel hardware
 boot or GPU readback was performed here**.
 

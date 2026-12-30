@@ -1,5 +1,12 @@
 # Kaby / Coffee / Comet Lake — Golden Gate 26B131 source candidate
 
+**Already running HAO on HD 630?** Start with the
+[existing-installation continuation](../INTEL-EXISTING-HAO.md), not a new
+image build. It provides one read-only inventory command, distinguishes
+base GPU/compiler problems from userspace updates, and selects the final
+combined Scoped RenderBox/Full-Sync overlay. The ZBook's target, framebuffer,
+assembly preparation and private repairs are not generic HD 630 instructions.
+
 **December 24 full synchronization update:** after the GPU/RenderBox base
 described here, use the [current full-sync build and native snapshot guide](../CHRISTMAS-METAL-SYNC.md)
 for the complete WindowServer queue, SDR/HDR ring, commit-time Managed sync
@@ -76,7 +83,9 @@ The GPU and scoped RenderBox hashes were recovered locally without changing
 references. Mike's Tahoe `25G5511c` completion report now confirms all four
 offline stages, with matching final role and Full-Sync hashes.
 [Completion/configuration record](../../evidence/zbook-tahoe-host-completion-20261227.json).
-Physical ZBook testing remains pending; this is not a physical UHD 630 success.
+That completion record is offline-only. The [later ZBook continuation](../ZBOOK-UHD630-BUILD.md)
+now records a repaired desktop boot with remaining sampling/artifact problems;
+it is not a flicker-free UHD 630 qualification.
 
 For mnfesq's selected fresh ZBook route, the
 [complete public handoff](../ZBOOK-UHD630-BUILD.md) includes assembly review,
@@ -142,9 +151,9 @@ offline checks, matching the AMD candidate inventory stage. A target still
 needs its board/CPU and EFI, PCI revision/location, effective ID, correct
 KBL-versus-CFL framebuffer, connector/panel plan and memory reservation.
 **Static target EFI: not checked. BootKC link: not run. Hardware boot with
-this package: not run.** The current HAO route depends on relaxed
-signing/integrity for modified components and cannot establish an accepted
-BootKC with those checks effective. See the
+this package: not run.** Retain the owner's established HAO startup prerequisites. Local
+file-signature checks do not establish kernel admission, a collection
+link or device attachment. See the
 [common readiness record](../INTEL-BOOT-READINESS.md).
 
 On an authorized target, check the loaded accelerator and **correct**

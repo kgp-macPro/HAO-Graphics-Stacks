@@ -251,3 +251,13 @@ identifies the tested source revision and exact validation scope.
 The subsequent inherited-overlay extension is covered by offline transaction
 and precedence tests; a cumulative multi-stage hardware boot remains a
 separate check. Existing GPU hardware reports retain their original scope.
+
+For existing installations, the helper now reuses the already booted snapshot
+as `/` read-only when its actual UUID/name and target group/container match.
+It neither mounts that snapshot twice nor unmounts `/`. Other snapshots still
+use a private read-only mount. A maintenance-host backing mountpoint removed
+by Disk Arbitration is recreated before restoring its read-only mount.
+These changes pass the 19 offline snapshot tests, including wrong-identity,
+read-only and restoration cases; no new native deployment or rollback was
+performed for this change. The repository validation runs this suite.
+See the [HD 630/HD 5500 existing-installation entry](INTEL-EXISTING-HAO.md).

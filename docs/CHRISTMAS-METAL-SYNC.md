@@ -1,5 +1,11 @@
 # Christmas breakthrough: transparent Glass on Radeon VII and full-sync family candidates
 
+**Existing Intel installations:** HD 630 and HD 5500 owners should first use
+the [existing-HAO continuation](INTEL-EXISTING-HAO.md). It distinguishes a
+missing base GPU/compiler path from this userspace update. Intel Scoped
+RenderBox and final Full-Sync are deployed together; “first install” below
+refers to the framework, not the OS. No earlier ring-only install is needed.
+
 **Navi 10 RX 5700/5700 XT (`1002:731f`):** the separate [complete candidate guide](NAVI10-731F-BUILD.md)
 now builds the matching role, Scoped RenderBox and final GFX10 Full-Sync twice.
 Offline checks pass; all hardware tests are open. This additive target does

@@ -2,12 +2,15 @@
 
 **Later family build work:** see [the complete Intel family build route](INTEL-FAMILY-BUILD.md), including Haswell and native Skylake, complete kernel programs, the 109-entry Golden Gate RenderBox shader and independent build locks. The stages below are the earlier development record.
 
-This document records **unpublished offline work** for HAO Golden Gate
-`26B131`. It is not an installation guide. Apple and OCLP binaries stay in
-the builder's local output, and none of these new outputs has been booted on
-its target Intel GPU. The existing [Intel source and contributor
-record](../stacks/INTEL-IGPU.md) remains the public status until hardware
-results justify a change.
+This is a **historical offline development record** for HAO Golden Gate
+`26B131`, not the current installation guide. Use the published
+[family build instructions](INTEL-FAMILY-BUILD.md) and
+[existing-installation continuation](INTEL-EXISTING-HAO.md) for current
+candidates. Apple/OCLP binaries remain local. The experimental outputs and
+limits below are preserved as their original checkpoint; they do not qualify
+later packages or establish a target GPU boot. The
+[Intel source and contributor record](../stacks/INTEL-IGPU.md) distinguishes
+those later routes and hardware evidence.
 
 ## Candidate matrix
 

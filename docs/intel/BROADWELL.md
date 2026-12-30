@@ -1,5 +1,12 @@
 # Broadwell HD / Iris — Golden Gate 26B131 source candidate
 
+**Already running HAO on HD 5500?** Start with the
+[existing-installation continuation](../INTEL-EXISTING-HAO.md), not a new
+image build. It provides one read-only inventory command, checks the
+distinction between a software desktop and accelerated Broadwell, and
+selects the final combined Scoped RenderBox/Full-Sync overlay. Kaby/ZBook
+compiler, LLVM and assembly repairs must not be copied to Broadwell.
+
 **December 24 full synchronization update:** after the GPU/RenderBox base
 described here, use the [current full-sync build and native snapshot guide](../CHRISTMAS-METAL-SYNC.md)
 for the complete WindowServer queue, SDR/HDR ring, commit-time Managed sync
@@ -114,9 +121,9 @@ offline checks, as in the AMD candidate inventory. A Broadwell target needs
 its board/CPU and EFI, PCI revision/location, effective ID, BDW framebuffer
 and connector plan, panel, memory reservation and any Iris Pro eDRAM details.
 **Static target EFI: not checked. BootKC link: not run. Hardware boot with
-this package: not run.** The current HAO boot route depends on relaxed
-signing/integrity for modified components and cannot establish an accepted
-BootKC with those checks effective. See the
+this package: not run.** Retain the owner's established HAO startup prerequisites. Local
+file-signature checks do not establish kernel admission, a collection
+link or device attachment. See the
 [common readiness record](../INTEL-BOOT-READINESS.md).
 
 On an authorized target, verify loaded BDW accelerator/framebuffer and file

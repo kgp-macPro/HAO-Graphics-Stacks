@@ -1,5 +1,13 @@
 # Ivy Bridge HD 4000 — Golden Gate 26B131 source candidate
 
+**Already running HAO?** Retain a matching accelerated GPU base and the
+working EFI/Runtime. The [existing-installation overview](../INTEL-EXISTING-HAO.md#other-intel-families-and-separate-xe-ports)
+identifies this family's separate continuation. Preserve the ordered
+OCLP/Metal 3802 layers, driver adapters and repaired shader libraries. The
+final `ivybridge` Scoped RenderBox/Full-Sync output is installed together;
+its “first install” means the framework, not a clean OS installation.
+The Kaby/Broadwell collector and ZBook compiler repair do not verify Ivy.
+
 **December 24 full synchronization update:** after the GPU/RenderBox base
 described here, use the [current full-sync build and native snapshot guide](../CHRISTMAS-METAL-SYNC.md)
 for the complete WindowServer queue, SDR/HDR ring, commit-time Managed sync
@@ -114,9 +122,9 @@ declared dependencies and paired PCI bindings, as in the AMD candidate audit.
 An Ivy target still needs its exact board/CPU and EFI, PCI revision/location,
 effective device mapping, Capri framebuffer identity, panel/connector map and
 memory reservation. **Static target EFI: not checked. BootKC link: not run.
-Hardware boot of this package: not run.** The current HAO boot route depends
-on relaxed platform signing/integrity for modified components; it does not
-meet a requirement that those checks stay effective. See the
+Hardware boot of this package: not run.** Retain the owner's established HAO startup prerequisites. Local
+file-signature checks do not establish kernel admission, a collection
+link or device attachment. See the
 [common readiness record](../INTEL-BOOT-READINESS.md).
 
 On a qualifying authorized target, record the loaded HD4000/Capri pair and

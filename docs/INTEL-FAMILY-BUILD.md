@@ -1,5 +1,11 @@
 # Intel family source builds for Golden Gate 26B131
 
+**Existing HD 630 or HD 5500 HAO installation:** use the
+[existing-installation continuation](INTEL-EXISTING-HAO.md) before following
+the offline build below. A fresh graphics artifact does not mean a clean
+OS installation. Preserve a matching accelerated GPU base; install only
+the final combined userspace overlay after reviewing the actual baseline.
+
 **Iris Xe update:** a separate [8086:9a49 kernel and graphics test candidate](IRIS-XE-9A49-BUILD.md)
 now exists, including scoped RenderBox and final Full-Sync. Its offline builds
 and exact-UUID KC link pass; physical Xe tests remain open. This page's six
@@ -18,8 +24,9 @@ when a reference hash differs. The reference hashes remain unchanged.
 The reported 18-path signing-reservation variant, including scoped RenderBox,
 was reproduced and recovered locally. Mike's Tahoe `25G5511c` completion
 report now confirms recovery, the role and final Full-Sync with unchanged
-reference hashes. The physical ZBook test remains pending; no new Intel
-hardware result is claimed. [Completion record](../evidence/zbook-tahoe-host-completion-20261227.json).
+reference hashes. That completion record remains offline-only; the
+[later ZBook status](ZBOOK-UHD630-BUILD.md) reports a repaired desktop boot
+with graphics artifacts still under investigation. [Offline completion record](../evidence/zbook-tahoe-host-completion-20261227.json).
 
 The [public ZBook continuation](ZBOOK-UHD630-BUILD.md) contains both source
 helpers, role registration and the final five-file scoped RenderBox/Full-Sync

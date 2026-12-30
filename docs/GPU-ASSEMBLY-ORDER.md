@@ -80,5 +80,7 @@ Mike's existing image was already transferred, and its first boot failed
 before Welcome. Its narrow repair is a continuation for that existing image,
 not the new installation procedure. **Do not ask him to rebuild or transfer
 again for this documentation/source correction.** His working EFI is retained.
-A successful repaired ZBook boot remains open. Fresh builds must use the
+The [current ZBook status](ZBOOK-UHD630-BUILD.md) now records a user-reported
+repaired desktop boot with graphics artifacts still under investigation.
+Fresh builds must use the
 corrected normal sequence and pass the image audit before their first transfer.

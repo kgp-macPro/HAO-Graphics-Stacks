@@ -1,5 +1,12 @@
 # Build the Core Ultra 8086:7d67 / 26B131 candidate
 
+**Existing HAO installation:** this remains the separate component/proof
+route in the [Intel overview](INTEL-EXISTING-HAO.md#other-intel-families-and-separate-xe-ports),
+not a six-family donor or Kaby upgrade. Reuse matching local inputs/outputs,
+retain the exact 26B131 contract and observe the deployment stopping point
+below. A working HAO desktop does not validate this new kernel/Data stack;
+no generic in-place installer or hardware qualification is supplied here.
+
 **Offline source candidate; all hardware tests OPEN.** These steps produce and
 check local files. They do not install a driver, load a kext, modify an EFI,
 change snapshots/boot selection or reboot. No Apple binaries are hosted here.

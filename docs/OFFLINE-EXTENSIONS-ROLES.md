@@ -1,5 +1,11 @@
 # Offline HAO extensions roles for eight GPU targets
 
+**Already running HAO with an Intel GPU?** Use the
+[existing-installation entry](INTEL-EXISTING-HAO.md) before treating a new
+role as an installation step. Reuse a matching accelerated base. If kernel
+members need replacement, the actual assembly/KDK/collection path must be
+reviewed; the RenderBox/Full-Sync snapshot helper cannot install a kext.
+
 **Navi 10 `1002:731f`:** use the separate [complete RX 5700/5700 XT build](NAVI10-731F-BUILD.md)
 for the two-run role, scoped RenderBox and final Full-Sync package. It adds
 its own references; the eight historical roles below retain their identities.

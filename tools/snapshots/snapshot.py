@@ -100,6 +100,19 @@ def write_prerequisites():
 @contextmanager
 def mounted(device,point,*,snapshot=None,writable=False):
     info=disk('info','-plist',device);previous=info.get('MountPoint');restore=False
+    if snapshot:
+        require(not writable,'snapshot views must be read-only')
+        root=disk('info','-plist','/')
+        if (root.get('APFSSnapshot') and snapshot.get('SnapshotUUID') and
+                root.get('APFSSnapshotUUID','').upper()==snapshot['SnapshotUUID'].upper()):
+            require(root.get('APFSSnapshotName')==snapshot['SnapshotName'],
+                    'booted snapshot name differs from requested snapshot')
+            require(root.get('APFSVolumeGroupID') and root.get('APFSContainerReference') and
+                    root['APFSVolumeGroupID']==info.get('APFSVolumeGroupID') and
+                    root['APFSContainerReference']==info.get('APFSContainerReference') and
+                    not root.get('WritableVolume'),
+                    'booted snapshot does not match the read-only target System group/container')
+            yield Path('/');return
     if not snapshot and previous:
         if not writable:
             yield Path(previous);return
@@ -126,7 +139,11 @@ def mounted(device,point,*,snapshot=None,writable=False):
             yield point
         finally:run('/sbin/umount',point)
     finally:
-        if restore:run('/usr/sbin/diskutil','mount','readOnly','-mountOptions','nobrowse','-mountPoint',previous,device)
+        if restore:
+            # Disk Arbitration may remove an empty /Volumes mount directory
+            # after unmounting it on a maintenance host.
+            Path(previous).mkdir(parents=True,exist_ok=True)
+            run('/usr/sbin/diskutil','mount','readOnly','-mountOptions','nobrowse','-mountPoint',previous,device)
 
 def inventory(root,roots,files):
     paths=set(files)

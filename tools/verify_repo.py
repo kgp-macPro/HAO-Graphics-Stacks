@@ -226,6 +226,8 @@ def main() -> int:
     try:
         check_upstreams()
         subprocess.run([sys.executable,"-I","-B",str(ROOT/"tools/zbook/test_build_order.py")],check=True)
+        subprocess.run([sys.executable,"-I","-B",str(ROOT/"tools/snapshots/test_snapshot.py")],check=True)
+        subprocess.run(["/bin/bash","-n",str(ROOT/"tools/collect_existing_intel.sh")],check=True)
         directories = sorted(path for path in DRIVERS.iterdir() if path.is_dir())
         for directory in directories:
             check_driver(directory)
