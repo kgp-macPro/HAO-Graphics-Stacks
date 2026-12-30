@@ -1,5 +1,9 @@
 # Z790 / RX 6800 XT: HAO Golden Gate build
 
+**New build, starting from zero?** Begin with [downloads, prerequisites and
+AI-assisted preparation](START-HERE.md), then return here after reviewing
+your own board/host/EFI adaptation. Existing Doğan builds continue below.
+
 **December 24 full synchronization update:** after the GPU/RenderBox base
 described here, use the [current full-sync build and native snapshot guide](../../docs/CHRISTMAS-METAL-SYNC.md)
 for the complete WindowServer queue, SDR/HDR ring, commit-time Managed sync
@@ -184,7 +188,8 @@ core rows with zero mismatches; his private Z790 EFI passed OpenCore 1.0.5
 image, its BootKC and its ADATA transfer also have recorded hashes, but **do
 not** become inputs to the corrected graphics image by assumption.
 
-For a fresh machine, the [hardware/source reference](STEP-BY-STEP.md),
+For a fresh machine, first complete [the start-from-zero preparation](START-HERE.md).
+The [hardware/source reference](STEP-BY-STEP.md),
 [Tahoe-host input producer record](firstboot/INPUT-PRODUCTION.md) and
 [seven-kext EFI handoff](firstboot/README.md) identify these inputs and their
 provenance. Those pages include earlier failed and superseded attempts; they

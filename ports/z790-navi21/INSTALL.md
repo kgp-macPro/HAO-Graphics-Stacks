@@ -1,5 +1,8 @@
 # Z790 / RX 6800 XT installation
 
+For a new machine, begin with [start-from-zero preparation](START-HERE.md):
+downloads, host/tools, private hardware baseline and coding-assistant brief.
+
 Use the [single current step-by-step build and installation guide](BUILD.md).
 It identifies the exact next Tahoe-host command and the checks still
 required before another ADATA write or physical boot.

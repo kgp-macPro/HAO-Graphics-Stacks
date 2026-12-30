@@ -1,5 +1,9 @@
 # Z790 / RX 6800 XT HAO port: source and EFI build path
 
+**Starting from zero:** use [downloads, prerequisites and AI-assisted
+preparation](START-HERE.md). It covers source acquisition and the separate
+review required for another board, GPU, host or destination SSD.
+
 **December 24 full-sync hardware update:** dogansan [reports a flicker-free
 SDR desktop](../../docs/DECEMBER-24-RX6800XT-SDR.md) on Z790/Gigabyte RX 6800 XT,
 `26B131`, XID `62987`, Reduce Transparency off, Geekbench 7 Metal **133,000**.

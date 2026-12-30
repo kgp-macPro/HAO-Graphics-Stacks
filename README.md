@@ -21,6 +21,10 @@ source is linked here. The Radeon VII helpers have a physical result on our
 X299; Intel results are attributed to their original testers. This repository
 does not provide an installable EFI for every listed GPU.
 
+**New Z790 build?** Start with [downloads, prerequisites and AI-assisted
+preparation](ports/z790-navi21/START-HERE.md), then the current build sequence.
+Another board/GPU needs its own reviewed target and private EFI.
+
 **Choose your installation route:** the [fresh-build and existing-snapshot
 guide](docs/FRESH-BUILD-AND-SNAPSHOT-ROUTES.md) starts with the actual GPU
 and driver hashes, then points to the exact X299, Z790, Intel or AMD build
@@ -468,7 +472,8 @@ RX 6800 XT stack on physical hardware, recording the snapshot hashes and
 remaining UI failures, and contributing the sanitized OpenCL and MPSGraph
 source, builder and manifests in [merged PR #1](https://github.com/kgp-macPro/HAO-Graphics-Stacks/pull/1).
 
-**[Z790 / RX 6800 XT build and installation guide](ports/z790-navi21/BUILD.md)**
+**[Z790: start from zero](ports/z790-navi21/START-HERE.md)**
+· **[RX 6800 XT build and installation guide](ports/z790-navi21/BUILD.md)**
 · **[post-boot fix plan](ports/z790-navi21/POST-BOOT.md)**
 · [physically tested RenderBox stages and icon-cache recovery](ports/z790-navi21/RENDERBOX-TRIAL.md)
 · [reported hardware summary](ports/z790-navi21/README.md#reported-hardware-summary)
