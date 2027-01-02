@@ -44,8 +44,11 @@ His separate Z370 / Core i9-9900K / RX 6900 XT user report on `26B131`
 describes improved dragging and menu responsiveness after an unpatched
 Runtime `5a7d3fc` → `d25585f` trial, with the graphics stack retained.
 [Reported CPU times, sample counts, build notes and limits](docs/GALISRULE-RUNTIME-PERFORMANCE.md).
-The original spindumps await review; no Full-Sync regression or Continuity
-preservation is established by these figures. **The daily X299, its working
+The original spindumps were later reported lost; no Full-Sync regression or
+Continuity preservation is established by those performance figures. A
+[later patched candidate](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/JANUARY-2-GALISRULE-CONTINUITY.md)
+now has tester-reported **3/3 wireless AirDrop transfers each way and 4/4 Watch
+unlocks**; that is a separate functional result. **The daily X299, its working
 AirDrop/Apple Watch fixes and all reference packages remain unchanged.**
 
 ### December 29, 2026 · First Ryzen milestone: Navi 23 and Picasso desktop boots

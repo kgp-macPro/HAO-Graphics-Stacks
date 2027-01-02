@@ -63,9 +63,9 @@
     "frame_rate_or_latency_measurement": "not supplied; CPU seconds and stack samples are not FPS or interaction latency",
     "full_sync_regression_or_new_limit": "not established by the wait sample counts",
     "new_gpu_benchmarks": "not supplied for the new Runtime snapshot",
-    "continuity_regression": "AirDrop, Apple Watch Unlock, AirPlay and Freeform results not supplied; no failure inferred",
+    "continuity_regression": "Original unpatched performance report supplied no AirDrop, Watch, AirPlay or Freeform results; see later_follow_up for the separate patched candidate",
     "long_uptime_stability": "not qualified",
-    "next_step": "review existing complete before/after spindumps; no new tests requested"
+    "next_step": "Original captures are unavailable; retain the written observations. Any new performance capture is a separate comparison; no new tests requested now."
   },
   "project_changes": {
     "daily_x299_changed": false,
@@ -73,5 +73,14 @@
     "full_sync_code_or_parameters_changed": false,
     "airdrop_apple_watch_patch_chain_changed": false
   },
-  "report": "docs/GALISRULE-RUNTIME-PERFORMANCE.md"
+  "report": "docs/GALISRULE-RUNTIME-PERFORMANCE.md",
+  "full_original_spindumps_available": false,
+  "later_follow_up": {
+    "recorded_on": "2027-01-02",
+    "original_spindumps": "Tester reports deleted and unrecoverable; not independently reviewed",
+    "storage_move": "Unchanged installation moved SATA to NVMe; about 24 to 18 seconds to WindowServer reported, not an isolated Runtime timing result",
+    "continuity": "Separate patched d25585f candidate: 3/3 wireless AirDrop each direction, 4/4 Watch unlocks, about twelve hours without another sharingd crash",
+    "continuity_applies_to_original_unpatched_performance_snapshot": false,
+    "continuity_report": "https://github.com/kgp-macPro/HAO-X299/blob/main/docs/JANUARY-2-GALISRULE-CONTINUITY.md"
+  }
 }

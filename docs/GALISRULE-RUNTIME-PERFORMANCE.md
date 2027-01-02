@@ -9,9 +9,19 @@ Core i9-9900K / RX 6900 XT installation, keeping the graphics stack unchanged.
 
 The initial performance report is dated **December 29, 2026**. Its subsequent
 Runtime comparison and the numbers below were relayed to KGP in writing.
-The complete original before/after spindumps have been requested for review;
-they have not yet been reviewed by the maintainers. The report is transcribed
+The complete original before/after spindumps were requested for review.
+The tester later reported that they had been deleted and could not be
+recovered. They have not been independently reviewed; the original figures
+below remain a written user report. The report is transcribed
 in a [separate machine-readable record](../evidence/galisrule-runtime-performance-user-report.json).
+
+**January 2 documentation follow-up:** a later, separately patched d25585f
+candidate with our SimpleBCM profile passed the tester's **3/3 wireless AirDrop
+transfers in each direction and 4/4 Watch unlocks**, with about twelve hours
+without another sharingd crash. [The canonical Continuity report and support
+corrections](https://github.com/kgp-macPro/HAO-X299/blob/main/docs/JANUARY-2-GALISRULE-CONTINUITY.md)
+are maintained in HAO-X299. These are functional results for that later
+candidate, not Continuity tests of the original unpatched performance snapshot.
 
 **The daily X299, its working AirDrop/Apple Watch adaptations, all pinned
 inputs and the published graphics/reference packages remain unchanged.**
@@ -40,7 +50,7 @@ library hashes/UUIDs or complete build manifest were supplied in this report.
 
 These are **process CPU seconds within each capture**, not elapsed time to
 open one menu, window frame time, FPS or a claim of overall percentage speedup.
-The before/after method and original captures await independent review.
+The original captures are no longer available for independent review.
 
 | Activity / process | Before | After |
 | --- | ---: | ---: |
@@ -69,8 +79,9 @@ noticed so far; it is not a long-uptime or complete functional regression.
 The tester reports WindowServer `libHAORingSync` / `finish_wait` samples
 increasing from **33 to 163 out of 800** during dragging. A shift in sampled
 wait time after reducing another CPU bottleneck does not, by itself, show
-either more frames or a new synchronization limit. The complete captures
-need to be examined together with their timing and thread context.
+either more frames or a new synchronization limit. The original captures
+are no longer available to examine their timing and thread context; a new
+measurement would be a separate comparison.
 
 No Full-Sync parameter, helper, GPU role or reference hash is changed as a
 result of this report. The [earlier flicker-free SDR report](RX6900XT-FULL-SYNC-RESULT.md)
@@ -88,8 +99,10 @@ His comparison starts with the original `5a7d3fc` Runtime. The later tested
 X299 Freeform/AirDrop/Apple Watch work instead uses the audited `f3abab48`
 source plus the [ordered X299 patches](https://github.com/kgp-macPro/HAO-X299/blob/main/patches/README.md).
 No AirDrop, Apple Watch Unlock, AirPlay or Freeform result was supplied for
-his unpatched `d25585f` trial. Those functions are **not reported as broken**;
-their preservation has not been established by these performance measurements.
+his unpatched `d25585f` trial. Those functions were **not reported as broken in
+that performance report**; their preservation was not established by its
+measurements. The later patched Continuity candidate has the separate results
+linked above. AirPlay and Freeform remain outside that follow-up's test scope.
 
 The daily X299 Runtime is retained. Any future newer-Runtime integration
 would be a separate candidate requiring its own source/build provenance
@@ -107,5 +120,8 @@ scope; the [follow-up CI correction](https://github.com/kgp-macPro/HAO-Graphics-
 supports Linux offline tests while retaining strict native Darwin flag reads.
 These helper changes do not constitute a maintainer deployment of his Runtime.
 
-The next step is review of his **existing complete before/after spindumps**.
-No new tests, rebuilds or configuration changes have been requested from him.
+The tester subsequently moved the unchanged installation from SATA to NVMe
+and reported about 18 seconds to WindowServer rather than about 24. This is
+an owner observation across a storage change, not an isolated Runtime timing
+result; the lost spindumps predate the move. No new performance capture,
+rebuild or configuration change is requested from the successful tester now.
